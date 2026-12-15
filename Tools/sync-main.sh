@@ -33,9 +33,18 @@ sync_one() {
 }
 vm() {
   { echo 'set -euo pipefail'; declare -f sync_one; cat <<'REMOTE'
-cd "$HOME/projects/Tree of the Knowledge of Good and Evil" || { ls -1 "$HOME/projects"; exit 1; }
-[[ "$(realpath "$(git remote get-url origin)")" = "$HOME/worldtree.git" ]]
-[[ "$(realpath "$(git remote get-url --push origin)")" = "$HOME/worldtree.git" ]]
+shopt -s nullglob
+repos=()
+for repo in "$HOME"/projects/*; do
+  [[ -d "$repo/.git" ]] || continue
+  origin=$(git -C "$repo" remote get-url origin 2>/dev/null || true)
+  [[ "$origin" = "$HOME/worldtree.git" || "$origin" = "file://$HOME/worldtree.git" ]] && repos+=("$repo")
+done
+if [[ ${#repos[@]} != 1 ]]; then echo "Expected one checkout of worldtree.git"; ls -1 "$HOME/projects"; exit 1; fi
+cd "${repos[0]}"
+
+pushurl=$(git remote get-url --push origin)
+[[ "${pushurl#file://}" = "$HOME/worldtree.git" ]] || { echo "Unexpected push URL"; exit 1; }
 sync_one origin VM
 REMOTE
   } | ssh "${opts[@]}" "$host" bash -s
@@ -43,5 +52,7 @@ REMOTE
 date -u
 vm
 sync_one hostinger Mac
-vm
+result=$(vm)
+echo "$result"
+[[ "$result" == "VM $(git rev-parse HEAD)" ]] || { echo "Retry next cycle"; exit 1; }
 echo "cycle complete"

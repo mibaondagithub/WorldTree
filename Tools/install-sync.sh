@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 umask 077
-cd "$(dirname "$0")/.."
+cd -P "$(dirname "$0")/.."
 dir="$PWD/.git/worldtree-sync"
 label=org.worldtree.git-sync
 dest="$HOME/Library/LaunchAgents/$label.plist"
