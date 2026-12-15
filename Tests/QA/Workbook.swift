@@ -1,5 +1,6 @@
 // A local file-open smoke test in the standard macOS WebKit engine.
-// The only file passed to WebKit is the standalone workbook itself.
+// The workbook gets access to one file. For presentation tests the caller
+// stages only the verified ZIP entries in a fresh temporary directory.
 import Foundation
 import AppKit
 import WebKit
@@ -7,8 +8,10 @@ import WebKit
 @MainActor final class Book: NSObject, WKNavigationDelegate {
     let source: URL
     let view: WKWebView
-    init(_ file: URL) {
+    let guide: Bool
+    init(_ file: URL, guide: Bool) {
         source = file
+        self.guide = guide
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
         view = WKWebView(frame: NSRect(x: 0, y: 0, width: 1194, height: 834), configuration: configuration)
@@ -16,7 +19,7 @@ import WebKit
         view.navigationDelegate = self
     }
     func start() {
-        view.loadFileURL(source, allowingReadAccessTo: source)
+        view.loadFileURL(source, allowingReadAccessTo: guide ? source.deletingLastPathComponent() : source)
     }
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
                  decisionHandler: @escaping @MainActor (WKNavigationActionPolicy) -> Void) {
@@ -36,16 +39,53 @@ import WebKit
         const data=JSON.parse($('#records').textContent);
         const fields=data.book.fields;
         const locations=[data.cover,data.hero,...fields.map(f=>f.routeView)];
-        if(!data.workbook || locations.length!==44) return 'photos';
+        const guidance=!data.workbook;
+        if(guidance!==expectGuide||locations.length!==44)return 'edition';
+        if(guidance){
+            if(data.letters.length!==7||data.films.length!==4||data.tracks.length!==10)return 'menu';
+            const area=$('#letterMap');
+            area.open=true;
+            const select=$('#letterName');
+            select.dispatchEvent(new Event('change'));
+            if(all('.letterCard').length!==6||!$('#letterPlot').textContent.includes('시장'))return 'letter';
+            all('.letterCard')[4].click();
+            if(!$('#read h3').textContent||$('#letterBack').hidden)return 'letter route';
+            $('#letterBack').click();
+            if(!area.open)return 'letter return';
+            area.open=false;
+            if(all('a[href]').some(a=>new URL(a.href).protocol!=='file:'))return 'external';
+            const assets=[...data.films.map(f=>[f.file,f.seconds]),['Introduction.mp4',90],
+                          ...data.tracks.map(row=>['Music/'+row[0]+'.wav',0])];
+            for(const [file,expected] of assets){
+                if(!/^(?:[A-Za-z]+\.mp4|Music\/[A-Za-z]+\.wav)$/.test(file))return 'path';
+                const item=document.createElement(expected?'video':'audio');
+                item.muted=true;
+                item.preload='metadata';
+                item.playsInline=true;
+                const check=await new Promise(resolve=>{
+                    const timer=setTimeout(()=>resolve('metadata timeout'),20000);
+                    item.onloadedmetadata=()=>{
+                        clearTimeout(timer);
+                        const ok=Number.isFinite(item.duration)&&item.duration>10&&
+                          (!expected||(Math.abs(item.duration-expected)<.4&&item.videoWidth>600&&item.videoHeight>400));
+                        resolve(ok?'OK':'length or resolution')
+                    };
+                    item.onerror=()=>{clearTimeout(timer);resolve('media error '+item.error?.code)};
+                    item.src=file;item.load()
+                });
+                item.onloadedmetadata=null;item.onerror=null;item.removeAttribute('src');item.load();
+                if(check!=='OK')return file+' '+check;
+            }
+        }
         for(const src of locations) {
-            if(!src.startsWith('data:image/jpeg;base64,'))return 'embedded';
+            if(guidance?!/^[a-z0-9-]+\/[a-z0-9-]+\.png$/.test(src):!src.startsWith('data:image/jpeg;base64,'))return 'photo path';
             let photo=new Image();
             photo.src=src;
             await photo.decode();
             if(photo.width<600)return 'resolution';
         }
         const n=fields.flatMap(f=>f.lessons).concat(data.valley).flatMap(l=>l.quiz).length;
-        if(n!==1020 || all('a:not([href^="#"])').length) return 'content';
+        if(n!==1020 || (!guidance&&all('a:not([href^="#"])').length))return 'content';
         function lookup(s){
           $('#term').value=s;
           $('#term').dispatchEvent(new Event('input',{bubbles:true}));
@@ -70,9 +110,10 @@ import WebKit
         """#
         Task { @MainActor in
             do {
-                let value=try await webView.callAsyncJavaScript(test, arguments: [:], in:nil, contentWorld:.page)
+                let value=try await webView.callAsyncJavaScript(test, arguments:["expectGuide":guide], in:nil, contentWorld:.page)
                 guard value as? String == "OK" else { print("Unexpected", String(describing:value)); exit(5) }
                 print("macOS WebKit file open PASS, 44 images, 1020 items, query, retry, transfer, Japanese")
+                if guide { print("Extracted guide, letter, five local movies and ten tracks, metadata PASS") }
                 exit(0)
             } catch {
                 print("WebKit check",error.localizedDescription)
@@ -84,13 +125,18 @@ import WebKit
 
 guard CommandLine.arguments.count==2 else {exit(2)}
 let path=URL(fileURLWithPath:CommandLine.arguments[1]).standardizedFileURL
-guard path.lastPathComponent=="WorldTree-0.2-Workbook.html",path==path.resolvingSymlinksInPath(),
+let parent=path.deletingLastPathComponent()
+let folder=parent.deletingLastPathComponent()
+let guide=path.lastPathComponent=="index.html" && parent.lastPathComponent=="WorldTree" &&
+    folder.lastPathComponent.hasPrefix("worldtree-album-") &&
+    folder.deletingLastPathComponent().path==FileManager.default.temporaryDirectory.resolvingSymlinksInPath().path
+guard guide || path.lastPathComponent=="WorldTree-0.2-Workbook.html",path==path.resolvingSymlinksInPath(),
       FileManager.default.isReadableFile(atPath:path.path) else { exit(2) }
 MainActor.assumeIsolated {
 let app=NSApplication.shared
 app.setActivationPolicy(.prohibited)
-let book=Book(path)
+let book=Book(path,guide:guide)
 DispatchQueue.main.async { book.start() }
-DispatchQueue.main.asyncAfter(deadline:.now()+60) { print("Timeout");exit(7) }
+DispatchQueue.main.asyncAfter(deadline:.now()+(guide ? 220 : 60)) { print("Timeout");exit(7) }
 withExtendedLifetime(book) { app.run() }
 }

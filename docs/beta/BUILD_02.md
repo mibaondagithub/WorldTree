@@ -45,13 +45,14 @@ python3 -B Tools/replay_atlas.py "$id" check
 
 ### 열람 도구의 브라우저 검사
 
-전용 시험에서만 쓰는 브라우저를 연다. Mac WebKit 시험은 문제집 파일 하나에만 읽기 권한을 준다. Playwright CLI와 Chrome 시험은 이 Mac의 127.0.0.1에서 실행하는 동안만 안내서와 해당 자료를 읽을 수 있다. 시험 탭의 재생음만 끄고 실행 후 브라우저와 임시 서버를 닫는다. CLI는 이미 설치된 `playwright-cli`를 사용하거나 환경 변수 `PWCLI`에 경로를 지정한다. 작업 폴더는 이번 검증을 위해 따로 만든다.
+전용 시험에서만 쓰는 브라우저를 연다. Mac WebKit은 단일 문제집을 시험할 때 해당 파일에만 읽기 권한을 준다. 종합 안내서는 ZIP의 파일 명단과 내용을 대조하고 임시 폴더에 풀어 `file:` 주소로 연다. 이때 WebKit의 읽기 범위는 새로 푼 안내서 폴더에 한정한다. 별도 웹 서버 없이 열어 영상과 음악의 재생 시간, 편지의 첫 장면을 확인한다. Playwright CLI와 Chrome 시험은 이 Mac의 127.0.0.1에서 실행하는 동안만 안내서와 해당 자료를 읽을 수 있다. 시험 탭의 재생음만 끄고 실행 후 브라우저와 임시 서버를 닫는다. CLI는 이미 설치된 `playwright-cli`를 사용하거나 환경 변수 `PWCLI`에 경로를 지정한다. 작업 폴더는 이번 검증을 위해 따로 만든다.
 
 ```bash
 id=0.2-101d2ef
 base="$PWD"
 page="$PWD/Builds/Beta/$id"
 xcrun swift Tests/QA/Workbook.swift "$page/WorldTree-0.2-Workbook.html"
+python3 -B Tests/QA/offline_album.py "$id"
 mkdir -p Builds/Dev/output/playwright
 work=$(mktemp -d "$PWD/Builds/Dev/output/playwright/check.XXXXXXXX")
 (
