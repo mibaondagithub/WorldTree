@@ -391,7 +391,10 @@ def main():
     films={name:verify_video(e/(name+".mp4"),name) for name in ("Journey","Tutor","Highlands","Whale")}
     copy=json.loads((e/"portable/summary.json").read_text())
     need(copy["revision"]==revision and hashlib.sha256((d/"WorldTree-macOS.zip").read_bytes()).hexdigest()==copy["archiveSHA256"],"Archived app")
-    report=dict(edition=edition,revision=revision,syllabus=payload,mac=mac,simulator=ipad,
+    from payload_check import inspect as packed_content
+    packed=packed_content(d)
+    need(packed["book"]==payload["sha256"],"Compiled book mismatch")
+    report=dict(edition=edition,revision=revision,syllabus=payload,packed=packed,mac=mac,simulator=ipad,
              physicalIPad="Deferred by owner. No device run.",portable=copy,films=films)
     target=e/"verification.json"
     if args.save:

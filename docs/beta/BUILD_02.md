@@ -32,6 +32,7 @@ bash Tests/QA/check-recording.sh
 python3 -B Tests/QA/compare_responses.py selftest
 python3 -B Services/test_experiment.py
 python3 -B Services/check_relay.py "$d/Mac/WorldTree.app/Contents/Helpers/TreeTutor"
+python3 -B Tools/payload_check.py "$id"
 python3 -B Tools/replay_atlas.py "$id" check
 ```
 
@@ -42,6 +43,8 @@ python3 -B Tools/replay_atlas.py "$id" check
 마지막 명령은 [소스 ZIP 검사](../../Tools/source-snapshot.py)로 Git 원본과 파일별로 대조한 뒤 임시 폴더에 푼다. Unity의 .meta·GUID를 대조하고 저장소, 개발 작업 트리, 네트워크 읽기를 차단한 별도 프로세스에서 원고와 정답을 대조한다. 따로 확인할 때는 `python3 -B Tools/source-snapshot.py "$id" --verify --standalone`을 쓴다. 새 경로에서 Unity가 전체 프로젝트를 다시 불러오는 과정은 별도다.
 
 이어서 [증거 검증기](../../Tools/atlas_proof.py)와 [안내서 검증기](../../Tools/atlas_album.py)를 실행한다. Git 커밋, 실행용 원고, 앱과 프로젝트, 시나리오 기록과 이미지, 합성 입력, 시뮬레이터 장면·일본어 입력·외형 차이, 영상과 오디오의 디코딩, 압축본과 원본을 대조한다. `check`는 실물 iPad를 조회하지 않는다. Apple Silicon Mac, 해당 Unity·Xcode와 명령행 도구, Python 3, ffmpeg 및 ffprobe가 필요하다.
+
+[교재와 음원 확인](../../Tools/payload_check.py)은 Mac 앱, 기기용 내보내기와 무서명 앱, 시뮬레이터용 내보내기와 앱 안을 직접 읽는다. 이번 Unity 판의 `resources.assets`에서 이름·크기·원문을 확인한다. 교재와 같은 이름의 음악 `Canopy`는 외부 음원 위치로 구분한다. 서장과 편지의 문자열은 Mac의 `Assembly-CSharp.dll`과 iOS의 `global-metadata.dat`에서 찾는다. 이 검사만으로 채점, 재생, 화면 도달까지 판정할 수 없으므로 별도 플레이 기록과 함께 본다. 새 Unity 버전에서 직렬화 형식이 바뀌면 검사기도 대조해야 한다.
 
 ### 열람 도구의 브라우저 검사
 
@@ -95,6 +98,7 @@ python3 -B Tools/study_page.py "$id"
 python3 -B Tools/atlas_proof.py "$id" --save
 python3 -B Tools/player_guide.py "$id"
 python3 -B Tools/atlas_album.py "$id"
+python3 -B Tools/payload_check.py "$id"
 python3 -B Tools/replay_atlas.py "$id" check
 ```
 
