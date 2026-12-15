@@ -1,6 +1,6 @@
 async page=>{
  // Browser-side regression of all 1,020 items. Answer selections are discarded on reload.
- if(!page.url().startsWith("file:"))throw Error("Use a local album");
+ if(!/^(?:file:|http:\/\/127\.0\.0\.1:\d+\/)/.test(page.url()))throw Error("Use a local album");
  await page.setViewportSize({width:390,height:844});
  await page.reload();
  const report=await page.evaluate(async()=>{
@@ -48,6 +48,7 @@ async page=>{
    const picture=read("#read .still img");seen.add(picture.getAttribute("src"));
    ensure(read("#read .destination").textContent.endsWith(fields[l.destination].lessons[i%8].title),"destination "+i);
    verify(group,l.quiz);
+   ensure(document.documentElement.scrollWidth<=innerWidth+1,"choices overflow "+i);
    if(i%8===7){
     read("#read .references").open=true;
     ensure(read("#read .references p").textContent===f.reading.prompt,"discussion "+i);

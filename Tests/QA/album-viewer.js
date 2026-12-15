@@ -4,10 +4,11 @@ async page=>{
  const bad=[];
  const errorListener=e=>bad.push(e.message);
  page.on("pageerror",errorListener);
- const remote=r=>{if(/^https?:/.test(r.url()))bad.push("outside request")};
+ const base=page.url().split("#")[0].replace(/[^/]*$/,"");
+ const remote=r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(base))bad.push("outside request")};
  page.on("request",remote);
  try{
-  ensure(page.url().startsWith("file:"),"Open the local album first");
+  ensure(/^(?:file:|http:\/\/127\.0\.0\.1:\d+\/)/.test(page.url()),"Open the local album first");
   const el=q=>page.locator(q);
   const step=q=>el(q).first().click({timeout:3500});
   const wait=async f=>page.waitForFunction(f,null,{timeout:7000});
@@ -67,10 +68,19 @@ async page=>{
   await el("#valleyUnits .exercise:focus .options button").nth(2).click();
   ensure(await el("#journalText").innerText().then(t=>t.includes("正解 2")&&t.includes("復習 0")),"cleared both");
   await step("#language");
-  for(const width of [320,390,768,1194,1600]){
+  for(const width of [320,390,740,741,768,960,961,1194,1600]){
    await page.setViewportSize({width,height:width===1194?834:840});
-   const actual=await page.evaluate(()=>document.documentElement.scrollWidth);
-   ensure(actual<=width+1,"page overflow "+width+" "+actual);
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+   const layout=await page.evaluate(()=>{
+    const nav=[...document.querySelectorAll("nav a,nav button")].map(n=>n.getBoundingClientRect());
+    const clash=nav.some((r,n)=>nav.slice(0,n).some(s=>Math.min(r.bottom,s.bottom)>Math.max(r.top,s.top)+1&&Math.min(r.right,s.right)>Math.max(r.left,s.left)+1));
+    const results=document.getElementById("results");
+    const active=results.querySelector("[aria-current=true]").getBoundingClientRect(),list=results.getBoundingClientRect();
+    return {clash,width:document.documentElement.scrollWidth,inView:active.top>=list.top-1&&active.bottom<=list.bottom+1}
+   });
+   ensure(!layout.clash,"menu overlap "+width);
+   ensure(layout.inView,"lost current chapter on resize "+width);
+   ensure(layout.width<=width+1,"page overflow "+width+" "+layout.width);
    await step("#read .still");
    ensure(await el("#viewer").evaluate(n=>n.scrollWidth<=n.clientWidth+1),"photo overflow "+width);
    await step("#close")

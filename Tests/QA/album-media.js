@@ -1,6 +1,6 @@
 async page=>{
  // Use browser decoders on every file. Mute only this isolated test tab's players.
- if(!page.url().startsWith("file:"))throw Error("Use a local album");
+ if(!/^(?:file:|http:\/\/127\.0\.0\.1:\d+\/)/.test(page.url()))throw Error("Use a local album");
  await page.reload();
  await page.setViewportSize({width:1194,height:834});
  const el=q=>page.locator(q);
@@ -18,6 +18,20 @@ async page=>{
   }
   return urls.size
  });
+ const preview=await page.evaluate(async()=>{
+  const a=document.getElementById("tourFilm");
+  if(!a||a.getAttribute("href")!=="Introduction.mp4")throw Error("Missing short preview");
+  const v=document.createElement("video");v.muted=true;
+  await new Promise((resolve,reject)=>{
+   v.onloadeddata=resolve;v.onerror=()=>reject(Error("Preview cannot open"));v.src=a.href;
+  });
+  const size=[v.videoWidth,v.videoHeight,Math.round(v.duration)];
+  await new Promise((resolve,reject)=>{
+   v.onseeked=resolve;v.onerror=()=>reject(Error("Preview cannot seek"));v.currentTime=45;
+  });
+  v.removeAttribute("src");v.load();return size
+ });
+ ensure(preview.join(",")==="1600,900,90","preview");
  const clips=[],songs=[];
  for(let i=0;i<data.films.length;i++){
   const f=data.films[i];
@@ -43,5 +57,5 @@ async page=>{
  }
  await el("#track").evaluate(a=>a.pause());
  await page.reload();
- return {images,clips,songs}
+ return {images,clips,songs,preview}
 }

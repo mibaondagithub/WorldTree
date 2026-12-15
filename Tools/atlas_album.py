@@ -181,7 +181,10 @@ def prepare(d,rev,edition):
     info=read_json(e/"verification.json")
     need(rev==info["revision"] and edition==info["edition"],"Mixed album and build")
     need(set(info["mac"])==set(PHASES) and set(info["simulator"])==set(TABLET),"Partial album")
-    external={}
+    orientation=read_json(d/"Introduction.json")
+    need(orientation["metadata"]["revision"]==rev and orientation["seconds"]==90
+         and orientation["sha256"]==sha(d/"Introduction.mp4"),"Introduction and game differ")
+    external={"Introduction.mp4":d/"Introduction.mp4"}
     files={"verification.json"}
     def media(key,filename):
         entry=info["mac"][key]["label"]

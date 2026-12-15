@@ -10,7 +10,11 @@
 :root{--night:#0d2036;--blue:#182e49;--dark:#081b30;--gold:#e8c793;--ink:#152e43;--faded:#526578;--paper:#fbf8f0;--line:#d9d5c9;--lake:#126558;--gleam:#ca9e68;--serif:"Hiragino Mincho ProN","Yu Mincho","AppleMyungjo","Noto Serif CJK JP",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Apple SD Gothic Neo",sans-serif}
 *{box-sizing:border-box}
 [hidden],html[lang=ja] [data-lang=ko],html[lang=ko] [data-lang=ja]{display:none!important}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.72 var(--sans);word-break:keep-all;text-rendering:optimizeLegibility}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.72 var(--sans);word-break:keep-all;overflow-wrap:anywhere;text-rendering:optimizeLegibility}
+html[lang=ja] body,[lang=ja],[data-lang=ja]{word-break:normal;line-break:strict}
+html[lang=ja] [lang=ko]{word-break:keep-all;line-break:auto}
+nav a:not(.brand),nav button{min-width:44px}
+h1{text-wrap:balance}
 button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 button,select{cursor:pointer}
 button,select,input{background:none;border:0;border-radius:0;margin:0}
@@ -95,7 +99,7 @@ select{padding-right:28px}
 .quick button:hover{color:#79470e}
 #number{font-size:14px;font-weight:600;margin-left:auto;color:var(--faded);font-variant-numeric:tabular-nums}
 .navigator{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.6fr);margin:14px 0 25px;border-block:1px solid var(--line);background:#fffef9}
-#results{max-height:min(78vh,770px);min-height:395px;overflow:auto;overscroll-behavior:contain;background:#f1efe5;border-right:1px solid var(--line);scrollbar-color:#b3b8a9 #f1efe5}
+#results{overflow-anchor:none;max-height:min(78vh,770px);min-height:395px;overflow:auto;overscroll-behavior:contain;background:#f1efe5;border-right:1px solid var(--line);scrollbar-color:#b3b8a9 #f1efe5}
 #results button{display:block;width:100%;padding:15px 19px 15px 22px;border-bottom:1px solid #dbd8ca;border-left:3px solid transparent}
 #results button:hover{background:#fcfaf1}
 #results button[aria-current=true]{background:#fffef9;border-left-color:var(--lake)}
@@ -187,7 +191,7 @@ dialog button{color:var(--gold);font-size:24px;padding:0 9px;min-height:44px;min
 .studio{grid-template-columns:1fr;gap:12px}.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.tracks button{font-size:14px;gap:8px}.counts div{gap:8px;font-size:13px}.counts strong{font-size:30px}.songs{column-gap:12px}.songs button{gap:2px}.block{padding:53px 0 64px}nav .frame{gap:18px}
 }
 @media(max-width:740px){
-body{font-size:15px}.frame{width:90vw}nav .frame{flex-wrap:wrap;gap:0;justify-content:space-between;min-height:0;padding-top:5px}nav .brand{font-size:18px;flex-basis:80%;justify-content:flex-start}nav button{order:-1;position:absolute;right:5vw;top:5px;border:0;padding:0}
+body{font-size:15px}.frame{width:90vw}nav .frame{flex-wrap:wrap;gap:0;justify-content:space-between;min-height:0;padding-top:5px}nav .brand{font-size:18px;order:-2;flex:0 0 calc(100% - 68px);margin-right:0;justify-content:flex-start}nav button{order:-1;flex:0 0 68px;justify-content:flex-end;border:0;padding:0}
 nav a{font-size:14px}.mast{display:flex;align-items:end;min-height:530px}.mast>img{width:100%;height:64%;object-position:50% 54%}.mast::after{background:linear-gradient(0deg,#0d2036 0%,#0d2036 39%,#0d2036cc 53%,transparent 77%)}
 .intro{padding:215px 0 35px}h1{font-size:clamp(27px,7.5vw,36px);margin-top:12px;line-height:1.5}.intro .deck{font-size:16px}.actions{gap:13px 21px}.pill{padding:13px 22px;font-size:14px}.counts{grid-template-columns:1fr 1fr;gap:13px 0;padding:16px 0}.counts div:nth-child(odd){border:0}
 .counts div{justify-content:flex-start;padding-left:16px}.counts strong{font-size:26px}.heading{margin-bottom:24px}.two,.listening,.books{grid-template-columns:1fr;gap:20px}.steps{margin-top:0}.controls{grid-template-columns:1fr 1fr;gap:9px}.controls label:first-child{grid-column:1/-1}.clear{height:40px;grid-column:1/-1}.navigator{display:block}
@@ -243,7 +247,7 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 <p class="deck" data-lang="ja">何かを選んだら、何をあきらめたことになるだろう。経済学から心理学へ。六つの枝が、同じ高さの橋でつながります。</p>
 <div class="actions">
 <a href="#catalog" class="pill"><span data-lang="ko">배울 곳 고르기</span><span data-lang="ja">学ぶ場所を選ぶ</span> <span aria-hidden="true">↓</span></a>
-<!--FULL--><a href="#show" class="navlink">▷ <span data-lang="ko">게임 영상 보기</span><span data-lang="ja">旅の映像を見る</span></a><!--/FULL-->
+<!--FULL--><a id="tourFilm" href="Introduction.mp4" target="_blank" rel="noopener" class="navlink">▷ <span data-lang="ko">90초 한일 안내 영상</span><span data-lang="ja">日韓字幕の９０秒ガイド</span></a><!--/FULL-->
 </div></div></div>
 <div class="frame counts">
 <div><strong>42</strong><span data-lang="ko">세부 분야</span><span data-lang="ja">分野</span></div>
@@ -663,6 +667,18 @@ function select(k,scroll=false){
  ref.append(text("b",f.reading.credit),text("p",f.reading.why));if(data.handbook)ref.append(handbook(6+i*9,true));read.append(ref,routePanel(k));refreshJournal();
  if(scroll&&matchMedia("(max-width:740px)").matches)read.scrollIntoView({block:"start"})
 }
+function positionInList(recapture=false){
+ const active=results.querySelector('[aria-current="true"]');
+ if(!active)return;
+ const outer=results.getBoundingClientRect(),inner=active.getBoundingClientRect();
+ if(recapture||inner.top<outer.top-1||inner.bottom>outer.bottom+1){
+  results.scrollTop+=inner.top-outer.top-(results.clientHeight-inner.height)*.45
+ }
+}
+let pendingList=0;
+window.addEventListener("resize",()=>{
+ cancelAnimationFrame(pendingList);pendingList=requestAnimationFrame(()=>positionInList())
+});
 function filter(keep=false){
  if(!keep)trail.length=0;
  const tokens=term.value.normalize("NFKC").trim().split(/\s+/).map(norm).filter(Boolean);
@@ -683,8 +699,7 @@ function filter(keep=false){
  }));
  if(!keep || !filtered.some(row=>row.seq===chosen))chosen=filtered[0].seq;
  select(chosen);
- const curr=results.querySelector('[aria-current="true"]');
- results.scrollTop+=curr.getBoundingClientRect().top-results.getBoundingClientRect().top-results.clientHeight*.35
+ positionInList(true)
 }
 function focusLesson(n,via=false){
  if(!via)trail.length=0;

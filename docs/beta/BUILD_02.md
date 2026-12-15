@@ -36,17 +36,20 @@ python3 -B Tools/replay_atlas.py "$id" check
 
 ### 열람 도구의 브라우저 검사
 
-기존 Playwright CLI와 Chrome이 설치된 Mac에서 아래 순서로 확인한다. 안내서의 브라우저 기록을 지우지 않도록 검사용 세션만 사용한다. 새 세션은 재생을 확인할 때 그 탭 안의 음소거만 적용한다. 게임 화면과 소리는 별도 세션의 실제 녹화로 확인한다.
+전용 시험에서만 쓰는 브라우저를 연다. Mac WebKit 시험은 문제집 파일 하나에만 읽기 권한을 준다. Playwright CLI와 Chrome 시험은 이 Mac의 127.0.0.1에서 실행하는 동안만 안내서와 해당 자료를 읽을 수 있다. 시험 탭의 재생음만 끄고 실행 후 브라우저와 임시 서버를 닫는다. CLI는 이미 설치된 `playwright-cli`를 사용하거나 환경 변수 `PWCLI`에 경로를 지정한다. 작업 폴더는 이번 검증을 위해 따로 만든다.
 
 ```bash
 id=0.2-78c1ba3
-url=$(python3 -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).resolve().as_uri())' "Builds/Beta/$id/Evidence/index.html")
-export PLAYWRIGHT_CLI_SESSION=wt-guide-qa
-playwright-cli open "$url" --browser chrome
-playwright-cli run-code --filename Tests/QA/album-viewer.js
-playwright-cli run-code --filename Tests/QA/album-exercise.js
-playwright-cli run-code --filename Tests/QA/album-media.js
-playwright-cli close
+base="$PWD"
+page="$PWD/Builds/Beta/$id"
+xcrun swift Tests/QA/Workbook.swift "$page/WorldTree-0.2-Workbook.html"
+mkdir -p Builds/Dev/output/playwright
+work=$(mktemp -d "$PWD/Builds/Dev/output/playwright/check.XXXXXXXX")
+(
+  cd "$work" || exit 1
+  python3 -B "$base/Tests/QA/guide_loop.py" "$page/WorldTree-0.2-Workbook.html" viewer exercise
+  python3 -B "$base/Tests/QA/guide_loop.py" "$page/Evidence/index.html" viewer exercise media shots
+)
 ```
 
 검색과 다리 경로, 오답 전환, 창 너비 320–1600, 서장과 산길 1,020문항의 선택지·재시도·해설, 사진과 영상·곡의 브라우저 디코딩을 확인한다. 마지막에 페이지를 새로 고친다. 학습 기록은 게임으로 보내지 않는다.
@@ -77,12 +80,14 @@ python3 -B Tools/verify-mac-copy.py "$id"
 python3 -B Tools/replay_atlas.py "$id" mac
 python3 -B Tools/replay_atlas.py "$id" simulator
 python3 -B Tools/replay_atlas.py "$id" movies
+python3 -B Tools/introduction.py "$id"
 python3 -B Tools/study_page.py "$id"
 python3 -B Tools/atlas_proof.py "$id" --save
 python3 -B Tools/atlas_album.py "$id"
 python3 -B Tools/replay_atlas.py "$id" check
 ```
 
+- [90초 안내](../../Builds/Beta/0.2-78c1ba3/Introduction.mp4)는 네 연속 녹화본에서 실제 속도로 5초씩 뽑은 18장면이다. 서장의 저장 단서와 실시간 기기 생성은 각각 다른 세션이다. 대기는 줄였고 실제 걸린 시간은 오른쪽에 표시한다. [편집표](../../Builds/Beta/0.2-78c1ba3/Introduction.json)는 입력 기록의 시각, 출처와 각 파일의 해시를 담는다. [안내서](../../Builds/Beta/0.2-78c1ba3/Evidence/index.html)에서도 편집본과 네 녹화본을 각각 연다.
 - 산길은 `mac bridges`로 다리 방향 전환 8회와 첫 도착 화면을 검사한다. `mac trek`은 정답이나 전이 없이 336개 비석을 일주하는 시험이다. 먼 곳으로 전이할 때는 배경 그림과 단원명이 바뀌고, 화면 아래의 다섯 표시가 주변 산길이 완성된 수만큼 채워진다. 이때 음악은 계속되고 이동은 도착 후 다시 시작된다.
 - 한 건만 실행하려면 `mac philosophy`, `mac economics`, `mac wind`, `simulator canopy`처럼 모드 이름을 붙인다. 이미 있는 결과는 다시 검사한다. 새 재시험은 예를 들어 `mac wind --retry 2`로 별도 폴더에 남긴다. 원인을 검토한 뒤 통과한 시도만 `Evidence/wind.accepted`에 `wind-r2` 한 줄로 선택한다. 시뮬레이터의 대응 위치는 `Evidence/Tablet/`이다. 기존 증거나 영상을 덮어쓰지 않는다.
 - 기기 내 모델이 오랜만에 실행되는 경우 `python3 -B Tools/prepare_tutor.py "$id"`로 같은 빌드에 동봉된 도우미에 합성 역사 질문을 한 번 보낼 수 있다. 모델을 준비하는 선택 절차다. 외부 접속을 끄고, 사용자 기록을 읽지 않으며, 문장이나 설정을 저장하지 않는다. 결과는 게임의 성공 건수와 분리한다.

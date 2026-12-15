@@ -5,7 +5,7 @@
 
 ## 전 분야판 0.2 바로 시작
 
-[0.2 새 창 열기](Tools/play-mac.command) · [한 파일로 1,020문항 풀기](Builds/Beta/0.2-78c1ba3/WorldTree-0.2-Workbook.html) · [Mac 앱 열기](Builds/Beta/0.2-78c1ba3/Mac/WorldTree.app) · [조작 안내](docs/beta/PLAY_02_JA.md) · [오늘 걸을 두 학문 고르기](docs/beta/TOURS_02.md) · [영상·학습서·음악](Builds/Beta/0.2-78c1ba3/Evidence/index.html)
+[0.2 새 창 열기](Tools/play-mac.command) · [한 파일로 1,020문항 풀기](Builds/Beta/0.2-78c1ba3/WorldTree-0.2-Workbook.html) · [Mac 앱 열기](Builds/Beta/0.2-78c1ba3/Mac/WorldTree.app) · [한일 90초 영상](Builds/Beta/0.2-78c1ba3/Introduction.mp4) · [조작 안내](docs/beta/PLAY_02_JA.md) · [오늘 걸을 두 학문 고르기](docs/beta/TOURS_02.md) · [영상·학습서·음악](Builds/Beta/0.2-78c1ba3/Evidence/index.html)
 
 **본편**　「学びの枝を選ぶ」→「さがす」에서 「哲学」「経済」「公平」 중 하나를 골라 「ここから出発」을 누른다. 「５．２ 機会費用」는 중학교 경제학이다. W A S D 또는 왼쪽 원으로 걷고 오른쪽 화면을 드래그해 시선을 바꾼다. 산길은 높이, 양옆 다리는 분야를 바꾼다. 저장은 「記録」→「この端末にしおりを保存」→「保存する」. 다음에는 「しおりから再開」를 고른다.
 
