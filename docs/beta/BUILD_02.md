@@ -6,7 +6,7 @@
 
 ## 인도본 열기
 
-1. 이 Mac의 주 저장소에서 [WorldTree.app](../../Builds/Beta/0.2-79c406b/Mac/WorldTree.app)을 연다. Apple Silicon용 로컬 서명 앱이다. 「学びの枝を選ぶ」→「さがす」→「機会費用」로 경제학에서 시작해 본다. 계곡 산책은 「風の谷ではじめる」다.
+1. 이 Mac의 주 저장소에서 [WorldTree.app](../../Builds/Beta/0.2-79c406b/Mac/WorldTree.app)을 연다. Apple Silicon용 로컬 서명 앱이다. 두 판은 표시 이름과 앱 식별자가 같다. 0.1이 열린 상태에서는 [0.2 새 창 열기](../../Tools/play-mac.command)를 한 번 실행한다. 이 도구는 커밋·판본·로컬 서명을 확인한 뒤 지정한 경로에서 새 창을 연다. 이미 0.2를 플레이하고 있다면 그 창의 책갈피를 쓰자. 별도 창들은 한 개의 책갈피를 공유한다. 「学びの枝を選ぶ」→「さがす」→「機会費用」로 경제학에서 시작해 본다. 계곡 산책은 「風の谷ではじめる」다.
 2. 본편을 떠날 때 「記録」→「この端末にしおりを保存」→「保存する」로 한 개의 책갈피를 저장한다. 다음에는 타이틀의 「しおりから再開」를 누른다. 책갈피를 교체하기 전에 새 기록과 기존 기록의 수치를 확인한다. 서장 진척과 쓰던 질문은 보존하지 않는다.
 3. [시뮬레이터 열기](../../Tools/open-simulator.command)는 이 프로젝트의 전용 iPad 가상 기기에 설치된 앱을 시작한다. Mac의 책갈피와 분리되어 있다. 세로 테두리에 가로로 보이면 해당 창에서 ⌘→를 누른다. 시뮬레이터의 모델 사용 가능 여부는 Mac과 다르다.
 4. [오프라인 안내서](../../Builds/Beta/0.2-79c406b/Evidence/index.html)는 한국어와 일본어를 전환할 수 있다. 학문과 높이, 분야 번호·이름·문항 일부를 검색하고 다리 반대편 단원까지 살펴볼 수 있다. 한국어 단원 제목으로도 찾을 수 있다. 안내서에서 문제에 답하면 힌트 또는 풀이가 표시된다. 선택은 탭에서만 유지되며 게임이나 책갈피에 전달하지 않는다. 영상에는 게임의 실제 음악과 화면이 담겼다. [한일 발표 자료 압축본](../../Builds/Beta/0.2-79c406b/index-presentation.zip)은 폴더를 모두 풀고 안의 `index.html`을 연다.
@@ -19,6 +19,7 @@
 ```bash
 id=0.2-79c406b
 d="Builds/Beta/$id"
+bash Tools/play-mac.command --check
 python3 -B Tools/bind_trails.py
 python3 -B Tools/quiz_audit.py summary
 python3 -B -m unittest discover -s Tests/QA

@@ -475,7 +475,11 @@ function select(k,scroll=false){
  const cap=text("summary",lang("이 분야의 연구 읽을거리","この分野の研究を読む"));cap.lang=document.documentElement.lang;
  const doc=text("a",lang("학습서의 읽기 안내 ","教科書の読書案内 ")+(6+i*9)+lang("쪽 ↗"," ページ ↗"));
  doc.lang=document.documentElement.lang;doc.href="Study/3.pdf#page="+(6+i*9);doc.target="_blank";doc.rel="noopener";
- ref.append(cap,text("b",f.reading.credit),text("p",f.reading.why),doc);read.append(ref);
+ ref.append(cap);
+ if(lang(true,false)){
+  const task=text("p",f.reading.prompt,"sample");task.lang="ko";ref.append(task)
+ }
+ ref.append(text("b",f.reading.credit),text("p",f.reading.why),doc);read.append(ref);
  if(scroll&&matchMedia("(max-width:740px)").matches)read.scrollIntoView({block:"start"})
 }
 function filter(keep=false){

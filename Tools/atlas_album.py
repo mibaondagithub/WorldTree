@@ -44,6 +44,18 @@ def chapters(file):
         "chapter=start_time:chapter_tags=title","-of","json",file])
     return [[round(float(c["start_time"]),2),c["tags"]["title"]] for c in json.loads(out)["chapters"]]
 
+SUBJECTS={
+    "1.2":"전산학 컴퓨터공학 이론전산학","1.3":"물리학","1.5":"지구과학 환경과학 기후과학",
+    "1.6":"생물학 생명과학 생태학","1.7":"천문학 관측천문학","2.2":"전기공학 전자공학 전기전자 신호처리",
+    "2.4":"화공","2.5":"재료과학 신소재공학","2.6":"의용공학 생체공학 의료영상","2.10":"나노공학",
+    "3.3":"보건학 공중보건학","3.4":"의료윤리","4.1":"농업 임업 산림학 어업","4.2":"축산학 낙농학",
+    "5.1":"심리학 인지심리학","5.2":"경제학 경영학 미시경제학","5.5":"법률",
+    "5.7":"사회지리학 경제지리학","5.8":"언론학 미디어학 매체학","5.9":"문화인류학",
+    "6.1":"역사학 고고학 사학","6.2":"언어학 문학 일본어학","6.3":"윤리학 종교학",
+    "6.4":"예술학 음악 미술","6.5":"디지털인문학 문헌학"
+}
+
+
 def guide_titles(book,rows,*,local_only=True):
     """Bind Korean search aids only when the corresponding Japanese heading still matches."""
     fields=book["fields"]
@@ -55,11 +67,31 @@ def guide_titles(book,rows,*,local_only=True):
             need(key==f["code"]+"/"+str(h) and japanese==l["title"],"Outdated label "+key)
             need(isinstance(korean,str) and korean==korean.strip() and re.search("[가-힣]",korean)
                  and isinstance(tags,str),"Korean label "+key)
-            l.update(ko=korean,tags=tags,page=7+i*9+h)
+            l.update(ko=korean,tags=tags+" "+SUBJECTS.get(f["code"],""),page=7+i*9+h)
         # Readings open the companion's local field overview. Only the PDF
         # offers a separate user-initiated link to the outside paper.
         if local_only:
             f["reading"]={k:f["reading"][k] for k in ("credit","why")}
+
+
+def discussion(book,names,lines):
+    """Keep the discussion handout, external reading and original chapter in sync."""
+    rows=[s.split(" | ") for s in lines if re.match(r"^\| \d+\.\d+ ",s)]
+    need(len(names)==len(rows)==len(book["fields"])==42,"Expected a question per field")
+    used=set()
+    for f,ko,(left,link,question,source) in zip(book["fields"],names,rows):
+        key=f["code"]
+        unit=f["lessons"][7]
+        need(left=="| "+key+" "+ko,"Field and heading "+key)
+        need(link.startswith("["+unit["ko"]+" · "+str(unit["page"])+"쪽](")
+             and link.endswith("#page="+str(unit["page"])+")"),"Frontier page "+key)
+        ref=f["reading"]
+        need(source=="["+ref["credit"]+"]("+ref["url"]+") |","Reading mismatch "+key)
+        need(question.endswith("?") and question not in used and len(question)>15,"Question "+key)
+        used.add(question)
+        ref["prompt"]=question
+        # Never include an external link in the player-facing HTML.
+        del ref["url"]
 
 
 def prepare(d,rev,edition):
@@ -69,7 +101,7 @@ def prepare(d,rev,edition):
     need(set(info["mac"])==set(PHASES) and set(info["simulator"])==set(TABLET),"Partial album")
     source=ROOT/"Assets/Resources/Canopy.json"
     book=read_json(source)
-    guide_titles(book,read_json(ROOT/"docs/beta/titles_02.json"))
+    guide_titles(book,read_json(ROOT/"docs/beta/titles_02.json"),local_only=False)
     checksum=sha(source)
     need(checksum==info["syllabus"]["sha256"],"Book mismatch")
     external={}
@@ -82,6 +114,7 @@ def prepare(d,rev,edition):
         return path
     names,pdfs=extract()
     need(len(names)==len(book["fields"])==42,"Names")
+    discussion(book,names,(ROOT/"docs/beta/RESEARCH_02.md").read_text().splitlines())
     for i,(name,field) in enumerate(zip(names,book["fields"])):
         field["ko"]=name
         field["peak"]=media("trek",f"peak-{i:02}")
