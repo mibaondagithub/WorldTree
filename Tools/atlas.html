@@ -226,6 +226,7 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 .exercise{scroll-margin-top:17px}
 @media(max-width:740px){#valleyUnits{grid-template-columns:1fr}.exercise .advance{margin-inline-start:15px}#journal{gap:0 16px}}
 <!--FULL-->#letterMap{scroll-margin-top:12px}
+@@COUNCIL_CSS@@
 .letterTools{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.95fr) minmax(0,1.5fr);gap:15px;align-items:end;margin:17px 0}
 #letterTotal{font-size:14px;color:var(--lake);align-self:center;padding:14px 0 0}
 .letterPaper{padding:clamp(16px,2.2vw,28px);color:#fff5de;background:linear-gradient(128deg,#142940,#213e52 62%,#214952);border-radius:4px}
@@ -327,6 +328,7 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 <p class="note" data-lang="ko">이곳에서 풀면 이 탭에만 표시됩니다. 새로 고침하면 기록이 사라집니다. 실제 게임에서 답장을 보내려면 게임 안에서 여섯 분야를 밝혀 주세요.</p>
 <p class="note" data-lang="ja">ここでの練習はページを更新すると消えます。ゲームで返事を出すには、ゲームの中で六つの分野を灯してください。</p>
 </details><button type="button" id="letterBack" hidden></button>
+@@COUNCIL_BODY@@
 <!--/FULL--><details class="recs" id="picks"><summary><span data-lang="ko">추천 코스 8개　·　하나의 질문으로 두 학문 걷기</span><span data-lang="ja">一つの問いで二つの学問をたどる八つの旅</span></summary><div id="journeys"></div></details>
 <div class="controls">
 <label><span data-lang="ko">본편 분야·단원·문항</span><span data-lang="ja">本編の分野・章・問題</span>
@@ -603,7 +605,8 @@ function attempt(box,q){
  box.append(items,feedback,retry,advance);paint()
 }
 @@ROUTER@@<!--FULL-->
-@@LETTERS@@<!--/FULL-->
+@@LETTERS@@
+@@COUNCIL_JS@@<!--/FULL-->
 let routeGoal=-1,gateRoute=false;
 function routePanel(start){
  const panel=text("details",null,"planner");panel.id="directions";panel.lang=document.documentElement.lang;

@@ -22,7 +22,7 @@ class StudyInputs(unittest.TestCase):
         album=(ROOT/"Tools/atlas_album.py").read_bytes()
         with patch.object(source,"git",side_effect=[b"Tools/bilingual_book.py",album,b""]):
             chosen=source.source_paths("with-companion")
-        for path in ("Tools/player_guide.py","Tools/letter_tours.js","Tools/letter_tours.py"):
+        for path in ("Tools/player_guide.py","Tools/letter_tours.js","Tools/letter_tours.py","Tools/council.html"):
             self.assertIn(path,chosen)
             self.assertTrue((ROOT/path).is_file())
         self.assertNotIn("Tools/payload_check.py",chosen)

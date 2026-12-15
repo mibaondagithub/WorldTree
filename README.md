@@ -15,6 +15,7 @@
 
 - [플레이 가이드와 전체 학습서 410쪽](Builds/Beta/0.2-101d2ef/WorldTree_0.2_플레이가이드와학습서.pdf) · [한국어 색인부터 보기 406쪽](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_한국어색인_일본어학습서.pdf) · [한 장 목록](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_학습내용_한장목록.pdf) · [한일 단원 목록](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_전체단원_한일목록.pdf) · [일본어 교재와 풀이 391쪽](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_일본어학습서.pdf)
 - [Mac 앱 압축본](Builds/Beta/0.2-101d2ef/WorldTree-macOS.zip) · [게임 소스](Builds/Beta/0.2-101d2ef/WorldTree-Unity-source.zip) · [iOS Xcode 프로젝트](Builds/Beta/0.2-101d2ef/iOS/Unity-iPhone.xcodeproj) · [iPad 시뮬레이터](Tools/open-simulator.command)
+- [방울시장에서 경제학과 철학을 함께 실험하기](Builds/Beta/0.2-101d2ef/Evidence/index.html#council) · [일곱 편지](docs/beta/TOURS_02.md#편지-한-통으로-시작하기)
 - [발표 자료 ZIP](Builds/Beta/0.2-101d2ef/index-presentation.zip) · [일본어 시연](docs/beta/DEMO_02_JA.md) · [기기별 검증](docs/beta/QA_02.md) · [재현](docs/beta/BUILD_02.md) · [재개 지점](docs/beta/STATUS.md)
 
 실물 iPad의 연결과 시험은 사용자 요청으로 보류 중이다. 시뮬레이터에서 재현한 터치와 실기 확인을 구분한다. 빌드와 교재 링크는 이 Mac 주 저장소의 로컬 파일을 가리킨다.

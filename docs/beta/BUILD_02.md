@@ -64,11 +64,11 @@ work=$(mktemp -d "$PWD/Builds/Dev/output/playwright/check.XXXXXXXX")
 (
   cd "$work" || exit 1
   python3 -B "$base/Tests/QA/guide_loop.py" "$page/WorldTree-0.2-Workbook.html" viewer exercise
-  python3 -B "$base/Tests/QA/guide_loop.py" "$page/Evidence/index.html" viewer exercise letters media shots
+  python3 -B "$base/Tests/QA/guide_loop.py" "$page/Evidence/index.html" viewer exercise letters council media shots
 )
 ```
 
-일곱 편지와 14개 선택 결과, 검색과 다리 경로, 오답 전환, 창 너비 320–1600, 서장과 산길 1,020문항의 선택지·재시도·해설, 사진과 영상·곡의 브라우저 디코딩을 확인한다. 마지막에 페이지를 새로 고친다. 학습 기록은 게임으로 보내지 않는다.
+[방울시장](TOURS_02.md#안내서에서-여는-방울시장)의 46,656가지 예상 조합과 두 연구 단원으로의 이동, 일곱 편지와 14개 선택 결과, 검색과 다리 경로, 오답 전환, 창 너비 320–1600, 서장과 산길 1,020문항의 선택지·재시도·해설, 사진과 영상·곡의 브라우저 디코딩을 확인한다. 마지막에 페이지를 새로 고친다. 학습 기록은 게임으로 보내지 않는다.
 
 ## 새 빌드
 

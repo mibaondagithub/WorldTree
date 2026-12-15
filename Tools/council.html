@@ -1,0 +1,191 @@
+<style>
+#council{scroll-margin-top:12px;--tide:#155750;--clay:#8e4430}
+#bellSky{margin:11px 0 17px;position:relative;isolation:isolate;overflow:hidden;color:ivory;background:radial-gradient(ellipse at 82% 112%,#308078,transparent 45%),linear-gradient(115deg,#142c47,#144852);padding:24px 26px;border:1px solid #28435c;border-radius:3px}
+#bellSky h3{margin:3px 0 7px;font:700 clamp(21px,2.55vw,29px)/1.44 var(--serif);letter-spacing:-.025em}
+#bellSky .bellCopy{max-width:min(77%,660px);position:relative}
+#bellSky p{margin:0;font-size:15px;line-height:1.64;color:#eff7f4}
+#bellSky .bellKicker{font-size:13px;letter-spacing:.06em;font-weight:650;color:#ffdb98}
+#bellSky svg{position:absolute;right:1.8%;top:0;width:22%;max-width:222px;height:100%;z-index:-1}
+.bellRules,.bellPanel,.bellScore,.bellLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bellRules{margin:12px 0;padding:0 4px}
+.bellRules b{color:var(--tide);margin-right:.38em}
+.bellPanel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bellPerson{padding:14px 16px;background:#fffef8;border:1px solid #d6cdbb;border-top:3px solid var(--gleam);border-radius:4px}
+.bellPerson h4{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px;font-size:16px}
+.bellPerson label,.bellMath{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px}
+.bellPerson label,.bellMath span{font-size:14px}
+#council select{color:#18384b;width:81px;min-width:76px;height:45px;margin:0;padding:0 8px;border:1px solid #b2bfb8;background-color:#fbfaf3;border-radius:4px;font-size:17px;font-variant-numeric:tabular-nums;flex-shrink:0}
+.bellMath{margin:11px 0 8px;padding-top:9px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.bellMark{display:inline-block;font-size:14px;font-weight:650;line-height:1.6;background:#e4efe7;padding:2px 8px;border-radius:4px;color:#126158}
+.bellMark[data-yes="no"]{background:#f7e8df;color:#8a3729}
+.bellFlags{display:flex;flex-wrap:wrap;gap:6px}
+.bellScore{margin:14px 0 8px}
+.bellResult{border:1px solid #d1c7b1;padding:14px 16px;background:#f3eee1;border-radius:4px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bellResult strong{display:block;line-height:1.45}
+.bellResult small{display:block;color:#455f66;font-size:14px;margin-top:2px;font-variant-numeric:tabular-nums}
+.bellResult>span{font:700 23px var(--serif);color:var(--tide)}
+.bellResult>span[data-yes="no"]{color:var(--clay)}
+#bellWhy{font-size:15px;line-height:1.6;margin:10px 0}
+#bellTry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#bellTry>p{flex:1 1 300px;margin:0;font-size:15px}
+#bellReset,.bellLinks button{min-height:45px;padding:9px 14px;background:#fcfcf6;border:1px solid #9daea1;border-radius:4px;font-weight:600;font-size:15px;color:var(--lake);overflow-wrap:anywhere}
+#bellReset:hover,.bellLinks button:hover{background:#e6eeea}
+#bellProof{margin:12px 0 14px;border-block:1px solid var(--line);font-size:15px}
+#bellProof summary{min-height:44px;line-height:1.64;display:list-item;color:var(--tide)}
+#bellProof p{margin:2px 0 14px}
+#council .note{font-size:14px;margin:11px 0 3px;line-height:1.55}
+.bellLinks button b{display:block;font-size:13px;letter-spacing:.025em;padding-bottom:4px;font-weight:500;color:var(--faded)}
+.bellLinks{padding-bottom:3px}
+@media(max-width:990px){.bellPerson{padding:11px}.bellPanel{gap:8px}.bellMath b{font-size:15px}}
+@media(max-width:815px){.bellPanel{grid-template-columns:1fr}.bellPerson{padding:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 13px}.bellPerson h4{grid-column:1/-1;margin:0}.bellMath{margin:4px 0 0;border-top:0;padding:0}.bellFlags{align-items:center;justify-content:flex-end}.bellScore{gap:9px}.bellResult{padding:12px}}
+@media(max-width:625px){#bellSky{padding:17px 16px}#bellSky .bellCopy{max-width:none}#bellSky svg{width:88px;opacity:.85;right:0}#bellSky h3,#bellSky .bellKicker{max-width:calc(100% - 66px)}#bellSky p{font-size:14px}#bellSky h3{margin-bottom:14px}#bellSky .bellKicker{font-size:12px}.bellRules,.bellScore,.bellLinks{grid-template-columns:minmax(0,1fr);gap:7px}.bellRules{font-size:15px}.bellPerson label{display:block}.bellPerson label span{display:block;margin-bottom:5px}#council select{width:100%}.bellPerson{gap:4px 12px}.bellMath,.bellFlags{grid-column:1/-1}.bellFlags{justify-content:start}.bellResult>span{font-size:21px}.bellResult{padding:10px 12px}}
+@media(max-width:390px){.bellPerson{padding:10px 11px}.bellPerson label{font-size:13px}.bellMark{font-size:13px}#bellSky svg{width:68px}#bellSky h3,#bellSky .bellKicker{max-width:calc(100% - 50px)}}
+</style>
+<details class="recs" id="council">
+<summary><span data-lang="ko">방울시장의 표결　·　경제학과 철학을 잇는 실험</span><span data-lang="ja">鈴市の評決　·　経済学と哲学をつなぐ実験</span></summary>
+<div id="bellSky">
+<svg viewBox="0 0 220 205" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="bellGold" x1="0" x2="1" y1="0" y2=".6"><stop stop-color="#fff0b4"/><stop offset=".49" stop-color="#edc381"/><stop offset="1" stop-color="#b5713e"/></linearGradient>
+  <g id="brassBell">
+    <circle cy="-7" r="6.5" fill="none" stroke="#f1d297" stroke-width="3"/>
+    <path d="M-26 31C-24 9-20-3 0-3C20-3 24 9 26 31Q0 39-26 31Z" fill="url(#bellGold)"/>
+    <path d="M-24 21L-12 14L0 21L12 14L24 21M-25 25L-12 18L0 25L12 18L25 25" stroke="#a66036" stroke-width="1.5" fill="none"/>
+    <ellipse cy="31" rx="26" ry="4" stroke="#ffdf9a" stroke-width="2" fill="#74422b"/>
+    <path d="M0 30V51M0 53Q10 59 3 73T6 104" stroke="#ffdb94" stroke-width="1.6" fill="none"/>
+    <circle cy="41" r="4" fill="#ffe5a5"/>
+    <path d="M-8 54L8 50Q16 66 9 82T13 103L-1 108Q-10 100-5 81T-8 54Z" fill="#90dfd0"/>
+    <path d="M0 64L5 70L0 76L-4 70Z" fill="#205e63"/>
+  </g>
+</defs>
+<g stroke="#ecd99a" fill="none">
+ <circle cx="120" cy="69" r="85" opacity=".24"/><circle cx="120" cy="69" r="78" opacity=".19"/>
+ <path d="M45 0V40M124 0V49M194 0V19"/>
+ <path d="M22 123Q4 129 10 138T75 152M85 164Q130 179 177 164T193 151M53 182Q120 203 195 170" opacity=".36"/>
+</g>
+<use href="#brassBell" transform="translate(45 48) rotate(9) scale(.75)"/>
+<use href="#brassBell" transform="translate(124 61) rotate(-5)"/>
+<use href="#brassBell" transform="translate(194 25) rotate(11) scale(.57)"/>
+<path fill="#fff1b5" d="M80 17L82 26L90 28L82 30L80 39L78 30L70 28L78 26ZM180 94L182 101L188 103L182 105L180 112L178 105L171 103L178 101ZM71 130L73 135L78 137L73 139L71 145L69 139L63 137L69 135Z"/>
+</svg>
+<div class="bellCopy">
+<div class="bellKicker" data-lang="ko">5.2 경제학　×　6.3 철학</div><div class="bellKicker" data-lang="ja">5.2 経済学　×　6.3 哲学</div>
+<h3 data-lang="ko">두 조건이 다 통과했는데 안건은 부결될까?</h3><h3 data-lang="ja">二つの条件は可決。それでも議案は否決？</h3>
+<p data-lang="ko">두 가게와 장인 두 명이 짝을 바꿉니다. 방울 가게는 2점을 얻고 다른 장인의 몫은 그대로입니다. 새로 계약할 장인의 이득과 옆 가게가 소음으로 입을 손해를 위원 셋이 다르게 예상합니다.</p>
+<p data-lang="ja">二軒の店と二人の職人が組み替えを提案しました。鈴屋の利得は2点増え、もう一人の職人の取り分は変わりません。新たに鈴屋と組む職人の利益と、鈴の音で隣の店が被る損失を三人の委員が予想します。</p>
+</div></div>
+<div class="bellRules">
+<div><b>A</b> <span data-lang="ko">방울 가게와 새 장인이 모두 이득을 본다.</span><span data-lang="ja">鈴屋も新しい契約相手も得をする。</span></div>
+<div><b>B</b> <span data-lang="ko">두 가게와 두 장인의 총이득이 줄지 않는다.</span><span data-lang="ja">四者の利得の合計が減らない。</span></div>
+</div>
+<p data-lang="ko">각 위원은 A와 B가 모두 맞을 때만 찬성합니다. 아래에서 예상 점수를 바꿔 보세요.</p>
+<p data-lang="ja">各委員は A と B が両方とも成り立つ場合に限って賛成します。予想を変えてみましょう。</p>
+<div id="bellCards" class="bellPanel"></div>
+<div aria-live="polite" aria-atomic="true">
+<div id="bellResults" class="bellScore"></div>
+<p id="bellWhy"></p>
+</div>
+<div id="bellTry">
+<p data-lang="ko">두 번째 위원이 본 옆 가게의 변화를 −6에서 −4로 바꿔 보세요. 합계가 그대로일 때도 B는 성립합니다.</p>
+<p data-lang="ja">二人目が予想する隣店の変化を −6 から −4 にしてみましょう。合計が同じなら B は成り立ちます。</p>
+<button id="bellReset" type="button"><span data-lang="ko">처음 예시로</span><span data-lang="ja">最初の例に戻す</span></button>
+</div>
+<details id="bellProof">
+<summary><span data-lang="ko">반대로 안건만 통과하고 조건 중 하나는 부결될 수 있을까요?</span><span data-lang="ja">逆に議案だけが可決され、条件の一つが否決されることは？</span></summary>
+<p data-lang="ko">불가능합니다. 안건에 찬성한 두 명은 각자 두 조건에 모두 동의합니다. 따라서 A와 B도 최소 두 표씩 얻습니다. 처음 예시에서는 A와 B를 지지한 두 사람이 서로 달랐습니다.</p>
+<p data-lang="ja">できません。議案に賛成した二人は、どちらも二つの条件を認めています。A も B も少なくとも二票を得ます。最初の例では、A を認める二人と B を認める二人の顔ぶれが違いました。</p>
+</details>
+<div id="bellLinks" class="bellLinks"></div>
+<p class="note" data-lang="ko">이 활동은 두 연구 단원을 이어 만든 가상의 표결입니다. A는 경제학 단원의 계약 변경 조건입니다. B는 위원회가 추가한 조건입니다. 이 표결은 게임의 점수와 책갈피에 영향을 주지 않습니다.</p>
+<p class="note" data-lang="ja">二つの研究の章をつないだ架空の評議会です。A は経済学の章で扱った契約変更の条件で、B は評議会が加えた条件です。投票はゲームの得点やしおりに反映されません。</p>
+</details>
+<script>
+// Three forecasts about one proposed switch. The shop gains 2 and the remaining worker gains 0.
+function councilVote(forecasts){
+ if(!Array.isArray(forecasts)||forecasts.length!==3)throw Error("Expected three commissioners");
+ const ballots=forecasts.map(([gain,loss])=>{
+  if(!Number.isInteger(gain)||gain<0||gain>3||!Number.isInteger(loss)||loss<0||loss>8)throw Error("Unexpected forecast");
+  const total=2+gain-loss,A=gain>0,B=total>=0;
+  return {A,B,both:A&&B,total}
+ });
+ const count=key=>ballots.filter(row=>row[key]).length;
+ const a=count("A"),b=count("B"),joint=count("both");
+ return {ballots,a,b,joint,conditions:a>=2&&b>=2,proposal:joint>=2}
+}
+(function(){
+ const panel=$("council"),cards=$("bellCards"),output=$("bellResults");
+ const first=()=>[[2,2],[2,6],[0,1]];
+ let rows=first(),langNow="";
+ const signed=n=>n>0?"+"+n:n<0?"−"+(-n):"0";
+ function mark(place,label,yes){
+  place.textContent=label;place.dataset.yes=yes?"yes":"no"
+ }
+ function renderVotes(){
+  const v=councilVote(rows);
+  const yes=lang("충족","成立"),no=lang("미충족","不成立");
+  v.ballots.forEach((row,i)=>{
+   mark($("bellVote"+i),row.both?lang("찬성","賛成"):lang("반대","反対"),row.both);
+   for(const key of ["A","B"])mark($("bell"+key+i),key+" "+(row[key]?yes:no),row[key]);
+   $("bellMath"+i).textContent="2 + "+rows[i][0]+" − "+rows[i][1]+" = "+signed(row.total)
+  });
+  function result(title,detail,ok){
+   const box=text("div",null,"bellResult"),left=text("div"),right=text("span");
+   left.append(text("strong",title),text("small",detail));
+   mark(right,ok?lang("가결","可決"):lang("부결","否決"),ok);
+   box.append(left,right);return box
+  }
+  output.replaceChildren(
+   result(lang("조건별로 먼저 표결","条件ごとに多数決"),"A　"+v.a+"/3　·　B　"+v.b+"/3",v.conditions),
+   result(lang("안건에 직접 투표","議案を直接採決"),lang("둘 다 찬성한 위원　","両方を認める委員　")+v.joint+"/3",v.proposal)
+  );
+  $("bellWhy").textContent=v.conditions!==v.proposal?
+   lang("결과가 갈렸습니다. 두 조건은 각각 과반이지만 두 조건에 모두 동의하는 사람은 한 명뿐입니다.",
+        "結果が分かれました。条件ごとなら過半数を得ますが、両方を認める人は一人だけです。"):
+   v.proposal?lang("두 방식 모두 가결입니다. 두 조건을 함께 인정한 위원이 과반입니다.",
+                    "どちらも可決です。両方の条件を認める委員が過半数を占めます。"):
+              lang("두 방식 모두 부결입니다. 과반의 지지를 얻지 못한 조건이 있습니다.",
+                   "どちらも否決です。過半数を得られなかった条件があります。")
+ }
+ function renderPeople(){
+  langNow=document.documentElement.lang;
+  cards.replaceChildren(...rows.map(([gain,loss],i)=>{
+   const name=lang("위원 "+(i+1),"委員 "+(i+1));
+   const person=text("div",null,"bellPerson");
+   function tag(id){const el=text("span",null,"bellMark");el.id=id+i;return el}
+   function select(label,col,max,value){
+    const control=text("select"),wrap=text("label");
+    control.id=(col?"bellLoss":"bellGain")+i;
+    control.setAttribute("aria-label",name+"　"+label);
+    for(let n=0;n<=max;n++)control.add(new Option(signed(col?-n:n),String(n)));
+    control.value=String(value);
+    control.onchange=()=>{rows[i][col]=Number(control.value);renderVotes()};
+    wrap.append(text("span",label),control);return wrap
+   }
+   const head=text("h4",name),math=text("div",null,"bellMath"),score=text("b"),flags=text("div",null,"bellFlags");
+   score.id="bellMath"+i;head.append(tag("bellVote"));
+   math.append(text("span",lang("합계 변화","合計の変化")),score);
+   flags.append(tag("bellA"),tag("bellB"));
+   person.append(head,select(lang("장인의 변화","職人の変化"),0,3,gain),select(lang("옆 가게의 변화","隣店の変化"),1,8,loss),math,flags);
+   return person
+  }));
+  $("bellLinks").replaceChildren(...["5.2","6.3"].map(code=>{
+   const i=fields.findIndex(f=>f.code===code);
+   const f=fields[i],lesson=f.lessons[7];
+   const b=action(null,()=>{panel.open=false;focusLesson(8*i+7)});
+   b.dataset.seq=String(8*i+7);
+   b.append(text("b",code+"　"+lang(f.ko,f.name)+"　↗"),text("span",lang(lesson.ko,lesson.title)));return b
+  }));
+  renderVotes()
+ }
+ $("bellReset").onclick=()=>{rows=first();renderPeople()};
+ panel.addEventListener("toggle",()=>{if(panel.open&&langNow!==document.documentElement.lang)renderPeople()});
+ new MutationObserver(()=>{if(panel.open&&langNow!==document.documentElement.lang)renderPeople()})
+  .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ function arrive(){
+  if(location.hash!=="#council")return;
+  panel.open=true;renderPeople();
+  requestAnimationFrame(()=>panel.scrollIntoView({block:"start"}))
+ }
+ addEventListener("hashchange",arrive);addEventListener("load",arrive,{once:true})
+})();
+</script>

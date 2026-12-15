@@ -172,13 +172,20 @@ def render(data):
         script=(ROOT/"Tools/letter_tours.js").read_text()
         need(template.count("@@LETTERS@@")==1 and "</script" not in script.lower(),"Letter routes")
         template=template.replace("@@LETTERS@@",script)
+        activity=(ROOT/"Tools/council.html").read_text()
+        parts=re.fullmatch(r"<style>(.*?)</style>\s*(.*?)\s*<script>(.*?)</script>\s*",activity,re.S)
+        need(parts and activity.count("<script>")==activity.count("</script>")==1,"Council parts")
+        for key,content in zip(("CSS","BODY","JS"),parts.groups()):
+            token="@@COUNCIL_"+key+"@@"
+            need(template.count(token)==1,"Council "+key)
+            template=template.replace(token,content.strip())
         data=dict(data,handbook="Study/3.pdf",letters=tours)
         template=re.sub(full,r"\1",template,flags=re.S)
     encoded=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
     pathfinder=(ROOT/"Tools/itinerary.js").read_text()
     need(template.count("@@ROUTER@@")==1 and "</script" not in pathfinder.lower(),"Route planner")
     html=template.replace("@@TITLE@@",escape(data["title"])).replace("@@ROUTER@@",pathfinder).replace("@@DATA@@",encoded)
-    need("@@LETTERS@@" not in html and "@@DATA@@" not in html and "file:///" not in html and "/Users/" not in html,"Private link")
+    need("@@COUNCIL" not in html and "@@LETTERS@@" not in html and "@@DATA@@" not in html and "file:///" not in html and "/Users/" not in html,"Private link")
     return html
 
 
