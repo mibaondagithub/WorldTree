@@ -16,6 +16,7 @@ namespace WorldTree
         Attempt resolved, mistake;
         int serial, wrongPage, chapter;
         string token, retryFromReview;
+        bool lifetime;
         bool hinted, molted, newWin, gain, inExam;
         readonly List<Attempt> history=new List<Attempt>();
         readonly Dictionary<string,Waypoint> origins=new Dictionary<string,Waypoint>();
@@ -42,6 +43,7 @@ namespace WorldTree
             return k<0?"？":l.choices[k];
         }
         static string MarksJa(Marks m)=>m==Marks.None?"鈴と紅のしるし":m==(Marks.Math|Marks.Physics)?"翠の角 と 水のひれ":m==Marks.Math?"翠の角":"水のひれ";
+        string Appearance=>stage==3?"三尾　／　"+MarksJa(traits):stage==2?"二尾　／　"+MarksJa(traits):MarksJa(traits);
         partial void BuildAdventure()
         {
             showcase=Node("同じ体格、別の旅",transform);
@@ -63,6 +65,7 @@ namespace WorldTree
         }
         partial void NewAdventure()
         {
+            lifetime=false;
             trials=new Trials();growth=new Evolution();exam=null;
             lesson=null;resolved=mistake=null;
             serial=wrongPage=chapter=mathScore=physicsScore=0;
@@ -121,12 +124,18 @@ namespace WorldTree
                 bool status=page!=Page.Molt;
                 var to=actor.position+Y*.71f;
                 var view=Quaternion.Euler(9,avatar.eulerAngles.y+146+(status?4*Sin(now):10*Sin(now*1.2f)),0);
-                float dist=status?3.22f:3.32f;
+                float dist=(status?3.04f:3.32f)+Max(0,stage-1)*(status?.34f:.143f);
                 cam.fieldOfView=46;
                 // The character sits in the left opening of the character sheet.
-                if(status)to+=view*Vector3.right*Min(1.64f,cam.aspect*.51f);
+                if(status)
+                {
+                    // Account for the safe-area width and for the fan behind the hips.
+                    float left=ui.Pixel(new Vector2((ui.X-76)*.5f,ui.Y)).x/Max(1,Screen.width);
+                    float span=dist*2*Tan(cam.fieldOfView*Deg2Rad*.5f)*cam.aspect;
+                    to+=view*Vector3.right*((.5f-left)*span+.13f);
+                }
                 cam.transform.SetPositionAndRotation(to+view*Vector3.back*dist,view);
-                spirit.position=actor.position+view*new Vector3(-.98f,1.38f+.075f*Sin(now*2),.37f);
+                spirit.position=actor.position+view*new Vector3(status?-.52f:-.98f,1.42f+.075f*Sin(now*2),.37f);
                 spirit.rotation=Quaternion.Euler(0,view.eulerAngles.y,7*Sin(now));
             }
         }
@@ -206,6 +215,7 @@ namespace WorldTree
                 case "help":helpReturn=page;SetPage(Page.Help);break;
                 case "status":SetPage(Page.Status);break;
                 case "compare":SetPage(Page.Compare);break;
+                case "timespan":lifetime=!lifetime;break;
                 case "journal":bookReturn=Page.Field;SetPage(Page.Book);break;
                 case "notes":OpenNotes();break;
                 case "quest":SetPage(Page.Quest);break;

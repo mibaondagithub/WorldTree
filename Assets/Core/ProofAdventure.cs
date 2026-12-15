@@ -32,6 +32,7 @@ namespace WorldTree
             {
                 yield return Tap("next");
                 Expect(page==Page.Molt,"molt "+stage);
+                Expect(fox.TailCount==stage,"visible tails "+stage);
                 if(name!="")yield return Snap(name+"-molt");
             }
             yield return Tap(go?"warp":"next");

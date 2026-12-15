@@ -160,21 +160,24 @@ namespace WorldTree
             float x=ui.X+233,y=ui.Y;
             ui.Shade(.16f);ui.Frame(x,y,588,681);
             Heading(stage==0?"鈴狐　・　旅立ち":"鈴狐　・　第 "+stage+" 形態","妖の姿",x,y-246,490);
-            ui.Label(MarksJa(traits),x,y-154,501,59,29,Tea,true);
+            ui.Label(Appearance,x,y-154,501,59,28,Tea,true);
             ui.Label("体格　"+FloorToInt((float)growth.BodyXp)+"　／　学んだ問題　"+lessonsDone,x,y-98,509,50,20,Ink);
-            ui.Label("最近の学び",x,y-40,488,46,21,Amber);
+            double sum=lifetime?growth.Genome(Beta.Math)+growth.Genome(Beta.Physics):
+                growth.Expression(Beta.Math)+growth.Expression(Beta.Physics);
+            ui.Left((lifetime?"旅の累積":"最近の学び")+(sum>0?"　・　親和度":"　・　未形成"),x-224,y-40,277,46,21,Amber);
+            ui.Button("timespan",lifetime?"最近を見る":"累積を見る",x+147,y-39,181,46,19,2);
             for(int i=0;i<2;i++)
             {
                 float t=y+11+i*61;
                 string key=i==0?Beta.Math:Beta.Physics;
-                float ratio=(float)growth.Share(key);
+                float ratio=sum>0?(float)(lifetime?growth.Genome(key)/sum:growth.Share(key)):0;
                 ui.Left(i==0?"数学":"物理",x-224,t,72,46,22,Ink);
                 ui.Box(x-38,t,192,14,C("E0D7BF"),7);
                 if(ratio>.01f)ui.Box(x-134+96*ratio,t,192*ratio,14,i==0?Tea:C("4D79AB"),7);
-                ui.Label(RoundToInt(ratio*100)+" ％",x+109,t,90,47,20,Ink);
+                ui.Label(sum>0?RoundToInt(ratio*100)+" ％":"―",x+109,t,90,47,20,Ink);
                 ui.Label(growth.Level(key)+" 問",x+194,t,79,49,20,Muted);
             }
-            ui.Label("初正解で成長。ベータ版は成長を加速中。\n脱皮の時、これまでの学びが姿に現れます。",x,y+146,510,82,20,Muted);
+            ui.Label("親和度は取り組みの割合。正答率とは別です。\n初正解で成長し、脱皮。ベータ版は成長を加速中。",x,y+146,510,82,20,Muted);
             ui.Button("compare","２つの姿を比べる",x,y+224,368,54,22,2);
             ui.Button("field","旅に戻る",x,y+289,275,53,22,1);
         }

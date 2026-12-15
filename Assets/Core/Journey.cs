@@ -256,10 +256,12 @@ namespace WorldTree
             float high=Max(close,z);
             vista=MoveTowards(vista,millVista?1f:0f,dt*1.55f);
             float vistaBlend=SmoothStep(0,1,vista)*(1-high);
-            Vector3 point=actor.position + Vector3.up*(1.05f+.04f*stage+2.09f*vistaBlend);
+            float closeUp=(1-InverseLerp(2.4f,4.5f,range))*(1-high)*(1-vistaBlend);
+            Vector3 point=actor.position + Vector3.up*(1.05f+.04f*stage+2.09f*vistaBlend-.28f*closeUp);
             float angle=Lerp(pitch,70,high)-14*vistaBlend;
             Quaternion view=Quaternion.Euler(angle,yaw,0);
-            float distance=quarter?Lerp(12,79,z):Lerp(range,79,z*z);
+            float framing=Max(0,stage-1)*(.15f+closeUp*.41f);
+            float distance=quarter?Lerp(12,79,z):Lerp(range+framing,79,z*z);
             distance=Lerp(distance,7.72f,vistaBlend);
             Vector3 back=view*Vector3.back;
             cam.fieldOfView=Lerp(53,42,high)+8*vistaBlend;

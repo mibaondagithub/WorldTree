@@ -76,10 +76,12 @@ namespace WorldTree
             yield return Tap("pause");yield return Tap("confirm");yield return Tap("reset");
             if(startCanal!=alternate)yield return Tap("origin");
             yield return Tap("start");
+            Expect(fox.TailCount==1&&!lifetime,"one tail in new session");
             Expect(trials.Errors.Count==0 && history.Count==0 && stage==0 && !returned && !mastered && !unlocked && subject==null,"all travel data cleared");
         }
         IEnumerator Regression()
         {
+            yield return Tap("status");yield return Snap("r25-newborn");yield return Tap("field");
             yield return KeyH();Expect(noHud,"H hides");
             yield return KeyH();Expect(!noHud,"H restores");
             yield return PinchGesture(false);
@@ -148,6 +150,11 @@ namespace WorldTree
             yield return Tap("answer0");yield return Tap("next");yield return Tap("answer3");yield return Tap("next");
             Expect(page==Page.Results&&exam.Count==5&&exam.Score==3&&!mastered&&unlocked,"three of five is not mastery");
             yield return Snap("r15-results");yield return Tap("field");
+            Expect(fox.TailCount==3,"three tails after exam");
+            yield return Snap("r23-three");yield return Tap("status");
+            yield return Snap("r24-detail");yield return Tap("timespan");
+            Expect(lifetime,"affinity totals");yield return Snap("r26-total");
+            yield return Tap("timespan");yield return Tap("field");
             yield return Tap("map");yield return new WaitForSecondsRealtime(1.15f);
             yield return Tap("layer3");yield return Snap("r18-gaps");
             Expect(remedial>=0&&needsReview[remedial]&&advice>=0&&!visitedBridge,"latest gaps and walking history");

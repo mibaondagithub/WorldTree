@@ -16,6 +16,8 @@ namespace WorldTree
             Jade = 0x238f86, Mint = 0x98ffe2, Indigo = 0x34487c, Sky = 0x79dfff;
 
         Transform spine, face, brush, ribbon, crown, fins;
+        readonly Transform[] fans=new Transform[2];
+        float trailing,lastPose;
         readonly Transform[] legs = new Transform[4], ears = new Transform[2], eyes = new Transform[2];
         Material pigment;
 
@@ -124,6 +126,7 @@ namespace WorldTree
             ribbon = Part(spine,"Knot",Mm(0,532,132));
             SculptFace();
             SculptBrush();
+            SculptFan(-1);SculptFan(1);
             for (int i = 0; i < 4; i++) SculptLeg(i);
             SculptMarks();
             Pose(0,0,Mood.Idle,Marks.None,1);
@@ -231,6 +234,62 @@ namespace WorldTree
             brush = Part(spine,"Foxfire",Mm(0,432,-301.55f));
         }
 
+        // New brushes grow from the same sacrum and fan out, with staggered bends.
+        // Their tips frame the old crest and the blue fins, even from behind.
+        void SculptFan(int side)
+        {
+            Loft(20,R(0,0,0,42,44,Plum,94),R(63*side,-28,-125,69,78,Rust,91),
+                R(164*side,-33,-219,103,106,Saffron,79),R(265*side,-7,-300,125,128,Apricot,66),
+                R(341*side,49,-351,135,133,Saffron,51),R(398*side,120,-384,129,126,Rust,43),
+                R(412*side,144,-391,124,121,Silk,35),R(431*side,192,-400,116,114,Ivory,28),
+                R(444*side,273,-420,92,99,Ivory,24),R(483*side,352,-457,55,63,Silk,19),
+                R(535*side,404,-479,21,24,Ivory,14),R(561*side,472,-497,1,2,Light));
+            Loft(11,R(397*side,106,-373,57,73,Saffron,44),
+                R(499*side,173,-391,62,64,Silk,26),R(554*side,237,-406,44,48,Ivory,12),
+                R(579*side,341,-423,1,1,Light));
+            Loft(12,R(340*side,128,-415,62,74,Rust,47),R(345*side,227,-456,56,63,Ivory,32),
+                R(311*side,334,-477,9,17,Ivory,8),R(310*side,358,-473,1,2,Light));
+            // Split vermilion and gold leaf on the outer face of each brush.
+            for(int j=0;j<2;j++)
+            {
+                float dx=j==0?0:46;
+                Loft(9,R((360+dx)*side,114,-503+dx*.45f,2,4,Red),
+                     R((406+dx)*side,191,-512+dx*.28f,24,18,j==0?Red:Gold),
+                     R((432+dx)*side,237,-518+dx*.26f,17,14,j==0?Red:Gold),
+                     R((443+dx)*side,285,-514+dx*.17f,2,2,Gold));
+            }
+            fans[side==1?1:0]=Part(spine,side==1?"朝の火":"夕の火",Mm(side*28,430,-290));
+        }
+
+        internal int TailCount=>1+(fans[0].gameObject.activeSelf?1:0)+(fans[1].gameObject.activeSelf?1:0);
+
+        void FanPose(float t,float gait,float beat,float leap,float win,float bow,float molt,int stage)
+        {
+            float yaw=spine.parent.eulerAngles.y, dt=Clamp(t-lastPose,0,.08f);
+            if(lastPose<=0||t-lastPose>.32f||t<lastPose)trailing=yaw;
+            lastPose=t;
+            trailing=LerpAngle(trailing,yaw,1-Exp(-dt*5.3f));
+            float drag=Clamp(DeltaAngle(yaw,trailing),-32,32);
+            float sway=Sin(t*2.62f)*13+Sin(t*1.27f-.4f)*4;
+            float spread=stage>=2?.44f:1;
+            brush.localRotation=Quaternion.Euler(4*Sin(3*t-.8f)+6*gait*Sin(beat-1)
+                +15*win-22*bow+11*molt+(stage>=3?2:0),
+                (stage>=3?13:-1)+spread*(sway+8*gait*Sin(beat*.5f-1)+19*win*Sin(10*t))
+                +drag*.68f, 7*Sin(2.6f*t-1));
+            for(int j=0;j<2;j++)
+            {
+                var tail=fans[j];
+                bool show=stage>=2+j;
+                if(tail.gameObject.activeSelf!=show)tail.gameObject.SetActive(show);
+                if(!show)continue;
+                float side=j*2-1, turn=Sin(2.6f*t-1.35f-j*.67f);
+                float sweep=stage==2?4:14;
+                tail.localRotation=Quaternion.Euler(-7+3.1f*turn+6*gait*Sin(beat-1.44f-.77f*j)
+                    +14*win*leap-21*bow+7*molt, -side*(sweep+3.5f*turn+7*molt+8*win*leap)
+                    +drag*.85f+6*Sin(1.85f*t-.84f*j),side*(5.2f*turn+6*bow));
+            }
+        }
+
         void SculptMarks()
         {
             // Math grows paired branching horns with stepped jade facets.
@@ -241,6 +300,12 @@ namespace WorldTree
                     R(80*s,296,-52,18,17,Mint), R(55*s,365,-67,2,2,Light));
                 Loft(6, R(75*s,222,-20,16,16,Jade), R(115*s,255,-60,17,17,Mint),
                     R(124*s,310,-99,2,2,Gold));
+                Loft(8, R(81*s,244,-31,14,17,Gold),R(122*s,278,-39,19,14,Jade),
+                    R(144*s,302,-47,12,13,Mint),R(157*s,348,-46,2,2,Light));
+                Loft(8, R(113*s,237,-47,3,3,Gold),R(114*s,250,-49,11,11,Light),
+                    R(114*s,261,-54,8,8,Gold),R(115*s,270,-58,1,1,Jade));
+                Loft(7,R(129*s,191,-44,1,1,Gold),R(129*s,216,-43,9,6,Mint),
+                    R(129*s,235,-44,1,1,Gold));
             }
             crown = Part(face,"Bisection",Vector3.zero);
             // Physics unfurls three swept, graduated vanes at each shoulder.
@@ -277,9 +342,7 @@ namespace WorldTree
             face.localRotation = Quaternion.Euler(2*breath + 29*bow - 19*win - 25*molt,
                 6*Sin(1.7f*t), 4*Sin(2*t) + 10*win - 8*bow);
             float sweep = Sin(2.6f*t);
-            brush.localRotation = Quaternion.Euler(4*Sin(3*t-.8f) + 6*gait*Sin(beat-1)
-                + 15*win - 22*bow + 19*molt, 17*sweep + 8*gait*Sin(beat*.5f-1)
-                + 19*win*Sin(10*t), 7*Sin(2.6f*t-1));
+            FanPose(t,gait,beat,leap,win,bow,molt,stage);
             ribbon.localRotation = Quaternion.Euler(7*Sin(5*t)+12*gait,11*sweep,0);
             fins.localRotation = Quaternion.Euler(4*breath+12*molt*Sin(8*t),0,0);
             float blink = Clamp01((Sin(1.91f*t)-.991f)*110);

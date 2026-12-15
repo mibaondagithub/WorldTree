@@ -160,9 +160,9 @@ namespace WorldTree
             float foot=Max(1,ui.Safe.yMin/ui.Scale+2);
             ui.Box(ui.X,ui.H-175,ui.W+220,198,A(Night,0),0,0,A(Night,.91f));
             ui.Box(ui.X,ui.H-38+foot*.5f,ui.W+220,76+foot,A(Night,.91f),0,0,A(Night,.97f));
-            ui.Box(ui.X,ui.H-193,644,61,A(Night,.81f),31);
+            ui.Box(ui.X,ui.H-193,stage==1?644:740,61,A(Night,.81f),31);
             ui.Rule(ui.X,ui.H-228,301,Gold);
-            ui.Label("第 "+stage+" 形態　・　"+MarksJa(traits),ui.X,ui.H-195,846,71,35,Gold,true);
+            ui.Label("第 "+stage+" 形態　・　"+Appearance,ui.X,ui.H-195,846,71,35,Gold,true);
             ui.Label("これまでのしるしはそのままに。ベータ版は成長を加速中。",ui.X,ui.H-143,873,54,22,Foam);
             ui.Button("next",NextText(),ui.X-(warp?152:0),ui.H-68,265,66,25,warp?0:1);
             if(warp)ui.Button("warp","転移門を使う",ui.X+152,ui.H-68,265,66,25,1);

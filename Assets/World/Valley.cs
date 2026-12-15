@@ -70,6 +70,7 @@ namespace WorldTree
             details.Finish(parent,wash,"葉と象嵌");
             Meadow(parent,wash);
             Canal(parent,wash);
+            Banks(parent,wash);
             Tick(0);
         }
 
