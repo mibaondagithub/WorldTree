@@ -7,7 +7,7 @@ cd "$1"
 host=${WORLDTREE_SSH_HOST:?Set WORLDTREE_SSH_HOST to the authorized user@host}
 url=$host:/home/worldtree/worldtree.git
 [[ "$(git remote get-url hostinger)" = "$url" && "$(git remote get-url --push hostinger)" = "$url" ]] || { echo 'STOP unexpected remote'; exit 1; }
-opts=(-o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 -o ServerAliveInterval=10 -o ServerAliveCountMax=2 -o "UserKnownHostsFile=$PWD/.git/hostinger_known_hosts" -i "$HOME/.ssh/worldtree_ed25519")
+opts=(-o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=8 -o ServerAliveInterval=10 -o ServerAliveCountMax=2 -o "UserKnownHostsFile=\"$PWD/.git/hostinger_known_hosts\"" -i "$HOME/.ssh/worldtree_ed25519")
 printf -v quoted '%q ' "${opts[@]}"
 export GIT_SSH_COMMAND="ssh $quoted"
 sync_one() {
