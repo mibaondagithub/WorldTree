@@ -195,6 +195,7 @@ namespace WorldTree
             if(scenario=="philosophy"||scenario=="economics"){yield return BranchDemo(scenario=="economics");yield break;}
             if(scenario=="wind"){yield return SkyChallenge();yield break;}
             if(scenario=="index"){yield return IndexWalk();yield break;}
+            if(scenario=="bridges"){yield return CrossBack();yield break;}
             if(scenario=="trek"){yield return Trek();yield break;}
             if(scenario=="spirit"){yield return ConsultBranches();yield break;}
             if(scenario=="stories"){yield return SevenStories();yield break;}

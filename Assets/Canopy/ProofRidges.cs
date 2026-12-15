@@ -24,6 +24,7 @@ namespace WorldTree
             }
             SendPoint(k,to,Phase.Ended);yield return null;yield return null;
             Expect(standing==dest*8+entry&&logbook.Walked(standing),"horizontal walk "+canopy.fields[dest].code+" h="+entry);
+            Expect(ridges.Covers(actor.position,logbook),"all five visible ridges complete");
         }
         IEnumerator BranchDemo(bool economy)
         {
@@ -200,6 +201,26 @@ namespace WorldTree
             Expect(page==Page.Field&&climbing&&standing==233&&logbook.read==1,"prior bookmark intact");
         }
 
+        void ReportEdges()
+        {
+            Debug.Log("WT edges prepared="+ridges.Prepared+" late="+ridges.Late+" resumed="+ridges.Resumed+
+                      " peakMs="+ridges.PeakSliceMs.ToString("F3",System.Globalization.CultureInfo.InvariantCulture));
+        }
+        IEnumerator CrossBack()
+        {
+            yield return Tap("rdstart");yield return Snap("01-routes");
+            yield return Tap("rdtravel");yield return To(Terraces.Base);
+            int origin=standing;
+            int step=0;
+            foreach(int dir in new[]{1,-1,-1,1,1,-1,1,-1})
+            {
+                yield return AcrossRidges(dir);
+                yield return Snap("bridge-"+(++step));
+            }
+            ReportEdges();
+            Expect(standing==origin&&logbook.crossings==0&&logbook.correct==0,"reversed and looped both ways");
+            Expect(ridges.Prepared+ridges.Late==8&&ridges.Resumed>=4,"parked edges on reversal");
+        }
         IEnumerator Trek()
         {
             yield return Tap("rdstart");yield return Snap("01-routes");
@@ -214,6 +235,8 @@ namespace WorldTree
                 yield return Snap("peak-"+f.ToString("00"));
                 yield return AcrossRidges(1);
             }
+            ReportEdges();
+            Expect(ridges.Prepared+ridges.Late==42,"all edges counted");
             Expect(standing==0&&logbook.visits==336&&logbook.correct==0&&logbook.crossings==0,"full ring 336 sites and no warp");
             yield return Tap("rdhistory");yield return Snap("90-ledger");
         }

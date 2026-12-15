@@ -25,12 +25,13 @@ namespace WorldTree
             Side(x,y,z);Side(-x,z,y);
             Side(z,x,y);Side(-z,y,x);
         }
-        public void Mountain(int index,Terraces.Inks ink)
+        public System.Collections.Generic.IEnumerable<int> Mountain(int index,Terraces.Inks ink)
         {
             int j=p.Count;
             const int nx=40,nz=170;
             for(int k=0;k<=nz;k++)
             {
+                if(k>0&&k%5==0)yield return 0;
                 float z=Lerp(-10,7*Terraces.Pace+12,k/(float)nz);
                 float bound=Terraces.Edge(index,z);
                 for(int i=0;i<=nx;i++)

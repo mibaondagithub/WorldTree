@@ -106,38 +106,139 @@ namespace WorldTree
             if(dx>5&&dx<6.8f&&Abs(dz+3.8f)<.84f)return false;
             return true;
         }
+        // The five visible ridges are always complete. Only one extra root may be
+        // staged. The previous edge stays ready if the traveller immediately turns
+        // back. As they head out the opposite side we reuse that space to prepare
+        // the next far ridge. All mesh and object work stays on Unity's main thread.
+        int spareKey=-1;
+        Strip spare;
+        IEnumerator<int> carving;
+        internal int Prepared { get; private set; }
+        internal int Late { get; private set; }
+        internal int Resumed { get; private set; }
+        internal float PeakSliceMs { get; private set; }
+        bool parked;
+
+        static void Retire(Strip row)
+        {
+            row.root.gameObject.SetActive(false);
+            var retired=new HashSet<Mesh>();
+            foreach(var filter in row.root.GetComponentsInChildren<MeshFilter>(true))
+                if(retired.Add(filter.sharedMesh))UnityEngine.Object.Destroy(filter.sharedMesh);
+            UnityEngine.Object.Destroy(row.root.gameObject);
+        }
+        void ClearSpare()
+        {
+            carving?.Dispose();carving=null;
+            if(spare!=null)Retire(spare);
+            spare=null;spareKey=-1;parked=false;
+        }
+        Strip Begin(int f)
+        {
+            var row=new Strip{root=Parent(root,data.fields[f].place)};
+            row.root.gameObject.SetActive(false);
+            return row;
+        }
+        void PrepareEdge(V pos)
+        {
+            float offset=pos.x-center*Span;
+            if(Abs(offset)<2.35f)return;
+            int f=Canopy.Wrap(center+(offset<0?-3:3));
+            if(f==spareKey&&carving==null)return;
+            double start=Time.realtimeSinceStartupAsDouble;
+            if(f!=spareKey)
+            {
+                ClearSpare();
+                spareKey=f;spare=Begin(f);carving=Build(f,spare);
+            }
+            // Leave room for input and rendering. More time is available in a
+            // 30 Hz frame, which also gives us fewer frames to reach the bridge.
+            double seconds=Time.smoothDeltaTime>.023f ? .0050 : .0032;
+            do
+            {
+                if(!carving.MoveNext())
+                {
+                    carving.Dispose();carving=null;
+                    break;
+                }
+            }while(Time.realtimeSinceStartupAsDouble-start<seconds);
+            PeakSliceMs=Max(PeakSliceMs,(float)((Time.realtimeSinceStartupAsDouble-start)*1000));
+        }
+        Strip Take(int f,bool crossing)
+        {
+            if(spareKey!=f)
+            {
+                // A warp can skip any number of fields, including the one that
+                // was in progress. It must still land on a fully populated ridge.
+                if(crossing)Late++;
+                var row=Begin(f);
+                using(var all=Build(f,row))while(all.MoveNext()){}
+                return row;
+            }
+            var incoming=spare;
+            if(carving!=null)
+            {
+                if(crossing)Late++;
+                while(carving.MoveNext()){}
+            }
+            else if(crossing)
+            {
+                Prepared++;
+                if(parked)Resumed++;
+            }
+            spare=null;
+            ClearSpare();
+            return incoming;
+        }
         public void Show(V p,BranchBook book)
         {
             int col=Column(p.x);
             if(center==col)return;
             center=col;
-            // Retain the five closest ridges. At the seam their transforms shift by
-            // a full revolution so no special gap exists between the last and first.
             stale.Clear();
             foreach(var item in active)
             {
                 int d=Abs(item.Key-Canopy.Wrap(col));
                 if(Min(d,Canopy.Count-d)>2)stale.Add(item.Key);
             }
+            bool crossing=stale.Count==1;
+            Strip outgoing=null;
             foreach(int f in stale)
             {
-                var old=active[f].root;
-                var retired=new HashSet<Mesh>();
-                foreach(var m in old.GetComponentsInChildren<MeshFilter>(true))
-                    if(retired.Add(m.sharedMesh))UnityEngine.Object.Destroy(m.sharedMesh);
-                UnityEngine.Object.Destroy(old.gameObject);
+                var old=active[f];
+                if(crossing){outgoing=old;old.root.gameObject.SetActive(false);}
+                else Retire(old);
                 active.Remove(f);
             }
             for(int k=-2;k<=2;k++)
             {
                 int f=Canopy.Wrap(col+k);
-                if(!active.TryGetValue(f,out var row))
+                bool added=!active.TryGetValue(f,out var row);
+                if(added)
                 {
-                    row=active[f]=Build(f);
+                    row=active[f]=Take(f,crossing);
                     for(int h=0;h<8;h++)row.seals[h].gameObject.SetActive(book.Score(f*8+h)>0);
                 }
                 row.root.localPosition=new V((col+k)*Span,0,Base);
+                if(added)row.root.gameObject.SetActive(true);
             }
+            ClearSpare();
+            if(crossing){spare=outgoing;spareKey=stale[0];parked=true;}
+        }
+        internal bool Covers(V pos,BranchBook book)
+        {
+            if(active.Count!=5||center!=Column(pos.x))return false;
+            if(spare!=null&&(spare.root.gameObject.activeSelf||active.ContainsKey(spareKey)))return false;
+            for(int k=-2;k<=2;k++)
+            {
+                int f=Canopy.Wrap(center+k);
+                if(!active.TryGetValue(f,out var row)||!row.root.gameObject.activeInHierarchy||
+                    row.root.localPosition!=new V((center+k)*Span,0,Base))return false;
+                for(int h=0;h<8;h++)
+                    if(!row.spirits[h]||!row.wheels[h]||!row.seals[h]||
+                       row.seals[h].gameObject.activeSelf!=(book.Score(f*8+h)>0))return false;
+            }
+            return true;
         }
         public void Refresh(BranchBook book)
         {
@@ -147,6 +248,7 @@ namespace WorldTree
         }
         public void Tick(float t,V pos,int marked)
         {
+            PrepareEdge(pos);
             orbit.localPosition=new V(pos.x,0,Base);
             dust.localPosition=pos+Y*1.6f;
             dust.localRotation=Quaternion.Euler(0,t*3,0);

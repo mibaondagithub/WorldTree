@@ -72,16 +72,16 @@ namespace WorldTree
             dust=m.Finish(root,lamp,"星屑");
         }
 
-        Strip Build(int f)
+        System.Collections.Generic.IEnumerator<int> Build(int f,Strip row)
         {
             var field=data.fields[f];int family=field.group;
             var ink=Dyes[family];
-            var row=new Strip{root=Parent(root,field.place)};
             var dice=new System.Random(671+f*193);
             float R(float a,float b)=>Lerp(a,b,(float)dice.NextDouble());
             var m=new Carving();var flowers=new Carving();var shine=new Carving();
             V Land(float x,float z)=>new V(x,Height(f,x,z),z);
-            m.Mountain(f,ink);
+            foreach(int step in m.Mountain(f,ink))yield return step;
+            yield return 0;
             for(int j=0;j<8;j++)
             {
                 float level=j*Pace;
@@ -115,12 +115,14 @@ namespace WorldTree
                             if(deck>0)m.Stroke(q=>head+Y*(.83f-.2f*Sin(q*PI))-X*(s*2.25f*q),.033f,.033f,Brass,5,4);
                         }
                     }
+                    yield return 0;
                     // Two local landmarks and a line of trees tied to this field's identity.
                     V tree=Land(s*R(7.94f,10.82f),level+R(6.2f,8.7f));
                     V house=Land(-s*10.3f,level-7.43f);
                     if(j<7||s==-1)Bower(m,flowers,tree,ink,family,j,s,R(3.7f,6.6f)+j*.2f);
                     if(s==1||j==0||j==7)House(m,shine,house,ink,family,j,f);
                     else Bower(m,flowers,house,ink,family,j,-s,R(5.4f,8.5f));
+                    yield return 0;
                     V flag=Land(5.85f*s,level-3.8f);
                     m.Rod(flag-Y*.51f,flag+Y*2.3f,.055f,ink.Wood);
                     m.Rod(flag+Y*2.27f-X*.04f,flag+Y*2.27f+X*.8f*s,.05f,Brass);
@@ -136,6 +138,7 @@ namespace WorldTree
                 }
                 for(int i=0;i<306;i++)
                 {
+                    if(i%68==0)yield return 0;
                     float z=level+R(-9.42f,11.35f),x=R(1.82f,15.52f)*(i%2==0?1:-1);
                     if(Abs(z-level)<1.96f||Abs(x)>Edge(f,z)-.48f)continue;
                     V a=Land(x,z)-Y*.078f;
@@ -144,16 +147,20 @@ namespace WorldTree
                     for(int k=0;k<4;k++)flowers.Shoot(a+X*R(-.16f,.16f)+Z*R(-.19f,.19f),d*R(.59f,1.27f),i*1.14f+k*1.85f,ink.Grass,tip);
                     if(i%31==0)flowers.Oval(a+Y*d,new V(.139f,.111f,.122f),ink.Bloom,5,3);
                 }
+                yield return 0;
                 Place(row,m,shine,p,f,j,ink);
+                yield return 0;
                 Garden(m,flowers,shine,p,f,j,ink);
                 if(j==3||j==7)
                 {
                     m.Finish(row.root,paint,"浮島");
+                    yield return 0;
                     flowers.Finish(row.root,petal,"野の光");
+                    yield return 0;
                     shine.Finish(row.root,lamp,"道の星");
                 }
             }
-            return row;
+            yield break;
         }
 
         static void Bower(Carving m,Carving leaves,V at,Inks ink,int family,int h,int side,float height)

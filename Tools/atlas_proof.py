@@ -18,7 +18,7 @@ TESTS=ROOT/"Tests"
 PHASES={"film":"offline","second":"offline2","live":"live","catalog":"catalog","regression":"regression",
         "interrupt":"interrupt","portrait":"portrait","endurance":"endurance","philosophy":"philosophy",
         "economics":"economics","index":"index","landmarks":"landmarks","wind":"wind",
-        "matrix":"matrix","stories":"stories","trek":"trek","spirit":"spirit"}
+        "matrix":"matrix","stories":"stories","trek":"trek","bridges":"bridges","spirit":"spirit"}
 TABLET=("launch","journey","canal","resume","canopy","search","sky")
 NAMES=("CanopyRain","Clockwork","GlassSky","GoldField","NightFair","MoonPoem")
 
@@ -53,7 +53,7 @@ def ordered(text,labels):
         need(i>=0,"Out of order or missing "+label)
 
 
-def walking(path):
+def walking(path,music_required=range(4,10)):
     timing,regions,music=[],set(),set()
     worst=unity=managed=0
     previous=0.
@@ -70,13 +70,44 @@ def walking(path):
             if row["page"]=="Field":regions.add(row["region"])
             if row["playing"]=="1":music.add(int(row["score"]))
     timing.sort()
-    need(set(range(4,10)).issubset(music),"Regional arrangements")
+    need(set(music_required).issubset(music),"Regional arrangements")
     return dict(frames=len(timing),seconds=round(previous,2),meanFps=round(len(timing)/previous,2),
                 p50ms=round(statistics.median(timing),2),p95ms=round(timing[math.ceil(.95*len(timing))-1],2),
                 p99ms=round(timing[math.ceil(.99*len(timing))-1],2),worstMs=round(worst,2),
                 framesOver100ms=sum(t>100 for t in timing),
                 unityMiB=round(unity/1048576,2),managedMiB=round(managed/1048576,2),
                 regions=sorted(regions),music=sorted(music))
+
+
+def bridges(path,count,*,require_prefetch=True):
+    """Measure actual horizontal transitions. Do not count the initial course load."""
+    events=(path/"play.log").read_text()
+    frames=[]
+    with (path/"frames.csv").open() as stream:
+        for r in csv.DictReader(stream):
+            if r["page"]=="Field" and re.fullmatch(r"\d+\.\d+",r["region"]):
+                frames.append((float(r["seconds"]),float(r["ms"]),r["region"]))
+    edges=[i for i in range(1,len(frames)) if frames[i-1][2]!=frames[i][2]]
+    need(len(edges)==count,"Missing bridge timestamps")
+    # One adjacent frame covers both orders of recording and Update. Extend
+    # either way to cover any work deferred until the next rendered frame.
+    peaks=[]
+    for i in edges:
+        t=frames[i][0]
+        cluster=[r[1] for r in frames[max(0,i-190):i+191] if abs(r[0]-t)<=.45]
+        peaks.append(max(cluster+list(r[1] for r in frames[i-1:i+2])))
+    worst=max(peaks)
+    result=dict(bridges=count,maxMs=round(worst,3),medianMs=round(statistics.median(peaks),3),
+                p95Ms=round(sorted(peaks)[math.ceil(.95*count)-1],3),over100ms=sum(n>100 for n in peaks),
+                destination=frames[edges[peaks.index(worst)]][2])
+    if require_prefetch:
+        stamps=re.findall(r"WT edges prepared=(\d+) late=(\d+) resumed=(\d+) peakMs=([\d.]+)",events)
+        need(len(stamps)==1 and events.count("WT checked all five visible ridges complete")==count,
+             "Incomplete edge checks")
+        prepared,late,resumed,slice_ms=stamps[0]
+        need(int(prepared)+int(late)==count and int(resumed)<=int(prepared),"Edge accounting")
+        result.update(prepared=int(prepared),late=int(late),resumed=int(resumed),peakSliceMs=float(slice_ms))
+    return result
 
 
 def journey_pictures(rows,count=42):
@@ -154,6 +185,13 @@ def check(path,mode,edition):
         need(total and int(total[1])>=17349,"Incomplete QA sweep")
         info["layouts"]=int(total[1])
         ordered(rows,["all visible questions, exams and exhibits via desk actions","full festival and story choices","minimum text fit and active buttons"])
+    elif mode=="bridges":
+        need(rows.count("WT checked horizontal walk ")==8 and "reversed and looped both ways" in rows,
+             "Reversal route")
+        info["performance"]=walking(path,(4,9))
+        info["edges"]=bridges(path,8)
+        need(info["edges"]["resumed"]>=4 and info["edges"]["resumed"]<=8,"Bridge reuse")
+        need("WT tap rdpick" not in rows and "WT tap rdcross" not in rows,"Quiz or warp on reversal")
     elif mode=="trek":
         markers=re.findall(r"WT checked marker (\d+)\.(\d+)",rows)
         need(Counter(markers)==Counter((str(i),str(j)) for i in range(42) for j in range(8)),"Walking coverage")
@@ -161,6 +199,7 @@ def check(path,mode,edition):
         need("WT tap rdpick" not in rows and "WT tap rdcross" not in rows,"Quiz or warp on trek")
         info["sites"]=len(markers)
         info["viewHeights"]=journey_pictures(rows)
+        info["edges"]=bridges(path,42)
         info["performance"]=walking(path)
         need(len(set(info["performance"]["regions"])-{"math","physics"})==42,"All disciplines")
     elif mode=="landmarks":
