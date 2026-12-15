@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+if command -v codex >/dev/null; then exec codex "$@"; fi
+app=/Applications/ChatGPT.app
+codesign --verify "$app" || exit 1
+exec "$app/Contents/Resources/codex-cli/bin/codex" "$@"
