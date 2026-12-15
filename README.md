@@ -15,6 +15,8 @@ Mac 주 저장소에 있는 [게임 열기](Builds/Beta/0.1-7a68981/Mac/WorldTre
 
 [게임용 Xcode 프로젝트](Builds/Beta/0.1-7a68981/iOS/Unity-iPhone.xcodeproj) · [화면과 녹화](Builds/Beta/0.1-7a68981/Evidence/index.html) · [발표 진행 예시](docs/beta/DEMO_JA.md) · [검증 기록](docs/beta/QA.md) · [빌드 및 재현](docs/beta/BUILD.md) · [작업 이력과 남은 조치](docs/beta/STATUS.md)
 
+**학습 자료 PDF**　[한 장 목록](Builds/Beta/0.1-7a68981/output/pdf/WorldTree_0.1_학습내용_한장목록.pdf) · [문제와 풀이 7쪽](Builds/Beta/0.1-7a68981/output/pdf/WorldTree_0.1_학습수첩_문제와풀이.pdf)　채점 12문항과 지도 질문 42개를 나누어 실었다.
+
 [Unity 소스 보관본](Builds/Beta/0.1-7a68981/WorldTree-Unity-source.zip) · [Mac 앱 압축본](Builds/Beta/0.1-7a68981/WorldTree-macOS.zip) · [한일 시연 자료 압축본](Builds/Beta/0.1-7a68981/index-presentation.zip) · [실기 설치 전 확인](docs/beta/BUILD.md#실물-ipad)
 
 빌드와 녹화 링크는 이 Mac에서 열린다. 비공개 Git에는 소스, 자산, 설정, 검증 도구와 문서를 넣었다. 아래는 원래 기획과 발표 기준이다.
