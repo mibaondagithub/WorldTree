@@ -2,6 +2,8 @@
 
 **Mac에서 플레이 가능**　[게임 열기](../../Builds/Beta/0.1-7a68981/Mac/WorldTree.app) → 「はじめる」. [일본어 안내](PLAY_JA.md) · [장면과 녹화](../../Builds/Beta/0.1-7a68981/Evidence/index.html) · [기기별 9개 항목과 실측](QA.md) · [재현](BUILD.md)
 
+[일반 실행 첫 화면](../../Builds/Beta/0.1-7a68981/Evidence/ordinary/00-start.png) · [Unity 소스 보관본](../../Builds/Beta/0.1-7a68981/WorldTree-Unity-source.zip) · [실행 앱 보관본](../../Builds/Beta/0.1-7a68981/WorldTree-macOS.zip) · [시연 ZIP](../../Builds/Beta/0.1-7a68981/index-presentation.zip) · [전용 시뮬레이터](../../Tools/open-simulator.command)
+
 **실물 iPad에서 멈춘 곳**　[게임 프로젝트](../../Builds/Beta/0.1-7a68981/iOS/Unity-iPhone.xcodeproj)를 내보내고 일반 iOS 기기용 Release arm64 무서명 컴파일·링크·검사를 마쳤다. Xcode에서 실물 기기와 기존 개발 서명 신원을 찾지 못했다. 설치·실행·콜드 스타트·실제 터치 완주 미검증. 마지막 오류는 다음과 같다.
 
 ```text
@@ -13,9 +15,10 @@ BLOCKED. Connect and unlock one target iPad Pro, confirm trust and check its ava
 
 **사용자에게 필요한 한 단계**　잠금 해제한 iPad Pro를 데이터 케이블로 연결해 신뢰 요청이 있으면 직접 확인하고, Xcode에서 대상 기기와 이미 허용된 개인 팀·개발 서명을 확인한다. 채팅에 비밀번호를 남기지 않는다.
 
-**재개**　주 저장소에서 `python3 -B Tools/ipad.py 0.1-7a68981 check`. 승인된 팀과 대상 기기가 확인되면 [서명·설치와 터치 순서](BUILD.md#실물-ipad)를 따른다. 이후에만 기기별 판정을 바꾼다. 시뮬레이터와 실물은 따로 기록한다.
+**재개**　주 저장소에서 `Tools/install-ipad.command --check`로 확인한다. 승인된 팀과 대상 기기가 확인되면 [서명·설치와 터치 순서](BUILD.md#실물-ipad)를 따른다. 이후에만 기기별 판정을 바꾼다. 시뮬레이터와 실물은 따로 기록한다.
 
 - 게임 빌드 입력은 `7a689815325552d37a800c6c19742bbbe705b826`. Mac 앱, iOS 내보내기, 시뮬레이터 Release가 같다. 실행본 경로는 `~/Developer/Tree of the Knowledge of Good and Evil/Builds/Beta/0.1-7a68981/Mac/WorldTree.app`, 기기 프로젝트는 `~/Developer/Tree of the Knowledge of Good and Evil/Builds/Beta/0.1-7a68981/iOS/Unity-iPhone.xcodeproj`다. 문서·외부 시험·실행 도구 수정 뒤에도 `python3 -B Tools/audit-products.py 0.1-7a68981`로 빌드 입력을 대조한다.
+- 재현·시연 도구는 `4e430179d183f5fc5dd1430f10d7b26472b2bdde`. 이 상태에서 Mac 주 저장소, 비공개 Git, VM main과 9개 작업 브랜치를 직접 대조했다. 이후 인계 기록은 게임 입력과 분리한다. 10분 평균 56.605 및 59.012 fps, 1초 최저 3 및 15 fps로 긴 지연이 남는다.
 - B0 기반·실제 Orca 배정·구체 시험과 B1 산책, B2 문항·오답·워프, B3 탈피·모델·음악, B4 독립 오프라인 2회 완주를 확인했다. B5는 위 실물 단계에서 대기 중이다. Mac A·B·C·D·E·F·G·K·L 통과, 실물은 9개 모두 미검증이다.
 - 실제 수록 범위는 자연과학 안의 두 지역, 네 개념, 12문항이다. 지도 등록은 별도로 대분류 6개와 세부 분야 42개다. 진척 보존은 한 여행 동안이다.
 
@@ -122,3 +125,6 @@ RUN `beta-20261215T072023Z` · Orca `run_8a01779dc6b5` · 시작 `32db01b` · �
 - 2회차 재측정의 649.709초 종료 및 반복 13회, 지도 16회, 시간·보상·음악·메모리 검사 통과. 첫 600초 평균 59.012 fps, 48초의 최저 15 fps, 30 fps 미만 2구간. 100 ms 초과 프레임 13개, 최장 999.739 ms. 독립 타이머 49,433개 중 최장 간격 61.83 ms. 두 시험 모두 30 fps 평균은 충족했고 매초 유지는 실패했다. 원인 단정은 보류한다.
 - e4cc424의 도구로 WorldTree-Unity-source.zip 생성 및 226개 Git 원본 파일과 열기 안내 대조. 54,569,505바이트. 시연 자료는 Evidence/index.html 및 index-presentation.zip(55개, 256,641,574바이트)이다. 재현 도구가 Mac 영상 두 편과 52개 PNG 및 페이지를 원본과 바이트 단위로 대조했다. README와 인계 등의 로컬 링크 198개를 점검했다.
 - 전용 가상 기기 종료 상태에서 일반 시뮬레이터 실행 도구를 열어 가로 제목 화면 확인(Evidence/Tablet/window5.png). 자동 조작과 별도다. 제목 화면에 계속 머물러 있음을 비교한 뒤 이 가상 기기만 종료했다. 기기 재조회에서 실물 대상·기존 서명 신원·팀 모두 0개. 기기 절차는 첫 화면을 따른다. 다음은 Mac 주 저장소에서 전체 재검증, 사설 Git 동기화, 일반 앱 실행 확인이다.
+- 주 저장소 4e430179d183f5fc5dd1430f10d7b26472b2bdde에서 입력 차이 0, 도구 전체 검사 통과. 25개 단위·가이드 12건·실험 집계·잘못된 모델 요청 10건 거부, Mac 앱 재생 및 iOS 제품 구조, 두 영상 전체 디코딩, 시뮬레이터 66장과 입력 판독, 10분 두 회차, 소스 및 시연 압축본의 원본 대조를 확인했다. 시연 페이지의 한국어·일본어와 두 번째 지연 구간, 390×844 및 재생을 확인하고 전용 브라우저와 임시 내부 웹 서버를 닫았다.
+- 같은 커밋에서 자동 시험을 끄고 Mac 일반 실행. WT boot 0.1 1194x834 input=pointer 및 시작 화면을 확인했다. VM의 main과 origin/main, 원본 작업 브랜치 9개를 대조했다. VM에서도 25개 단위 검사와 실험 재집계 성공. 최종 인계 보강 후 문서 링크 207개, 고유 경로 142개를 확인했다.
+- 실물 확인 직전 재개점. 제품 0.1-7a68981을 그대로 두고 위의 기기 확인만 이어간다. Xcode에 실물 기기와 기존 서명 신원이 없는 상태였다. 설치 및 실물 플레이 증거가 생기기 전까지 9개 모두 미검증이다.
