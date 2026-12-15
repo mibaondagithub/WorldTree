@@ -1,0 +1,120 @@
+#if UNITY_EDITOR || UNITY_STANDALONE_OSX
+using UnityEngine;
+using System;
+using System.Collections.Generic;
+using static UnityEngine.Mathf;
+
+namespace WorldTree
+{
+    public static class BookChecks
+    {
+        static void Need(bool pass,string issue)
+        {
+            if(!pass)throw new InvalidOperationException(issue);
+        }
+        // Rows are the first dial. Digit positions within each row are the second.
+        // This answer matrix is maintained separately from the scene's solution rules.
+        static readonly string[] winners={
+            "12 21","21","12 21","12 21","21","11","12",
+            "22","21","22","10","12","21","12","12","11","12","11",
+            "21","12","11","11","21",
+            "11","11","21","12","21",
+            "21","12","12","12","10 20","20 21 22","01","11","12",
+            "21","12","11","20","21"
+        };
+        public static void Routes()
+        {
+            Need(winners.Length==42,"answer matrix");
+            int combinations=0,checks=0,answers=0;
+            var unique=new HashSet<string>();
+            for(int f=0;f<42;f++)
+            {
+                for(int i=0;i<3;i++)for(int j=0;j<3;j++)
+                {
+                    var u=Exhibit.Play(f,i,j);
+                    var frame=f+":"+i+","+j;
+                    if(i+j==0)Need(unique.Add(u.Name),"repeated title "+frame);
+                    Need(u.First.Length==4&&u.Second.Length==4&&u.Bars.Length==3,"labels "+frame);
+                    foreach(int amount in u.Amount)Need(amount>=0&&amount<=1458,"range "+frame);
+                    Need(u.Solved==Array.Exists(winners[f].Split(' '),k=>k==i.ToString()+j),"solution "+frame);
+                    if(u.Solved)answers++;
+                    combinations++;
+                }
+                for(int h=0;h<8;h++)
+                {
+                    var pos=Terraces.Start(f*8+h);
+                    Need(Terraces.Allows(pos.x,pos.z)&&Terraces.Leaf(pos)==f*8+h,"spawn "+f+" "+h);
+                    float z=Terraces.Base+Terraces.Pace*h;
+                    for(int s=-1;s<=1;s+=2)
+                    {
+                        for(int n=0;n<=352;n++)
+                        {
+                            float x=pos.x+s*n*.125f;
+                            Need(Terraces.Allows(x,z)&&Abs(Terraces.Ground(x,z)-h*Terraces.Rise)<.001f,"deck "+f+" "+h);
+                            checks++;
+                        }
+                        var end=Terraces.Rebase(new Vector3(pos.x+s*Terraces.Span,0,z));
+                        Need(Terraces.Leaf(end)==Canopy.At(Canopy.Wrap(f+s),h),"neighbor "+f+" "+h);
+                    }
+                }
+                float before=0;
+                for(int n=0;n<=7*176;n++)
+                {
+                    float x=f*Terraces.Span,z=Terraces.Base+n*.125f,h=Terraces.Ground(x,z);
+                    Need(Terraces.Allows(x,z)&&h>=before-.001f&&h-before<=.091f,"slope "+f+" "+n);
+                    before=h;checks++;
+                }
+            }
+            Debug.Log("WT 42 ridge routes OK samples="+checks+" exhibits="+combinations+" winning="+answers);
+        }
+        public static void Content()
+        {
+            var data=Canopy.Open();
+            var journal=new BranchBook();
+            int correct=0,wrong=0;
+            var seen=new HashSet<int>();
+            for(int n=0;n<Canopy.Leaves;n++)
+            {
+                journal.Visit(n,true);journal.Study(n);journal.Study(n);
+                Need(!journal.Cross(n),"early bridge "+n);
+                for(int k=0;k<3;k++)
+                {
+                    int q=n*3+k;
+                    var t=data.Question(q);
+                    for(int offset=1;offset<4;offset++)
+                    {
+                        int pick=(t.key+offset)%4;
+                        Need(!journal.Answer(data,q,pick,false)&&journal.Error(q)&&journal.Misstep(q)==pick,"miss "+t.id);
+                        wrong++;
+                    }
+                    journal.Guide(q);
+                    Need(journal.Answer(data,q,t.key,true)&&journal.GuidedOnce(q)&&journal.Trips(q)==3&&!journal.Error(q),"retry "+t.id);
+                    Need(!journal.Answer(data,q,t.key,false),"repeat "+t.id);correct++;
+                }
+                Need(journal.Cross(n)&&journal.Cross(n),"bridge "+n);
+                for(int i=0;i<3;i++)
+                {
+                    var test=journal.Trial(data,n);
+                    seen.Clear();int here=0;
+                    foreach(int q in test)
+                    {
+                        Need(seen.Add(q)&&(q/3==n||q/3==data.Bridge(n)),"unique "+n);
+                        if(q/3==n)here++;
+                    }
+                    Need(here==3&&seen.Count==5,"mixture "+n);
+                    Need(journal.FinishExam(data,n,3+i)==(i==1),"exam "+n);
+                }
+            }
+            Need(correct==1008&&wrong==3024&&journal.visits==336&&journal.read==336&&journal.crossings==336&&journal.correct==1008&&
+                 journal.fallen==1008&&journal.mastered==336&&journal.pending==0&&journal.independent==0&&journal.Marks==6&&journal.Valid(),"totals");
+            for(int f=0;f<42;f++)journal.badges[f]=1;
+            string saved=JsonUtility.ToJson(journal);
+            var copy=JsonUtility.FromJson<BranchBook>(saved);
+            Need(copy.Valid()&&copy.AwardCount()==42&&JsonUtility.ToJson(copy)==saved,"bookmark round trip");
+            copy.answers[0]=-1;
+            Need(!copy.Valid(),"invalid marks");
+            Debug.Log("WT loaded 336 / keys 1008 / rejected 3024 / repeats 1008 / cross-field tests 1008 / bookmarks roundtrip OK");
+        }
+    }
+}
+#endif

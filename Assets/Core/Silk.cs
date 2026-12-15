@@ -110,8 +110,17 @@ namespace WorldTree
             if(!tex) throw new System.Exception("Missing illustration "+id);
             float scale=cover?Max(w/tex.width,h/tex.height):Min(w/tex.width,h/tex.height);
             var g=Take(paintings,ref ni,x,y,scale*tex.width,scale*tex.height);
-            g.texture=tex;g.color=A(Color.white,alpha);
+            g.texture=tex;g.uvRect=new Rect(0,0,1,1);g.color=A(Color.white,alpha);
             return g.rectTransform;
+        }
+        public void Keeper(int i,float x,float y,float width,float height)
+        {
+            var tr=Pic("Keepers",x,y,width,height);
+            var img=tr.GetComponent<RawImage>();
+            float u=Min(1f,width/height)*.975f;
+            float v=Min(1f,height/width)*.975f;
+            tr.sizeDelta=new Vector2(width,height);
+            img.uvRect=new Rect(((i%3)+.5f-u*.5f)/3f,(1-(i/3)+.5f-v*.5f)*.5f,u/3,v/2);
         }
         public UText Label(string msg,float x,float y,float w,float h,int font,Color c,bool serif=false,TextAnchor anchor=TextAnchor.MiddleCenter,bool wrap=false)
         {

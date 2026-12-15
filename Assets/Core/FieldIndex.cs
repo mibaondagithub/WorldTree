@@ -39,11 +39,11 @@ namespace WorldTree
                 ui.Label(Readable(e.Example),x,y+13,278,119,22,Bright,false,TextAnchor.MiddleCenter,true);
                 if(e.Region<0)
                 {
-                    ui.Label("問いの種　・　地図のみ\nこの分野はまだ歩けません。",x,y+113,293,83,19,Gold);
+                    ui.Button("rdatlas","八つの高さを選ぶ",x,y+117,280,55,20,1);
                 }
                 else
                 {
-                    ui.Label("探索・学習可　／　分野の一部",x,y+83,300,41,18,Jade);
+                    ui.Button("rdatlas","八つの高さを選ぶ",x,y+81,280,46,19,1);
                     ui.Button("showRegion",e.Region==6?"数学の草原の枝を見る":"物理の水路の枝を見る",x,y+138,280,50,18,1);
                 }
                 ui.Button("itemPrev","前の問い",x-74,y+193,130,48,18,4);
@@ -57,7 +57,7 @@ namespace WorldTree
             {
                 var e=list[start+i];
                 float ry=y-89+i*49;
-                bool active=e.Region>=0;
+                bool active=logbook.Total(Canopy.Bounds[Branch]+start+i)>0;
                 string key="catalogRow"+i;
                 ui.Box(x,ry,294,43,active?Tea:Slate,14);
                 if(ui.Pressed==key || ui.Over==key)ui.Box(x,ry,294,43,Gold,14,1.8f);
@@ -71,7 +71,7 @@ namespace WorldTree
                 ui.Button("turnLeaf",leaf==0?"次の頁　　1 / 2":"前の頁　　2 / 2",x,y+204,279,43,18,4);
             }
             else ui.Label("項目を押すと、問いが開きます。",x,y+201,304,43,17,Foam);
-            ui.Label("緑　探索と学習　2 / 42 の一部",x,y+249,310,36,18,Jade);
+            ui.Label("探索と学習　42 分野 × 8 段階",x,y+249,310,36,18,Jade);
         }
     }
 }

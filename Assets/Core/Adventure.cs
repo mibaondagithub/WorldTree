@@ -103,7 +103,7 @@ namespace WorldTree
         }
         partial void TickAdventure(float dt)
         {
-            if(page==Page.Field)growth.Tick(dt,region,0,speed>.1f?1:0);
+            if(page==Page.Field&&!climbing)growth.Tick(dt,region,0,speed>.1f?1:0);
             if(page==Page.Tutor)TickTutor();
             bool demo=page==Page.Compare;
             if(demo!=showcase.gameObject.activeSelf)showcase.gameObject.SetActive(demo);

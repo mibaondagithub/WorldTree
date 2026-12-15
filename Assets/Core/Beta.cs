@@ -6,7 +6,7 @@ namespace WorldTree
     public static class Beta
     {
         public const string Title = "エーツ・ハッダアット・トーヴ・ヴァーラー";
-        public const string Version = "0.1";
+        public const string Version = "0.2";
         public const string Math = "math", Physics = "physics";
         public const string Edge = "speed.average:wheel", Wheel = "wheel", Home = "meadow";
         public const float Border = 30f, WarpYaw = 23f;

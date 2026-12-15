@@ -14,7 +14,7 @@ Shader "WorldTree/Sky"
             TEXTURE2D(_Cloudscape); SAMPLER(sampler_Cloudscape);
             TEXTURE2D(_Firmament); SAMPLER(sampler_Firmament);
             float4 _Air;
-            float _PaperMap, _ClockWT, _Canal;
+            float _PaperMap, _ClockWT, _Canal, _CrownDusk;
             struct V { float4 clip:SV_POSITION; float3 ray:TEXCOORD0; };
             V vert(float4 p:POSITION)
             {
@@ -52,7 +52,7 @@ Shader "WorldTree/Sky"
                 #endif
                 uv.x=(uv.x-.5)*min(1.,_ScreenParams.x/_ScreenParams.y*.5)+.5;
                 half3 night=SAMPLE_TEXTURE2D(_Firmament,sampler_Firmament,uv).rgb;
-                sky=lerp(sky,night*.91+stars*.21,_PaperMap);
+                sky=lerp(sky,night*.91+stars*.21,max(_PaperMap,_CrownDusk*smoothstep(-.16,.32,d.y)));
                 return half4(saturate(sky+ink*.038),1);
             }
             ENDHLSL

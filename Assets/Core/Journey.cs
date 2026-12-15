@@ -13,7 +13,7 @@ namespace WorldTree
         enum Page
         {
             Title, Field, Map, Pause, Confirm, Choice, Battle, Defeat, Victory, Tutor, Notes,
-            Book, Lesson, Status, Quest, Trial, Results, Molt, Stone, Talk, Compare, Help, Gate, Postcard
+            Book, Lesson, Status, Quest, Trial, Results, Molt, Stone, Talk, Compare, Help, Gate, Postcard, Courses
         }
         Page page=Page.Title;
         Silk ui;
@@ -72,6 +72,7 @@ namespace WorldTree
             atlas=Node("知の樹",transform);
             atlas.position=Vector3.up*500;
             Fields.Validate();
+            BuildCanopy();
             tree=new Atlas();tree.Build(atlas,pal.Paint);
             atlas.gameObject.SetActive(false);
             BuildLandscape();
@@ -97,7 +98,7 @@ namespace WorldTree
             traits=Marks.None; mood=Mood.Idle; moodUntil=0;
             stageZoom=zoomGoal=speed=0;mapYaw=0;mapPitch=10;mapRange=10.35f;
             pitch=10;range=4.75f;
-            NewAdventure();
+            NewAdventure();ResetCrown();
             SetPlace(startCanal?Beta.Arrival:Beta.Start,0,true);
             SetPage(Page.Field);
             string first=Application.isMobilePlatform?"左で移動、右で見回す。橋の先へ歩いてみよう。":"W A S D で移動。右側をドラッグして見回そう。";
@@ -165,7 +166,9 @@ namespace WorldTree
             previous=new Waypoint{position=actor.position,regionId=region,yaw=yaw,pitch=pitch,conceptId=region==Beta.Math?"speed.average":"motion.distance",spawnId="view"};
             mapOriginal=progressVersion;
             ReadProgress();
-            ChooseBranch(region==Beta.Math?6:7);mapYaw=0;mapPitch=10;mapRange=10.35f;
+            ChooseBranch(climbing?canopy.fields[standing/8].group:region==Beta.Math?6:7);
+            if(climbing){filter=2;member=standing/8-Canopy.Bounds[Branch];leaf=member/PerLeaf;}
+            mapYaw=0;mapPitch=10;mapRange=10.35f;
             zoomGoal=1;SetPage(Page.Map);
         }
         int mapOriginal;
@@ -197,6 +200,7 @@ namespace WorldTree
                 millVista=false;
                 avatar.rotation=Quaternion.Slerp(avatar.rotation,Quaternion.LookRotation(direction),1-Exp(-17*dt));
                 Vector3 ds=direction*(dt*5.65f);
+                if(climbing){BranchWalk(pos,ds);CheckTrail();return;}
                 int n=Max(1,CeilToInt(ds.magnitude/.14f));ds/=n;
                 for(int i=0;i<n;i++)
                 {
@@ -208,6 +212,7 @@ namespace WorldTree
                 if(IsSafe(pos))safe=pos;
                 Visit();TrackCrossing(pos);
             }
+            if(climbing){CheckTrail();return;}
             if(!IsSafe(actor.position))
             {
                 walked=0;actor.position=safe; speed=0;Say("足元が危ないよ。安全な場所へ戻ったよ。");
@@ -269,7 +274,8 @@ namespace WorldTree
             cam.fieldOfView=Lerp(53,42,high)+8*vistaBlend;
             if(high<.3f && Physics.SphereCast(point,.17f,back,out RaycastHit hit,distance,~0,QueryTriggerInteraction.Ignore)) distance=Max(.68f,hit.distance-.12f);
             var position=point+back*distance;
-            if(high<.5f&&valley.Walkable(position.x,position.z))
+            if(climbing)position.y=Max(position.y,Terraces.Ground(position.x,position.z)+.38f);
+            else if(high<.5f&&valley.Walkable(position.x,position.z))
                 position.y=Max(position.y,valley.Height(position.x,position.z)+.37f);
             cam.transform.SetPositionAndRotation(position,view);
             SpecialCamera(dt);
@@ -287,12 +293,12 @@ namespace WorldTree
             if(now>toastUntil&&toast.Length!=0){toast="";dirty=true;}
             if(moodUntil<=now)mood=speed>.1f?Mood.Walk:Mood.Idle;
             TickAdventure(dt);
-            zone=MoveTowards(zone,region==Beta.Physics?1:0,dt*.8f);
-            Palette.Set(zone,stageZoom>=.71f?1:0,now);
+            zone=MoveTowards(zone,AirTone,dt*.8f);
+            Palette.Set(zone,stageZoom>=.71f?1:0,now);HighSky();
             if(world.gameObject.activeSelf)
             {
-                valley.ClearPassage(actor.position);
-                valley.Tick(now);
+                if(climbing)ridges.Tick(now,actor.position,standing);
+                else {valley.ClearPassage(actor.position);valley.Tick(now);}
                 fox.Pose(now,speed,mood,traits,stage);
                 avatar.localScale=Vector3.one*(1+Min(stage,5)*.07f);
                 TickLandscape(dt);

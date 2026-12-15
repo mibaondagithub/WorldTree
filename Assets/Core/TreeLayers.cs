@@ -77,6 +77,7 @@ namespace WorldTree
             float size=width*.47f;
             ui.Box(x,y,width,108,A(Night,.92f),20);
             ui.Box(x,y,width,108,A(Gold,.66f),20,1.4f);
+            if(climbing&&filter!=2){CrownStrip(x,y,width);return;}
             switch(filter)
             {
                 case 1: // The actual centreline elevation, including both ramps of the bridge.
@@ -107,7 +108,7 @@ namespace WorldTree
                         ui.Circle(px,y-15,41,i==0?Tea:Slate);
                         ui.Circle(px,y-15,41,hue,selected?2.2f:1);
                         ui.Label((i+1).ToString(),px,y-16,45,42,21,hue);
-                        ui.Label(i==0?"一部収録":"地図のみ",px,y+24,104,39,17,hue);
+                        ui.Label(Fields.Index[i].Length+" 分野",px,y+24,104,39,17,hue);
                         ui.Register("fieldPin"+i,px,y,size/3-4,94);
                     }
                     break;

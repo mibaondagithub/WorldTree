@@ -21,13 +21,14 @@ namespace WorldTree
             switch(page)
             {
                 case Page.Title: Cover();break;
-                case Page.Field: Hud();break;
+                case Page.Field: if(climbing)RidgeHud();else Hud();break;
+                case Page.Courses: DrawCourses();break;
                 case Page.Map: DrawMap();break;
                 case Page.Pause: PauseSheet();break;
                 case Page.Confirm:
                     ui.Shade();ui.Frame(ui.X,ui.Y,620,280);
                     ui.Label("新しい旅をはじめますか？",ui.X,ui.Y-76,555,60,33,Ink,true);
-                    ui.Label("今の旅の記録は、ここで消えます。",ui.X,ui.Y-10,550,55,23,Muted);
+                    ui.Label("保存していない進み具合は残りません。",ui.X,ui.Y-10,550,55,23,Muted);
                     ui.Button("back","戻る",ui.X-135,ui.Y+66,225);
                     ui.Button("reset","タイトルへ",ui.X+135,ui.Y+66,225,56,22,3);break;
                 default: DrawAdventure();break;
@@ -36,23 +37,29 @@ namespace WorldTree
         }
         void Cover()
         {
-            float x=ui.W*.266f,y=ui.H*.415f;
-            // Paint to the glass edges even when the home indicator makes Safe asymmetric.
-            var center=ui.ScreenPt(new Vector2(Screen.width*.5f,Screen.height*.5f));
-            ui.Pic("Dawn",center.x,center.y,(Screen.width+2)/ui.Scale,(Screen.height+2)/ui.Scale,true);
+            float x=ui.W*.264f,y=ui.H*.30f;
+            Backdrop(.06f);
             var split=Beta.Title.IndexOf("・ト",StringComparison.Ordinal);
-            ui.Icon("tree",x,y-159,35,Tea);
-            ui.Rule(x,y-110,268,Amber);
-            ui.Label(Beta.Title.Substring(0,split+1),x+10,y-51,ui.W*.505f,88,58,Ink,true);
-            ui.Label(Beta.Title.Substring(split+1),x,y+20,ui.W*.5f,89,62,Ink,true);
-            ui.Rule(x,y+80,342,Amber);
-            ui.Label("知 の 樹 を め ぐ る 旅",x,y+111,460,52,23,Ink,true);
-            float bottom=ui.H*.734f;
-            ui.Button("start","はじめる",x,bottom,335,75,31,1);
-            ui.Button("origin",startCanal?"出発地　物理の水路　〉":"出発地　数学の草原　〉",x,bottom+81,297,50,20,4);
+            ui.Icon("tree",x,y-151,32,Gold);
+            ui.Rule(x,y-106,260,Gold);
+            string top=Beta.Title.Substring(0,split+1),bottom=Beta.Title.Substring(split+1);
+            for(int k=0;k<2;k++)
+            {
+                var hue=k==0?A(Night,.88f):Bright;
+                float v=k==0?y+3:y;
+                ui.Label(top,x+10,v-52,ui.W*.50f,89,58,hue,true);
+                ui.Label(bottom,x,v+19,ui.W*.49f,94,62,hue,true);
+            }
+            ui.Rule(x,y+81,353,Gold);
+            ui.Label("六 枝 八 景　・　知 の 樹 を め ぐ る 旅",x,y+114,494,53,22,Foam,true);
+            float first=ui.H*.578f;
+            ui.Button("rdstart","学びの枝を選ぶ",x,first,355,70,29,0);
+            ui.Button("start","風の谷ではじめる",x,first+82,341,66,26,1);
+            ui.Button("origin",startCanal?"出発地　物理の水路　〉":"出発地　数学の草原　〉",x,first+152,302,53,20,4);
+            if(stored!=null)ui.Button("rdresume","しおりから再開　　"+stored.correct+" 問",x,first+216,310,54,20,4);
             ui.Seal("help","book","遊び方",ui.W-63,57);
-            ui.Box(ui.W-88,ui.H-32,133,32,A(Night,.6f),17);
-            ui.Label("ベータ "+Beta.Version,ui.W-88,ui.H-33,125,30,17,Bright);
+            ui.Box(ui.W-126,ui.H-37,204,39,A(Night,.68f),19);
+            ui.Label("全 42 分野　　β "+Beta.Version,ui.W-126,ui.H-38,195,34,18,Foam);
         }
         void Hud()
         {
@@ -67,6 +74,7 @@ namespace WorldTree
             ui.Seal("status","fox","姿",w-225,52,58);
             ui.Seal("ask","orb","精霊",w-145,52,58);
             ui.Seal("pause","pause","休憩",w-65,52,58);
+            ui.Button("rdlibrary","全分野の手帳",151,239,225,53,20,4);
             bool cross=region==Beta.Physics;
             if(!atWheel && !startCanal){objective="橋の向こうの水車へ";detail="問題を解かずに歩いて行けるよ";}
             else if(!atRidge && !unlocked){objective="見晴らしの丘に登る";detail="水車の先、坂を上がろう";}
@@ -82,16 +90,7 @@ namespace WorldTree
             ui.Register("quest",182,157,322,77);
             ui.Seal("quarter","diamond",quarter?"近景":"俯瞰",w-62,156,53);
             ui.Seal("hide","eye","",w-62,231,47);
-            float x=125,y=h-132;
-            pad=ui.Circle(x,y,152,A(Night,.27f));
-            ui.Circle(x,y,149,A(Foam,.84f),2).SetParent(pad,true);
-            ui.Circle(x,y,113,A(Bright,.48f),1.4f).SetParent(pad,true);
-            for(int k=0;k<4;k++)
-            {
-                float a=k*PI*.5f;
-                ui.Shape(Form.Diamond,x+Cos(a)*65,y+Sin(a)*65,10,10,Foam).SetParent(pad,true);
-            }
-            thumb=ui.Circle(x,y,55,A(Foam,.78f));ui.Circle(x,y,49,A(Tea,.63f),2).SetParent(thumb,true);
+            WalkingPad();
             if(near!="" || unlocked&&region==Beta.Math)ui.Seal("compass","diamond","道を向く",w-62,307,53);
             if(!string.IsNullOrEmpty(near))
                 ui.Button(near,pressLabel,w-175,h-118,276,70,25,1);
@@ -118,7 +117,7 @@ namespace WorldTree
             ui.Frame(x,y,632,626);
             ui.Label("旅のひと休み",x,y-245,520,70,39,Ink,true);
             ui.Rule(x,y-197,467,Amber);
-            ui.Label("記録はこの旅の間だけ残ります。",x,y-155,550,48,21,Vermilion);
+            ui.Label("枝の進み具合は、全分野の手帳から保存できます。",x,y-155,550,48,21,Vermilion);
             ui.Label("音量　"+RoundToInt(musicVolume*100)+"％",x,y-86,250,50,24,Ink);
             ui.Button("vol-","−",x-181,y-86,78,54,30);
             ui.Button("vol+","＋",x+181,y-86,78,54,30);
@@ -157,10 +156,10 @@ namespace WorldTree
                 ui.Label("第 "+(focus<6?(focus+1).ToString():"1")+" 枝　／　"+(focus<6?"学問領域":focus==6?"1.1":"1.3"),right,ui.Y-249,300,46,18,Gold);
                 ui.Label(focus<6?Beta.Fields[focus]:focus==6?"数学の草原":"物理の水路",right,ui.Y-197,322,65,31,Bright,true);
                 ui.Rule(right,ui.Y-153,279,Gold);
-                string status=focus==0?"地図登録　／　２地域を実装":focus<6?"地図登録済み　／　準備中":"地図登録　・　探索可　・　学習可";
+                string status=focus<6?Fields.Index[focus].Length+" 分野　／　各 8 段階":"地図登録　・　探索可　・　学習可";
                 ui.Label(status,right,ui.Y-112,311,48,19,Jade);
                 var caption=new[]{"数学と物理は同じ枝から育つ。","設計とものづくりの枝。","体と健康を守る枝。","生き物を育み、共に暮らす枝。","人と社会の関係を探る枝。","言葉・歴史・表現の枝。","時間と長さをそろえ、速さを知る。","水車と舟で、速さと道のりを結ぶ。"};
-                string msg=focus<6&&focus!=0?"この枝は地図でのみ閲覧できます。":filter switch
+                string msg=focus<6?BranchSummary(focus):filter switch
                 {
                     0 => "数学　"+mathScore+" 問　　物理　"+physicsScore+" 問\n"+(mastered?"速さの単元をマスター！":"総合試験 4 / 5 でマスター"),
                     1 => "道の断面　・　星が現在地\n木の橋から水車を目指そう。",
@@ -172,10 +171,11 @@ namespace WorldTree
                 };
                 ui.Label(caption[focus],right,ui.Y-60,301,69,20,Foam,false,TextAnchor.MiddleCenter,true);
                 ui.Label(msg,right,ui.Y+23,303,93,19,Bright,false,TextAnchor.MiddleCenter,true);
-                ui.Label(unlocked?"黄金の近道　開通":"徒歩の橋　通行可",right,ui.Y+101,302,47,22,Gold,true);
+                if(focus<6)ui.Button("rdatlas","枝の手帳を開く",right,ui.Y+98,279,49,20,1);
+                else ui.Label(unlocked?"黄金の近道　開通":"徒歩の橋　通行可",right,ui.Y+101,302,47,22,Gold,true);
                 ui.Button("prevPin","前の枝",right-74,ui.Y+162,132,53,19,4);
                 ui.Button("nextPin","次の枝",right+74,ui.Y+162,132,53,19,4);
-                ui.Label("OECD  FORD  2015　　登録 6 / 6\n探索・学習　1 / 6 分野の一部",right,ui.Y+234,306,70,16,Foam);
+                ui.Label("OECD  FORD  2015　　登録 6 / 6\n全 42 分野　・　336 の石碑",right,ui.Y+234,306,70,16,Foam);
             }
             ui.Button("density",smallLabels?"全ての枝を表示":"選んだ枝だけ",410,53,172,51,18,4);
             float textWidth=w-893;
@@ -237,6 +237,7 @@ namespace WorldTree
         {
             Cue("click");
             dirty=true;
+            if(RidgeAction(id))return;
             switch(id)
             {
                 case "start":StartSession(); break;
