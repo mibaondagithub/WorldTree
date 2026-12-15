@@ -26,11 +26,11 @@ def extract(job, sandbox, test):
             if not dest.exists(): shutil.copyfile(p,dest)
             else: require(dest.read_bytes()==p.read_bytes(),"Different run already attached")
             names.add(name)
-    expected={"launch":10,"journey":31,"resume":9,"canal":16}[test]
+    expected={"canopy":24,"launch":10,"journey":31,"resume":9,"canal":16}[test]
     require(sorted(n[:2] for n in names)==["%02d"%n for n in range(1,expected+1)],"Incomplete screenshot set")
     print(len(names),"screens")
     traces=sorted((sandbox/"Documents").glob("ui-*.txt"),key=lambda p:p.stat().st_birthtime)
-    count=2 if test in ("launch","journey") else 1
+    count=2 if test in ("launch","journey","canopy") else 1
     traces=[p for p in traces if job.stat().st_birthtime - 1 <= p.stat().st_birthtime <= (job/"test.log").stat().st_mtime + 1]
     require(len(traces)==count,"One trace file per process expected")
     for n,t in enumerate(traces):
@@ -66,6 +66,30 @@ def verify(out, test):
     if test=="launch":
         require(pages(a)==["Title","Field","Battle","Defeat"],"Launch and loss")
         require(pages(b)==["Title","Field","Map","Field","Pause"],"Rotate and relaunch")
+    elif test=="canopy":
+        path="Title Courses Field Map Field Courses Field Courses Field Courses"
+        require(pages(a)==path.split(),"Full course page order")
+        require(pages(b)==["Title","Field","Courses"],"Resume from cold start")
+        def matches(records, **labels):
+            return any(all(row[k]==str(v) for k,v in labels.items()) for row in records)
+        require(matches(a,desk="Source",pick=319),"Philosophy research reading")
+        require(matches(a,page="Field",leaf=319,high=True,rights=0),"Departed at philosophy research height")
+        orbit=[float(r["mapYaw"]) for r in a if r["lamps"]=="True"]
+        require(orbit and max(orbit)-min(orbit)>10,"Rotated 3D canopy")
+        require(matches(a,desk="Feedback",rights=0,pending=1),"Incorrect answer")
+        require(matches(a,desk="Notes",pending=1),"Wrong note")
+        require(matches(a,desk="Duel",hint=True,pending=1),"Saved clue requested")
+        require(matches(a,desk="Feedback",rights=1,pending=0),"Retry cleared mistake")
+        require(matches(a,desk="Award",crest=32),"Humanities crest")
+        book=json.loads((Path(__file__).resolve().parents[2]/"Assets/Resources/Canopy.json").read_text())
+        target=book["fields"][39]["lessons"][7]["destination"]*8+7
+        require(matches(a,page="Field",high=True,leaf=target,cross=1,rights=1),"Travelled from 6.3")
+        require(matches(a,desk="Trial",leaf=319,rights=5,**{"pass":1}),"Five-question exam")
+        expected={"rights":5,"pass":1,"cross":1,"pending":0,"crest":32,"leaf":319,"saved":True}
+        require(matches(a,page="Courses",desk="History",**expected),"Saved progress")
+        require(matches(b,page="Title",saved=True,rights=0),"Bookmark on clean title")
+        require(matches(b,page="Field",touch=True,**expected),"Resume with real simulator touch")
+        require(matches(b,page="Courses",desk="History",**expected),"Restored progress")
     elif test=="resume":
         require(pages(a)==["Title","Field","Pause","Field","Battle","Defeat","Tutor","Battle"],"Return from Home and retry")
         require(any(r["hints"]=="saved" for r in a),"Model unavailable fallback")

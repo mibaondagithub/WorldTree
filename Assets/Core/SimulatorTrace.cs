@@ -22,9 +22,11 @@ namespace WorldTree
             if(string.IsNullOrEmpty(traceFile))return;
             bool touch=Touchscreen.current!=null&&Touchscreen.current.primaryTouch.press.isPressed;
             string key=page+"/"+near+"/"+progressVersion+"/"+touch;
-            if(lastView==key && recordAfter>Time.unscaledTime)return;
-            lastView=key;recordAfter=Time.unscaledTime+.5f;
-            File.AppendAllText(traceFile,$"{Time.unscaledTime:F2} {key} {Screen.width}x{Screen.height} region={region} z={actor.position.z:F2} yaw={yaw:F1} zoom={stageZoom:F2} notes={mistake!=null} hints={response?.mode} solved={lessonsDone} stage={stage} gate={unlocked} roundtrip={returned} exam={mastered} score={scoreId}\n");
+            var chapter=$"desk={desk} leaf={standing} high={climbing} pick={chosen} lamps={stars} hint={aid} rights={logbook.correct} pending={logbook.pending} crest={logbook.awakened} cross={logbook.crossings} pass={logbook.mastered} saved={stored!=null} mapYaw={mapYaw:F1}";
+            var state=key+" "+chapter;
+            if(lastView==state && recordAfter>Time.unscaledTime)return;
+            lastView=state;recordAfter=Time.unscaledTime+.5f;
+            File.AppendAllText(traceFile,$"{Time.unscaledTime:F2} {key} {Screen.width}x{Screen.height} region={region} z={actor.position.z:F2} yaw={yaw:F1} zoom={stageZoom:F2} notes={mistake!=null} hints={response?.mode} solved={lessonsDone} stage={stage} gate={unlocked} roundtrip={returned} exam={mastered} score={scoreId} {chapter}\n");
         }
     }
 }

@@ -3,7 +3,7 @@ import ApplicationServices
 import CoreGraphics
 
 // Only rotate the dedicated simulator, never send global input or request a permission.
-let names = ["WorldTree Beta 0.1 QA", "WorldTree Beta 0.1 QA 072023"]
+let names = ["WorldTree Beta 0.2 QA"]
 let running = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.iphonesimulator")
 guard running.count == 1, let sim = running.first, sim.isActive, AXIsProcessTrusted() else {exit(3)}
 let tree = AXUIElementCreateApplication(sim.processIdentifier)

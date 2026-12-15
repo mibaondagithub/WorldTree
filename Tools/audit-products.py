@@ -29,7 +29,7 @@ def check(tag):
     revision=(d/"revision").read_text().strip()
     need(re.fullmatch(r"[0-9a-f]{40}",revision),"Invalid source revision.")
     subprocess.run(["git","merge-base","--is-ancestor",revision,"HEAD"],check=True)
-    paths=["Assets","ProjectSettings","Packages","Tools/Native","Tools/build-game.sh","Tools/build-beta-mac.sh","Tools/export-beta-ipad.sh","Tools/build-simulator.sh"]
+    paths=["Assets","Curriculum","Tools/bind_trails.py","Tools/trails.py","ProjectSettings","Packages","Tools/Native","Tools/build-game.sh","Tools/build-beta-mac.sh","Tools/export-beta-ipad.sh","Tools/build-simulator.sh"]
     need(not git("status","--porcelain","--untracked-files=all","--",*paths),"Uncommitted game inputs")
     need(not git("diff","--name-only",revision,"HEAD","--",*paths),"Build and checkout use different game inputs")
     files=set(git("ls-files","Assets").splitlines())
@@ -53,7 +53,8 @@ def check(tag):
     info=plistlib.loads((base/"Info.plist").read_bytes())
     title=re.search(r'const string Title\s*=\s*"([^"]+)"',(root/"Assets/Core/Beta.cs").read_text())[1]
     need(info["CFBundleName"]==title and info["CFBundleIdentifier"]=="org.worldtree.knowledge.beta","Mac title / bundle")
-    need(info["CFBundleExecutable"]=="WorldTree" and info["CFBundleShortVersionString"]=="0.1","Mac version")
+    version=re.search(r'const string Version\s*=\s*"([^"]+)"',(root/"Assets/Core/Beta.cs").read_text())[1]
+    need(info["CFBundleExecutable"]=="WorldTree" and info["CFBundleShortVersionString"]==version,"Mac version")
     subprocess.run(["codesign","--verify","--deep","--strict",str(app)],check=True)
     for name in ("Helpers/TreeTutor","MacOS/WorldTree","PlugIns/libTreeWisdom.dylib"):
         paths=subprocess.check_output(["otool","-L",str(base/name)],text=True).splitlines()[1:]

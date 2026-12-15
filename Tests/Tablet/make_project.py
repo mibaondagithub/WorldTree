@@ -1,10 +1,20 @@
 """Create a disposable standalone XCUITest runner. Does not edit the game project or any signing settings."""
 from pathlib import Path
-import shutil, sys
+import sys
 out = Path(sys.argv[1]).resolve()
 out.mkdir(parents=True,exist_ok=False)
 source = Path(__file__).with_name("WorldTreeUITests.swift")
-shutil.copyfile(source,out/source.name)
+import json
+book=json.loads((source.parents[2]/"Assets/Resources/Canopy.json").read_text())
+f=next(f for f in book['fields'] if f['code']=='6.3')
+assert f['name']=='哲学・倫理学・宗教学' and book['fields'][39]==f
+a=f['lessons'][7]
+b=book['fields'][a['destination']]['lessons'][7]
+keys=[t['quiz'][k]['key'] for t,k in [(a,0),(b,1),(a,2),(b,0),(a,1)]]
+marker='[/* paired slots */]'
+swift=source.read_text()
+assert swift.count(marker)==1 and all(k in range(4) for k in keys)
+(out/source.name).write_text(swift.replace(marker,json.dumps(keys)))
 x = out / "Tablet.xcodeproj"
 schemes = x / "xcshareddata/xcschemes"
 schemes.mkdir(parents=True)

@@ -8,12 +8,13 @@ kind=${3:-journey}
 [[ $tag =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ && $run =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || exit 2
 case "$kind" in
     journey) testname=testJourney ;;
+    canopy) testname=testCanopy ;;
     launch) testname=testLaunch ;;
     canal) testname=testCanal ;;
     resume) testname=testResumeAndEntry ;;
     *) exit 2 ;;
 esac
-private="$PWD/Builds/Dev/Simulator"
+private="$PWD/Builds/Dev/Simulator02"
 job="$private/$run"
 build="$PWD/Builds/Beta/$tag"
 app="$build/SimDerived/Build/Products/Release-iphonesimulator/ProductName.app"
@@ -23,13 +24,13 @@ bundle=org.worldtree.knowledge.beta
 [[ $(/usr/libexec/PlistBuddy -c 'Print DTPlatformName' "$app/Info.plist") == iphonesimulator ]] || exit 4
 mkdir -p "$private"
 if [[ ! -f "$private/device" ]]; then
-    xcrun simctl create "WorldTree Beta 0.1 QA" "iPad Pro (11-inch) (4th generation)" "com.apple.CoreSimulator.SimRuntime.iOS-26-5" > "$private/device"
+    xcrun simctl create "WorldTree Beta 0.2 QA" "iPad Pro (11-inch) (4th generation)" "com.apple.CoreSimulator.SimRuntime.iOS-26-5" > "$private/device"
 fi
 sim=$(cat "$private/device")
 xcrun simctl list devices -j | python3 -c '
 import json,sys
 entries=[v for devices in json.load(sys.stdin)["devices"].values() for v in devices if v["udid"]==sys.argv[1]]
-assert len(entries)==1 and entries[0]["name"].startswith("WorldTree Beta 0.1 QA") and entries[0]["isAvailable"]
+assert len(entries)==1 and entries[0]["name"]=="WorldTree Beta 0.2 QA" and entries[0]["isAvailable"]
 ' "$sim"
 python3 Tests/Tablet/make_project.py "$job"
 xcrun simctl bootstatus "$sim" -b > "$job/boot.log" 2>&1

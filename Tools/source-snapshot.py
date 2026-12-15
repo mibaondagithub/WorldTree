@@ -8,7 +8,8 @@ import subprocess
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-PATHS=(".gitignore","Assets","Packages","ProjectSettings",
+PATHS=(".gitignore","Assets","Packages","ProjectSettings","Curriculum",
+       "Tools/trails.py","Tools/bind_trails.py","Tools/quiz_audit.py","Tools/branches_music.py",
        "Tools/Native","Tools/build-beta-mac.sh","Tools/export-beta-ipad.sh",
        "Tools/build-game.sh","Tools/build-simulator.sh","Tools/orchestra.py","Tools/Paper.swift",
        "docs/beta/PLAY_JA.md","docs/beta/FIELDS.md","docs/beta/ASSETS.md","docs/beta/licenses",
@@ -45,9 +46,9 @@ def manifest(revision):
 
 
 def instructions(sha):
-    return f"""# 베타 0.1 Unity 소스 보관본
+    return f"""# 전 분야판 0.2 Unity 소스 보관본
 
-게임 입력 커밋 `{sha}`에서 추출했다. 실제 앱을 열려면 별도의 Mac 실행본을 사용한다. 이 보관본에는 게임 소스·자산과 .meta, 패키지와 프로젝트 설정, 네이티브 코드, 빌드 스크립트, 글꼴 라이선스와 합성 사례가 있다. 서버 연결 설정과 개발자 인증서, 원본 로그, Git 이력, 외부 기기 설치 도구는 제외했다.
+게임 입력 커밋 `{sha}`에서 추출했다. 실제 앱을 열려면 별도의 Mac 실행본을 사용한다. 이 보관본에는 게임 소스·자산과 .meta, 패키지와 프로젝트 설정, 네이티브 코드, 빌드 스크립트, 원고와 읽을거리, 글꼴 라이선스와 합성 사례가 있다. 42개 분야의 336단원은 `Assets/Resources/Canopy.json`에 들어 있다. `python3 -B Tools/bind_trails.py`로 원고와 대조할 수 있다. 서버 연결 설정과 개발자 인증서, 원본 로그, Git 이력, 외부 기기 설치 도구는 제외했다.
 
 1. 압축을 새 경로에 모두 풀고 Mac의 Unity Hub에서 Assets와 Packages가 있는 WorldTree 폴더를 추가한다.
 2. Unity 6000.7.0f1에서 `Assets/Scenes/FirstWalk.unity`를 열고 재생한다. [일본어 조작](docs/beta/PLAY_JA.md) · [제작 근거](docs/beta/ASSETS.md) · [학문 분류](docs/beta/FIELDS.md)
@@ -60,7 +61,7 @@ def instructions(sha):
 ```bash
 # 새 경로에 푼 WorldTree 폴더에서만 실행
 git init
-git add -- .gitignore Assets Packages ProjectSettings Tools Tests docs OPEN-ME.md
+git add -- .gitignore Assets Packages ProjectSettings Curriculum Tools Tests docs OPEN-ME.md
 git commit -m "Import beta sources from {sha[:10]}"
 id="local-$(date -u +%Y%m%dT%H%M%SZ)"
 bash Tools/build-beta-mac.sh "$id"
