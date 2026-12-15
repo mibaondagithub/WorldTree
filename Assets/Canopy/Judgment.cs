@@ -72,6 +72,23 @@ namespace WorldTree
             mood=hit?Mood.Win:Mood.Lose;moodUntil=now+1.42f;
             Cue(hit?"win":"loss");
         }
+        // A definition card belongs to the current problem, not the source
+        // of an interdisciplinary exam. No worked example or answer appears here.
+        void DrawPremise(float x,float y)
+        {
+            var unit=canopy.Lesson(CurrentLeaf);
+            int area=CurrentField;
+            Banner("問題の前提",canopy.fields[area].name+"　・　"+ShortSteps[CurrentLeaf%8],x,y);
+            ui.Frame(x,y-44,1080,524);
+            ui.Keeper(canopy.fields[area].group,x-406,y-180,163,163);
+            ui.Box(x-406,y-180,163,163,Gold,0,1.4f);
+            ui.Left(unit.title,x-286,y-253,752,56,26,Tea,true);
+            ui.Left(unit.idea,x-287,y-141,764,165,22,Ink);
+            ui.Rule(x,y-45,957,Amber);
+            ui.Left(Paired?"いまの問い　・　試験 "+(trialIndex+1)+" / 5":"いまの問い",x-480,y-9,939,51,20,Tea);
+            ui.Left(Current.prompt,x-480,y+94,955,157,24,Ink);
+            ui.Button("rdreturn","同じ問題に戻る",x,y+290,490,71,25,1);
+        }
         void DrawProblem(float x,float y)
         {
             int f=CurrentField;
@@ -79,8 +96,9 @@ namespace WorldTree
             string caption=canopy.fields[f].name+"　・　"+ShortSteps[CurrentLeaf%8];
             Banner(title,caption,x,y);
             ui.Frame(x,y-74,1080,465);
-            ui.Keeper(canopy.fields[f].group,x-426,y-193,153,153);
-            ui.Box(x-426,y-193,153,153,Amber,0,1.5f);
+            ui.Keeper(canopy.fields[f].group,x-426,y-202,138,138);
+            ui.Box(x-426,y-202,138,138,Amber,0,1.5f);
+            ui.Button("rdterms","前提を読む",x-426,y-98,162,49,19,2);
             ui.Left(Paired?"試験　"+(trialIndex+1)+" / 5　　全問を終えてから採点":"問 "+(selectedQuestion%3+1)+" / 3　　"+Topic.title,
                 x-322,y-254,785,45,21,Tea);
             ui.Left(Current.prompt,x-321,y-158,788,150,26,Ink);

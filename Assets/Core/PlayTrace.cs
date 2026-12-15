@@ -176,6 +176,7 @@ namespace WorldTree
         {
             yield return Snap("00-title");
             if(scenario=="philosophy"||scenario=="economics"){yield return BranchDemo(scenario=="economics");yield break;}
+            if(scenario=="index"){yield return IndexWalk();yield break;}
             if(scenario=="trek"){yield return Trek();yield break;}
             if(scenario=="spirit"){yield return ConsultBranches();yield break;}
             if(scenario=="stories"){yield return SevenStories();yield break;}

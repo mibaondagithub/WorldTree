@@ -23,7 +23,7 @@ namespace WorldTree
         const string Shelf="WT_Crown_Book_02";
         BranchBook stored;
         string snapshot="";
-        enum Desk { Routes, Lesson, Source, Duel, Feedback, Trial, Notes, History, Save, Award, Guide, Project, Travel, Tales, Closing, Night }
+        enum Desk { Routes, Index, Lesson, Source, Duel, Premise, Feedback, Trial, Notes, History, Save, Award, Guide, Project, Travel, Tales, Closing, Night }
         Desk desk,afterSheet=Desk.Routes;
         int Area=>chosen/8;
         int Elevation=>chosen%8;
@@ -85,6 +85,7 @@ namespace WorldTree
             if(climbing)LeaveHighland(false);
             logbook=new BranchBook();
             selectingStart=false;
+            ClearIndex();
             standing=chosen=0;backtrack=-1;
             ResetSheet();
             UpdateCrests();
@@ -109,6 +110,7 @@ namespace WorldTree
         }
         void Sheet(Desk next)
         {
+            if(next==Desk.Routes)returnToIndex=false;
             desk=next;
             SetPage(Page.Courses);
             toast="";

@@ -101,6 +101,7 @@ namespace WorldTree
             if(dx<1.42f||Abs(dz)<1.30f)return true;
             if(dx>Edge(f,z)-.86f)return Abs(dz)<1.71f;
             if((dx-3.09f)*(dx-3.09f)+(dz-2.84f)*(dz-2.84f)<1.24f)return false;
+            if((dx-4.76f)*(dx-4.76f)+(dz-2.84f)*(dz-2.84f)<.39f)return false;
             if(dx>6.3f&&dx<14.1f&&Abs(dz)>4.8f)return false;
             if(dx>5&&dx<6.8f&&Abs(dz+3.8f)<.84f)return false;
             return true;
@@ -121,7 +122,9 @@ namespace WorldTree
             foreach(int f in stale)
             {
                 var old=active[f].root;
-                foreach(var m in old.GetComponentsInChildren<MeshFilter>(true))UnityEngine.Object.Destroy(m.sharedMesh);
+                var retired=new HashSet<Mesh>();
+                foreach(var m in old.GetComponentsInChildren<MeshFilter>(true))
+                    if(retired.Add(m.sharedMesh))UnityEngine.Object.Destroy(m.sharedMesh);
                 UnityEngine.Object.Destroy(old.gameObject);
                 active.Remove(f);
             }

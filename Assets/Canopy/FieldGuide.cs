@@ -18,9 +18,11 @@ namespace WorldTree
                 case Desk.Tales:DrawTales(x,y);break;
                 case Desk.Closing:DrawClosing(x,y);break;
                 case Desk.Night:DrawFestival(x,y);break;
+                case Desk.Index:DrawIndex(x,y);break;
                 case Desk.Routes:DrawRoutes(x,y);break;
                 case Desk.Lesson:DrawTextbook(x,y);break;
                 case Desk.Source:DrawReference(x,y);break;
+                case Desk.Premise:DrawPremise(x,y);break;
                 case Desk.Duel:DrawProblem(x,y);break;
                 case Desk.Feedback:DrawJudgment(x,y);break;
                 case Desk.Trial:DrawExamReport(x,y);break;
@@ -50,7 +52,10 @@ namespace WorldTree
         }
         void DrawRoutes(float x,float y)
         {
-            StoryTitle(selectingStart?"出発の枝を選ぶ":"全分野の手帳","全 42 分野　／　8 段階　／　初正解 "+logbook.correct+" 問",x,y);
+            Banner(selectingStart?"出発の枝を選ぶ":"全分野の手帳","",x,y);
+            ui.Label("全 42 分野　・　8 段階",x-10,y-355,192,52,18,Foam);
+            ui.Button("idx","さがす",x+161,y-354,124,53,20,2);
+            ui.Button("rdtales","七つの物語　"+Closures+"/7",x+333,y-354,189,53,18,4);
             float start=x-542;
             for(int i=0;i<6;i++)
             {

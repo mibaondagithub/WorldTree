@@ -145,6 +145,7 @@ namespace WorldTree
                     if(i%31==0)flowers.Oval(a+Y*d,new V(.139f,.111f,.122f),ink.Bloom,5,3);
                 }
                 Place(row,m,shine,p,f,j,ink);
+                Garden(m,flowers,shine,p,f,j,ink);
                 if(j==3||j==7)
                 {
                     m.Finish(row.root,paint,"浮島");
@@ -166,12 +167,22 @@ namespace WorldTree
                 m.Rod(at+Y*height*.52f,pos,.21f,ink.Wood,.08f);
                 int tone=i==4||((h+i)%4==0)?ink.Bloom:i%2==1?ink.Leaf:ink.Wash;
                 leaves.Oval(pos,new V(2.18f,1.24f,1.87f),tone,9,5,side*13,0,.126f);
-                if(family==5||family==2||family==0)
-                    for(int s=0;s<4;s++)
+                for(int k=0;k<6;k++)
+                {
+                    var angle=k*PI/3f+i*.674f;
+                    var tuft=pos+X*(Cos(angle)*1.78f)+Z*(Sin(angle)*1.55f)+Y*(.31f*Cos(angle*3));
+                    var c=k%2==0?tone:k==3?ink.Bloom:ink.Wash;
+                    leaves.Oval(tuft,new V(.87f,.63f,.79f),c,7,3,0,0,.16f);
+                    if((family==5||family==2||family==0)&&k%2==0)
                     {
-                        V w=pos+X*(s-1.5f)*.65f-Z*1.2f;
-                        leaves.Rod(w,w-Y*(.86f+.48f*(s%3)+i*.17f),.145f,i%2==0?ink.Bloom:ink.Leaf,.017f);
+                        for(int wisp=0;wisp<3;wisp++)
+                        {
+                            V w=tuft+X*(wisp-1)*.28f;
+                            float len=.9f+.28f*wisp+i*.134f;
+                            leaves.Frond(w,w-Y*len+X*.08f,X*.105f,Z*.18f,tone,ink.Bloom,1);
+                        }
                     }
+                }
             }
         }
     }

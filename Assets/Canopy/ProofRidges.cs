@@ -77,6 +77,8 @@ namespace WorldTree
             Expect(page==Page.Field&&Vector3.Distance(actor.position,pos)<.06f&&Abs(yaw-facing)<.05f&&logbook.visits==visits,"restore high ground and camera");
             yield return Tap("rdduel");yield return Snap("12-quiz");
             int q=selectedQuestion;
+            yield return Tap("rdterms");yield return Snap("12a-premise");yield return Tap("rdreturn");
+            Expect(desk==Desk.Duel&&selectedQuestion==q&&!aid&&picked<0&&logbook.correct==0,"premise preserves the question");
             yield return Tap("rdpick"+((Current.key+1)%4));
             Expect(desk==Desk.Feedback&&logbook.Error(q)&&logbook.pending==1&&logbook.correct==0,"first defeat and sealed gate");
             yield return Snap("13-defeat");
@@ -135,6 +137,59 @@ namespace WorldTree
             Expect(standing==before&&logbook.correct==5&&logbook.Mastered(before)&&logbook.Walked(before)&&logbook.AwardCount()==1,"restore saved branch after return to title");
             yield return Snap("26-resumed");
         }
+        IEnumerator FaceBridge(int step)
+        {
+            yield return Tap(step>0?"rdright":"rdleft");
+            int dest=standing/8+step,alt=standing%8,k=++finger;
+            float target=Terraces.Span*dest;
+            var touch=new Vector2(125,ui.H-132);var held=touch+Vector2.up*(-74);
+            SendPoint(k,touch,Phase.Began);yield return null;yield return null;
+            SendPoint(k,held,Phase.Moved);yield return null;
+            float begin=Time.realtimeSinceStartup;
+            bool captured=false;
+            while((target-actor.position.x)*step>.14f)
+            {
+                if(!captured&&Abs(target-actor.position.x)<27f)
+                {
+                    captured=true;yield return Snap(step>0?"06-crossing":"08-return");
+                }
+                if(Time.realtimeSinceStartup-begin>18)throw new Exception("bridge arrow "+actor.position+" yaw="+yaw);
+                yield return null;
+            }
+            SendPoint(k,held,Phase.Ended);yield return null;yield return null;
+            Expect(standing==dest*8+alt&&logbook.Walked(standing)&&Abs(actor.position.z-Terraces.Base-alt*Terraces.Pace)<.4f,
+                "arrow leads from an offset landing to a bridge "+step);
+        }
+        IEnumerator IndexWalk()
+        {
+            yield return Tap("rdstart");yield return Snap("01-routes");
+            yield return Tap("idx");
+            Expect(LookingUp&&results.Count==336&&logbook.read==0,"all 336 chapters searchable");
+            yield return Tap("idxNext");Expect(groupPage==1,"next page");yield return Tap("idxPrev");
+            yield return Tap("idxWord2");yield return Snap("02-fair");
+            Expect(results.Count>=2,"interdisciplinary keyword");
+            yield return Tap("idxState");yield return Tap("idxState");
+            Expect(results.Count==0&&stateKey==2,"no errors yet");
+            yield return Tap("idxReset");yield return Tap("idxWord1");
+            yield return Tap("idxMore");yield return Tap("idxMore");
+            Expect(results[0]==29*8+1&&levelKey==1,"middle-school economics");
+            yield return Snap("03-economics");yield return Tap("idxRead0");
+            Expect(Topic.title.Contains("機会費用")&&logbook.read==1,"jump from keyword to text");
+            yield return Tap("back");Expect(LookingUp&&queryText=="経済"&&levelKey==1,"remember search on return");
+            yield return Tap("idxReset");yield return Tap("idxWrite");
+            Expect(editing,"keyword entry");
+            foreach(char c in "５．２ 機会費用")CommitChar(c);
+            yield return null;yield return null;
+            yield return Tap("idxList");
+            Expect(!editing&&results.Count==1&&results[0]==29*8+1,"full-width code plus keyword");
+            yield return Snap("04-search");yield return Tap("idxRead0");yield return Tap("rdtravel");
+            Expect(climbing&&standing==29*8+1&&logbook.correct==0&&draft.Length==0,"no search text in tutor");
+            yield return Snap("05-harbour");
+            yield return FaceBridge(1);yield return Snap("07-adjacent");yield return FaceBridge(-1);
+            Expect(standing==29*8+1&&logbook.crossings==0&&logbook.correct==0,"return only by walking");
+            yield return Tap("rdhike");yield return Snap("09-home");
+        }
+
         IEnumerator Trek()
         {
             yield return Tap("rdstart");yield return Snap("01-routes");
@@ -283,6 +338,7 @@ namespace WorldTree
                     for(int i=0;i<3;i++)
                     {
                         Decide("rdask"+i);Inspect();
+                        Decide("rdterms");Inspect();Decide("back");Inspect();
                         Decide("rdaid");Inspect();
                         Decide("rdpick"+((Current.key+1)%4));Inspect();
                         Decide("rdwork");Inspect();
@@ -291,7 +347,14 @@ namespace WorldTree
                         Decide("rdread");Inspect();
                     }
                     Decide("rdexam");Inspect();
-                    for(int k=0;k<5;k++){Decide("rdpick"+Current.key);Inspect();}
+                    for(int k=0;k<5;k++)
+                    {
+                        var ordinal=selectedQuestion;
+                        Decide("rdterms");Inspect();Decide("rdreturn");Inspect();
+                        if(!Paired||selectedQuestion!=ordinal||trialIndex!=k||desk!=Desk.Duel)
+                            throw new Exception("exam premise "+ordinal);
+                        Decide("rdpick"+Current.key);Inspect();
+                    }
                     if(!logbook.Mastered(chosen))throw new Exception("matrix trial "+chosen);
                     yield return null;
                 }

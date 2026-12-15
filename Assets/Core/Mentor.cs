@@ -78,7 +78,7 @@ namespace WorldTree
             editing=true;
             if(TouchScreenKeyboard.isSupported&&Application.isMobilePlatform)
             {
-                software=TouchScreenKeyboard.Open(draft,TouchScreenKeyboardType.Default,false,false,false,false,"精霊への質問",MaxDraft);
+                software=TouchScreenKeyboard.Open(draft,TouchScreenKeyboardType.Default,false,false,false,false,LookingUp?"ことばを検索":"精霊への質問",MaxDraft);
             }
             else
             {
@@ -88,7 +88,7 @@ namespace WorldTree
                 hardware.onIMECompositionChange+=Composing;
                 if(simulated)return;
                 hardware.SetIMEEnabled(true);
-                hardware.SetIMECursorPosition(ui.Pixel(new Vector2(ui.X-218,ui.Y-40)));
+                hardware.SetIMECursorPosition(ui.Pixel(new Vector2(ui.X-218,ui.Y-(LookingUp?230:40))));
             }
         }
         void Composing(IMECompositionString s){composition=s.ToString();dirty=true;}

@@ -68,21 +68,38 @@ namespace WorldTree
             foreach(string option in item.choices)
                 if(option.Length>1&&text.Contains(option))return false;
             string source=item.prompt+" "+lesson.title+" "+lesson.idea+" "+item.hint;
-            foreach(Match m in Regex.Matches(text,@"[一-龯ァ-ヶー]+|[ぁ-ん]{3,}"))
+            string Tight(string s)=>Regex.Replace(s,@"[\s！!？?。、「」・]","");
+            if(Tight(item.hint)==Tight(text)||Tight(item.prompt)==Tight(text)||
+                Regex.Matches(text,"[？?]").Count!=1||text.Contains("。"))return false;
+
+            // A shared particle does not make a question relevant. Do not introduce
+            // out-of-lesson content words. Require two distinct ideographs used by
+            // the stored clue, or a longer literal phrase for the all-kana level.
+            const string verbs="考分比確見直試変調違同次思戻使書出聞読動数何意味必要最初先後当順整理確認場合方他取置残注目大切関係必要探並両合表言教自前";
+            char anchor='\0';bool match=false;
+            foreach(char c in text)
             {
-                string token=m.Value;
-                if(token.Length==1&&token[0]>='一'&&source.Contains(token))return true;
-                for(int j=0;j+1<token.Length;j++)
-                {
-                    string part=token.Substring(j,2);
-                    if(!"ですますかなだろうときしていることにはのでからどうれた".Contains(part)&&source.Contains(part))return true;
-                }
+                if(c<'\u3400'||c>'\u9fff')continue;
+                if(source.IndexOf(c)<0&&verbs.IndexOf(c)<0)return false;
+                if(item.hint.IndexOf(c)<0)continue;
+                if(anchor=='\0')anchor=c;
+                else if(anchor!=c)match=true;
             }
+            foreach(Match part in Regex.Matches(text,@"[ァ-ヶー]{2,}"))
+                if(!source.Contains(part.Value))return false;
+            if(match)return true;
+            string clue=Tight(item.hint);
+            foreach(Match m in Regex.Matches(text,@"[ぁ-んァ-ヶー\u3400-\u9fff]{4,}"))
+                for(int j=0;j+4<=m.Length;j++)
+                {
+                    var token=m.Value.Substring(j,4);
+                    if(clue.Contains(token)&&!"してみようどうなるかなしているときだったらできるかなところをくらべようかんがえてみよう考えてみよう".Contains(token))return true;
+                }
             return false;
         }
         void PollLeaf()
         {
-            if(Time.realtimeSinceStartup-started>15){LeafFallback("時間内に返事が届きませんでした");return;}
+            if(Time.realtimeSinceStartup-started>8.5f){LeafFallback("時間内に返事が届きませんでした");return;}
             int status=provider.Poll(ticket,out var r);
             if(status==0)return;
             int k=r==null?-1:Array.IndexOf(ReadingKinds,r.suggestedId);

@@ -70,7 +70,33 @@ namespace WorldTree
         public static void Content()
         {
             var data=Canopy.Open();
+            // Regression from early on-device trials. A paint-related question can
+            // share the topic's noun and still miss the opportunity-cost reasoning.
+            var econ=data.Lesson(29*8+1);
+            var item=econ.quiz[0];
+            Need(!Journey.SafeClue(item,econ,"絵の具がなかったら、どんな絵を描くかな？"),"irrelevant tutor");
+            Need(!Journey.SafeClue(item,econ,"ほかの活動を五つ考えてみるかな？"),"disclosed number");
+            Need(!Journey.SafeClue(item,econ,item.hint),"do not re-label saved hint");
+            Need(!Journey.SafeClue(item,econ,"何をしたいかな？　なぜかな？"),"only one prompt");
+            Need(Journey.SafeClue(item,econ,"絵付けができないとき、何が残るかな？"),"grounded clue");
             var journal=new BranchBook();
+            var index=new WordIndex(data);var results=new List<int>();
+            index.Find("",-1,4,journal,results);
+            Need(results.Count==336,"whole index");
+            index.Find("５．２　機会費用",1,0,journal,results);
+            Need(results.Count==1&&results[0]==29*8+1,"indexed economics");
+            index.Find("2.1",-1,0,journal,results);
+            Need(results.Count==8&&results[7]==7*8+7,"code lookup");
+            foreach(var subject in WordIndex.Subjects)
+            {
+                index.Find(subject,-1,0,journal,results);
+                Need(results.Count>0,"subject "+subject);
+            }
+            for(int n=0;n<Canopy.Leaves;n++)
+            {
+                index.Find(data.Lesson(n).title,n%8,0,journal,results);
+                Need(results.Contains(n),"indexed chapter "+n);
+            }
             int correct=0,wrong=0;
             var seen=new HashSet<int>();
             for(int n=0;n<Canopy.Leaves;n++)

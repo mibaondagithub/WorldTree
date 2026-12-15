@@ -123,11 +123,17 @@ namespace WorldTree
             stone.Block(book+Y*.18f,new V(.97f,.23f,.69f),ink.Stone);
             stone.Block(book+Y*.55f,new V(.71f,.33f,.44f),ink.Wood);
             stone.Block(book+Y*.97f,new V(.93f,.091f,.58f),Brass);
-            stone.Block(book+Y*1.54f,new V(.66f,.56f,.168f),Ivory);
-            for(int i=0;i<5;i++)
+            stone.Block(book+Y*1.574f,new V(.662f,.606f,.157f),ink.Wood);
+            stone.Block(book+Y*1.574f-Z*.145f,new V(.637f,.561f,.032f),Brass);
+            stone.Block(book+Y*1.574f-Z*.154f,new V(.592f,.523f,.037f),Oil);
+            stone.Block(book+Y*2.19f,new V(.9f,.059f,.291f),ink.Leaf);
+            gilt.Block(book+Y*2.235f,new V(.92f,.021f,.319f),Brass);
+            stone.Oval(book+Y*2.26f,new V(.836f,.153f,.274f),ink.Wood,9,4);
+            for(int i=-1;i<=1;i+=2)
             {
-                V row=book+Y*(1.21f+i*.17f)-Z*.173f;
-                stone.Rod(row-X*.45f,row+X*(i==2?.07f:.41f),.022f,ink.Wood);
+                V tip=book+Y*2.194f+X*(i*.59f);
+                stone.Stroke(t=>tip+X*i*t*.437f+Y*t*t*.21f,.113f,.021f,ink.Leaf,6,4);
+                gilt.Pearl(tip+X*i*.443f+Y*.22f,.049f,Brass,5);
             }
             for(int s=-1;s<=1;s+=2)
             {
@@ -137,7 +143,7 @@ namespace WorldTree
             }
             for(int k=0;k<=h;k++)
                 gilt.Pearl(book+Y*.55f-Z*.46f+X*(k-h*.5f)*.144f,.055f,Brass,5);
-            gilt.Charm(book+Y*2.57f,.205f,.37f,Brass);
+            gilt.Charm(book+Y*2.71f,.147f,.258f,Brass);
             var m=new Carving();
             m.Ring(V.zero,.7f,.042f,Brass);
             for(int i=0;i<6;i++)
@@ -147,7 +153,7 @@ namespace WorldTree
             }
             m.Charm(V.zero,.19f,.39f,Ivory);
             var seal=strip.seals[h]=m.Finish(strip.root,lamp,"転移の印");
-            seal.localPosition=book+Y*2.69f;
+            seal.localPosition=book+Y*2.80f;
             V left=gate-X*3.09f;
             stone.Oval(left,new V(1.05f,.195f,.9f),ink.Stone,12,4);
             gilt.Ring(left+Y*.112f,.941f,.032f,Brass,true);
@@ -197,7 +203,13 @@ namespace WorldTree
                     gilt.Oval(tail-Y*.22f,new V(.112f,.19f,.112f),k%2==0?ink.Lamp:Brass,7,4);
                 }
             }
-            var wheel=strip.wheels[h]=Emblem(strip.root,f,h,ink);
+            // Only one crest mesh per field. The little inlaid copy is static,
+            // so a traveler can read it even when the rotating landmark is edge-on.
+            var wheel=strip.wheels[h]=h==0?Emblem(strip.root,f,h,ink):
+                Object.Instantiate(strip.wheels[0],strip.root,false);
+            var stamp=Object.Instantiate(wheel,strip.root,false);
+            stamp.localPosition=book+Y*1.582f-Z*.24f;
+            stamp.localScale=new V(.376f,.373f,.063f);
             wheel.localPosition=origin+new V((h%2==0?1:-1)*8.17f,4.64f+h*.48f,4.5f);
             wheel.localScale=V.one*(.97f+h*.118f);
         }

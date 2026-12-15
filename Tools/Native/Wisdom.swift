@@ -65,7 +65,7 @@ enum Wisdom {
         誤って選んだもの：\(q.prior)
         質問：\(q.question)
         ヒント：\(q.evidence.components(separatedBy:"　").first ?? q.evidence)
-        ヒントの言葉を使った短い疑問文を返して。
+        ヒントの中の大切な言葉を二つ使う。話題を足さず、短い疑問文に言い換えて。
         """
         let result = try await session.respond(to:input,generating:TrailClue.self,
             options:GenerationOptions(sampling:.greedy,maximumResponseTokens:128))

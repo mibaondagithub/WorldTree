@@ -37,6 +37,7 @@ namespace WorldTree
         void ReadInput()
         {
             if(page==Page.Tutor) EditQuestion();
+            else if(LookingUp) TypeInIndex();
             var keys=Keys;
             if(keys!=null)
             {

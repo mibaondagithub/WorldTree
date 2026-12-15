@@ -9,7 +9,7 @@ namespace WorldTree
         // updates are allowed while drawing, hovering, resizing or reading the map.
         void DeskAction(string key)
         {
-            if(StoryAction(key))return;
+            if(IndexAction(key)||StoryAction(key))return;
             if(key.StartsWith("rdGroup"))
             {
                 int g=int.Parse(key.Substring(7));
@@ -42,6 +42,7 @@ namespace WorldTree
                         case Desk.Routes:ShelfClose();break;
                         case Desk.Travel:Sheet(afterSheet);break;
                         case Desk.Save:Sheet(Desk.History);break;
+                        case Desk.Premise:Sheet(Desk.Duel);break;
                         case Desk.Source:ReadTopic();break;
                         case Desk.Duel:case Desk.Feedback:
                             if(finalReport)Sheet(Desk.Trial);
@@ -51,6 +52,8 @@ namespace WorldTree
                         default:ResetSheet();Sheet(Desk.Routes);break;
                     }
                     break;
+                case "rdterms": if(desk==Desk.Duel)Sheet(Desk.Premise);break;
+                case "rdreturn": if(desk==Desk.Premise)Sheet(Desk.Duel);break;
                 case "rdspirit": InviteSpirit();break;
                 case "rdroutes": ResetSheet();Sheet(Desk.Routes);break;
                 case "rdread": ReadTopic();break;
