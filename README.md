@@ -3,9 +3,25 @@
 
 세계의 높이로 지식의 깊이를 느끼고, 직접 풀어낸 한 문제로 멀리 보였던 다른 학문까지 길을 연다.
 
-## 베타 0.1 바로 시작
+## 전 분야판 0.2 바로 시작
 
-Mac 주 저장소에 있는 [게임 열기](Builds/Beta/0.1-7a68981/Mac/WorldTree.app) · [일본어 조작 안내](docs/beta/PLAY_JA.md) · [가로형 iPad 시뮬레이터 열기](Tools/open-simulator.command)
+[Mac 앱 열기](Builds/Beta/0.2-476e0b3/Mac/WorldTree.app) · [조작 안내](docs/beta/PLAY_02_JA.md) · [오늘 걸을 두 학문 고르기](docs/beta/TOURS_02.md) · [영상·학습서·음악](Builds/Beta/0.2-476e0b3/Evidence/index.html)
+
+**본편**　「学びの枝を選ぶ」→「さがす」에서 「哲学」「経済」「公平」 중 하나를 골라 「ここから出発」을 누른다. 「５．２ 機会費用」는 중학교 경제학이다. W A S D 또는 왼쪽 원으로 걷고 오른쪽 화면을 드래그해 시선을 바꾼다. 산길은 높이, 양옆 다리는 분야를 바꾼다. 저장은 「記録」→「この端末にしおりを保存」→「保存する」. 다음에는 「しおりから再開」를 고른다.
+
+**서장**　「風の谷ではじめる」를 누르면 수학의 초원과 물리의 수로를 오간다. 서장 진척과 입력한 자유 질문은 책갈피에 남지 않는다. 0.1 실행본은 별도로 보존했다.
+
+6개 대분류 42개 세부 분야에서 초등부터 연구까지 대표 단원 8개씩을 다룬다. 산길 336단원 1,008문항, 별도 골짜기 4단원 12문항이다. 승리 후 선택형 전이, 오답노트, 42개 체험 공방, 일곱 이야기와 별 축제, 336곳의 구름고래 시험을 구현했다. [범위와 한계](docs/beta/FIELDS.md) · [콘텐츠 검토](docs/quality/CORRECTIONS.md) · [Orca 27건](docs/beta/ORCA_02.md)
+
+- [한 장 목록](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_학습내용_한장목록.pdf) · [한일 단원 목록](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_전체단원_한일목록.pdf) · [일본어 교재와 풀이 391쪽](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_일본어학습서.pdf)
+- [Mac 앱 압축본](Builds/Beta/0.2-476e0b3/WorldTree-macOS.zip) · [게임 소스](Builds/Beta/0.2-476e0b3/WorldTree-Unity-source.zip) · [iOS Xcode 프로젝트](Builds/Beta/0.2-476e0b3/iOS/Unity-iPhone.xcodeproj) · [iPad 시뮬레이터](Tools/open-simulator.command)
+- [발표 자료 ZIP](Builds/Beta/0.2-476e0b3/index-presentation.zip) · [일본어 시연](docs/beta/DEMO_02_JA.md) · [기기별 검증](docs/beta/QA_02.md) · [재현](docs/beta/BUILD_02.md) · [재개 지점](docs/beta/STATUS.md)
+
+실물 iPad의 연결과 시험은 사용자 요청으로 보류 중이다. 시뮬레이터에서 재현한 터치와 실기 확인을 구분한다. 빌드와 교재 링크는 이 Mac 주 저장소의 로컬 파일을 가리킨다.
+
+## 보존한 베타 0.1
+
+Mac 주 저장소에 있는 [게임 열기](Builds/Beta/0.1-7a68981/Mac/WorldTree.app) · [일본어 조작 안내](docs/beta/PLAY_JA.md) · [당시 시뮬레이터 시험](docs/beta/QA.md)
 
 1. 「出発地　数学の草原」에서 「はじめる」를 누른다. W A S D로 움직이고 화면 오른쪽을 드래그해 둘러본다. 터치는 왼쪽 원으로 이동한다.
 2. 다리를 건너 물레와 능선까지 간 뒤 「世界樹」를 열어 본다. 돌아올 때도 걸어야 왕복이 기록된다. 초원의 부엉이 곁에서 오른쪽 아래 초록 버튼을 누른다.

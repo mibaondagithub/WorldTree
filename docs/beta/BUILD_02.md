@@ -2,7 +2,7 @@
 
 게임 제목은 「エーツ・ハッダアット・トーヴ・ヴァーラー」다. 표시에 쓰는 값은 [Beta.cs](../../Assets/Core/Beta.cs)의 `Title`, 앱 판본은 `Version`에 있다. Mac과 iOS는 같은 [게임 장면](../../Assets/Scenes/FirstWalk.unity)을 사용한다. `Builds/iPad-Smoke`와 `Assets/DeviceCheck.unity`는 별도 구체 시험에 속한다.
 
-[Mac 앱](../../Builds/Beta/0.2-476e0b3/Mac/WorldTree.app) · [일본어 조작법](PLAY_02_JA.md) · [시연 순서](DEMO_02_JA.md) · [기기별 결과](QA_02.md) · [작업 기록](STATUS.md)
+[Mac 앱](../../Builds/Beta/0.2-476e0b3/Mac/WorldTree.app) · [일본어 조작법](PLAY_02_JA.md) · [여덟 여정](TOURS_02.md) · [시연 순서](DEMO_02_JA.md) · [기기별 결과](QA_02.md) · [작업 기록](STATUS.md)
 
 ## 인도본 열기
 
@@ -60,7 +60,7 @@ python3 -B Tools/replay_atlas.py "$id" check
 ```
 
 - 한 건만 실행하려면 `mac philosophy`, `mac economics`, `mac wind`, `simulator canopy`처럼 모드 이름을 붙인다. 이미 있는 결과는 다시 검사한다. 새 재시험은 예를 들어 `mac wind --retry 2`로 별도 폴더에 남긴다. 원인을 검토한 뒤 통과한 시도만 `Evidence/wind.accepted`에 `wind-r2` 한 줄로 선택한다. 시뮬레이터의 대응 위치는 `Evidence/Tablet/`이다. 기존 증거나 영상을 덮어쓰지 않는다.
-- Mac의 `live`와 `spirit`에는 일본어를 지원하고 사용 가능한 기기 내 모델이 필요하다. 그 외 시나리오는 그 앱 프로세스에만 네트워크 거부를 적용한다. 모델이 없거나 늦어도 일반 플레이에서는 저장 힌트를 읽을 수 있다. 생성 시험은 실제 응답이 한 건도 표시되지 않으면 실패한다.
+- Mac의 `live`와 `spirit`에는 일본어를 지원하고 사용 가능한 기기 내 모델이 필요하다. 이 두 경우를 포함해 최종 17개 시험은 각 게임 프로세스의 네트워크를 차단한다. Mac 전체의 설정은 바뀌지 않는다. 모델이 없거나 늦어도 일반 플레이에서는 저장 힌트를 읽을 수 있다. 생성 시험은 실제 응답이 한 건도 표시되지 않으면 실패한다.
 - 시뮬레이터는 XCUITest가 외부에서 입력한다. `Builds/Dev/Simulator02`의 전용 가상 기기와 시험용 책갈피를 쓴다. 원본 결과 번들과 기기 식별자는 여기에만 둔다. 조사에는 선별한 게임 화면과 익명 상태만 사용한다. Xcode 대상과 동작을 분리한 [기기 검증기](../../Tools/ipad.py)는 이 가상 기기의 결과를 실기 판정에 넣지 않는다.
 - 한일 PDF는 Python에 ReportLab·PyMuPDF와 필요한 일본어·한국어 글꼴이 있어야 재생성할 수 있다. [PDF 생성기](../../Tools/publish_trails.py)와 [대조 도구](../../Tools/check_handbook.py)를 사용한다. 0.2 안내서가 읽는 경로는 `Builds/Beta/Study-0.2-8705010`으로, 마지막 일곱 자는 원고 SHA-256의 앞부분이다. 다른 원고의 PDF를 섞지 않는다.
 

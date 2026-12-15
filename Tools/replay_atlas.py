@@ -26,7 +26,7 @@ def label_for(e,mode):
 def capture_mac(root,edition,mode,label):
     output=root/"Evidence"/label
     if not output.exists():
-        env=dict(os.environ,WT_FILM=str(int(mode in FILMS)),WT_NO_NETWORK=str(int(mode not in ("live","spirit"))))
+        env=dict(os.environ,WT_FILM=str(int(mode in FILMS)),WT_NO_NETWORK="1")
         size=SHAPE.get(mode,(1194,834))
         call("/bin/bash","Tools/probe-mac.sh",root.relative_to(ROOT),label,PHASES[mode],*map(str,size),env=env)
     report=check(output,mode,edition)

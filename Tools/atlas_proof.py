@@ -92,7 +92,7 @@ def check(path,mode,edition):
     raw=(path/"player.log").read_text(errors="replace")
     need(not any(key in raw for key in ("WT test failure","Exception:","Shader error:","Crash!!!","error CS","ok=False")),"Runtime errors "+mode)
     blocked=(path/"network.sb").is_file() and "(deny network*)" in (path/"network.sb").read_text()
-    if case not in ("live","spirit"):need(blocked,"Missing process-local offline policy "+mode)
+    need(blocked,"Missing process-local offline policy "+mode)
     captures=re.findall(r"WT snapshot (\S+) True ",rows)
     need(len(captures)==len(set(captures))>0 and set(captures)=={p.stem for p in path.glob('*.png')},"Inconsistent snapshots "+mode)
     need(all(png(path/(name+".png"))==size for name in captures),"Viewport "+mode)

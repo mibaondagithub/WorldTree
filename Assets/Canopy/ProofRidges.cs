@@ -250,6 +250,8 @@ namespace WorldTree
                 yield return Tap("rdhistory");
             }
             Expect(logbook.awakened==63&&fox.Crowned,"accumulate all six history marks");
+            Expect(charms.Length==6&&Array.TrueForAll(charms,c=>c&&c.gameObject.activeSelf&&
+                (portraitMask&(1<<c.gameObject.layer))!=0),"six equipped marks share the portrait mask");
             yield return Tap("back");yield return Tap("back");yield return Snap("91-decorations");
             yield return Tap("rdlow");Expect(BodyStage==0&&!fox.Crowned,"preserve independent valley form");yield return Tap("map");yield return new WaitForSecondsRealtime(1.22f);
             yield return Tap("layer2");yield return Tap("fieldPin1");yield return Tap("turnLeaf");

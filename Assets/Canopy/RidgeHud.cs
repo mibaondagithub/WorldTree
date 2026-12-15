@@ -35,6 +35,9 @@ namespace WorldTree
                         m.Pearl(b,.035f,0xffe681,7);
                     }
                     charms[i]=m.Finish(avatar,lit,MarksShort[i]);
+                    // Built on first departure, after BuildPortrait has assigned the
+                    // traveller's layer. A parent alone does not transfer that layer.
+                    charms[i].gameObject.layer=avatar.gameObject.layer;
                 }
             }
             for(int i=0;i<6;i++)charms[i].gameObject.SetActive(climbing&&(logbook.awakened&(1<<i))!=0);

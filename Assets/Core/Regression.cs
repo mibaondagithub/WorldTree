@@ -89,6 +89,9 @@ namespace WorldTree
             var pos=actor.position;var look=yaw;int progress=progressVersion;
             yield return Tap("status");yield return Snap("water-fin");
             Expect(cam.cullingMask==portraitMask&&moonBase.gameObject.activeInHierarchy,"portrait sky and platform");
+            Expect(charms!=null&&charms.Length==6&&
+                   Array.TrueForAll(charms,c=>c&&!c.gameObject.activeSelf&&c.gameObject.layer==avatar.gameObject.layer),
+                   "six inactive canopy marks inherit traveller layer in valley");
             var body=actor.GetComponentsInChildren<MeshRenderer>(true);
             var carp=guardians[1].GetComponentsInChildren<MeshRenderer>(true);
             Expect(body.Length>0&&carp.Length>0&&
