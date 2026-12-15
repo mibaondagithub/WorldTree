@@ -290,10 +290,12 @@ namespace WorldTree
                 thumb.anchoredPosition=pad.anchoredPosition+stick*51;
             }
             AnimateUI(dt);
+            RecordFrame();
         }
         void OnApplicationPause(bool paused){ if(initialized) {ResetContacts();dirty=true;if(paused&&!simulated&&page==Page.Field)SetPage(Page.Pause);} }
         void OnApplicationFocus(bool focused){if(initialized&&!simulated){ResetContacts();dirty=true;}}
         partial void StartProof();
+        partial void RecordFrame();
         partial void BuildLandscape();
         partial void TickLandscape(float dt);
         partial void TickAdventure(float dt);

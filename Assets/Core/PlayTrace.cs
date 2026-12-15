@@ -27,6 +27,8 @@ namespace WorldTree
         float proofStart;
         bool problem;
         int finger=40;
+        partial void BeginRecord();
+        partial void FinishRecord();
         partial void StartProof()
         {
             proof=Environment.GetEnvironmentVariable("WT_PROOF");
@@ -51,7 +53,7 @@ namespace WorldTree
             proofKeys.MakeCurrent();
             simulated=true;
             automation.MakeCurrent();
-            StartCoroutine(Probe());
+            BeginRecord();StartCoroutine(Probe());
         }
         void OnLog(string line,string stack,LogType type)
         {
@@ -61,6 +63,7 @@ namespace WorldTree
         }
         void EndProbe(bool success)
         {
+            FinishRecord();
             Debug.Log("WT finish "+(success&&!problem?"PASS":"FAIL"));
             Application.logMessageReceived-=OnLog;
             simulated=false;InputSystem.RemoveDevice(automation);InputSystem.RemoveDevice(proofKeys);
@@ -132,6 +135,7 @@ namespace WorldTree
             float start=Time.realtimeSinceStartup;
             while(!File.Exists(path)&&Time.realtimeSinceStartup-start<3)yield return null;
             if(!File.Exists(path))throw new IOException("Missing frame "+name);
+            if(film!=null)yield return new WaitForSecondsRealtime(name=="15-battle"||name=="19-advice"||name=="00-title"||name=="30-twins"?2.3f:1.08f);
             Debug.Log("WT snapshot "+name+" "+File.Exists(path)+" "+actor.position.ToString("F3")+" yaw="+yaw+" region="+region+" field="+page);
             yield return null;
         }
@@ -185,6 +189,7 @@ namespace WorldTree
             Expect(!unlocked&&atWheel&&atRidge&&returned,"round trip before lessons");
             IEnumerator extra=null;ExtendedRoute(ref extra);
             if(extra!=null)yield return extra;
+            if(scenario=="endurance")yield return Endurance();
         }
         partial void ExtendedRoute(ref IEnumerator extra);
     }
