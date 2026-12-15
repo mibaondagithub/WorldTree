@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>
+:root{--night:#0d2036;--blue:#182e49;--dark:#081b30;--gold:#e8c793;--ink:#152e43;--faded:#526578;--paper:#fbf8f0;--line:#d9d5c9;--lake:#126558;--gleam:#ca9e68;--serif:"Hiragino Mincho ProN","Yu Mincho","AppleMyungjo","Noto Serif CJK JP",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Apple SD Gothic Neo",sans-serif}
+*{box-sizing:border-box}
+[hidden],html[lang=ja] [data-lang=ko],html[lang=ko] [data-lang=ja]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.72 var(--sans);word-break:keep-all;text-rendering:optimizeLegibility}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button,select{cursor:pointer}
+button,select,input{background:none;border:0;border-radius:0;margin:0}
+button{padding:0;line-height:1.45;text-align:inherit}
+a{color:inherit;text-decoration-color:var(--gleam);text-underline-offset:.32em}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #f2a83b;outline-offset:3px}
+nav a,nav button,.pill,.studio button,.navlink{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+main,section,header,footer{position:relative}
+.night{background:var(--night);color:#fff8eb}
+.frame{width:min(1240px,89vw);margin:0 auto}
+nav{position:relative;z-index:2;border-bottom:1px solid #eed4a22c;color:#fff4dc}
+nav .frame{display:flex;gap:clamp(16px,3vw,48px);align-items:center;min-height:74px;font-size:14px}
+nav .brand{margin-right:auto;font:600 21px var(--serif);color:var(--gold);gap:11px;white-space:nowrap;letter-spacing:.18em}
+nav a:hover,nav button:hover,.night a:hover{color:var(--gold)}
+nav button{border-left:1px solid #ebc78e66;padding-left:25px;color:var(--gold)}
+.brand svg{width:32px;height:36px}
+.mast{min-height:484px;display:grid;align-items:center;position:relative;isolation:isolate;overflow:hidden}
+.mast::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d2036 3%,rgba(13,32,54,.97) 21%,rgba(13,32,54,.7) 37%,transparent 68%),linear-gradient(0deg,rgba(9,26,45,.44),transparent 25%)}
+.mast>img{position:absolute;top:0;right:0;width:75%;height:100%;object-fit:cover;object-position:center 54%;z-index:-2}
+.intro{padding:55px 0 62px}
+.kicker{color:var(--lake);letter-spacing:.19em;font:600 12px/1.5 var(--sans);margin:0 0 11px;text-transform:uppercase}
+.night .kicker{color:var(--gold)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.35}
+h1{font-size:clamp(32px,3.65vw,56px);letter-spacing:.035em;line-height:1.46;color:#fff9ed;max-width:12em;margin:16px 0 18px;text-shadow:0px 2px 10px #0717287a}
+h2{font-size:clamp(28px,2.8vw,41px);letter-spacing:-.018em}
+h3{font-size:22px}
+.accent{color:var(--gold);font-family:var(--serif)}
+.deck{font-size:17px;line-height:1.85;max-width:31em;text-wrap:pretty}
+.intro .deck{max-width:27em;color:#f4f5ee;text-shadow:0 1px 6px #061629}
+.actions{display:flex;gap:16px 26px;flex-wrap:wrap;margin-top:27px;align-items:center}
+.pill{border-radius:80px;line-height:1.35;padding:13px 27px;font-size:15px;font-weight:650;color:var(--paper);background:var(--lake);gap:20px;text-align:center}
+.pill:hover{background:#0e5148}
+.night .pill{background:var(--gold);color:var(--night)}
+.night .pill:hover{color:var(--night);background:#fff0c9}
+.navlink{gap:9px;font-size:15px}
+.night .navlink{color:#fcf6e9}
+.navlink:hover{text-decoration:underline}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;min-height:92px;align-items:center;color:#eae5d9;border-top:1px solid #e8c7934c}
+.counts div{text-align:center;border-left:1px solid #e8c79355;display:flex;align-items:center;justify-content:center;gap:15px;font-size:14px}
+.counts div:first-child{border:0}
+.counts strong{font:400 34px/1.35 var(--serif);color:var(--gold);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.block{padding:76px 0 84px}
+.heading{display:flex;gap:24px;align-items:end;justify-content:space-between;margin-bottom:32px}
+.heading .sub,.note,.meta{color:var(--faded);font-size:14px}
+.heading .sub{max-width:38em;line-height:1.85}
+.night .sub,.night .note,.night .meta{color:#c2d0dd}
+.two{display:grid;grid-template-columns:1.24fr 1fr;gap:6%;align-items:center}
+img{display:block;width:100%;height:auto}
+.still{display:block;background:#091923;width:100%;overflow:hidden;position:relative;border-radius:5px}
+.still img{transition:transform .35s ease}
+.still:hover img{transform:scale(1.022)}
+.still::after{content:"⤢";font-size:20px;text-align:center;line-height:30px;position:absolute;bottom:11px;right:11px;width:30px;height:30px;border-radius:50%;background:#0d2036cb;color:#ffefc6}
+.steps{margin:25px 0 0;padding:0;list-style:none;counter-reset:instructions}
+.steps li{display:grid;gap:16px;grid-template-columns:32px 1fr;margin-bottom:19px;align-items:start;font-size:16px}
+.steps li::before{counter-increment:instructions;content:counter(instructions,decimal-leading-zero);font:19px/1.4 var(--serif);color:#936529;text-align:left}
+.rule{border-bottom:1px solid var(--line)}
+.studio{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(225px,1fr);align-items:start;gap:32px}
+video{display:block;width:100%;background:#061524;aspect-ratio:1.46;border-radius:6px}
+.tracks{display:grid;align-content:start;gap:2px}
+.tracks button{color:#cfdae4;font-size:15px;display:grid;grid-template-columns:23px 1fr auto;gap:14px;padding:15px 14px;border-top:1px solid #62778c78;align-items:center}
+.tracks button[aria-pressed=true]{background:#28455c;color:#fff0cf;border-top-color:var(--gold)}
+.tracks button:hover{background:#233f54}
+.tracks small,.marker{font-variant-numeric:tabular-nums;font-size:13px}
+.tracks .num{color:var(--gold)}
+#timeline{display:flex;gap:7px 12px;flex-wrap:wrap;margin:18px 0 8px}
+#timeline button{padding:6px 12px;gap:7px;color:#edf2f7;font-size:14px;line-height:1.3;border:1px solid #61788a98;border-radius:5px}
+#timeline button:hover,#timeline .is-playing{color:var(--gold);border-color:var(--gold)}
+.marker{color:#edc995}
+#filmSummary{margin-top:24px;line-height:1.85;font-size:15px}
+#filmFile{margin-top:15px;display:inline-block;font-size:14px;color:var(--gold)}
+#catalog{background:linear-gradient(170deg,#f6f0df,var(--paper) 30%)}
+.controls{display:grid;grid-template-columns:1.9fr 1fr 1fr auto;gap:12px;margin:28px 0 12px}
+label{display:grid;gap:5px;min-width:0;font-size:14px}
+input,select{background:#fffefa;width:100%;min-width:0;padding:11px 14px;min-height:49px;border:1px solid #b6b9ad;color:var(--ink);font-size:16px;border-radius:4px}
+select{padding-right:28px}
+.clear{font-size:15px;align-self:end;padding:0 14px;height:49px;border:1px solid var(--lake);border-radius:5px;color:var(--lake)}
+.clear:hover{background:#f1f5ed}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;color:var(--lake);font-size:14px;min-height:47px}
+.quick button{min-height:40px;text-decoration:underline;text-underline-offset:.27em;text-decoration-color:#bdcfc6}
+.quick button:hover{color:#79470e}
+#number{font-size:14px;font-weight:600;margin-left:auto;color:var(--faded);font-variant-numeric:tabular-nums}
+.navigator{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.6fr);margin:14px 0 25px;border-block:1px solid var(--line);background:#fffef9}
+#results{max-height:min(78vh,770px);min-height:395px;overflow:auto;overscroll-behavior:contain;background:#f1efe5;border-right:1px solid var(--line);scrollbar-color:#b3b8a9 #f1efe5}
+#results button{display:block;width:100%;padding:15px 19px 15px 22px;border-bottom:1px solid #dbd8ca;border-left:3px solid transparent}
+#results button:hover{background:#fcfaf1}
+#results button[aria-current=true]{background:#fffef9;border-left-color:var(--lake)}
+#results button[aria-current=true] span{color:var(--lake)}
+#results button b{display:block;font-size:16px;font-weight:530;line-height:1.55}
+#results button span{display:block;font-weight:450;margin-bottom:3px;font-size:13px;color:var(--faded)}
+.unit{padding:32px clamp(22px,3vw,51px) 38px;font-size:16px;line-height:1.95}
+.unit h3{font-size:clamp(25px,2.3vw,33px);line-height:1.6;margin:5px 0 12px}
+.unit .meta{color:var(--lake);font-weight:600;font-size:14px}
+.unit .introText{display:grid;grid-template-columns:1.5fr 1fr;gap:23px;align-items:center;margin-bottom:10px}
+.unit .introText img{aspect-ratio:1.55;object-fit:cover}
+.unit h4{font-size:14px;letter-spacing:.05em;color:var(--lake);margin:18px 0 6px}
+.unit .sample{border-left:2px solid #d4bc92;padding:0 0 0 17px;color:#395064}
+.route{padding:18px 0 0;border-top:1px solid var(--line);margin-top:21px}
+.route b{font-size:14px;color:var(--lake)}
+.route button,.route a{font-size:14px;font-weight:550;min-height:44px;display:inline-flex;align-items:center}
+.route .destination{color:var(--lake);text-decoration:underline;text-decoration-color:#c2b185;text-underline-offset:.25em}
+.route div{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:9px}
+.unit details{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+summary{cursor:pointer;color:var(--lake);font-weight:550;min-height:38px;line-height:1.5;padding:7px 0}
+.unit ol{padding-inline-start:24px;margin:5px 0 12px}
+.unit .exercise{margin-top:9px;background:#f5f5ec;padding:16px 20px;font-size:15px}
+.exercise b{font-weight:550}
+.exercise details{margin-top:7px;padding-top:2px}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.books a{padding:18px 6px;border-top:1px solid #8fa194;display:grid;grid-template-columns:1fr auto;gap:1px 8px;align-items:center;text-decoration:none;font-weight:600}
+.books small{display:block;grid-column:1 / -1;font-weight:400;color:var(--faded)}
+.books a:hover{color:var(--lake);background:#f1f2e9}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:29px 20px}
+.gallery img{aspect-ratio:1.46;object-fit:cover}
+figcaption{font-size:15px;margin-top:9px;line-height:1.5}
+#stills{background:#f0ecdf}
+.listening{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.listening img{border-radius:4px}
+.songs{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;margin:10px 0 23px}
+.songs button{min-height:44px;display:grid;grid-template-columns:30px 1fr;align-items:center;gap:8px;border-bottom:1px solid #62778c79;font-size:14px}
+.songs button span,.songs button[aria-pressed=true],.songs button:hover{color:var(--gold)}
+audio{width:100%;display:block}
+#trackName{font-size:15px;margin-bottom:9px;color:var(--gold)}
+#screenLabel{color:var(--gold);margin-top:13px;font-size:14px}
+footer{border-top:1px solid #b39f7f5e}
+footer .frame{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:36px 0;color:#bed0db;font-size:13.5px}
+footer a{white-space:nowrap}
+dialog{background:var(--dark);color:white;max-width:min(1320px,97vw);max-height:97dvh;padding:0;border:0;border-radius:9px;overscroll-behavior:contain}
+dialog::backdrop{background:#061929da}
+dialog img{max-height:78dvh;object-fit:contain;max-width:94vw;width:auto;margin:0 auto}
+dialog .bar{display:flex;gap:16px;align-items:center;padding:12px 15px}
+dialog .bar p{margin-right:auto;font-size:15px}
+dialog button{color:var(--gold);font-size:24px;padding:0 9px;min-height:44px;min-width:44px;text-align:center}
+@media(max-width:960px){
+.mast>img{width:80%}.mast::after{background:linear-gradient(90deg,#0d2036 6%,#0d2036d9 35%,transparent 84%)}
+.heading{display:grid;gap:16px}.heading .sub{max-width:53em}.two{grid-template-columns:1fr 1fr;gap:28px}.unit .introText{display:block}.unit .introText .still{margin:16px auto}.navigator{grid-template-columns:34% 1fr}
+.studio{grid-template-columns:1fr;gap:12px}.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.tracks button{font-size:14px;gap:8px}.counts div{gap:8px;font-size:13px}.counts strong{font-size:30px}.songs{column-gap:12px}.songs button{gap:2px}.block{padding:53px 0 64px}nav .frame{gap:18px}
+}
+@media(max-width:740px){
+body{font-size:15px}.frame{width:90vw}nav .frame{flex-wrap:wrap;gap:0;justify-content:space-between;min-height:0;padding-top:5px}nav .brand{font-size:18px;flex-basis:80%;justify-content:flex-start}nav button{order:-1;position:absolute;right:5vw;top:5px;border:0;padding:0}
+nav a{font-size:14px}.mast{display:flex;align-items:end;min-height:530px}.mast>img{width:100%;height:64%;object-position:50% 54%}.mast::after{background:linear-gradient(0deg,#0d2036 0%,#0d2036 39%,#0d2036cc 53%,transparent 77%)}
+.intro{padding:215px 0 35px}h1{font-size:clamp(27px,7.5vw,36px);margin-top:12px;line-height:1.5}.intro .deck{font-size:16px}.actions{gap:13px 21px}.pill{padding:13px 22px;font-size:14px}.counts{grid-template-columns:1fr 1fr;gap:13px 0;padding:16px 0}.counts div:nth-child(odd){border:0}
+.counts div{justify-content:flex-start;padding-left:16px}.counts strong{font-size:26px}.heading{margin-bottom:24px}.two,.listening,.books{grid-template-columns:1fr;gap:20px}.steps{margin-top:0}.controls{grid-template-columns:1fr 1fr;gap:9px}.controls label:first-child{grid-column:1/-1}.clear{height:40px;grid-column:1/-1}.navigator{display:block}
+#results{max-height:229px;min-height:100px;border-right:none;border-bottom:1px solid var(--line)}
+#results button{padding:11px 14px}.quick{gap:0 14px}.unit{padding:26px 19px 27px}.books{gap:1px}.books a{padding:14px 0}.gallery{grid-template-columns:1fr 1fr;gap:20px 11px}
+figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns:1fr auto;font-size:13px;gap:6px;padding:12px 8px}.tracks .num{display:none}
+.night .sub,.night .note,.night .meta{line-height:1.78}footer .frame{align-items:start;flex-direction:column;gap:13px}.note{font-size:13px}
+}
+@media(max-width:420px){.tracks{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.unit .introText h3{font-size:23px}dialog .bar{gap:3px;font-size:14px}.pill{gap:8px}.actions{gap:12px}.navlink{font-size:14px}.counts div{padding-left:10px}h1{font-size:7.7vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header class="night">
+<nav aria-label="Menu"><div class="frame">
+<a href="#top" class="brand" lang="ja"><svg viewBox="0 0 42 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M21 3V38M21 32Q3 27 3 11Q20 12 21 32Q21 12 39 11Q39 26 21 32ZM21 3Q9 11 21 19Q33 10 21 3ZM21 37L13 42L21 40L29 42Z"/><circle cx="6" cy="31" r="1.7"/><circle cx="36" cy="31" r="1.7"/></svg>六枝八景</a>
+<a href="#start"><span data-lang="ko">조작법</span><span data-lang="ja">遊び方</span></a>
+<a href="#show"><span data-lang="ko">영상</span><span data-lang="ja">映像</span></a>
+<a href="#catalog"><span data-lang="ko">단원 찾기</span><span data-lang="ja">教科書</span></a>
+<a href="#stills"><span data-lang="ko">장면</span><span data-lang="ja">風景</span></a>
+<a href="#sound"><span data-lang="ko">음악</span><span data-lang="ja">音楽</span></a>
+<button id="language" type="button" lang="ja">日本語</button>
+</div></nav>
+<div class="mast">
+<img id="hero" alt="">
+<div class="frame intro">
+<p class="kicker">BETA 0.2　 /　 <span data-lang="ko">전 분야판</span><span data-lang="ja">全分野版</span></p>
+<h1 lang="ja">@@TITLE@@</h1>
+<p class="deck" data-lang="ko">한 가지를 골랐다면 무엇을 포기한 걸까? 경제학에서 출발해 심리학으로 건너가 보세요. 여섯 갈래의 산길이 같은 높이에서 만납니다.</p>
+<p class="deck" data-lang="ja">何かを選んだら、何をあきらめたことになるだろう。経済学から心理学へ。六つの枝が、同じ高さの橋でつながります。</p>
+<div class="actions">
+<a href="#catalog" class="pill"><span data-lang="ko">배울 곳 고르기</span><span data-lang="ja">学ぶ場所を選ぶ</span> <span aria-hidden="true">↓</span></a>
+<a href="#show" class="navlink">▷ <span data-lang="ko">게임 영상 보기</span><span data-lang="ja">旅の映像を見る</span></a>
+</div></div></div>
+<div class="frame counts">
+<div><strong>42</strong><span data-lang="ko">세부 분야</span><span data-lang="ja">分野</span></div>
+<div><strong>8</strong><span data-lang="ko">학습 단계</span><span data-lang="ja">段階</span></div>
+<div><strong>336</strong><span data-lang="ko">본편 단원</span><span data-lang="ja">本編の章</span></div>
+<div><strong>1,020</strong><span data-lang="ko">서장 포함 문항</span><span data-lang="ja">問・序章を含む</span></div>
+</div>
+</header>
+<main>
+<section class="frame block" id="start">
+<div class="two"><div id="titleStill"></div><div>
+<p class="kicker">01　 /　 PLAY</p>
+<h2 data-lang="ko">첫걸음과 책갈피</h2><h2 data-lang="ja">旅の始め方</h2>
+<ol class="steps" data-lang="ko">
+<li><span>Mac에서 <b>WorldTree.app</b>을 열고 <span lang="ja">「学びの枝を選ぶ」</span>를 누르세요. <span lang="ja">「さがす」</span>에서 <span lang="ja">「機会費用」</span>을 찾아 <span lang="ja">「ここから出発」</span>을 선택하세요.</span></li>
+<li><span>W A S D 또는 왼쪽 원으로 걷고 오른쪽 화면을 드래그해 둘러보세요. 비석에서 글을 읽고 문제를 풀면 다른 학문으로 가는 지름길이 열립니다.</span></li>
+<li><span>떠나기 전에 <span lang="ja">「記録」→「この端末にしおりを保存」→「保存する」</span>를 누르세요. 책갈피는 한 개입니다. 자동 저장은 없으며 서장의 진행은 이번 여행에서만 유지됩니다.</span></li>
+</ol>
+<ol class="steps" data-lang="ja">
+<li><span>Mac で <b>WorldTree.app</b> を開き「学びの枝を選ぶ」。次に「さがす」で「機会費用」を探し、「ここから出発」を選びます。</span></li>
+<li><span>W A S D か左下の丸で歩き、右側をなぞって見回します。石碑で章を読みましょう。問題を解くとほかの学問への近道が開きます。</span></li>
+<li><span>中断する前に「記録」→「この端末にしおりを保存」→「保存する」。しおりは一つ。自動保存はありません。序章の記録は今回の旅の間だけ残ります。</span></li>
+</ol>
+</div></div>
+</section>
+<section class="night" id="show"><div class="frame block">
+<div class="heading"><div><p class="kicker">02　 /　 FILM</p>
+<h2 data-lang="ko">여우와 걷는 네 편의 기록</h2><h2 data-lang="ja">狐と歩く四つの記録</h2></div>
+<p class="sub" data-lang="ko">Mac 앱의 실제 플레이 화면과 음악입니다. 원하는 영상과 아래의 장면을 고르세요. 테스트용 입력으로 촬영했습니다.</p>
+<p class="sub" data-lang="ja">Mac 版の検証用入力で進めた実際の画面と音楽です。映像を選び、下の目印から見たい場面に移れます。</p></div>
+<div class="studio"><div>
+<video id="movie" playsinline controls preload="metadata" aria-label="Gameplay"></video>
+<div id="timeline" lang="ja"></div></div>
+<div><div class="tracks" id="films"></div><p id="filmSummary"></p>
+<a target="_blank" rel="noopener" id="filmFile"><span data-lang="ko">이 영상만 열기</span><span data-lang="ja">映像を別に開く</span>　↗</a>
+</div></div></div></section>
+<section id="catalog"><div class="frame block">
+<div class="heading"><div>
+<p class="kicker">03　 /　 ATLAS</p>
+<h2 data-lang="ko">어디서 시작할까요?</h2><h2 data-lang="ja">どこから始める？</h2></div>
+<p class="sub" data-lang="ko">한국어 분야명이나 일본어 키워드로 찾으세요. 본편에는 42개 분야별로 초등부터 연구까지 대표 단원이 8개씩 있습니다. 각 단원에서 다리 건너의 질문도 만나 보세요.</p>
+<p class="sub" data-lang="ja">分野名やキーワードで探せます。小学校から研究まで、各分野に代表的な章が八つ。橋の向こうの問いも読んでみましょう。</p></div>
+<div class="controls">
+<label><span data-lang="ko">분야·단원·문항</span><span data-lang="ja">分野・章・問題</span>
+<input type="search" id="term" spellcheck="false" autocomplete="off" maxlength="90" placeholder="경제　機会費用　5.2"></label>
+<label><span data-lang="ko">학문</span><span data-lang="ja">学問</span><select id="branch"></select></label>
+<label><span data-lang="ko">높이</span><span data-lang="ja">高さ</span><select id="depth"></select></label>
+<button id="reset" class="clear"><span data-lang="ko">조건 지우기</span><span data-lang="ja">条件を戻す</span></button></div>
+<div class="quick" id="suggest"><output id="number" aria-live="polite"></output></div>
+<div class="navigator">
+<div id="results" aria-label="Chapters"></div>
+<article id="read" class="unit" lang="ja" aria-live="polite"></article>
+</div>
+<div class="books">
+<a href="Study/1.pdf" target="_blank" rel="noopener"><span data-lang="ko">학습 내용 한 장 목록</span><span data-lang="ja">韓国語の一覧</span><span>↗</span><small>PDF · 1 p</small></a>
+<a href="Study/2.pdf" target="_blank" rel="noopener"><span data-lang="ko">전체 단원 한일 목록</span><span data-lang="ja">日本語・韓国語の目次</span><span>↗</span><small>PDF · 12 pp</small></a>
+<a href="Study/3.pdf" target="_blank" rel="noopener"><span data-lang="ko">일본어 학습서와 풀이</span><span data-lang="ja">教科書と解き方</span><span>↗</span><small>PDF · 391 pp</small></a></div>
+<p class="note" data-lang="ko">본편 1,008문항을 여기서 다시 읽을 수 있습니다. 서장 12문항은 학습서 4〜5쪽에 있습니다. 이 화면에서 읽은 내용은 게임의 학습 기록에 반영되지 않습니다.</p>
+<p class="note" data-lang="ja">ここでは本編の千八問を読めます。序章の十二問は教科書の四、五ページにあります。このページの操作はゲームの進み具合に影響しません。</p>
+</div></section>
+<section id="stills"><div class="frame block">
+<div class="heading"><div><p class="kicker">04　 /　 GALLERY</p>
+<h2 data-lang="ko">여행 중에 만나는 장면</h2><h2 data-lang="ja">旅の途中で出会う風景</h2></div>
+<p class="sub" id="hintNote"></p></div>
+<div id="gallery" class="gallery"></div>
+</div></section>
+<section id="sound" class="night"><div class="frame block">
+<div class="heading"><div><p class="kicker">05　 /　 MUSIC</p>
+<h2 data-lang="ko">여섯 갈래의 선율</h2><h2 data-lang="ja">六つの枝の旋律</h2></div>
+<p class="sub" data-lang="ko">장면에 따라 같은 주제의 악기와 리듬이 바뀝니다. 게임에 넣은 합성 관현악 원곡 열 곡입니다. 곡을 고르면 음악과 함께 그 장소가 보입니다.</p>
+<p class="sub" data-lang="ja">同じ主題でも場所によって楽器とリズムが変わります。ゲームのために作った合成音による管弦楽曲です。曲を選ぶとその場所の景色が見えます。</p>
+</div>
+<div class="listening"><div><div id="musicView"></div><p id="screenLabel"></p></div>
+<div><div class="songs" id="songs"></div><p id="trackName"></p>
+<audio id="track" controls preload="none" aria-label="Music"></audio></div></div></div>
+</section></main>
+<footer class="night"><div class="frame"><div><p id="build"></p><p id="proof"></p></div>
+<a href="#top"><span data-lang="ko">처음으로</span><span data-lang="ja">先頭へ</span>　↑</a></div></footer>
+<dialog id="viewer" aria-labelledby="photoTitle"><img id="photo" alt=""><div class="bar">
+<p id="photoTitle"></p><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button>
+<button id="close" aria-label="Close">×</button>
+</div></dialog>
+<script type="application/json" id="records">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("records").textContent),{fields,heights}=data.book;
+const lang=(ko,ja)=>document.documentElement.lang==="ko"?ko:ja;
+const text=(tag,content,css)=>{let el=document.createElement(tag);if(content!=null)el.textContent=content;if(css)el.className=css;return el};
+const action=(label,fn,css)=>{const b=text("button",label,css);b.type="button";b.addEventListener("click",fn);return b};
+const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+const pad=n=>String(n).padStart(2,"0");
+const groups=[["자연과학","自然科学"],["공학·기술","工学・技術"],["의학·보건","医学・保健学"],["농학·수의학","農学・獣医学"],["사회과학","社会科学"],["인문학·예술","人文学・芸術"]];
+const levels=["초등","중등","고등","학부 기초","학부 심화","석사","박사","연구 최전선"];
+const official=data.title;
+const split=official.indexOf("・トーヴ");
+$("hero").src=data.hero;
+document.querySelector("h1").replaceChildren(official.slice(0,split+1),text("br"),official.slice(split+1));
+const galleryLabels=[
+ ["수학의 초원","数学の草原"],["물레가 보이는 물리 수로","水車が見える物理の水路"],["336단원이 놓인 입체 별자리","三百三十六の灯がある星図"],
+ ["철학의 체험 공방","哲学の体験工房"],["오답과 패배","まちがいと敗北"],["다시 꺼내 본 오답노트","まちがいノート"],
+ ["서장 · 저장 힌트","序章・保存済みヒント"],["서장 · 기기 내 생성 응답","序章・端末内の AI 応答"],["본편 · 기기 내 생성 응답","本編・端末内の AI 応答"],
+ ["승리 후 열린 전이문","勝利後の転移門"],["세계수에 남은 지름길","世界樹に残った近道"],["전이 후 도착한 수로","転移先の水路"],
+ ["같은 체급과 다른 이력","同じ体格、違う旅"],["여섯 장식과 별 고리","六つの飾りと星の輪"],["일곱 편지의 별 축제","七通の手紙と星祭り"]];
+let photoSet=[],photoNo=0;
+function viewPhoto(step){
+ photoNo=(photoNo+step+photoSet.length)%photoSet.length;
+ const [url,caption]=photoSet[photoNo];
+ $("photo").src=url;$("photo").alt=caption;
+ $("photoTitle").textContent=(photoSet.length>1?pad(photoNo+1)+" / "+pad(photoSet.length)+"　":"")+caption;
+ $("prev").hidden=$("next").hidden=photoSet.length<2;
+}
+function still(url,caption,all,at=0,eager=false){
+ const b=action(null,()=>{photoSet=all||[[url,caption]];photoNo=at;viewPhoto(0);$("viewer").showModal()},"still");
+ const cover=text("img");cover.alt=caption;cover.loading=eager?"eager":"lazy";cover.src=url;cover.decoding="async";b.append(cover);
+ return b
+}
+$("close").onclick=()=>$("viewer").close();
+$("viewer").addEventListener("click",e=>{if(e.target===$("viewer"))$("viewer").close()});
+$("prev").onclick=()=>viewPhoto(-1);$("next").onclick=()=>viewPhoto(1);
+$("viewer").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")viewPhoto(-1);if(e.key==="ArrowRight")viewPhoto(1)});
+function gallery(){
+ $("titleStill").replaceChildren(still(data.cover,official));
+ $("hintNote").textContent=lang("서장의 실제 모델 응답은 "+(data.live/1000).toFixed(1)+"초가 걸렸습니다. 본편 합성 질문 6건 중 "+data.answered+"건에 기기 내 생성 응답을 표시했습니다. 나머지는 저장 힌트로 전환했습니다.",
+ "序章の端末内生成にかかった時間は "+(data.live/1000).toFixed(1)+" 秒。本編のテスト用の質問 6 件のうち "+data.answered+" 件が AI 応答で、残りは保存済みヒントに切り替わりました。");
+ const all=data.gallery.map((url,i)=>[url,lang(...galleryLabels[i])]);
+ $("gallery").replaceChildren(...all.map(([url,label],i)=>{
+  const el=text("figure");el.append(still(url,label,all,i),text("figcaption",label));return el
+ }));
+}
+let moving=0,song=9;
+const vid=$("movie"),audio=$("track");
+const description=[
+ ["달빛 아래 집단의 판단을 다루는 철학 단원에서 출발합니다. 걸어서 인접 분야를 둘러보고, 오답을 복습한 다음 연계 시험을 치릅니다.","月明かりの下で集団の判断を扱う哲学の章から出発。隣の分野を歩き、復習の後で総合試験に進みます。"],
+ ["별문을 놓친 뒤 다시 달립니다. 두 구간에서 각각 다섯 별 중 세 개를 모으고, 다섯 문제 중 네 문제를 맞히면 방울을 얻습니다.","星門を逃してもやり直せます。二つの区間でそれぞれ星を三つ集め、五問中四問に正解すると鈴がもらえます。"],
+ ["앱의 네트워크를 막고 새로 시작했습니다. 초원과 수로를 왕복하고, 패배 후 저장 힌트로 재도전해 길을 엽니다.","通信を遮断した新しい旅。草原と水路を往復し、負けた後で保存ヒントを読み、もう一度挑んで道を開きます。"],
+ ["Mac에 내장된 모델이 방금 고른 오답과 질문에 응답합니다. 화면에 함께 보이는 교재는 미리 작성한 자료입니다.","Mac の端末内モデルが直前の誤答と質問に応じて返事を作ります。いっしょに表示されている教科書はあらかじめ書かれた資料です。"]];
+function seek(t){
+ const begin=()=>{vid.currentTime=t;vid.play().catch(()=>{})};
+ if(vid.readyState<1){vid.addEventListener("loadedmetadata",begin,{once:true});vid.load()}else begin()
+}
+function markChapter(){
+ let active=0;data.films[moving].points.forEach(([t],i)=>{if(vid.currentTime>=t)active=i});
+ Array.from($("timeline").children).forEach((item,i)=>item.classList.toggle("is-playing",i===active));
+}
+function movie(i,play=false){
+ const o=data.films[i];moving=i;
+ if(vid.getAttribute("src")!==o.file){vid.pause();vid.poster=o.poster;vid.src=o.file}
+ vid.setAttribute("aria-label",lang(o.ko,o.ja));
+ $("films").replaceChildren(...data.films.map((item,j)=>{
+  const b=action(null,()=>movie(j,true));b.append(text("span",pad(j+1),"num"),text("span",lang(item.ko,item.ja)),text("small",fmt(item.seconds)));
+  b.setAttribute("aria-pressed",String(i===j));return b
+ }));
+ $("timeline").replaceChildren(...o.points.map(([t,label])=>{
+  const b=action(null,()=>seek(t));b.append(text("span",fmt(t),"marker"),text("span",label));return b
+ }));
+ $("filmFile").href=o.file;$("filmSummary").textContent=lang(...description[i]);markChapter();
+ if(play){audio.pause();vid.play().catch(()=>{})}
+}
+vid.addEventListener("timeupdate",markChapter);
+vid.addEventListener("play",()=>audio.pause());
+audio.addEventListener("play",()=>vid.pause());
+function music(i,play=false){
+ song=i;
+ const [key,ko,ja]=data.tracks[i], label=lang(ko,ja), art=[data.gallery[0],data.gallery[1],data.gallery[4],data.map,...data.views];
+ $("songs").replaceChildren(...data.tracks.map((row,j)=>{
+   const b=action(null,()=>music(j,true));b.append(text("span",i===j?"▷":pad(j+1)),lang(row[1],row[2]));
+   b.setAttribute("aria-pressed",String(i===j));return b
+ }));
+ $("musicView").replaceChildren(still(art[i],label));
+ $("screenLabel").textContent=i<4?label:lang(fields[[0,8,19,24,29,39][i-4]].ko,fields[[0,8,19,24,29,39][i-4]].name);
+ $("trackName").textContent=pad(i+1)+"　"+label+"　·　"+key;
+ const url="Music/"+key+".wav";
+ if(audio.getAttribute("src")!==url){audio.pause();audio.src=url}
+ if(play){vid.pause();audio.play().catch(()=>{})}
+}
+const term=$("term"),branch=$("branch"),depth=$("depth"),results=$("results"),read=$("read");
+const norm=s=>s.normalize("NFKC").toLocaleLowerCase("ja").replace(/[・\s]/g,"");
+const lessons=fields.flatMap((f,i)=>f.lessons.map((l,h)=>{
+ const index=[...groups[f.group],f.ko,f.name,f.place,levels[h],heights[h],l.title,l.idea,l.example,l.link,...l.quiz.map(q=>q.prompt)];
+ return {f,l,i,h,seq:i*8+h,search:index.map(norm).join("\n")}
+}));
+let chosen=29*8+1;
+function select(k,scroll=false){
+ const rec=lessons[k];
+ if(!rec)return;
+ chosen=k;const {i,h,f,l}=rec;
+ Array.from(results.children).forEach(b=>{if(Number(b.dataset.key)===k)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+ read.replaceChildren();read.lang="ja";
+ const first=text("div",null,"introText"),left=text("div");
+ left.append(text("p",f.code+"　"+f.name+"　 /　 "+heights[h],"meta"),text("h3",l.title),text("p",f.place+"　 ·　 p. "+l.page,"note"));
+ const note=lang("연구 단계에서 바라본 ","研究の段から見る ")+f.place;
+ first.append(left,still(f.peak,note));
+ read.append(first,text("p",l.idea),text("h4","たとえば"),text("p",l.example,"sample"));
+ const route=text("div",null,"route"),dest=fields[l.destination],next=dest.lessons[h];
+ const row=text("div");
+ const button=action("→ "+dest.name+"　"+next.title,()=>focusLesson(l.destination*8+h),"destination");
+ const page=text("a",lang("학습서 ","教科書 ")+l.page+lang("쪽 ↗"," ページ ↗"));
+ page.href="Study/3.pdf#page="+l.page;page.target="_blank";page.rel="noopener";page.lang=document.documentElement.lang;
+ row.append(button,page);
+ route.append(text("b","橋の向こうへ"),text("p",l.link),row);read.append(route);
+ const questions=text("details");questions.append(text("summary",lang("이 단원의 일본어 문제와 풀이 3개","この章の三つの問いと解き方")));
+ questions.firstChild.lang=document.documentElement.lang;
+ l.quiz.forEach((q,index)=>{
+  const box=text("div",null,"exercise");
+  box.append(text("b","問 "+(index+1)+"　"+q.prompt));
+  const items=text("ol");items.append(...q.choices.map(choice=>text("li",choice)));box.append(items);
+  const clue=text("details"),answer=text("details");
+  clue.append(text("summary","保存ヒント"),text("p",q.hint));
+  answer.append(text("summary","答えと解き方"),text("p","("+String(q.key+1)+")　"+q.choices[q.key]),text("p",q.answer));
+  box.append(clue,answer);questions.append(box)
+ });
+ read.append(questions);
+ if(scroll&&matchMedia("(max-width:740px)").matches)read.scrollIntoView({block:"start"})
+}
+function filter(keep=false){
+ const tokens=term.value.normalize("NFKC").trim().split(/\s+/).map(norm).filter(Boolean);
+ const filtered=lessons.filter(r=>
+  (branch.value===""||Number(branch.value)===r.f.group)&&(depth.value===""||Number(depth.value)===r.h)
+  &&tokens.every(t=>/^\d+\.\d+$/.test(t)?r.f.code===t:r.search.includes(t))
+ );
+ $("number").textContent=filtered.length+" / "+lessons.length+lang("단원"," 章");
+ if(!filtered.length){
+  results.replaceChildren();
+  read.lang=document.documentElement.lang;
+  read.replaceChildren(text("h3",lang("일치하는 단원이 없습니다.","見つかりませんでした。")),text("p",lang("단계를 바꾸거나 단어를 줄여 보세요.","高さを変えるか、ことばを短くしてください。")));
+  return
+ }
+ results.replaceChildren(...filtered.map(r=>{
+  const b=action(null,()=>select(r.seq,true));b.dataset.key=String(r.seq);
+  b.append(text("span",r.f.code+"　"+lang(r.f.ko,r.f.name)+"　·　"+lang(levels[r.h],heights[r.h])),text("b",r.l.title));b.lastChild.lang="ja";return b
+ }));
+ if(!keep || !filtered.some(row=>row.seq===chosen))chosen=filtered[0].seq;
+ select(chosen);
+ const curr=results.querySelector('[aria-current="true"]');
+ results.scrollTop+=curr.getBoundingClientRect().top-results.getBoundingClientRect().top-results.clientHeight*.35
+}
+function focusLesson(n){
+ term.value=branch.value=depth.value="";chosen=n;filter(true);read.scrollIntoView({block:"nearest"})
+}
+function menus(){
+ const options=(input,list)=>{
+  const before=input.value;
+  input.replaceChildren(...[lang("전체","すべて"),...list].map((s,i)=>{
+   const option=text("option",s);option.value=i?String(i-1):"";return option
+  }));input.value=before;
+ };
+ options(branch,groups.map(row=>lang(...row)));
+ options(depth,heights.map((s,i)=>lang(levels[i],s)));
+ term.placeholder=lang("경제　機会費用　5.2","哲学　機会費用　5.2");
+ const links=[[lang("중등 경제","中学の経済"),233],[lang("철학 최전선","哲学の研究"),319],[lang("컴퓨터과학","計算機科学"),15],[lang("초등 예술","小学校の芸術"),320]];
+ document.querySelectorAll("#suggest button").forEach(el=>el.remove());
+ for(const [s,i] of links)$("number").before(action(s,()=>focusLesson(i)));
+ filter(true)
+}
+term.addEventListener("input",e=>{if(!e.isComposing)filter()});
+term.addEventListener("compositionend",()=>filter());
+for(const c of [branch,depth])c.addEventListener("change",()=>filter());
+$("reset").onclick=()=>{term.value=branch.value=depth.value="";filter();term.focus()};
+function render(){
+ $("language").textContent=lang("日本語","한국어");
+ $("language").lang=lang("ja","ko");
+ $("build").textContent="Mac　·　β "+data.edition+"　/　"+data.revision;
+ $("proof").textContent=lang("Mac 플레이 검사 "+data.modes+"건과 iPad 시뮬레이터 검사 "+data.touch+"건을 바탕으로 만들었습니다. 실물 iPad는 미검증입니다.",
+ "Mac で "+data.modes+" 件、iPad シミュレータで "+data.touch+" 件の検証を行いました。実機の iPad は未確認です。");
+ gallery();movie(moving);menus();music(song)
+}
+$("language").onclick=()=>{document.documentElement.lang=lang("ja","ko");render()};
+render();
+</script>
+</body>
+</html>

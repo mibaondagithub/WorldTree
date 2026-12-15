@@ -32,6 +32,17 @@ def main():
               dict(REQUEST, question='bad\ninput'), dict(REQUEST, choices=['2','2']),
               dict(REQUEST, wrong='99'), dict(REQUEST, candidates=['unknown']),
               dict(REQUEST, evidence=''), dict(REQUEST, question='な'*75)]
+
+    # Same on-device session type, different bounded Japanese payload. Discard
+    # invalid examples before the Apple model is requested.
+    branch=dict(prompt='本と時間　何と何を比べる？', choices=list('甲乙丙丁'), wrong='甲',
+                question='どこに注目するの？', prior='大きさ', evidence='対象の条件に注目しよう。',
+                candidates=['leaf.clue','leaf.lesson','leaf.example'])
+    for change in (dict(prompt=''),dict(prompt='木'*169),dict(choices=list('甲乙丁丙')),
+                   dict(wrong='戊'),dict(prior=''),dict(prior='長'*37),dict(evidence='木'*236),
+                   dict(question='教えて？\n'),dict(candidates=['leaf.lesson','leaf.clue','leaf.example']),
+                   dict(candidates=['leaf.clue']),dict(key=1),dict(id='trial')):
+        reject.append(dict(branch,**change))
     for bad in reject:
         got = invoke(bad)
         check(got.returncode == 65 and not got.stdout, 'invalid query not rejected')

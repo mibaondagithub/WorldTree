@@ -51,7 +51,7 @@ def validate(directory):
         'c-more1.png','c-more2.png','c-more5.png','c-page1-1.png','c-page1-3.png','c-page2-10.png','c-complete.png',
         'c-star-molt.png','c-earned.png','c-outdoors.png')),
         'screenshots')
-    print('PASS 6 broad fields, 42 individually opened entries, 2 playable regions, 12 unique successes and 13 saved hints.')
+    print('PASS 6 broad fields, 42 individually opened entries, 2 prologue regions, 12 prologue successes and 13 saved hints.')
 
 
 if __name__ == '__main__':

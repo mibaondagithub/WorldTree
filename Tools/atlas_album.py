@@ -1,0 +1,147 @@
+"""Assemble a private player guide from accepted beta runs. No network, no raw logs."""
+from __future__ import annotations
+import argparse
+import ast
+import hashlib
+from html import escape
+import json
+from pathlib import Path
+import re
+import subprocess
+import zipfile
+
+from atlas_proof import ROOT, PHASES, TABLET, need, verify_build
+
+TRACKS=("Meadow","Canal","Duel","Canopy","CanopyRain","Clockwork","GlassSky","GoldField","NightFair","MoonPoem")
+NAMES=(("초원","草原"),("수로","水路"),("대결","決闘"),("세계수","世界樹"),
+       ("자연과학","自然科学"),("공학·기술","工学・技術"),("의학·보건","医学・保健学"),
+       ("농학·수의학","農学・獣医学"),("사회과학","社会科学"),("인문학·예술","人文学・芸術"))
+MOVIES=(("Highlands","philosophy","07-plain","철학의 산길","哲学の山道"),
+        ("Whale","wind","03-whale","구름고래의 시련","雲鯨の試練"),
+        ("Journey","film","02-plain","바람의 골짜기","風の谷"),
+        ("Tutor","live","19-advice","수호령에게 묻기","精霊に聞く"))
+
+def read_json(p):return json.loads(p.read_bytes())
+
+def sha(p):
+    with p.open("rb") as f:
+        h=hashlib.sha256()
+        for block in iter(lambda:f.read(512*1024),b""):h.update(block)
+        return h.hexdigest()
+
+def extract():
+    """Read the printed handbook's metadata without a PDF or font dependency."""
+    src=(ROOT/"Tools/publish_trails.py").read_text()
+    names=ast.literal_eval("("+re.search(r"KOREAN=\((.*?)\)\.split",src,re.S)[1]+")").split("|")
+    pdfs=[(ast.literal_eval(re.search("^"+key+r"=(.+)$",src,re.M)[1]))
+          for key in ("SHORT","CATALOG","BOOKLET")]
+    return names,pdfs
+
+def chapters(file):
+    out=subprocess.check_output(["ffprobe","-v","error","-show_entries",
+        "chapter=start_time:chapter_tags=title","-of","json",file])
+    return [[round(float(c["start_time"]),2),c["tags"]["title"]] for c in json.loads(out)["chapters"]]
+
+def prepare(d,rev,edition):
+    e=d/"Evidence"
+    info=read_json(e/"verification.json")
+    need(rev==info["revision"] and edition==info["edition"],"Mixed album and build")
+    need(set(info["mac"])==set(PHASES) and set(info["simulator"])==set(TABLET),"Partial album")
+    source=ROOT/"Assets/Resources/Canopy.json"
+    book=read_json(source)
+    checksum=sha(source)
+    need(checksum==info["syllabus"]["sha256"],"Book mismatch")
+    external={}
+    files={"verification.json"}
+    def media(key,filename):
+        entry=info["mac"][key]["label"]
+        need(re.fullmatch(key+r"(?:-r\d+)?",entry) and re.fullmatch(r"[a-zA-Z0-9-]+",filename),"Unsafe name")
+        path=f"{entry}/{filename}.png"
+        files.add(path)
+        return path
+    names,pdfs=extract()
+    need(len(names)==len(book["fields"])==42,"Names")
+    for i,(name,field) in enumerate(zip(names,book["fields"])):
+        field["ko"]=name
+        field["peak"]=media("trek",f"peak-{i:02}")
+        for k,lesson in enumerate(field["lessons"]):
+            lesson["page"]=7+i*9+k
+            need(len(lesson["quiz"])==3,"Incomplete quiz")
+        field.pop("reading")
+    for i,name in enumerate(pdfs):
+        need(name==Path(name).name and name.endswith(".pdf"),"Unexpected edition")
+        external[f"Study/{i+1}.pdf"]=d.parent/("Study-"+edition+"-"+checksum[:7])/name
+    for key in TRACKS:external[f"Music/{key}.wav"]=ROOT/"Assets/Resources/Music"/(key+".wav")
+    films=[]
+    for key,mode,still,ko,ja in MOVIES:
+        path=key+".mp4"
+        files.add(path)
+        points=chapters(e/path)
+        need(len(points)==info["films"][key]["chapters"],"Chapter mismatch")
+        films.append(dict(file=path,poster=media(mode,still),ko=ko,ja=ja,points=points,**info["films"][key]))
+    ledger=info["mac"]
+    response=next(r for r in ledger["spirit"]["guardian"] if r["mode"]=="live")
+    m=ledger["spirit"]["guardian"].index(response)
+    lines=(ROOT/"Assets/Core/Beta.cs").read_text()
+    title=re.search(r'const string Title\s*=\s*"([^"]+)"',lines)[1]
+    data=dict(title=title,book=book,revision=rev[:8],edition=edition,
+        tracks=[(k,*n) for k,n in zip(TRACKS,NAMES)],films=films,
+        hero=media("philosophy","07-plain"),cover=media("film","00-title"),
+        live=ledger["live"]["hint"]["milliseconds"],answered=sum(
+          r["mode"]=="live" for r in ledger["spirit"]["guardian"]),
+        links=info["syllabus"]["crossings"],modes=len(ledger),touch=len(info["simulator"]),
+        map=media("philosophy","10a-stars"),festival=media("stories","89-festival"),
+        gallery=[media(a,b) for a,b in [
+            ("film","02-plain"),("film","05-canal"),("philosophy","10a-stars"),
+            ("philosophy","03-workshop"),("live","16-defeat"),("live","17-notes"),
+            ("film","19-advice"),("live","19-advice"),("spirit",f"1{m}-live"),
+            ("film","25-warp"),("film","26-shortcut"),("film","27-transfer"),
+            ("film","30-twins"),("landmarks","shape-6"),("stories","89-festival")]])
+    for i in (0,8,19,24,29,39):data.setdefault("views",[]).append(media("landmarks",f"field-{i:02}-plain"))
+    template=(ROOT/"Tools/atlas.html").read_text()
+    encoded=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
+    html=template.replace("@@TITLE@@",escape(title)).replace("@@DATA@@",encoded)
+    need("@@DATA@@" not in html and "file:///" not in html and "/Users/" not in html,"Private link")
+    for target in files:
+        file=e/target
+        need(file.is_file() and file.resolve()==file and file.stat().st_size>64,target)
+    for key,file in external.items():
+        need(file.is_file() and file.resolve()==file and file.stat().st_size>1024,key)
+    return html,external,sorted(files|set(external)|{"index.html"})
+
+def make(d,html,external,files,check=False):
+    e=d/"Evidence"
+    index=e/"index.html"
+    bundle=d/"index-presentation.zip"
+    if not check:
+        need(not index.exists() and not bundle.exists(),"Use --check on a finished album")
+    for key,src in external.items():
+        target=e/key
+        if not check and not target.exists():
+            target.parent.mkdir(parents=True,exist_ok=True)
+            need(target.parent.resolve()==target.parent,"Unsafe folder")
+            subprocess.run(["/bin/cp","-c","-n",src,target],check=True)
+        need(target.resolve()==target and sha(target)==sha(src),"Asset mismatch "+key)
+    if not check:
+        with index.open("x",encoding="utf-8") as h:h.write(html)
+        with zipfile.ZipFile(bundle,"x",compression=zipfile.ZIP_STORED) as z:
+            for key in files:
+                z.write(e/key,"WorldTree/"+key,compress_type=zipfile.ZIP_DEFLATED if key.endswith((".html",".json")) else zipfile.ZIP_STORED)
+    need(index.read_text()==html,"Stale index")
+    with zipfile.ZipFile(bundle) as z:
+        need(z.namelist()==["WorldTree/"+k for k in files],"Archive file list")
+        for key in files:
+            with z.open("WorldTree/"+key) as src:
+                digest=hashlib.sha256()
+                for chunk in iter(lambda:src.read(1024*512),b""):digest.update(chunk)
+            need(digest.hexdigest()==sha(e/key),key)
+    print(index)
+    print("Archive",len(files),"entries",bundle.stat().st_size,"bytes",sha(bundle))
+
+if __name__=="__main__":
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("id")
+    ap.add_argument("--check",action="store_true")
+    ns=ap.parse_args()
+    d,rev,edition=verify_build(ns.id)
+    make(d,*prepare(d,rev,edition),ns.check)
