@@ -3,7 +3,7 @@
 # Check never signs. Install never replaces a previous app or auto-registers a device.
 set -euo pipefail
 cd -P "$(dirname "$0")/.."
-id=0.2-78c1ba3
+id=0.2-101d2ef
 action=install
 case "${1:-}" in
     "") ;;

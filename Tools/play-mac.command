@@ -8,8 +8,8 @@ if [[ -f "$here/revision" && -d "$here/Mac/WorldTree.app" ]]; then
 else
     cd -P "$here/.."
 fi
-revision=78c1ba343415f0b25ea70113d167be06a8bb7c59
-build="$PWD/Builds/Beta/0.2-78c1ba3"
+revision=101d2efc5ce3fbf79255b175bf96a765040229ee
+build="$PWD/Builds/Beta/0.2-101d2ef"
 app="$build/Mac/WorldTree.app"
 info="$app/Contents/Info.plist"
 

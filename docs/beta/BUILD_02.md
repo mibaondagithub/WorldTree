@@ -2,24 +2,24 @@
 
 게임 제목은 「エーツ・ハッダアット・トーヴ・ヴァーラー」다. 표시에 쓰는 값은 [Beta.cs](../../Assets/Core/Beta.cs)의 `Title`, 앱 판본은 `Version`에 있다. Mac과 iOS는 같은 [게임 장면](../../Assets/Scenes/FirstWalk.unity)을 사용한다. `Builds/iPad-Smoke`와 `Assets/DeviceCheck.unity`는 별도 구체 시험에 속한다.
 
-[Mac 앱](../../Builds/Beta/0.2-78c1ba3/Mac/WorldTree.app) · [일본어 조작법](PLAY_02_JA.md) · [여덟 여정](TOURS_02.md) · [시연 순서](DEMO_02_JA.md) · [기기별 결과](QA_02.md) · [작업 기록](STATUS.md)
+[Mac 앱](../../Builds/Beta/0.2-101d2ef/Mac/WorldTree.app) · [일본어 조작법](PLAY_02_JA.md) · [여덟 여정](TOURS_02.md) · [시연 순서](DEMO_02_JA.md) · [기기별 결과](QA_02.md) · [작업 기록](STATUS.md)
 
 ## 인도본 열기
 
-1. 이 Mac의 주 저장소에서 [WorldTree.app](../../Builds/Beta/0.2-78c1ba3/Mac/WorldTree.app)을 연다. Apple Silicon용 로컬 서명 앱이다. 두 판은 표시 이름과 앱 식별자가 같다. 0.1이 열린 상태에서는 [0.2 새 창 열기](../../Builds/Beta/0.2-78c1ba3/Play-0.2.command)를 한 번 실행한다. 이 도구는 커밋·판본·로컬 서명을 확인한 뒤 지정한 경로에서 새 창을 연다. 이미 0.2를 플레이하고 있다면 그 창의 책갈피를 쓰자. 별도 창들은 한 개의 책갈피를 공유한다. 「学びの枝を選ぶ」→「さがす」→「機会費用」로 경제학에서 시작해 본다. 계곡 산책은 「風の谷ではじめる」다.
+1. 이 Mac의 주 저장소에서 [WorldTree.app](../../Builds/Beta/0.2-101d2ef/Mac/WorldTree.app)을 연다. Apple Silicon용 로컬 서명 앱이다. 두 판은 표시 이름과 앱 식별자가 같다. 0.1이 열린 상태에서는 [0.2 새 창 열기](../../Builds/Beta/0.2-101d2ef/Play-0.2.command)를 한 번 실행한다. 이 도구는 커밋·판본·로컬 서명을 확인한 뒤 지정한 경로에서 새 창을 연다. 이미 0.2를 플레이하고 있다면 그 창의 책갈피를 쓰자. 별도 창들은 한 개의 책갈피를 공유한다. 「学びの枝を選ぶ」→「さがす」→「機会費用」로 경제학에서 시작해 본다. 계곡 산책은 「風の谷ではじめる」다.
 2. 본편을 떠날 때 「記録」→「この端末にしおりを保存」→「保存する」로 한 개의 책갈피를 저장한다. 다음에는 타이틀의 「しおりから再開」를 누른다. 책갈피를 교체하기 전에 새 기록과 기존 기록의 수치를 확인한다. 서장 진척과 쓰던 질문은 보존하지 않는다.
 3. [시뮬레이터 열기](../../Tools/open-simulator.command)는 이 프로젝트의 전용 iPad 가상 기기에 설치된 앱을 시작한다. Mac의 책갈피와 분리되어 있다. 세로 테두리에 가로로 보이면 해당 창에서 ⌘→를 누른다. 시뮬레이터의 모델 사용 가능 여부는 Mac과 다르다.
-4. [오프라인 안내서](../../Builds/Beta/0.2-78c1ba3/Evidence/index.html)는 한국어와 일본어를 전환할 수 있다. 학문과 높이, 분야 번호·이름·문항 일부를 검색하고 다리 반대편 단원까지 살펴볼 수 있다. 한국어 단원 제목으로도 찾을 수 있다. 목록의 사진은 긴 도보 시험에서 각 분야를 지나며 찍었다. 실제 촬영 높이에 따라 사진에서 해당 단원을 열 수 있다. 「여기서 다른 단원까지 길 찾기」로 산길·다리 또는 산길·전이문 경로를 비교한다. 안내서에서 산길 1,008문항과 서장 12문항을 풀 수 있다. 틀린 문제는 「오답 다시 풀기」로 찾아볼 수 있다. 선택은 한 탭에서만 유지되고 페이지를 새로 고치면 사라진다. 게임이나 책갈피에 전달하지 않는다. 영상에는 게임의 실제 음악과 화면이 담겼다. [한일 발표 자료 압축본](../../Builds/Beta/0.2-78c1ba3/index-presentation.zip)은 폴더를 모두 풀고 안의 `index.html`을 연다.
-5. [Mac 앱 압축본](../../Builds/Beta/0.2-78c1ba3/WorldTree-macOS.zip)은 같은 Mac에서 따로 풀어 실행할 수 있다. 보관용 실행 도구는 주 저장소의 `bash Tools/play-mac.command --pin`으로 원래 빌드 폴더에 한 번만 복제할 수 있다. 다른 Mac, App Store, 공증과 외부 배포는 확인 범위에 없다. [Unity 소스 압축본](../../Builds/Beta/0.2-78c1ba3/WorldTree-Unity-source.zip)은 새 폴더에 풀어 `WorldTree/OPEN-ME.md`를 따른다. 원래 분업·검증을 이어갈 때는 비공개 Git 주 저장소를 사용한다.
+4. [오프라인 안내서](../../Builds/Beta/0.2-101d2ef/Evidence/index.html)는 한국어와 일본어를 전환할 수 있다. 학문과 높이, 분야 번호·이름·문항 일부를 검색하고 다리 반대편 단원까지 살펴볼 수 있다. 한국어 단원 제목으로도 찾을 수 있다. 목록의 사진은 긴 도보 시험에서 각 분야를 지나며 찍었다. 실제 촬영 높이에 따라 사진에서 해당 단원을 열 수 있다. 「여기서 다른 단원까지 길 찾기」로 산길·다리 또는 산길·전이문 경로를 비교한다. 안내서에서 산길 1,008문항과 서장 12문항을 풀 수 있다. 틀린 문제는 「오답 다시 풀기」로 찾아볼 수 있다. 선택은 한 탭에서만 유지되고 페이지를 새로 고치면 사라진다. 게임이나 책갈피에 전달하지 않는다. 영상에는 게임의 실제 음악과 화면이 담겼다. [한일 발표 자료 압축본](../../Builds/Beta/0.2-101d2ef/index-presentation.zip)은 폴더를 모두 풀고 안의 `index.html`을 연다.
+5. [Mac 앱 압축본](../../Builds/Beta/0.2-101d2ef/WorldTree-macOS.zip)은 같은 Mac에서 따로 풀어 실행할 수 있다. 보관용 실행 도구는 주 저장소의 `bash Tools/play-mac.command --pin`으로 원래 빌드 폴더에 한 번만 복제할 수 있다. 다른 Mac, App Store, 공증과 외부 배포는 확인 범위에 없다. [Unity 소스 압축본](../../Builds/Beta/0.2-101d2ef/WorldTree-Unity-source.zip)은 새 폴더에 풀어 `WorldTree/OPEN-ME.md`를 따른다. 원래 분업·검증을 이어갈 때는 비공개 Git 주 저장소를 사용한다.
 
-[한 파일로 푸는 문제집](../../Builds/Beta/0.2-78c1ba3/WorldTree-0.2-Workbook.html)은 인터넷·게임·별도 폴더 없이 로컬 브라우저에서 연다. 본편의 한일 단원명과 336개 연결, 서장 12문항을 포함한 총 1,020문항, 복습 목록, 산길 사진 42장과 여덟 추천 코스를 담았다. 게임의 실시간 수호령은 호출하지 않으며 표시되는 단서는 미리 쓴 문장이다. 올바른 답과 해설도 앱과 같은 원고를 쓴다. 새로 고침하면 연습 결과가 사라진다.
+[한 파일로 푸는 문제집](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Workbook.html)은 인터넷·게임·별도 폴더 없이 로컬 브라우저에서 연다. 본편의 한일 단원명과 336개 연결, 서장 12문항을 포함한 총 1,020문항, 복습 목록, 산길 사진 42장과 여덟 추천 코스를 담았다. 게임의 실시간 수호령은 호출하지 않으며 표시되는 단서는 미리 쓴 문장이다. 올바른 답과 해설도 앱과 같은 원고를 쓴다. 새로 고침하면 연습 결과가 사라진다.
 
 ## 결과 대조
 
-빌드 ID는 `0.2-78c1ba3`, 두 플랫폼의 게임 입력은 `78c1ba343415f0b25ea70113d167be06a8bb7c59`다. 이후의 시험 도구와 문서 이력은 게임 입력과 별도로 관리한다. 주 저장소에서 다음을 실행한다.
+빌드 ID는 `0.2-101d2ef`, 두 플랫폼의 게임 입력은 `101d2efc5ce3fbf79255b175bf96a765040229ee`다. 이후의 시험 도구와 문서 이력은 게임 입력과 별도로 관리한다. 주 저장소에서 다음을 실행한다.
 
 ```bash
-id=0.2-78c1ba3
+id=0.2-101d2ef
 d="Builds/Beta/$id"
 bash Tools/play-mac.command --check
 python3 -B Tools/study_page.py "$id" --check
@@ -45,7 +45,7 @@ python3 -B Tools/replay_atlas.py "$id" check
 전용 시험에서만 쓰는 브라우저를 연다. Mac WebKit 시험은 문제집 파일 하나에만 읽기 권한을 준다. Playwright CLI와 Chrome 시험은 이 Mac의 127.0.0.1에서 실행하는 동안만 안내서와 해당 자료를 읽을 수 있다. 시험 탭의 재생음만 끄고 실행 후 브라우저와 임시 서버를 닫는다. CLI는 이미 설치된 `playwright-cli`를 사용하거나 환경 변수 `PWCLI`에 경로를 지정한다. 작업 폴더는 이번 검증을 위해 따로 만든다.
 
 ```bash
-id=0.2-78c1ba3
+id=0.2-101d2ef
 base="$PWD"
 page="$PWD/Builds/Beta/$id"
 xcrun swift Tests/QA/Workbook.swift "$page/WorldTree-0.2-Workbook.html"
@@ -93,7 +93,7 @@ python3 -B Tools/atlas_album.py "$id"
 python3 -B Tools/replay_atlas.py "$id" check
 ```
 
-- [90초 안내](../../Builds/Beta/0.2-78c1ba3/Introduction.mp4)는 네 연속 녹화본에서 실제 속도로 5초씩 뽑은 18장면이다. 서장의 저장 단서와 실시간 기기 생성은 각각 다른 세션이다. 대기는 줄였고 실제 걸린 시간은 오른쪽에 표시한다. [편집표](../../Builds/Beta/0.2-78c1ba3/Introduction.json)는 입력 기록의 시각, 출처와 각 파일의 해시를 담는다. [안내서](../../Builds/Beta/0.2-78c1ba3/Evidence/index.html)에서도 편집본과 네 녹화본을 각각 연다.
+- [90초 안내](../../Builds/Beta/0.2-101d2ef/Introduction.mp4)는 네 연속 녹화본에서 실제 속도로 5초씩 뽑은 18장면이다. 서장의 저장 단서와 실시간 기기 생성은 각각 다른 세션이다. 대기는 줄였고 실제 걸린 시간은 오른쪽에 표시한다. [편집표](../../Builds/Beta/0.2-101d2ef/Introduction.json)는 입력 기록의 시각, 출처와 각 파일의 해시를 담는다. [안내서](../../Builds/Beta/0.2-101d2ef/Evidence/index.html)에서도 편집본과 네 녹화본을 각각 연다.
 - 산길은 `mac bridges`로 다리 방향 전환 8회와 첫 도착 화면을 검사한다. `mac trek`은 정답이나 전이 없이 336개 비석을 일주하는 시험이다. 먼 곳으로 전이할 때는 배경 그림과 단원명이 바뀌고, 화면 아래의 다섯 표시가 주변 산길이 완성된 수만큼 채워진다. 이때 음악은 계속되고 이동은 도착 후 다시 시작된다.
 - 한 건만 실행하려면 `mac philosophy`, `mac economics`, `mac wind`, `simulator canopy`처럼 모드 이름을 붙인다. 이미 있는 결과는 다시 검사한다. 새 재시험은 예를 들어 `mac wind --retry 2`로 별도 폴더에 남긴다. 원인을 검토한 뒤 통과한 시도만 `Evidence/wind.accepted`에 `wind-r2` 한 줄로 선택한다. 시뮬레이터의 대응 위치는 `Evidence/Tablet/`이다. 기존 증거나 영상을 덮어쓰지 않는다.
 - 기기 내 모델이 오랜만에 실행되는 경우 `python3 -B Tools/prepare_tutor.py "$id"`로 같은 빌드에 동봉된 도우미에 합성 역사 질문을 한 번 보낼 수 있다. 모델을 준비하는 선택 절차다. 외부 접속을 끄고, 사용자 기록을 읽지 않으며, 문장이나 설정을 저장하지 않는다. 결과는 게임의 성공 건수와 분리한다.
@@ -104,7 +104,7 @@ python3 -B Tools/replay_atlas.py "$id" check
 
 ## 실물 iPad
 
-지금은 사용자가 연결을 보류했다. 이 단락은 실물 시험을 재개한 날을 위한 절차다. [기기용 Xcode 프로젝트](../../Builds/Beta/0.2-78c1ba3/iOS/Unity-iPhone.xcodeproj)는 `Unity-iPhone` 스킴, Release, iPad, `org.worldtree.knowledge.beta`다. 무서명 제품은 서명할 수 있는 소스와 기기용 컴파일의 검사용이다.
+지금은 사용자가 연결을 보류했다. 이 단락은 실물 시험을 재개한 날을 위한 절차다. [기기용 Xcode 프로젝트](../../Builds/Beta/0.2-101d2ef/iOS/Unity-iPhone.xcodeproj)는 `Unity-iPhone` 스킴, Release, iPad, `org.worldtree.knowledge.beta`다. 무서명 제품은 서명할 수 있는 소스와 기기용 컴파일의 검사용이다.
 
 1. iPad Pro를 잠금 해제하고 연결한 뒤 필요한 신뢰 확인과 이미 허용한 개발 계정의 인증을 본인이 처리한다. Xcode에서 기기 지원 여부, 개발자 모드와 기존 서명 팀·인증서·프로파일을 확인한다. 새 계약·기기 자동 등록·보안 설정 변경은 수행하지 않는다.
 2. 재개 시 `Tools/install-ipad.command --check`로 확인한다. 승인된 구성이 유효하고 같은 번들 ID가 없을 때 [설치 명령](../../Tools/install-ipad.command)이 별도 기기용 빌드·설치·실행을 시도한다. 기존 앱은 대체하거나 삭제하지 않는다. 인증 값이나 기기 ID를 채팅이나 Git에 남기지 않는다.
