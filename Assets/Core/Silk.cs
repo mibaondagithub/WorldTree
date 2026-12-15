@@ -146,6 +146,15 @@ namespace WorldTree
             g.texture=tex;g.uvRect=new Rect(0,0,1,1);g.color=A(Color.white,alpha);
             return g.rectTransform;
         }
+        public void Realm(int group,float x,float y,float width,float height)
+        {
+            var tr=Pic("Realm"+(group/3),x,y,width,height);
+            var img=tr.GetComponent<RawImage>();
+            float ratio=(float)img.texture.width*3/img.texture.height;
+            float u=Min(1f,width/height/ratio)*.983f,v=Min(1f,ratio*height/width)*.982f;
+            tr.sizeDelta=new Vector2(width,height);
+            img.uvRect=new Rect(.5f-u*.5f,(2-group%3+.5f-v*.5f)/3,u,v/3);
+        }
         public void Vignette(int i,float x,float y,float width,float height)
         {
             var tr=Pic("Tales",x,y,width,height);

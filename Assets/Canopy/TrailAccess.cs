@@ -177,18 +177,68 @@ namespace WorldTree
             {
                 backtrack=standing;backPos=actor.position;backYaw=yaw;
             }
-            if(ridges==null)ridges=new Terraces(canopy,world,pal);
-            ridges.root.gameObject.SetActive(true);
             climbing=true;selectingStart=false;
-            SetPage(Page.Field);
             speed=0;quarter=false;millVista=false;vista=0;
             actor.position=safe=Terraces.Start(target);
             avatar.rotation=Quaternion.identity;
             yaw=0;pitch=4;range=6.35f;
-            ridges.Show(actor.position,logbook);ridges.Refresh(logbook);
             standing=chosen=target;logbook.Visit(target,false);
-            UpdateCrests();
-            ResetSheet();CheckTrail();
+            UpdateCrests();ResetSheet();
+            if(ridges!=null&&ridges.InPlace(actor.position))
+            {
+                EndArrival(cross);
+                return;
+            }
+            // Stop field input until the entire destination is ready. This screen
+            // runs on the real game clock. Audio continues, quest time does not.
+            SetPage(Page.Arrival);
+            world.gameObject.SetActive(false);
+            arrivalFrame=arrivalLamps=0;
+            arrivalWarp=cross;
+            arrivalStarted=Time.realtimeSinceStartupAsDouble;
+            arrival=PrepareDestination().GetEnumerator();
+        }
+
+        System.Collections.Generic.IEnumerator<int> arrival;
+        int arrivalFrame,arrivalLamps;
+        bool arrivalWarp;
+        double arrivalStarted;
+        System.Collections.Generic.IEnumerable<int> PrepareDestination()
+        {
+            if(ridges==null)ridges=new Terraces(canopy,world,pal);
+            foreach(int n in ridges.Assemble(actor.position,logbook))yield return n;
+        }
+        bool AdvanceArrival()
+        {
+            // Paint the destination before starting any expensive work.
+            if(arrivalFrame++>0)
+            {
+                double until=Time.realtimeSinceStartupAsDouble+.017;
+                do
+                {
+                    if(!arrival.MoveNext())
+                    {
+                        arrival.Dispose();
+                        arrival=null;
+                        if(simulated)Debug.Log(FormattableString.Invariant(
+                            $"WT arrival {standing} lamps={arrivalLamps} frames={arrivalFrame} seconds={Time.realtimeSinceStartupAsDouble-arrivalStarted:F3}"));
+                        EndArrival(arrivalWarp);
+                        return true;
+                    }
+                    arrivalLamps=Max(arrivalLamps,arrival.Current);
+                    if(arrivalLamps==5)break;
+                }while(Time.realtimeSinceStartupAsDouble<until);
+            }
+            DrawArrival();
+            return false;
+        }
+        void EndArrival(bool cross)
+        {
+            ridges.Refresh(logbook);
+            ridges.root.gameObject.SetActive(true);
+            world.gameObject.SetActive(true);
+            SetPage(Page.Field);
+            CheckTrail();
             if(cross)Cue("warp");
             Say(Course.place+"　／　"+canopy.heights[Elevation],3.4f);
         }

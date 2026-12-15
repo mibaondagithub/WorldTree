@@ -372,6 +372,7 @@ namespace WorldTree
                 for(int h=0;h<8;h++)
                 {
                     chosen=f*8+h;
+                    DrawArrival();layouts++;issues+=ui.CheckText(chosen+" arrival");
                     Sheet(Desk.Routes);Inspect();
                     Decide("rdread");Inspect();
                     Decide("rdsource");Inspect();

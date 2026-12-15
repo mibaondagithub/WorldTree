@@ -8,7 +8,7 @@ namespace WorldTree
     {
         // Distant islands follow the ring horizontally. The tree is always on the
         // high side of the path and remains a compass even when all UI is hidden.
-        void BuildHorizon()
+        System.Collections.Generic.IEnumerable<int> BuildHorizon()
         {
             orbit=Parent(root,"雲海");
             var dice=new System.Random(622);
@@ -18,6 +18,7 @@ namespace WorldTree
             V heart=new V(-57,23,277);
             for(int i=0;i<13;i++)
             {
+                yield return 0;
                 float a=2*PI*i/13;
                 m.Stroke(s=>heart+Y*109*(s-.34f)+new V(17*Cos(a+s*4),0,14*Sin(a+s*4))+X*22*s*s,
                     15,4,i%2==0?0xc396a1:0xa07789,18,8);
@@ -42,11 +43,13 @@ namespace WorldTree
             }
             for(int j=0;j<97;j++)
             {
+                if(j%9==0)yield return 0;
                 V at=new V(R(-190,190),R(-22,-11),R(-110,278));
                 m.Oval(at,new V(R(16,37),R(4,9),R(12,35)),j%2==0?0xfff2ec:0xcad9ec,10,5,0,1,.17f);
             }
             for(int i=0;i<22;i++)
             {
+                if(i%6==0)yield return 0;
                 float a=i*PI*.61f;
                 float r=R(88,159);
                 V p=new V(Cos(a)*r,R(-1,55),Sin(a)*r+75);
@@ -58,6 +61,7 @@ namespace WorldTree
                 g.Rod(p+Y*8-X*9,p-Y*27-X*9,1.22f,0x88dddd,.19f);
                 g.Pearl(p+Y*29,.56f,Brass,6);
             }
+            yield return 0;
             m.Finish(orbit,paint,"天蓋");
             g.Finish(orbit,lamp,"星の滝");
             for(int j=0;j<3;j++)m.Ring(V.zero,28+j*11,.147f,j%2==0?Brass:Ivory,true);

@@ -117,6 +117,36 @@ namespace WorldTree
                 ui.Register("reach"+n,at,y,gap-3,90);
             }
         }
+        void DrawArrival()
+        {
+            ui.Begin();
+            dirty=false;pad=thumb=painting=null;
+            var mid=ui.ScreenPt(new Vector2(Screen.width*.5f,Screen.height*.5f));
+            float w=(Screen.width+4)/ui.Scale,h=(Screen.height+4)/ui.Scale;
+            ui.Realm(Clan,mid.x,mid.y,w,h);
+            ui.Box(mid.x,mid.y,w,h,A(Night,.16f),0,0,A(Night,.76f));
+            float x=ui.X,y=ui.H*.62f;
+            ui.Box(mid.x,y+121,w,395,A(Night,0),0,0,A(Night,.77f));
+            ui.Label(Course.code+"　　 "+Course.name+"　　 "+canopy.heights[Elevation],x,y-60,ui.W-106,44,22,Gold,true);
+            ui.Label(Course.place,x,y+3,ui.W-135,77,49,A(Night,.87f),true);
+            ui.Label(Course.place,x,y,ui.W-135,77,49,Bright,true);
+            ui.Label(Topic.title,x,y+64,ui.W-126,60,27,Bright,true,TextAnchor.MiddleCenter,true);
+            float glow=Sin(Time.unscaledTime*8)*.5f+.5f;
+            float at=ui.H-99;
+            ui.Line(x-200,at,x-104,at,1.5f,A(Gold,.74f));
+            ui.Line(x+104,at,x+200,at,1.5f,A(Gold,.74f));
+            for(int i=0;i<5;i++)
+            {
+                float u=x+39*(i-2);
+                bool ready=i<arrivalLamps;
+                float side=i==arrivalLamps?16+glow*6:16;
+                ui.Shape(Form.Diamond,u,at,side,side,ready?Gold:A(Gold,.68f),0,ready?0:1.5f);
+                if(i==arrivalLamps)ui.Star(u,at,8+glow*6,Bright);
+            }
+            ui.Label(arrivalWarp?"転移の道を結んでいます":"山道を照らしています",x,at+43,505,47,19,Bright);
+            ui.End();
+        }
+
         void RidgeHud()
         {
             float w=ui.W,h=ui.H;

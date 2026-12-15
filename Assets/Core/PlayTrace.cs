@@ -121,6 +121,7 @@ namespace WorldTree
         {
             InputSystem.QueueStateEvent(automation,new TouchState { touchId=id,position=ui.Pixel(p),phase=phase,pressure=phase==Phase.Ended?0:1 });
         }
+        int capturedArrivals;
         IEnumerator Tap(string id)
         {
             yield return new WaitForSecondsRealtime(.165f);
@@ -130,6 +131,22 @@ namespace WorldTree
             SendPoint(f,pt,Phase.Began);yield return null;yield return null;
             if(active!=id) throw new Exception($"touch expected {id} got {active} phase={automation.primaryTouch.phase.ReadValue()} focused={Application.isFocused}");
             SendPoint(f,pt,Phase.Ended);yield return null;yield return null;
+            if(page==Page.Arrival)
+            {
+                double start=Time.realtimeSinceStartupAsDouble;
+                if(scenario=="bridges"&&id=="rdtravel")yield return Snap("02-arrival");
+                if(scenario=="landmarks"&&(capturedArrivals&(1<<Clan))==0)
+                {
+                    capturedArrivals|=1<<Clan;
+                    yield return Snap("arrival-"+Clan);
+                }
+                while(page==Page.Arrival)
+                {
+                    if(Time.realtimeSinceStartupAsDouble-start>60)throw new Exception("Landing timed out");
+                    yield return null;
+                }
+                Expect(page==Page.Field&&ridges.Covers(actor.position,logbook),"visible landing after "+id);
+            }
             Debug.Log("WT tap "+id+" -> "+page);
         }
         IEnumerator Drag(Vector2 at,Vector2 delta,int frames=11)

@@ -54,7 +54,6 @@ namespace WorldTree
             var high=Resources.Load<Texture2D>("Ink/Realm1");
             if(!low||!high)throw new InvalidOperationException("Missing sky paintings");
             Shader.SetGlobalTexture("_LowSea",low);Shader.SetGlobalTexture("_HighSea",high);
-            BuildHorizon();
         }
         static Transform Parent(Transform owner,string title)
         {
@@ -164,36 +163,19 @@ namespace WorldTree
             }while(Time.realtimeSinceStartupAsDouble-start<seconds);
             PeakSliceMs=Max(PeakSliceMs,(float)((Time.realtimeSinceStartupAsDouble-start)*1000));
         }
-        Strip Take(int f,bool crossing)
-        {
-            if(spareKey!=f)
-            {
-                // A warp can skip any number of fields, including the one that
-                // was in progress. It must still land on a fully populated ridge.
-                if(crossing)Late++;
-                var row=Begin(f);
-                using(var all=Build(f,row))while(all.MoveNext()){}
-                return row;
-            }
-            var incoming=spare;
-            if(carving!=null)
-            {
-                if(crossing)Late++;
-                while(carving.MoveNext()){}
-            }
-            else if(crossing)
-            {
-                Prepared++;
-                if(parked)Resumed++;
-            }
-            spare=null;
-            ClearSpare();
-            return incoming;
-        }
+        public bool InPlace(V p)=>center==Column(p.x);
         public void Show(V p,BranchBook book)
         {
+            if(InPlace(p))return;
+            // Walking into an adjacent field normally consumes a prepared edge.
+            // Even an unusually fast crossing can never see incomplete ground.
+            foreach(int _ in Assemble(p,book)){}
+        }
+        public IEnumerable<int> Assemble(V p,BranchBook book)
+        {
             int col=Column(p.x);
-            if(center==col)return;
+            if(center==col)yield break;
+            if(!orbit)foreach(int step in BuildHorizon())yield return step;
             center=col;
             stale.Clear();
             foreach(var item in active)
@@ -216,11 +198,35 @@ namespace WorldTree
                 bool added=!active.TryGetValue(f,out var row);
                 if(added)
                 {
-                    row=active[f]=Take(f,crossing);
+                    if(spareKey==f)
+                    {
+                        row=spare;
+                        if(carving!=null)
+                        {
+                            if(crossing)Late++;
+                            while(carving.MoveNext())yield return 0;
+                        }
+                        else if(crossing)
+                        {
+                            Prepared++;
+                            if(parked)Resumed++;
+                        }
+                        spare=null;
+                        ClearSpare();
+                    }
+                    else
+                    {
+                        if(crossing)Late++;
+                        row=Begin(f);
+                        using(var parts=Build(f,row))
+                            while(parts.MoveNext())yield return 0;
+                    }
+                    active[f]=row;
                     for(int h=0;h<8;h++)row.seals[h].gameObject.SetActive(book.Score(f*8+h)>0);
                 }
                 row.root.localPosition=new V((col+k)*Span,0,Base);
                 if(added)row.root.gameObject.SetActive(true);
+                yield return k+3;
             }
             ClearSpare();
             if(crossing){spare=outgoing;spareKey=stale[0];parked=true;}

@@ -13,7 +13,7 @@ namespace WorldTree
         enum Page
         {
             Title, Field, Map, Pause, Confirm, Choice, Battle, Defeat, Victory, Tutor, Notes,
-            Book, Lesson, Status, Quest, Trial, Results, Molt, Stone, Talk, Compare, Help, Gate, Postcard, Courses, Sky
+            Book, Lesson, Status, Quest, Trial, Results, Molt, Stone, Talk, Compare, Help, Gate, Postcard, Courses, Sky, Arrival
         }
         Page page=Page.Title;
         Silk ui;
@@ -291,7 +291,13 @@ namespace WorldTree
             if(!initialized)return;
             float dt=Min(.06f,Time.unscaledDeltaTime);
             if(ui.Resize()){ResetContacts();dirty=true;}
-            ReadInput();
+            if(page!=Page.Arrival)ReadInput();
+            if(page==Page.Arrival&&!AdvanceArrival())
+            {
+                TickSound(dt);
+                RecordFrame();
+                return;
+            }
             bool freeze=page==Page.Pause||page==Page.Confirm;
             if(!freeze)now+=dt;
             if(page==Page.Field && stageZoom==0) Walk(dt);
