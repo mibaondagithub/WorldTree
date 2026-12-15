@@ -2,6 +2,9 @@
 import argparse
 import hashlib
 import os
+import json
+import sys
+import tempfile
 from pathlib import Path
 import re
 import subprocess
@@ -116,7 +119,44 @@ def verify(file,rev,entries):
     print("SHA256",h.hexdigest())
 
 
-def run(build,read):
+def prove_extracted(file):
+    """Run only after the archive and every Git object have been verified."""
+    with tempfile.TemporaryDirectory(prefix="WorldTree-source-") as name:
+        folder=Path(name).resolve()
+        need(ROOT not in folder.parents,"Temporary path is inside the checkout")
+        with zipfile.ZipFile(file,"r") as src:
+            src.extractall(folder)
+        app=folder/PREFIX
+        assets=app/"Assets"
+        paths=[p for p in assets.rglob("*") if not any(x.startswith(".") for x in p.relative_to(assets).parts)]
+        companions={Path(str(p)+".meta") for p in paths if p.suffix!=".meta"}
+        metas={p for p in paths if p.suffix==".meta"}
+        need(companions==metas,"Missing or orphaned meta in packaged assets: "+str(sorted(companions^metas)[:4]))
+        guids=[]
+        for p in metas:
+            matches=re.findall(r"^guid: ([0-9a-f]{32})$",p.read_text(),re.MULTILINE)
+            need(len(matches)==1,"Missing or duplicate GUID in "+p.name)
+            guids.append(matches[0])
+        need(guids and len(set(guids))==len(guids),"Duplicate asset GUIDs")
+        print("Extracted assets and their unique GUIDs",len(guids),flush=True)
+        for path in ("Assets/Scenes/FirstWalk.unity","Packages/manifest.json","Packages/packages-lock.json",
+                     "ProjectSettings/ProjectVersion.txt","Tools/Native/Wisdom.swift","Tools/Native/PipeBridge.swift"):
+            need((app/path).stat().st_size>0,"Missing game input "+path)
+        profile="(version 1) (allow default) (deny network*) "
+        for directory in (ROOT,Path.home()/".codex/worktrees"):
+            profile+="(deny file-read* (subpath "+json.dumps(str(directory),ensure_ascii=False)+")) "
+        env={"PATH":"/usr/bin:/bin","HOME":str(folder),"TMPDIR":str(folder),"LANG":"en_US.UTF-8"}
+        for args in (("Tools/bind_trails.py",),("Tools/quiz_audit.py","summary")):
+            cmd=["/usr/bin/sandbox-exec","-p",profile,sys.executable,"-E","-s","-B",*args]
+            task=subprocess.run(cmd,env=env,cwd=app,capture_output=True,text=True,timeout=90)
+            need(task.returncode==0,"Extracted check failed: "+task.stderr[-600:])
+            if len(args)>1:
+                need("questions 1008 mismatches 0 " in task.stdout,"Inspect the lesson comparison: "+task.stdout[-180:])
+            print(task.stdout.strip(),flush=True)
+        print("Source-only check passed without the repository, worktrees or network")
+
+
+def run(build,read,prove=False):
     need(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*",build),"Use a build ID")
     d=ROOT/"Builds/Beta"/build
     rev=(d/"revision").read_text().strip()
@@ -131,12 +171,15 @@ def run(build,read):
         with zipfile.ZipFile(file,"a") as z:
             z.writestr(PREFIX+"OPEN-ME.md",instructions(rev))
     verify(file,rev,entries)
+    if prove:
+        prove_extracted(file)
 
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("build")
     ap.add_argument("--verify",action="store_true")
+    ap.add_argument("--standalone",action="store_true",help="Exercise the extracted Unity data in an isolated macOS subprocess")
     args=ap.parse_args()
     os.umask(0o077)
-    run(args.build,args.verify)
+    run(args.build,args.verify,args.standalone)

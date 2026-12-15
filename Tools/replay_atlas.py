@@ -65,7 +65,8 @@ def main():
     need(e.is_dir() and e.resolve()==e,"Evidence path")
     if args.action=="check":
         need(args.mode is None and args.retry is None,"Check the whole build")
-        for script,opts in (("atlas_proof.py",[]),("introduction.py",["--check"]),
+        for script,opts in (("source-snapshot.py",["--verify","--standalone"]),
+                            ("atlas_proof.py",[]),("introduction.py",["--check"]),
                             ("study_page.py",["--check"]),("atlas_album.py",["--check"])):
             call(sys.executable,"-B",ROOT/"Tools"/script,args.id,*opts)
         return
