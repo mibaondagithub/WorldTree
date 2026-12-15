@@ -110,6 +110,24 @@ def bridges(path,count,*,require_prefetch=True):
     return result
 
 
+def arrivals(rows,path):
+    transitions=[]
+    for m in re.finditer(r"WT arrival (\d+) lamps=(\d+) frames=(\d+) seconds=([\d.]+)",rows):
+        target,lamps,frames,seconds=int(m[1]),int(m[2]),int(m[3]),float(m[4])
+        need(0<=target<336 and lamps==5 and frames>=3 and seconds>0,"Incomplete illustrated transfer")
+        transitions.append(dict(target=target,frames=frames,seconds=seconds))
+    need(len(transitions)==rows.count("WT checked visible landing after "),"Unobserved landing")
+    info=dict(shown=len(transitions),trips=transitions)
+    if (path/"frames.csv").is_file() and transitions:
+        with (path/"frames.csv").open() as stream:
+            frames=[r for r in csv.DictReader(stream) if r["page"]=="Arrival"]
+        need(len(frames)==sum(t["frames"]-1 for t in transitions),"Arrival frame count")
+        need(all(r["playing"]=="1" for r in frames),"Interrupted score during travel")
+        dts=sorted(float(r["ms"]) for r in frames)
+        info.update(frames=len(frames),peakMs=round(max(dts),3),p95Ms=round(dts[math.ceil(.95*len(dts))-1],3))
+    return info
+
+
 def journey_pictures(rows,count=42):
     """Infer the altitude from the recorded vista, never from the legacy 'peak-' file stem."""
     views=re.findall(r"WT snapshot peak-(\d\d) True \(([-.\d]+), ([-.\d]+), ([-.\d]+)\)",rows)
@@ -147,6 +165,9 @@ def check(path,mode,edition):
               duration=float(rows.strip().splitlines()[-1].split()[0]),captures=len(captures),
               checked=rows.count("WT checked "),taps=rows.count("WT tap "),
               score=sorted(set(re.findall("WT music (\\w+) playing=True",rows))))
+    if mode in ("bridges","trek","landmarks","economics","philosophy","index") or "WT arrival " in rows:
+        info["arrivals"]=arrivals(rows,path)
+        need(info["arrivals"]["shown"]>=1,"Missing travel transition")
     if mode in ("film","second","live","endurance"):
         run(sys.executable,"-B",TESTS/"QA/proof.py",path,"--case",case)
         hint=re.search(r"WT hint (\S+) request=(\S+) mode=(\w+) source=(\S+) suggested=(\S+) ms=(\d+)",rows)
@@ -182,12 +203,13 @@ def check(path,mode,edition):
         codes=[item["code"] for item in json.loads((ROOT/"Assets/Resources/Canopy.json").read_bytes())["fields"]]
         need([d[0] for d in data]==codes and not any(int(d[2]) for d in data),"Layout census")
         total=re.search("WT matrix total (\\d+) issues=0",rows)
-        need(total and int(total[1])>=17349,"Incomplete QA sweep")
+        need(total and int(total[1])>=17685,"Incomplete QA sweep")
         info["layouts"]=int(total[1])
         ordered(rows,["all visible questions, exams and exhibits via desk actions","full festival and story choices","minimum text fit and active buttons"])
     elif mode=="bridges":
         need(rows.count("WT checked horizontal walk ")==8 and "reversed and looped both ways" in rows,
              "Reversal route")
+        need("02-arrival" in captures,"Initial illustrated destination")
         info["performance"]=walking(path,(4,9))
         info["edges"]=bridges(path,8)
         need(info["edges"]["resumed"]>=4 and info["edges"]["resumed"]<=8,"Bridge reuse")
@@ -204,6 +226,7 @@ def check(path,mode,edition):
         need(len(set(info["performance"]["regions"])-{"math","physics"})==42,"All disciplines")
     elif mode=="landmarks":
         info["performance"]=walking(path)
+        need(all("arrival-"+str(i) in captures for i in range(6)),"All regional arrival paintings")
         need(set(NAMES)<=set(info["score"]) and rows.count("WT checked regional score ")==14,"Six audible regional themes")
         ordered(rows,["mountain form "+str(i) for i in range(6)]+["accumulate all six history marks",
                       "six equipped marks share the portrait mask","preserve independent valley form",

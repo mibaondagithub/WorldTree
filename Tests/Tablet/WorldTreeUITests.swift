@@ -8,6 +8,12 @@ final class WorldTreeUITests: XCTestCase {
     let game = XCUIApplication(bundleIdentifier:"org.worldtree.knowledge.beta")
     var w:CGFloat = 1194, h:CGFloat = 834, s:CGFloat = 1, x:CGFloat=597, y:CGFloat=407
     func waitFor(_ seconds:Double){Thread.sleep(forTimeInterval:seconds)}
+    func waitForRidges(){
+        // Initial entry and long transfers use the illustrated arrival screen.
+        // This wait sends no input. The independent trace must show both Arrival
+        // and the destination Field with its expected progress and active controls.
+        waitFor(5.5)
+    }
     func screen(_ key:String){
         waitFor(0.38)
         let shot=XCTAttachment(screenshot:XCUIScreen.main.screenshot())
@@ -349,7 +355,7 @@ final class WorldTreeUITests: XCTestCase {
         screen("11-win")
         tap(x-443,y+334)
         tap(x+418,y+342)
-        waitFor(1.4)
+        waitForRidges()
         screen("12-trail")
         tap(x+120,2*y-59)
         screen("13-facing")
@@ -432,7 +438,7 @@ final class WorldTreeUITests: XCTestCase {
         tap(x-383,y-61)
         tap(x+161,y+238)
         tap(x+391,y+337)
-        waitFor(1.6)
+        waitForRidges()
         screen("02-home")
         tap(2*x-174,2*y-254)
         screen("03-whale")
@@ -480,7 +486,7 @@ final class WorldTreeUITests: XCTestCase {
         screen("04-research")
         tap(x+161,y+269)
         tap(x+418,y+342)
-        waitFor(1.1)
+        waitForRidges()
         screen("05-ground")
         tap(61,59)
         waitFor(1.4)
@@ -510,10 +516,10 @@ final class WorldTreeUITests: XCTestCase {
         tap(x-316,y+342)
         pick(keys[0])
         tap(x+346,y+334)
-        waitFor(0.7)
+        waitForRidges()
         screen("15-warp")
         tap(120,355)
-        waitFor(0.7)
+        waitForRidges()
         screen("16-return")
         tap(2*x-174,2*y-177)
         tap(x+168,y+342)
@@ -533,7 +539,7 @@ final class WorldTreeUITests: XCTestCase {
         start()
         screen("22-restart")
         tap(2*x*0.264,2*y*0.578+216)
-        waitFor(1.5)
+        waitForRidges()
         screen("23-restored")
         tap(2*x-148,51)
         screen("24-record")

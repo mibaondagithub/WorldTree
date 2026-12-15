@@ -34,6 +34,20 @@ class BridgeMeasurements(unittest.TestCase):
         self.assertEqual(report["prepared"],2)
         self.assertEqual(report["resumed"],1)
 
+    def test_arrival_needs_sound_and_each_destination(self):
+        events=("0 WT arrival 319 lamps=5 frames=3 seconds=0.100\n"
+                "1 WT checked visible landing after rdtravel\n")
+        recording="ms,page,playing\n20,Arrival,1\n21,Arrival,1\n16,Field,1\n"
+        (self.p/"frames.csv").write_text(recording)
+        self.assertEqual(atlas_proof.arrivals(events,self.p)["trips"][0]["target"],319)
+        with self.assertRaisesRegex(ValueError,"Incomplete illustrated"):
+            atlas_proof.arrivals(events.replace("lamps=5","lamps=3"),self.p)
+        with self.assertRaisesRegex(ValueError,"Arrival frame count"):
+            atlas_proof.arrivals(events.replace("frames=3","frames=8"),self.p)
+        (self.p/"frames.csv").write_text(recording.replace("Arrival,1","Arrival,0"))
+        with self.assertRaisesRegex(ValueError,"Interrupted score"):
+            atlas_proof.arrivals(events,self.p)
+
     def test_missing_edges_are_not_silent(self):
         with self.assertRaisesRegex(ValueError,"Missing bridge"):
             atlas_proof.bridges(self.p,3)

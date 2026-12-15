@@ -67,7 +67,7 @@ def verify(out, test):
         require(pages(a)==["Title","Field","Battle","Defeat"],"Launch and loss")
         require(pages(b)==["Title","Field","Map","Field","Pause"],"Rotate and relaunch")
     elif test=="sky":
-        require(pages(a)=="Title Courses Field Sky Courses Sky Courses Sky Field Courses".split(),"Two sky runs and two quiz sections")
+        require(pages(a)=="Title Courses Arrival Field Sky Courses Sky Courses Sky Field Courses".split(),"Two sky runs and two quiz sections")
         require(any(r["page"]=="Sky" and r["wind"]=="Running" and r["score"]=="2" for r in a),"In-flight cue")
         for part in range(2):
             require(any(r["page"]=="Sky" and int(r["leg"])==part and r["wind"]=="Clear" and
@@ -76,7 +76,7 @@ def verify(out, test):
                     r["rights"]=="4" and r["pending"]=="1" for r in a),"Complete with one error")
         require(a[-1]["leaf"]=="319" and a[-1]["bells"]=="1" and a[-1]["desk"]=="History","Return with one bell")
     elif test=="search":
-        require(pages(a)==["Title","Courses","Tutor","Courses","Field","Map","Field"],"Index, spirit, walk and map")
+        require(pages(a)==["Title","Courses","Tutor","Courses","Arrival","Field","Map","Field"],"Index, spirit, walk and map")
         def has(**cols):
             return any(all(r[k]==str(v) for k,v in cols.items()) for r in a)
         require(has(desk="Index",page="Courses") and has(desk="Lesson",pick=233),"Search result for economics")
@@ -90,12 +90,13 @@ def verify(out, test):
         require(has(page="Map",leaf=241,rights=1),"Zoom out at the same site")
         require(a[-1]["leaf"]=="241" and a[-1]["cross"]=="0" and a[-1]["zoom"]=="0.00","Walk preserved after map")
     elif test=="canopy":
-        path="Title Courses Field Map Field Courses Field Courses Field Courses"
+        path="Title Courses Arrival Field Map Field Courses Field Courses Arrival Field Arrival Field Courses"
         require(pages(a)==path.split(),"Full course page order")
-        require(pages(b)==["Title","Field","Courses"],"Resume from cold start")
+        require(pages(b)==["Title","Arrival","Field","Courses"],"Resume from cold start")
         def matches(records, **labels):
             return any(all(row[k]==str(v) for k,v in labels.items()) for row in records)
         require(matches(a,desk="Source",pick=319),"Philosophy research reading")
+        require(matches(a,page="Arrival",leaf=319,rights=0,high=True),"First arrival at philosophy")
         require(matches(a,page="Field",leaf=319,high=True,rights=0),"Departed at philosophy research height")
         orbit=[float(r["mapYaw"]) for r in a if r["lamps"]=="True"]
         require(orbit and max(orbit)-min(orbit)>10,"Rotated 3D canopy")
@@ -106,11 +107,15 @@ def verify(out, test):
         require(matches(a,desk="Award",crest=32),"Humanities crest")
         book=json.loads((Path(__file__).resolve().parents[2]/"Assets/Resources/Canopy.json").read_text())
         target=book["fields"][39]["lessons"][7]["destination"]*8+7
+        require(matches(a,page="Arrival",high=True,leaf=target,cross=1,rights=1),"Arrival image for transfer")
         require(matches(a,page="Field",high=True,leaf=target,cross=1,rights=1),"Travelled from 6.3")
+        require(matches(a,page="Arrival",high=True,leaf=319,cross=1,rights=1),"Return transfer to 6.3")
+        require(matches(a,page="Field",high=True,leaf=319,cross=1,rights=1),"Back at philosophy after transfer")
         require(matches(a,desk="Trial",leaf=319,rights=5,**{"pass":1}),"Five-question exam")
         expected={"rights":5,"pass":1,"cross":1,"pending":0,"crest":32,"leaf":319,"saved":True}
         require(matches(a,page="Courses",desk="History",**expected),"Saved progress")
         require(matches(b,page="Title",saved=True,rights=0),"Bookmark on clean title")
+        require(matches(b,page="Arrival",**expected),"Bookmark destination before input")
         require(matches(b,page="Field",touch=True,**expected),"Resume with real simulator touch")
         require(matches(b,page="Courses",desk="History",**expected),"Restored progress")
     elif test=="resume":
