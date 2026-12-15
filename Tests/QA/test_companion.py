@@ -107,6 +107,8 @@ class CompanionTests(unittest.TestCase):
         original=album.render(data)
         self.assertIn('id="movie"',original)
         self.assertIn('href="Study/4.pdf"',original)
+        self.assertIn('PDF · 410 pp',original)
+        self.assertEqual(album.extract()[1][3],"WorldTree_0.2_플레이가이드와학습서.pdf")
         portable=album.render(dict(data,workbook=True))
         self.assertIn("img-src data:",portable)
         self.assertNotIn('id="movie"',portable)

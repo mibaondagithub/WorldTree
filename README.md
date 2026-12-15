@@ -13,7 +13,7 @@
 
 6개 대분류 42개 세부 분야에서 초등부터 연구까지 대표 단원 8개씩을 다룬다. 산길 336단원 1,008문항, 별도 골짜기 4단원 12문항이다. 승리 후 선택형 전이, 오답노트, 42개 체험 공방, 일곱 이야기와 별 축제, 336곳의 구름고래 시험을 구현했다. [범위와 한계](docs/beta/FIELDS.md) · [연구 읽을거리와 토론 질문](docs/beta/RESEARCH_02.md) · [한일 제목 대조](docs/beta/titles_02.json) · [콘텐츠 검토](docs/quality/CORRECTIONS.md) · [Orca 27건](docs/beta/ORCA_02.md)
 
-- [한국어로 찾고 일본어로 풀기 406쪽](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_한국어색인_일본어학습서.pdf) · [한 장 목록](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_학습내용_한장목록.pdf) · [한일 단원 목록](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_전체단원_한일목록.pdf) · [일본어 교재와 풀이 391쪽](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_일본어학습서.pdf)
+- [플레이 가이드와 전체 학습서 410쪽](Builds/Beta/0.2-101d2ef/WorldTree_0.2_플레이가이드와학습서.pdf) · [한국어 색인부터 보기 406쪽](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_한국어색인_일본어학습서.pdf) · [한 장 목록](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_학습내용_한장목록.pdf) · [한일 단원 목록](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_전체단원_한일목록.pdf) · [일본어 교재와 풀이 391쪽](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_일본어학습서.pdf)
 - [Mac 앱 압축본](Builds/Beta/0.2-101d2ef/WorldTree-macOS.zip) · [게임 소스](Builds/Beta/0.2-101d2ef/WorldTree-Unity-source.zip) · [iOS Xcode 프로젝트](Builds/Beta/0.2-101d2ef/iOS/Unity-iPhone.xcodeproj) · [iPad 시뮬레이터](Tools/open-simulator.command)
 - [발표 자료 ZIP](Builds/Beta/0.2-101d2ef/index-presentation.zip) · [일본어 시연](docs/beta/DEMO_02_JA.md) · [기기별 검증](docs/beta/QA_02.md) · [재현](docs/beta/BUILD_02.md) · [재개 지점](docs/beta/STATUS.md)
 

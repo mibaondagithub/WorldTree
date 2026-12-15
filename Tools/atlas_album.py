@@ -35,8 +35,8 @@ def extract():
     names=ast.literal_eval("("+re.search(r"KOREAN=\((.*?)\)\.split",src,re.S)[1]+")").split("|")
     pdfs=[(ast.literal_eval(re.search("^"+key+r"=(.+)$",src,re.M)[1]))
           for key in ("SHORT","CATALOG","BOOKLET")]
-    paired=(ROOT/"Tools/bilingual_book.py").read_text()
-    pdfs.append(ast.literal_eval(re.search(r"^OUTPUT=(.+)$",paired,re.M)[1]))
+    guide=(ROOT/"Tools/player_guide.py").read_text()
+    pdfs.append(ast.literal_eval(re.search(r"^NAME=(.+)$",guide,re.M)[1]))
     return names,pdfs
 
 def valley_quizzes(source,book):
@@ -196,7 +196,9 @@ def prepare(d,rev,edition):
     need(checksum==info["syllabus"]["sha256"],"Book mismatch")
     for i,name in enumerate(pdfs):
         need(name==Path(name).name and name.endswith(".pdf"),"Unexpected edition")
-        external[f"Study/{i+1}.pdf"]=d.parent/("Study-"+edition+"-"+checksum[:7])/name
+        # The guide includes actual responses and screens from this build.
+        home=d if i==3 else d.parent/("Study-"+edition+"-"+checksum[:7])
+        external[f"Study/{i+1}.pdf"]=home/name
     for key in TRACKS:external[f"Music/{key}.wav"]=ROOT/"Assets/Resources/Music"/(key+".wav")
     films=[]
     for key,mode,still,ko,ja in MOVIES:

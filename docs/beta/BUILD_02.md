@@ -89,6 +89,7 @@ python3 -B Tools/replay_atlas.py "$id" movies
 python3 -B Tools/introduction.py "$id"
 python3 -B Tools/study_page.py "$id"
 python3 -B Tools/atlas_proof.py "$id" --save
+python3 -B Tools/player_guide.py "$id"
 python3 -B Tools/atlas_album.py "$id"
 python3 -B Tools/replay_atlas.py "$id" check
 ```
@@ -100,6 +101,7 @@ python3 -B Tools/replay_atlas.py "$id" check
 - Mac의 `live`와 `spirit`에는 일본어를 지원하고 사용 가능한 기기 내 모델이 필요하다. 이 두 경우를 포함해 최종 18개 시험은 각 게임 프로세스의 네트워크를 차단한다. Mac 전체의 설정은 바뀌지 않는다. 모델이 없거나 늦어도 일반 플레이에서는 저장 힌트를 읽을 수 있다. 생성 시험은 실제 응답이 한 건도 표시되지 않으면 실패한다.
 - 시뮬레이터는 XCUITest가 외부에서 입력한다. `Builds/Dev/Simulator02`의 전용 가상 기기와 시험용 책갈피를 쓴다. 원본 결과 번들과 기기 식별자는 여기에만 둔다. 조사에는 선별한 게임 화면과 익명 상태만 사용한다. Xcode 대상과 동작을 분리한 [기기 검증기](../../Tools/ipad.py)는 이 가상 기기의 결과를 실기 판정에 넣지 않는다.
 - [한국어 색인 합본](../../Builds/Beta/Study-0.2-8705010/WorldTree_0.2_한국어색인_일본어학습서.pdf)에서 한국어 분야명을 누르면 한일 대조표가 열린다. 제목은 본문, 오른쪽 번호는 같은 높이의 다른 학문으로 이어진다. 앞 15장은 K1–K15다. 뒤 391장의 쪽수는 일본어판과 일치한다. 본문 하단의 ‘한국어 색인’을 누르면 대조표로 돌아간다.
+- [410쪽 합본](../../Builds/Beta/0.2-101d2ef/WorldTree_0.2_플레이가이드와학습서.pdf)은 기존 406쪽 앞에 G1~G4를 붙였다. 그래도 한국어 찾아보기는 K1~K15, 일본어 교재는 1~391쪽이다. 학습 제목을 누르면 해당 쪽으로 이동한다. 발표 ZIP의 `Study/4.pdf`에는 이 합본을 쓴다. [제작기](../../Tools/player_guide.py)는 같은 빌드의 검색, 오프라인 완주, 실제 생성 응답 화면을 사용한다. `live-screen`의 독립적인 비녹화 증거가 있으면 그 실시간 화면을 사용하며 없으면 검증된 `live`를 따른다. 인도 후 대조하려면 `python3 -B Tools/player_guide.py "$id" --check`를 쓴다.
 - 한일 PDF는 Python에 ReportLab·PyMuPDF와 필요한 일본어·한국어 글꼴이 있어야 재생성할 수 있다. [PDF 생성기](../../Tools/publish_trails.py)와 [대조 도구](../../Tools/check_handbook.py)를 사용한다. 0.2 안내서가 읽는 경로는 `Builds/Beta/Study-0.2-8705010`으로, 마지막 일곱 자는 원고 SHA-256의 앞부분이다. 출판할 때는 새 폴더에서 기존 세 권을 먼저 만든 다음 `python3 -B Tools/bilingual_book.py <새 폴더>`로 합본을 제작한다. 기존 파일을 다시 대조하려면 같은 명령에 `--check`를 붙인다. [한일 검색어](titles_02.json)의 일본어 제목과 순서가 원고와 달라지면 합본과 안내서 제작이 중단된다.
 
 ## 실물 iPad
