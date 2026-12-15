@@ -35,12 +35,32 @@ def extract():
     names=ast.literal_eval("("+re.search(r"KOREAN=\((.*?)\)\.split",src,re.S)[1]+")").split("|")
     pdfs=[(ast.literal_eval(re.search("^"+key+r"=(.+)$",src,re.M)[1]))
           for key in ("SHORT","CATALOG","BOOKLET")]
+    paired=(ROOT/"Tools/bilingual_book.py").read_text()
+    pdfs.append(ast.literal_eval(re.search(r"^OUTPUT=(.+)$",paired,re.M)[1]))
     return names,pdfs
 
 def chapters(file):
     out=subprocess.check_output(["ffprobe","-v","error","-show_entries",
         "chapter=start_time:chapter_tags=title","-of","json",file])
     return [[round(float(c["start_time"]),2),c["tags"]["title"]] for c in json.loads(out)["chapters"]]
+
+def guide_titles(book,rows,*,local_only=True):
+    """Bind Korean search aids only when the corresponding Japanese heading still matches."""
+    fields=book["fields"]
+    need(len(fields)==42 and len(rows)==336,"Expected 42 fields with eight labels each")
+    for i,f in enumerate(fields):
+        need(len(f["lessons"])==8,"Study height "+f["code"])
+        for h,l in enumerate(f["lessons"]):
+            key,japanese,korean,tags=rows[i*8+h]
+            need(key==f["code"]+"/"+str(h) and japanese==l["title"],"Outdated label "+key)
+            need(isinstance(korean,str) and korean==korean.strip() and re.search("[가-힣]",korean)
+                 and isinstance(tags,str),"Korean label "+key)
+            l.update(ko=korean,tags=tags,page=7+i*9+h)
+        # Readings open the companion's local field overview. Only the PDF
+        # offers a separate user-initiated link to the outside paper.
+        if local_only:
+            f["reading"]={k:f["reading"][k] for k in ("credit","why")}
+
 
 def prepare(d,rev,edition):
     e=d/"Evidence"
@@ -49,6 +69,7 @@ def prepare(d,rev,edition):
     need(set(info["mac"])==set(PHASES) and set(info["simulator"])==set(TABLET),"Partial album")
     source=ROOT/"Assets/Resources/Canopy.json"
     book=read_json(source)
+    guide_titles(book,read_json(ROOT/"docs/beta/titles_02.json"))
     checksum=sha(source)
     need(checksum==info["syllabus"]["sha256"],"Book mismatch")
     external={}
@@ -64,10 +85,8 @@ def prepare(d,rev,edition):
     for i,(name,field) in enumerate(zip(names,book["fields"])):
         field["ko"]=name
         field["peak"]=media("trek",f"peak-{i:02}")
-        for k,lesson in enumerate(field["lessons"]):
-            lesson["page"]=7+i*9+k
+        for lesson in field["lessons"]:
             need(len(lesson["quiz"])==3,"Incomplete quiz")
-        field.pop("reading")
     for i,name in enumerate(pdfs):
         need(name==Path(name).name and name.endswith(".pdf"),"Unexpected edition")
         external[f"Study/{i+1}.pdf"]=d.parent/("Study-"+edition+"-"+checksum[:7])/name

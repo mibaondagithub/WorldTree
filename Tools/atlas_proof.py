@@ -109,6 +109,9 @@ def check(path,mode,edition):
             info["performance"]=json.loads(run(sys.executable,"-B",ROOT/"Tools/performance.py",path))
     elif mode in ("portrait","interrupt","regression"):
         run(sys.executable,"-B",TESTS/"QA/edges.py",path,case)
+        if mode=="portrait":
+            ordered(rows,["six inactive canopy marks inherit traveller layer in valley",
+                          "portrait preserves wheel position, camera and fins","portrait never grants an extra level"])
     elif mode=="catalog":
         run(sys.executable,"-B",TESTS/"QA/scope.py",path)
     elif mode in ("philosophy","economics"):
@@ -147,7 +150,8 @@ def check(path,mode,edition):
         info["performance"]=walking(path)
         need(set(NAMES)<=set(info["score"]) and rows.count("WT checked regional score ")==14,"Six audible regional themes")
         ordered(rows,["mountain form "+str(i) for i in range(6)]+["accumulate all six history marks",
-                      "preserve independent valley form","tree resolves 2.10 separately from 2.1"])
+                      "six equipped marks share the portrait mask","preserve independent valley form",
+                      "tree resolves 2.10 separately from 2.1"])
     elif mode=="wind":
         ordered(rows,["original chapter is the arena","pause holds sky position","no passive reward",
              "steered through five gates 0","opening two questions","no partial reward",

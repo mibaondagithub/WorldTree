@@ -118,8 +118,25 @@ summary{cursor:pointer;color:var(--lake);font-weight:550;min-height:38px;line-he
 .unit ol{padding-inline-start:24px;margin:5px 0 12px}
 .unit .exercise{margin-top:9px;background:#f5f5ec;padding:16px 20px;font-size:15px}
 .exercise b{font-weight:550}
+#results small{display:block;font-size:13px;line-height:1.45;margin-top:4px;color:var(--faded)}
+.unit .translation{font-family:var(--sans);font-size:16px;line-height:1.55;font-weight:500;margin-bottom:10px;color:var(--faded)}
+.unit .rungs{display:flex;flex-wrap:wrap;align-items:center;gap:0 19px;border-top:1px solid var(--line);margin-top:20px;color:var(--lake);font-size:14px}
+.unit .rungs button,.references a,.exercise .retry{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#b2c8bc}
+.unit .rungs button:first-child{margin-right:auto}
+.unit .references{font-size:15px;color:var(--faded);overflow-wrap:anywhere}
+.unit .references b{font-weight:550;color:var(--ink)}
+.exercise .options{padding:0;display:grid;gap:6px;list-style:none;margin-top:13px}
+.options button{width:100%;text-align:left;border:1px solid #d6d7ca;min-height:45px;padding:8px 13px;background:var(--paper);overflow-wrap:anywhere}
+.options button:hover{border-color:var(--lake)}
+.options [aria-pressed=true].right{color:#114f44;background:#e3f1e8;border-color:var(--lake)}
+.options [aria-pressed=true].wrong{color:#74300b;background:#f8eadd;border-color:#bc724a}
+.exercise .response{color:#124f45;display:block;line-height:1.7}
+.exercise .response.try{color:#7f3814}
+.exercise .retry{font-size:14px;color:var(--lake)}
+.exercise .retry[hidden]{display:none}
 .exercise details{margin-top:7px;padding-top:2px}
-.books{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:19px}
+@media(min-width:741px) and (max-width:1030px){.books{grid-template-columns:repeat(2,1fr)}}
 .books a{padding:18px 6px;border-top:1px solid #8fa194;display:grid;grid-template-columns:1fr auto;gap:1px 8px;align-items:center;text-decoration:none;font-weight:600}
 .books small{display:block;grid-column:1 / -1;font-weight:400;color:var(--faded)}
 .books a:hover{color:var(--lake);background:#f1f2e9}
@@ -233,12 +250,12 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 <div class="heading"><div>
 <p class="kicker">03　 /　 ATLAS</p>
 <h2 data-lang="ko">어디서 시작할까요?</h2><h2 data-lang="ja">どこから始める？</h2></div>
-<p class="sub" data-lang="ko">한국어 분야명이나 일본어 키워드로 찾으세요. 본편에는 42개 분야별로 초등부터 연구까지 대표 단원이 8개씩 있습니다. 각 단원에서 다리 건너의 질문도 만나 보세요.</p>
+<p class="sub" data-lang="ko">‘기회비용’이나 ‘다수결’로 검색해 서로 다른 분야의 단원을 찾아보세요. 목록의 한국어 제목 아래에 일본어 원문을 실었습니다. 초등부터 연구까지 한 분야에 여덟 단원씩입니다.</p>
 <p class="sub" data-lang="ja">分野名やキーワードで探せます。小学校から研究まで、各分野に代表的な章が八つ。橋の向こうの問いも読んでみましょう。</p></div>
 <details class="recs" id="picks"><summary><span data-lang="ko">추천 코스 8개　·　하나의 질문으로 두 학문 걷기</span><span data-lang="ja">一つの問いで二つの学問をたどる八つの旅</span></summary><div id="journeys"></div></details>
 <div class="controls">
 <label><span data-lang="ko">분야·단원·문항</span><span data-lang="ja">分野・章・問題</span>
-<input type="search" id="term" spellcheck="false" autocomplete="off" maxlength="90" placeholder="경제　機会費用　5.2"></label>
+<input type="search" id="term" spellcheck="false" autocomplete="off" maxlength="90" placeholder="기회비용"></label>
 <label><span data-lang="ko">학문</span><span data-lang="ja">学問</span><select id="branch"></select></label>
 <label><span data-lang="ko">높이</span><span data-lang="ja">高さ</span><select id="depth"></select></label>
 <button id="reset" class="clear"><span data-lang="ko">조건 지우기</span><span data-lang="ja">条件を戻す</span></button></div>
@@ -248,11 +265,12 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 <article id="read" class="unit" lang="ja" aria-live="polite"></article>
 </div>
 <div class="books">
+<a href="Study/4.pdf" target="_blank" rel="noopener"><span data-lang="ko">한국어 색인과 일본어 본문</span><span data-lang="ja">韓国語索引付きの教科書</span><span>↗</span><small>PDF · 406 pp</small></a>
 <a href="Study/1.pdf" target="_blank" rel="noopener"><span data-lang="ko">학습 내용 한 장 목록</span><span data-lang="ja">韓国語の一覧</span><span>↗</span><small>PDF · 1 p</small></a>
 <a href="Study/2.pdf" target="_blank" rel="noopener"><span data-lang="ko">전체 단원 한일 목록</span><span data-lang="ja">日本語・韓国語の目次</span><span>↗</span><small>PDF · 12 pp</small></a>
 <a href="Study/3.pdf" target="_blank" rel="noopener"><span data-lang="ko">일본어 학습서와 풀이</span><span data-lang="ja">教科書と解き方</span><span>↗</span><small>PDF · 391 pp</small></a></div>
-<p class="note" data-lang="ko">본편 1,008문항을 여기서 다시 읽을 수 있습니다. 서장 12문항은 학습서 4〜5쪽에 있습니다. 이 화면에서 읽은 내용은 게임의 학습 기록에 반영되지 않습니다.</p>
-<p class="note" data-lang="ja">ここでは本編の千八問を読めます。序章の十二問は教科書の四、五ページにあります。このページの操作はゲームの進み具合に影響しません。</p>
+<p class="note" data-lang="ko">본편 1,008문항을 여기서 풀어 볼 수 있습니다. 답을 고르면 즉시 채점됩니다. 새로 고침하면 선택이 사라지며 게임의 기록에는 영향을 주지 않습니다. 서장 12문항은 학습서 4〜5쪽에 있습니다.</p>
+<p class="note" data-lang="ja">本編の千八問をここでも解けます。答えを押すとすぐ採点します。再読み込みで選択は消え、ゲームの記録には影響しません。序章の十二問は教科書の四、五ページにあります。</p>
 </div></section>
 <section id="stills"><div class="frame block">
 <div class="heading"><div><p class="kicker">04　 /　 GALLERY</p>
@@ -373,10 +391,46 @@ function music(i,play=false){
 const term=$("term"),branch=$("branch"),depth=$("depth"),results=$("results"),read=$("read");
 const norm=s=>s.normalize("NFKC").toLocaleLowerCase("ja").replace(/[・\s]/g,"");
 const lessons=fields.flatMap((f,i)=>f.lessons.map((l,h)=>{
- const index=[...groups[f.group],f.ko,f.name,f.place,levels[h],heights[h],l.title,l.idea,l.example,l.link,...l.quiz.map(q=>q.prompt)];
+ const index=[...groups[f.group],f.ko,f.name,f.place,levels[h],heights[h],l.title,l.ko,l.tags,l.idea,l.example,l.link,...l.quiz.map(q=>q.prompt)];
  return {f,l,i,h,seq:i*8+h,search:index.map(norm).join("\n")}
 }));
 let chosen=29*8+1;
+const practice=new Map(),trail=[];
+function cross(n){
+ trail.push({key:chosen,term:term.value,branch:branch.value,depth:depth.value});
+ if(trail.length>64)trail.shift();
+ focusLesson(n,true)
+}
+function stepBack(){
+ const r=trail.pop();if(!r)return;
+ term.value=r.term;branch.value=r.branch;depth.value=r.depth;
+ chosen=r.key;filter(true);revealLesson()
+}
+function revealLesson(){
+ read.scrollIntoView({block:"start"});
+ const head=read.querySelector("h3");if(head){head.tabIndex=-1;head.focus({preventScroll:true})}
+}
+function attempt(box,q){
+ const items=text("ol",null,"options");
+ const feedback=text("output",null,"response");
+ feedback.setAttribute("aria-live","polite");
+ const retry=action("選び直す",()=>{practice.delete(q.id);paint();items.firstElementChild.firstElementChild.focus()},"retry");
+ const buttons=q.choices.map((choice,i)=>{
+  const b=action((i+1)+"　"+choice,()=>{practice.set(q.id,i);paint()});
+  const li=text("li");li.append(b);items.append(li);return b
+ });
+ function paint(){
+  const s=practice.get(q.id);
+  buttons.forEach((b,i)=>{
+   b.setAttribute("aria-pressed",String(s===i));
+   b.className=s===i?(s===q.key?"right":"wrong"):""
+  });
+  feedback.classList.toggle("try",s!==undefined&&s!==q.key);
+  feedback.textContent=s===undefined?"":s===q.key?"正解　"+q.answer:"もう一度　"+q.hint;
+  retry.hidden=s===undefined
+ }
+ box.append(items,feedback,retry);paint()
+}
 function select(k,scroll=false){
  const rec=lessons[k];
  if(!rec)return;
@@ -384,32 +438,48 @@ function select(k,scroll=false){
  Array.from(results.children).forEach(b=>{if(Number(b.dataset.key)===k)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
  read.replaceChildren();read.lang="ja";
  const first=text("div",null,"introText"),left=text("div");
- left.append(text("p",f.code+"　"+f.name+"　 /　 "+heights[h],"meta"),text("h3",l.title),text("p",f.place+"　 ·　 p. "+l.page,"note"));
+ left.append(text("p",f.code+"　"+f.name+"　 /　 "+heights[h],"meta"),text("h3",l.title));
+ if(lang(true,false)){
+  const caption=text("p",l.ko,"translation");caption.lang="ko";left.append(caption)
+ }
+ left.append(text("p",f.place+"　 ·　 p. "+l.page,"note"));
  const note=lang("연구 단계에서 바라본 ","研究の段から見る ")+f.place;
  first.append(left,still(f.peak,note));
  read.append(first,text("p",l.idea),text("h4","たとえば"),text("p",l.example,"sample"));
  const route=text("div",null,"route"),dest=fields[l.destination],next=dest.lessons[h];
  const row=text("div");
- const button=action("→ "+dest.name+"　"+next.title,()=>focusLesson(l.destination*8+h),"destination");
+ const button=action("→ "+dest.name+"　"+next.title,()=>cross(l.destination*8+h),"destination");
  const page=text("a",lang("학습서 ","教科書 ")+l.page+lang("쪽 ↗"," ページ ↗"));
  page.href="Study/3.pdf#page="+l.page;page.target="_blank";page.rel="noopener";page.lang=document.documentElement.lang;
  row.append(button,page);
  route.append(text("b","橋の向こうへ"),text("p",l.link),row);read.append(route);
- const questions=text("details");questions.append(text("summary",lang("이 단원의 일본어 문제와 풀이 3개","この章の三つの問いと解き方")));
+ const rungs=text("div",null,"rungs");rungs.lang=document.documentElement.lang;
+ if(trail.length)rungs.append(action(lang("← 직전 단원","← 元の章へ"),stepBack));
+ if(h>0)rungs.append(action("↓ "+lang(levels[h-1],heights[h-1]),()=>cross(k-1)));
+ if(h<7)rungs.append(action("↑ "+lang(levels[h+1],heights[h+1]),()=>cross(k+1)));
+ if(h<6)rungs.append(action(lang("연구까지 ↑","研究の段へ ↑"),()=>cross(i*8+7)));
+ read.append(rungs);
+ const questions=text("details");questions.append(text("summary",lang("일본어 문제 3개 풀기","三つの問いに挑戦する")));
  questions.firstChild.lang=document.documentElement.lang;
  l.quiz.forEach((q,index)=>{
   const box=text("div",null,"exercise");
   box.append(text("b","問 "+(index+1)+"　"+q.prompt));
-  const items=text("ol");items.append(...q.choices.map(choice=>text("li",choice)));box.append(items);
+  attempt(box,q);
   const clue=text("details"),answer=text("details");
   clue.append(text("summary","保存ヒント"),text("p",q.hint));
   answer.append(text("summary","答えと解き方"),text("p","("+String(q.key+1)+")　"+q.choices[q.key]),text("p",q.answer));
   box.append(clue,answer);questions.append(box)
  });
  read.append(questions);
+ const ref=text("details",null,"references");
+ const cap=text("summary",lang("이 분야의 연구 읽을거리","この分野の研究を読む"));cap.lang=document.documentElement.lang;
+ const doc=text("a",lang("학습서의 읽기 안내 ","教科書の読書案内 ")+(6+i*9)+lang("쪽 ↗"," ページ ↗"));
+ doc.lang=document.documentElement.lang;doc.href="Study/3.pdf#page="+(6+i*9);doc.target="_blank";doc.rel="noopener";
+ ref.append(cap,text("b",f.reading.credit),text("p",f.reading.why),doc);read.append(ref);
  if(scroll&&matchMedia("(max-width:740px)").matches)read.scrollIntoView({block:"start"})
 }
 function filter(keep=false){
+ if(!keep)trail.length=0;
  const tokens=term.value.normalize("NFKC").trim().split(/\s+/).map(norm).filter(Boolean);
  const filtered=lessons.filter(r=>
   (branch.value===""||Number(branch.value)===r.f.group)&&(depth.value===""||Number(depth.value)===r.h)
@@ -423,16 +493,17 @@ function filter(keep=false){
   return
  }
  results.replaceChildren(...filtered.map(r=>{
-  const b=action(null,()=>select(r.seq,true));b.dataset.key=String(r.seq);
-  b.append(text("span",r.f.code+"　"+lang(r.f.ko,r.f.name)+"　·　"+lang(levels[r.h],heights[r.h])),text("b",r.l.title));b.lastChild.lang="ja";return b
+  const b=action(null,()=>{trail.length=0;select(r.seq,true)});b.dataset.key=String(r.seq);
+  b.append(text("span",r.f.code+"　"+lang(r.f.ko,r.f.name)+"　·　"+lang(levels[r.h],heights[r.h])),text("b",lang(r.l.ko,r.l.title)));if(lang(true,false)){const jp=text("small",r.l.title);jp.lang="ja";b.append(jp)}return b
  }));
  if(!keep || !filtered.some(row=>row.seq===chosen))chosen=filtered[0].seq;
  select(chosen);
  const curr=results.querySelector('[aria-current="true"]');
  results.scrollTop+=curr.getBoundingClientRect().top-results.getBoundingClientRect().top-results.clientHeight*.35
 }
-function focusLesson(n){
- term.value=branch.value=depth.value="";chosen=n;filter(true);read.scrollIntoView({block:"nearest"})
+function focusLesson(n,via=false){
+ if(!via)trail.length=0;
+ term.value=branch.value=depth.value="";chosen=n;filter(true);revealLesson()
 }
 function trips(){
  $("journeys").replaceChildren(...data.routes.map((row,i)=>{
@@ -455,7 +526,7 @@ function menus(){
  };
  options(branch,groups.map(row=>lang(...row)));
  options(depth,heights.map((s,i)=>lang(levels[i],s)));
- term.placeholder=lang("경제　機会費用　5.2","哲学　機会費用　5.2");
+ term.placeholder=lang("기회비용","哲学　機会費用　5.2");
  const links=[[lang("중등 경제","中学の経済"),233],[lang("철학 최전선","哲学の研究"),319],[lang("컴퓨터과학","計算機科学"),15],[lang("초등 예술","小学校の芸術"),320]];
  document.querySelectorAll("#suggest button").forEach(el=>el.remove());
  for(const [s,i] of links)$("number").before(action(s,()=>focusLesson(i)));
