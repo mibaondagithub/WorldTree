@@ -163,7 +163,11 @@ namespace WorldTree
             Body(Course.reading.why,x,y-28,884,104);
             ui.Left("関連文献",x-448,y+59,413,42,19,Tea);
             ui.Left(Course.reading.credit,x-448,y+112,886,71,20,Ink);
-            ui.Left(Course.reading.url,x-448,y+173,879,54,17,Muted);
+            string url=Course.reading.url;
+            int cut=url.IndexOf('/',8);
+            string where=cut>0?url.Substring(8,cut-8):url;
+            ui.Left(where,x-448,y+180,559,51,19,Muted);
+            ui.Button("rdcopy",toast=="URLをコピーしました"?"コピーしました":"URLをコピー",x+301,y+172,269,47,18,4);
             ui.Label("ゲームの事例は創作です。文献は別途読むための案内です。",x,y+220,877,44,18,Muted);
             ui.Button("rdfrontier","研究の章を読む",x-162,y+269,300,54,21,1);
             ui.Button("back","教科書に戻る",x+162,y+269,300,54,21,2);

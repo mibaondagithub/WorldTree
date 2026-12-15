@@ -55,6 +55,13 @@ namespace WorldTree
                 case "rdread": ReadTopic();break;
                 case "rdneighbor": chosen=canopy.Bridge(chosen);ReadTopic();break;
                 case "rdsource": Sheet(Desk.Source);break;
+                case "rdcopy":
+                    if(desk==Desk.Source)
+                    {
+                        GUIUtility.systemCopyBuffer=Course.reading.url;
+                        Say("URLをコピーしました");
+                    }
+                    break;
                 case "rdfrontier": chosen=Area*8+7;ReadTopic();break;
                 case "rdhistory": Sheet(Desk.History);break;
                 case "rdguide": Sheet(Desk.Guide);break;
