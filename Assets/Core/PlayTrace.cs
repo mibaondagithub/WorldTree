@@ -176,6 +176,7 @@ namespace WorldTree
             yield return Snap("00-title");yield return Tap("start");
             Expect(page==Page.Field,"touch start");
             yield return Snap("01-meadow");
+            if(scenario=="catalog"){yield return ExploreAll();yield break;}
             if(scenario=="regression"){yield return Regression();yield break;}
             if(scenario=="interrupt"){yield return TutorInterruptions();yield break;}
             if(scenario=="short"||scenario=="live"||scenario=="review"){yield return Learning(scenario=="live",scenario=="review");yield break;}

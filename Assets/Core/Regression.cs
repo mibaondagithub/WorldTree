@@ -176,6 +176,78 @@ namespace WorldTree
             yield return ResetAndBegin(false);
         }
 
+        IEnumerator ExploreAll()
+        {
+            Fields.Validate();
+            var original=actor.position;
+            int rev=progressVersion,visits=0,open=0;
+            yield return Tap("map");yield return new WaitForSecondsRealtime(1.1f);
+            yield return Tap("layer2");
+            for(int b=0;b<Fields.Index.Length;b++)
+            {
+                yield return Tap("fieldPin"+b);
+                var group=Fields.Index[b];
+                Expect(Branch==b&&leaf==0&&member<0,"branch "+(b+1));
+                yield return Snap("c-branch"+(b+1));
+                for(int j=0;j<group.Length;j++)
+                {
+                    if(j==PerLeaf)
+                    {
+                        yield return Tap("turnLeaf");
+                        yield return Snap("c-more"+(b+1));
+                    }
+                    yield return Tap("catalogRow"+(j%PerLeaf));
+                    var e=group[j];
+                    Expect(Branch==b&&member==j&&ui.Hits.Exists(h=>h.Key=="showRegion")==(e.Region>=0),"read "+e.Code);
+                    visits++;if(e.Region>=0)open++;
+                    if(j==0||j==2&&b==0||b==1&&j==9)yield return Snap("c-page"+e.Code.Replace(".","-"));
+                    yield return Tap("itemClose");
+                }
+            }
+            yield return Tap("fieldPin0");yield return Tap("catalogRow0");
+            yield return Tap("itemPrev");Expect(member==6&&leaf==1,"page wrap backward");
+            yield return Tap("itemNext");yield return Tap("itemNext");yield return Tap("itemNext");
+            Expect(member==2&&leaf==0,"page wrap forward");
+            yield return Tap("showRegion");
+            Expect(focus==7&&filter==3&&visits==42&&open==2,"42 listed two playable");
+            yield return Tap("back");yield return new WaitForSecondsRealtime(1.3f);
+            Expect(page==Page.Field&&actor.position==original&&progressVersion==rev&&!markedPhysics&&!unlocked,"index is read only");
+            yield return Tap("pause");if(!quiet)yield return Tap("offline");yield return Tap("resume");
+            // Anonymous expected choices from Tests/QA/solutions.json in chapter order.
+            int[] answers={2,2,1,2,1,3,0,0,1,1,2,0};
+            int solved=0;
+            for(int i=0;i<4;i++)
+            {
+                foreach(string id in units[i])
+                {
+                    yield return Tap("journal");yield return Tap("unit"+i);
+                    if(id==units[i][0])yield return Snap("c-lesson"+i);
+                    yield return Tap("learn"+id);
+                    Expect(lesson.id==id&&!inExam&&page==Page.Battle,"practice "+id);
+                    int correct=answers[solved];
+                    int wrong=(correct+1)%lesson.choices.Length;
+                    yield return Tap("answer"+wrong);yield return Tap("teach");yield return Tap("saved");
+                    Expect(response!=null&&response.mode=="saved"&&subject.questionId==id,"saved clue "+id);
+                    yield return Snap("clue-"+id);
+                    yield return Tap("retryNote");yield return Correct(correct,"");
+                    solved++;
+                    Expect(page==Page.Field&&lessonsDone==solved&&trials.Errors.Count==solved&&CorrectAfter(subject),"reviewed "+id);
+                }
+            }
+            yield return Tap("map");yield return new WaitForSecondsRealtime(1.2f);
+            yield return Tap("layer3");
+            Expect(advice<0&&remedial<0&&mathScore==6&&physicsScore==6&&!mastered&&!markedPhysics&&stage==3,"all practice without exam or travel");
+            yield return Snap("c-complete");yield return Tap("layer5");yield return Snap("c-plan");
+            yield return Tap("back");yield return new WaitForSecondsRealtime(1.2f);
+            yield return Tap("journal");yield return Tap("notes");
+            for(int i=0;i<3;i++)yield return Tap("nextNotes");
+            Expect(wrongPage==3&&trials.Errors.Count==12,"four pages of notes");
+            yield return Tap("noted0");Expect(subject.attemptId=="act1","old note still linked");
+            yield return Tap("saved");yield return Tap("retryNote");yield return Correct(2,"");
+            Expect(lessonsDone==12&&mathScore==6&&trials.Errors.Count==12,"old retry no duplicate");
+            yield return ResetAndBegin(false);
+        }
+
         IEnumerator TutorInterruptions()
         {
             yield return To(3);

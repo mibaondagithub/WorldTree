@@ -151,28 +151,32 @@ namespace WorldTree
             ui.Seal("back","x","戻る",w-54,49,59);
             float right=w-198,l=w-352;
             ui.Frame(right,ui.Y-6,354,586,true);
-            ui.Label("第 "+(focus<6?(focus+1).ToString():"1")+" 枝　／　"+(focus<6?"学問領域":focus==6?"1.1":"1.3"),right,ui.Y-249,300,46,18,Gold);
-            ui.Label(focus<6?Beta.Fields[focus]:focus==6?"数学の草原":"物理の水路",right,ui.Y-197,322,65,31,Bright,true);
-            ui.Rule(right,ui.Y-153,279,Gold);
-            string status=focus==0?"地図登録　／　２地域を実装":focus<6?"地図登録済み　／　準備中":"地図登録　・　探索可　・　学習可";
-            ui.Label(status,right,ui.Y-112,311,48,19,Jade);
-            var caption=new[]{"数学と物理は同じ枝から育つ。","設計とものづくりの枝。","体と健康を守る枝。","生き物を育み、共に暮らす枝。","人と社会の関係を探る枝。","言葉・歴史・表現の枝。","時間と長さをそろえ、速さを知る。","水車と舟で、速さと道のりを結ぶ。"};
-            string msg=focus<6&&focus!=0?"この枝は地図でのみ閲覧できます。":filter switch
+            if(filter==2) Catalog(right,ui.Y);
+            else
             {
-                0 => "数学　"+mathScore+" 問　　物理　"+physicsScore+" 問\n"+(mastered?"速さの単元をマスター！":"総合試験 4 / 5 でマスター"),
-                1 => "道の断面　・　星が現在地\n木の橋から水車を目指そう。",
-                2 => "数学と物理は自然科学の枝。\n下の番号でも枝を選べます。",
-                3 => "時間と長さから速さへ。\n◆ おすすめ　　! 要復習",
-                4 => "金の輪が現在の区間です。\n橋の往復　"+(returned?"達成":"未達成"),
-                5 => StudyPlan,
-                _ => unlocked?"草原から水車へ。\n帰りは木の橋を歩こう。":"草原のフクロウに勝つと\n近道が開通します。"
-            };
-            ui.Label(caption[focus],right,ui.Y-60,301,69,20,Foam,false,TextAnchor.MiddleCenter,true);
-            ui.Label(msg,right,ui.Y+23,303,93,19,Bright,false,TextAnchor.MiddleCenter,true);
-            ui.Label(unlocked?"黄金の近道　開通":"徒歩の橋　通行可",right,ui.Y+101,302,47,22,Gold,true);
-            ui.Button("prevPin","前の枝",right-74,ui.Y+162,132,53,19,4);
-            ui.Button("nextPin","次の枝",right+74,ui.Y+162,132,53,19,4);
-            ui.Label("OECD  FORD  2015　　登録 6 / 6\n探索・学習　1 / 6 分野の一部",right,ui.Y+234,306,70,16,Foam);
+                ui.Label("第 "+(focus<6?(focus+1).ToString():"1")+" 枝　／　"+(focus<6?"学問領域":focus==6?"1.1":"1.3"),right,ui.Y-249,300,46,18,Gold);
+                ui.Label(focus<6?Beta.Fields[focus]:focus==6?"数学の草原":"物理の水路",right,ui.Y-197,322,65,31,Bright,true);
+                ui.Rule(right,ui.Y-153,279,Gold);
+                string status=focus==0?"地図登録　／　２地域を実装":focus<6?"地図登録済み　／　準備中":"地図登録　・　探索可　・　学習可";
+                ui.Label(status,right,ui.Y-112,311,48,19,Jade);
+                var caption=new[]{"数学と物理は同じ枝から育つ。","設計とものづくりの枝。","体と健康を守る枝。","生き物を育み、共に暮らす枝。","人と社会の関係を探る枝。","言葉・歴史・表現の枝。","時間と長さをそろえ、速さを知る。","水車と舟で、速さと道のりを結ぶ。"};
+                string msg=focus<6&&focus!=0?"この枝は地図でのみ閲覧できます。":filter switch
+                {
+                    0 => "数学　"+mathScore+" 問　　物理　"+physicsScore+" 問\n"+(mastered?"速さの単元をマスター！":"総合試験 4 / 5 でマスター"),
+                    1 => "道の断面　・　星が現在地\n木の橋から水車を目指そう。",
+                    2 => "数学と物理は自然科学の枝。\n下の番号でも枝を選べます。",
+                    3 => "時間と長さから速さへ。\n◆ おすすめ　　! 要復習",
+                    4 => "金の輪が現在の区間です。\n橋の往復　"+(returned?"達成":"未達成"),
+                    5 => StudyPlan,
+                    _ => unlocked?"草原から水車へ。\n帰りは木の橋を歩こう。":"草原のフクロウに勝つと\n近道が開通します。"
+                };
+                ui.Label(caption[focus],right,ui.Y-60,301,69,20,Foam,false,TextAnchor.MiddleCenter,true);
+                ui.Label(msg,right,ui.Y+23,303,93,19,Bright,false,TextAnchor.MiddleCenter,true);
+                ui.Label(unlocked?"黄金の近道　開通":"徒歩の橋　通行可",right,ui.Y+101,302,47,22,Gold,true);
+                ui.Button("prevPin","前の枝",right-74,ui.Y+162,132,53,19,4);
+                ui.Button("nextPin","次の枝",right+74,ui.Y+162,132,53,19,4);
+                ui.Label("OECD  FORD  2015　　登録 6 / 6\n探索・学習　1 / 6 分野の一部",right,ui.Y+234,306,70,16,Foam);
+            }
             ui.Button("density",smallLabels?"全ての枝を表示":"選んだ枝だけ",410,53,172,51,18,4);
             float textWidth=w-893;
             ui.Box(506+textWidth/2,52,textWidth,50,A(Night,.78f),25);
@@ -254,8 +258,13 @@ namespace WorldTree
                 case "smaller":Zoom(-1);break;
                 case "north":mapYaw=0;mapPitch=10;mapRange=10.35f;break;
                 case "density":smallLabels=!smallLabels;break;
-                case "prevPin":focus=(focus+7)%8;break;
-                case "nextPin":focus=(focus+1)%8;break;
+                case "prevPin":ChooseBranch((focus+7)%8);break;
+                case "turnLeaf":leaf=1-leaf;member=-1;break;
+                case "itemPrev":IndexStep(-1);break;
+                case "itemNext":IndexStep(1);break;
+                case "itemClose":member=-1;break;
+                case "showRegion":ChooseBranch(Fields.Index[Branch][member].Region);SelectLayer(3);break;
+                case "nextPin":ChooseBranch((focus+1)%8);break;
                 case "back":
                     if(page==Page.Map)CloseMap();
                     else if(page==Page.Field&&noHud)noHud=false;
@@ -264,9 +273,10 @@ namespace WorldTree
                     else if(page!=Page.Title)ActAdventure(id);
                     break;
                 default:
-                    if(id.StartsWith("fieldPin"))focus=int.Parse(id.Substring(8));
-                    else if(id.StartsWith("pin"))focus=int.Parse(id.Substring(3));
-                    else if(id.StartsWith("layer"))filter=int.Parse(id.Substring(5));
+                    if(id.StartsWith("catalogRow"))member=leaf*PerLeaf+int.Parse(id.Substring(10));
+                    else if(id.StartsWith("fieldPin"))ChooseBranch(int.Parse(id.Substring(8)));
+                    else if(id.StartsWith("pin"))ChooseBranch(int.Parse(id.Substring(3)));
+                    else if(id.StartsWith("layer"))SelectLayer(int.Parse(id.Substring(5)));
                     else ActAdventure(id);
                     break;
             }

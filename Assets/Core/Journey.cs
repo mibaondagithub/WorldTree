@@ -71,6 +71,7 @@ namespace WorldTree
             fox=new Fox();fox.Build(avatar,pal.Paint);
             atlas=Node("知の樹",transform);
             atlas.position=Vector3.up*500;
+            Fields.Validate();
             tree=new Atlas();tree.Build(atlas,pal.Paint);
             atlas.gameObject.SetActive(false);
             BuildLandscape();
@@ -163,7 +164,7 @@ namespace WorldTree
             previous=new Waypoint{position=actor.position,regionId=region,yaw=yaw,pitch=pitch,conceptId=region==Beta.Math?"speed.average":"motion.distance",spawnId="view"};
             mapOriginal=progressVersion;
             ReadProgress();
-            focus=region==Beta.Math?6:7;mapYaw=0;mapPitch=10;mapRange=10.35f;
+            ChooseBranch(region==Beta.Math?6:7);mapYaw=0;mapPitch=10;mapRange=10.35f;
             zoomGoal=1;SetPage(Page.Map);
         }
         int mapOriginal;
