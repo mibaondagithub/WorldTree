@@ -164,8 +164,12 @@ def main():
               ("main",prior[1],"leaf.clue",prior),("main","答えはどれですか？","leaf.clue",prior),
               ("valley","分で考えるのに、なぜ秒を使うのかな？","time.seconds",[]),
               ("valley","分で考えるのに、なぜ秒を使うのかな？","length.meters",[])]
+        _,_,supply=list(samples("held"))[2]
+        rows.extend(("held",phrase,"leaf.clue",supply) for phrase in (
+            "合計が足りない側をどう作る？","肉が足りない側の合計はどうなるかな？","何が足りない側の合計を調べるかな？"))
         decisions=validate(checker,rows)
-        assert [d=="accepted" for d in decisions]==[True,False,False,True,False]
+        assert validate(checker,rows[-3:])==["clue-filter","accepted","accepted"],decisions
+        assert [d=="accepted" for d in decisions]==[True,False,False,True,False,False,True,True]
         if args.action=="selftest":
             print("Original C# eligibility checks passed",decisions)
             return

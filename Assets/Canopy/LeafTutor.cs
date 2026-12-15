@@ -72,6 +72,18 @@ namespace WorldTree
             if(Tight(item.hint)==Tight(text)||Tight(item.prompt)==Tight(text)||
                 Regex.Matches(text,"[？?]").Count!=1||text.Contains("。"))return false;
 
+            // Reusing the right vocabulary can still reverse the meaning. When
+            // the clue already names a subject for this predicate, do not let
+            // the model silently substitute another. Allow 'what' and 'who'.
+            string given=Tight(item.hint);
+            foreach(Match pair in Regex.Matches(Tight(text),@"([一-龯ァ-ヶー]+)(が[一-龯][ぁ-ん])"))
+            {
+                string actor=pair.Groups[1].Value;
+                if(actor=="何"||actor=="誰")continue;
+                string predicate=pair.Groups[2].Value;
+                if(!given.Contains(pair.Value)&&Regex.IsMatch(given,@"[一-龯ァ-ヶー]"+predicate))return false;
+            }
+
             // A shared particle does not make a question relevant. Do not introduce
             // out-of-lesson content words. Require two distinct ideographs used by
             // the stored clue, or a longer literal phrase for the all-kana level.

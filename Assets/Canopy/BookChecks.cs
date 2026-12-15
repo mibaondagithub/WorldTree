@@ -93,6 +93,11 @@ namespace WorldTree
             Need(!Journey.SafeClue(item,econ,item.hint),"do not re-label saved hint");
             Need(!Journey.SafeClue(item,econ,"何をしたいかな？　なぜかな？"),"only one prompt");
             Need(Journey.SafeClue(item,econ,"絵付けができないとき、何が残るかな？"),"grounded clue");
+            var supply=data.Lesson(24*8+6);
+            var trade=supply.quiz[0];
+            Need(!Journey.SafeClue(trade,supply,"合計が足りない側をどう作る？"),"changed subject of shortage");
+            Need(Journey.SafeClue(trade,supply,"肉が足りない側の合計はどうなるかな？"),"original subject");
+            Need(Journey.SafeClue(trade,supply,"何が足りない側の合計を調べるかな？"),"question about subject");
             var journal=new BranchBook();
             var index=new WordIndex(data);var results=new List<int>();
             index.Find("",-1,4,journal,results);
