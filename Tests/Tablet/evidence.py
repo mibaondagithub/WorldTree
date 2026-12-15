@@ -1,0 +1,93 @@
+"""Bind XCUITest attachments to an isolated Simulator run. No device identifiers are copied."""
+from pathlib import Path
+import json, re, shutil, sys
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def extract(job, sandbox, test):
+    root=job/"export"
+    log=(job/"test.log").read_text()
+    require(re.search(r"\*\* TEST (EXECUTE )?SUCCEEDED \*\*",log),"XCTest did not finish")
+    info=json.loads((root/"manifest.json").read_text())
+    out=job/"Screens"
+    out.mkdir(exist_ok=False)
+    names=set()
+    for run in info:
+        for a in run.get("attachments",[]):
+            name=a["suggestedHumanReadableName"].split("_",1)[0]
+            if not re.fullmatch(r"[0-9]{2}-[a-z-]+",name):
+                continue
+            p=(root/a["exportedFileName"]).resolve(strict=True)
+            require(p.parent==root.resolve() and p.suffix==".png","Unexpected attachment")
+            require(p.stat().st_size>30000 and name not in names,"Small or duplicate attachment")
+            shutil.copyfile(p,out/(name+".png"))
+            names.add(name)
+    expected={"launch":10,"journey":29,"resume":9}[test]
+    require(sorted(n[:2] for n in names)==["%02d"%n for n in range(1,expected+1)],"Incomplete screenshot set")
+    print(len(names),"screens")
+    traces=sorted((sandbox/"Documents").glob("ui-*.txt"),key=lambda p:p.stat().st_mtime_ns)
+    count=2 if test in ("launch","journey") else 1
+    traces=[p for p in traces if job.stat().st_birthtime - 1 <= p.stat().st_mtime <= (job/"test.log").stat().st_mtime + 1]
+    require(len(traces)==count,"One trace file per process expected")
+    for n,t in enumerate(traces):
+        shutil.copyfile(t,out/("states%d.txt"%(n+1)))
+    return out
+
+def read(path):
+    states=[]
+    for line in path.read_text().splitlines():
+        t,view,res,*fields=line.split()
+        page,near,progress,touch=view.split("/")
+        data=dict(item.split("=") for item in fields)
+        states.append(dict(time=float(t),page=page,near=near,p=int(progress),touch=touch,res=res,**data))
+    require(len(states)>2,"Empty simulator trace")
+    if "states1" in path.name:
+        require(any(r["touch"]=="True" for r in states),"No real touch events reached the simulator")
+    return states
+
+def pages(states):
+    path=[]
+    for r in states:
+        if not path or r["page"]!=path[-1]:
+            path.append(r["page"])
+    return path
+
+def verify(out, test):
+    a=read(out/"states1.txt")
+    b=read(out/"states2.txt") if (out/"states2.txt").is_file() else []
+    print(" -> ".join(pages(a)))
+    print(" -> ".join(pages(b)))
+    if test=="launch":
+        require(pages(a)==["Title","Field","Battle","Defeat"],"Launch and loss")
+        require(pages(b)==["Title","Field","Map","Field","Pause"],"Rotate and relaunch")
+    elif test=="resume":
+        require(pages(a)==["Title","Field","Pause","Field","Battle","Defeat","Tutor","Battle"],"Return from Home and retry")
+        require(any(r["hints"]=="saved" for r in a),"Model unavailable fallback")
+    elif test=="journey":
+        path="Title Field Pause Field Map Field Pause Field Battle Defeat Notes Tutor Battle Victory Molt Field Map Field Battle Victory Molt Field Status Compare Status Field Book Battle Victory Battle Victory Battle Victory Battle Victory Molt Battle Defeat Results Field Map Field Pause Confirm Title Field"
+        require(pages(a)==path.split(),"Unexpected page order")
+        require(pages(b)==["Title"],"Cold start")
+        before=next(i for i,r in enumerate(a) if r["page"]=="Battle")
+        first=a[:before]
+        require(any(float(r["z"])>=77 and r["region"]=="physics" for r in first),"Walk to ridge")
+        require(any(r["roundtrip"]=="True" and r["region"]=="math" for r in first),"Walk back")
+        require(all(r["gate"]=="False" for r in first),"Warp during walk")
+        require(any(r["page"]=="Defeat" and r["notes"]=="True" and float(r["z"])==-5 for r in a),"Loss and note")
+        require(any(r["page"]=="Tutor" and r["hints"]=="saved" for r in a),"Saved hint")
+        require(any(r["page"]=="Map" and r["gate"]=="True" and r["stage"]=="1" and abs(float(r["z"])-48)<.1 and float(r["zoom"])==1 for r in a),"Warp and map")
+        require(any(r["page"]=="Compare" and r["stage"]=="2" for r in a),"Form comparison")
+        require(any(r["page"]=="Results" and r["exam"]=="True" and r["roundtrip"]=="True" for r in a),"Exam")
+        require(all(r["stage"]=="0" and r["solved"]=="0" and r["gate"]=="False" and r["notes"]=="False" for r in [a[-1],b[-1]]),"Restart")
+        require(set(r["score"] for r in a)==set("0123"),"Music states")
+    print("PASS",test,"observed",a[0]["res"],"over",a[-1]["time"],"s")
+    print("Simulator only. The screenshots also require visual review.")
+
+if __name__=="__main__":
+    job=Path(sys.argv[1]).resolve()
+    test=sys.argv[2]
+    out=job/"Screens"
+    if not out.exists():
+        out=extract(job,Path(sys.argv[3]).resolve(),test)
+    verify(out,test)

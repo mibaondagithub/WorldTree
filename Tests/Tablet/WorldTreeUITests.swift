@@ -44,6 +44,153 @@ final class WorldTreeUITests: XCTestCase {
         waitFor(0.45)
     }
     func pause(){tap(2*x-65,52)}
+    func map(_ name:String, _ layer:Int){
+        tap(61,59)
+        waitFor(1.1)
+        tap(26+(2*x-52)*(CGFloat(layer)+0.5)/7,2*y-54)
+        screen(name)
+        tap(2*x-60,50)
+        waitFor(1.1)
+    }
+    func answer(_ n:Int, binary:Bool=false) {
+        tap(x+(n%2 == 0 ? 34 : 320),y+(binary ? 52 : n<2 ? 10 : 99))
+    }
+    func forward(){ tap(x+226,y+248) }
+    func evolved(){ tap(x,2*y-68) }
+    func testResumeAndEntry(){
+        start()
+        open()
+        hold(true,1.44)
+        screen("01-before")
+        XCUIDevice.shared.press(.home)
+        waitFor(2.1)
+        game.activate()
+        waitFor(1.8)
+        screen("02-returned")
+        tap(x,y-4)
+        screen("03-resumed")
+        tap(2*x-175,2*y-118)
+        answer(2)
+        tap(x+104,y+145)
+        screen("04-tutor")
+        tap(x+95,y-88)
+        waitFor(1.8)
+        screen("05-keyboard")
+        let keyboard=game.keyboards.firstMatch
+        if keyboard.exists {
+            print("WTUI keyboard true")
+            // The Japanese kana keyboard in the isolated 11-inch simulator exposes
+            // a Unicode key grid. Tap the keys directly as the Unity view is not a UITextField.
+            let sequence:[(String,CGFloat,CGFloat)] = [
+                ("な",0.576,0.608),("に",0.576,0.688),("を",0.21,0.688),
+                ("み",0.428,0.688),("な",0.576,0.608),("お",0.864,0.93),("す",0.719,0.769)
+            ]
+            for (char,cx,cy) in sequence {
+                let key=keyboard.keys[char]
+                if key.exists {key.tap()}
+                else {game.coordinate(withNormalizedOffset:CGVector(dx:cx,dy:cy)).tap()}
+            }
+            waitFor(0.8)
+            screen("06-input")
+            for _ in 0..<2 where keyboard.exists {
+                game.coordinate(withNormalizedOffset:CGVector(dx:0.95,dy:0.81)).tap()
+                waitFor(0.55)
+            }
+        } else {
+            print("WTUI no software keyboard")
+            let done=game.toolbars.buttons.firstMatch
+            if done.exists { done.tap() }
+        }
+        screen("07-entry")
+        tap(x-21,y+6)
+        waitFor(2.8)
+        screen("08-model-unavailable")
+        tap(x+308,y+286)
+        screen("09-retry")
+        game.terminate()
+    }
+    func testJourney(){
+        start()
+        screen("01-title")
+        open()
+        pause()
+        tap(x,y+151)
+        screen("02-saved-only")
+        tap(x,y-4)
+        screen("03-grass")
+        hold(true,9.35)
+        screen("04-wheel")
+        hold(true,5.4)
+        screen("05-ridge")
+        map("06-tree",2)
+        hold(false,15.2)
+        screen("07-return")
+        // Return to meadow base without bypassing the walk.
+        pause()
+        tap(x-122,y+78)
+        hold(true,1.42)
+        screen("08-owl")
+        tap(2*x-175,2*y-118)
+        screen("09-battle")
+        answer(2)
+        screen("10-defeat")
+        tap(x+348,y+145)
+        screen("11-notes")
+        tap(x+332,y-119)
+        screen("12-question")
+        tap(x-21,y+6)
+        screen("13-hint")
+        tap(x+308,y+286)
+        screen("14-retry")
+        answer(0)
+        screen("15-win")
+        forward()
+        screen("16-molt")
+        tap(x+152,2*y-68)
+        screen("17-warp")
+        map("18-shortcut",6)
+        tap(2*x-175,2*y-118)
+        screen("19-transfer")
+        answer(1)
+        screen("20-canal-win")
+        forward()
+        screen("21-molt")
+        evolved()
+        tap(2*x-225,52)
+        tap(x+233,y+224)
+        screen("22-history")
+        tap(x,2*y-54)
+        tap(x+233,y+289)
+        tap(2*x-305,52)
+        screen("23-book")
+        tap(x-337,y+242)
+        answer(0)
+        forward()
+        answer(0,binary:true)
+        forward()
+        answer(1)
+        forward()
+        answer(3)
+        forward()
+        evolved()
+        answer(3)
+        tap(x+226,y+184)
+        screen("24-results")
+        tap(x,y+201)
+        map("25-mastery",0)
+        pause()
+        tap(x,y+229)
+        screen("26-end")
+        tap(x+135,y+66)
+        screen("27-new")
+        open()
+        screen("28-new-field")
+        game.terminate()
+        XCTAssertTrue(game.wait(for:.notRunning,timeout:12))
+        start()
+        screen("29-cold-start")
+        game.terminate()
+    }
     func testLaunch(){
         start()
         screen("01-title")

@@ -94,7 +94,8 @@ namespace WorldTree
             NewAdventure();
             SetPlace(startCanal?Beta.Arrival:Beta.Start,0,true);
             SetPage(Page.Field);
-            Say(startCanal?"水車のそばから出発。橋を渡って草原へ。":"左で移動、右で見回す。橋の先へ歩いてみよう。",5.6f);
+            string first=Application.isMobilePlatform?"左で移動、右で見回す。橋の先へ歩いてみよう。":"W A S D で移動。右側をドラッグして見回そう。";
+            Say(startCanal?"水車のそばから出発。橋を渡って草原へ。":first,5.6f);
             Debug.Log("WT session "+region);
         }
         void SetPlace(Vector3 pos,float look,bool visit=true)

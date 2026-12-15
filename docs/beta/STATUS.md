@@ -10,6 +10,9 @@ RUN beta-20261215T072023Z · Orca run_8a01779dc6b5 · 시작 32db01b · 기준 b
 | battle | task_67a981b51757 | ctx_b36d6520696c | cea5784 | 12문항·시험 병합 |
 | growth | task_800d1f2d96b4 | ctx_c528dbbaff14 | eba883b | 체급·탈피 병합 |
 | tutor | task_fd911fed8429 | ctx_c95806ddd157 | b4fbed0 | 검증·실험 병합 |
+| qa | task_6a63b42f795a | ctx_1b4581eb08d5 | e41fcdd | 채점 검산·경로 검증 병합 |
+| rater_a | task_54542429f104 | ctx_ba4a619f4c52 | c2f8ca1 | 가림 평가 A 병합 |
+| rater_b | task_a23cd81fb319 | ctx_dce59d06dfce | 6aea8c2 | 가림 평가 B 병합 |
 
 - 비공개 base/beta-20261215T072023Z 양쪽 일치. VM의 Orca 코디네이터가 직접 최대 세 명의 Codex GPT-6.3 Astra 워커 배정. 각 HEAD가 기준 SHA와 일치. task/beta-20261215T072023Z/<role> 직접 fetch하고 검토 후 병합. 2차 통합 3146c15. 이전 Run을 다시 만들지 않는다.
 - B0. Unity 6000.7.0f1 및 Xcode 26.5. 구체 시험 최초 실패의 원인은 미저장 빈 장면에 추가 장면 생성. 배치 모드에서 단일 장면으로 수정 후 내보내기와 일반 iOS 미서명 Release 컴파일 성공. 실제 게임은 다른 장면과 번들 ID.
@@ -29,3 +32,9 @@ RUN beta-20261215T072023Z · Orca run_8a01779dc6b5 · 시작 32db01b · 기준 b
 - 실제 게임 첫 Xcode 일반 기기 Release 성공. Game level0, iPad 전용, arm64, 기기 내 모델 약한 링크 확인. 연결 iPad·유효 서명 신원·기존 프로젝트 팀 0. 새 계약이나 서명 변경 없음. 기존 iOS 26.5 시뮬레이터는 실기와 별도로 시도한다.
 - qa e41fcdd 작업 결과 확인·검토·통합·해제. 12문항 모두 독립 계산과 일치(필독 자료에 3문항 정답 노출). Mac 9개 unit test, full01·loop03·model01 검증기 통과. 복습 귀환, 노트 시간순 표시, 도보 연속성, 힌트 가나·방향 누설, 성장 귀속과 가속 표시 수정. full02는 에디터 비활성 창에서 입력이 에디터로 전달돼 중단. 테스트 시에만 일시 복제한 입력 설정을 사용해 재시험한다.
 - full03 오프라인 복습 수락 경로 72.90초 통과. 입력 재전송 없음, 워프 전 z=-5→79.041→-5.046, 3회 복귀 오차 0. QA 검증기 offline2 통과. iOS 26.5 / iPad Pro 11형 4세대 전용 시뮬레이터 부팅 확인. 시뮬레이터용 관찰 코드는 실기 빌드에서 제외.
+
+### B4 중간 독립 앱과 iOS 대체 검증
+
+- 통합 8fbff7a. ~/.codex/worktrees/wt-beta-072023/WorldTree/Builds/Beta/beta-check-02/Mac/WorldTree.app 실행 성공. Evidence/film01에서 새 프로세스 126.79초 및 Evidence/denied01에서 별도 프로세스 73.22초 각각 왕복·오답·저장 힌트·선택 복습 생략/수락·탈피·워프·물리·시험 4/5·재시작 통과. 두 결과 모두 Tests/QA/proof.py 통과. 후자는 앱 프로세스에만 네트워크 거부 적용. 실제 게임의 음향 48 kHz 2채널 RMS 0.0734와 화면 2396프레임을 Evidence/Journey.mp4로 합쳐 전체 디코딩 통과.
+- 시뮬레이터 전용 02047ad sim-check-01 Release 설치·실행 성공. Builds/Dev/Simulator/ui01/Screens. 2388×1668에서 외부 XCUITest가 앱에 터치를 보내 시작·이동·전투·패배, 종료 후 다시 열고 회전·지도·복귀·휴식까지 관찰. 첫 제목 배경 하단에 세계가 25px 비치는 원인 수정, 다음 빌드에서 재촬영. 실물 기기와 서명은 여전히 없음.
+- ui02 전용 시뮬레이터 단독 실행 125.80초. XCTest 성공 및 독립 상태 검증 통과. 29장과 전이 대조, 저장 모드·도보 왕복·지도·오답·노트·저장 힌트·동일 문항 재도전·물레 워프·2차 탈피·이력 비교·시험 4/5·메뉴 재시작·프로세스 재실행 확인. 탈피 화면 하단 밝은 틈, 제목 글자 대비 수정. ui03 홈 버튼 복귀와 일본어 키보드까지 도달, Unity의 텍스트 창을 XCTest typeText가 찾지 못해 화면 가나 키를 직접 누르는 시험으로 전환.

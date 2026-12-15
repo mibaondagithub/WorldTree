@@ -157,7 +157,11 @@ namespace WorldTree
             ui.Rule(ui.X,ui.Y-263,397,Gold);
             for(int i=0;i<glints.Length;i++)
                 glints[i]=ui.Shape(Form.Star,ui.X,ui.Y,9+i%3*6,14+i%3*9,i%2==0?Foam:Gold);
-            ui.Box(ui.X,ui.H-116,ui.W+220,267,A(Night,.10f),0,0,A(Night,.96f));
+            float foot=Max(1,ui.Safe.yMin/ui.Scale+2);
+            ui.Box(ui.X,ui.H-175,ui.W+220,198,A(Night,0),0,0,A(Night,.91f));
+            ui.Box(ui.X,ui.H-38+foot*.5f,ui.W+220,76+foot,A(Night,.91f),0,0,A(Night,.97f));
+            ui.Box(ui.X,ui.H-193,644,61,A(Night,.81f),31);
+            ui.Rule(ui.X,ui.H-228,301,Gold);
             ui.Label("第 "+stage+" 形態　・　"+MarksJa(traits),ui.X,ui.H-195,846,71,35,Gold,true);
             ui.Label("これまでのしるしはそのままに。ベータ版は成長を加速中。",ui.X,ui.H-143,873,54,22,Foam);
             ui.Button("next",NextText(),ui.X-(warp?152:0),ui.H-68,265,66,25,warp?0:1);

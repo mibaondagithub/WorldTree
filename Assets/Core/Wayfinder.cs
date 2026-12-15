@@ -37,7 +37,9 @@ namespace WorldTree
         void Cover()
         {
             float x=ui.W*.266f,y=ui.H*.415f;
-            ui.Pic("Dawn",ui.X,ui.Y,Screen.width/ui.Scale,Screen.height/ui.Scale,true);
+            // Paint to the glass edges even when the home indicator makes Safe asymmetric.
+            var center=ui.ScreenPt(new Vector2(Screen.width*.5f,Screen.height*.5f));
+            ui.Pic("Dawn",center.x,center.y,(Screen.width+2)/ui.Scale,(Screen.height+2)/ui.Scale,true);
             var split=Beta.Title.IndexOf("・ト",StringComparison.Ordinal);
             ui.Icon("tree",x,y-159,35,Tea);
             ui.Rule(x,y-110,268,Amber);
