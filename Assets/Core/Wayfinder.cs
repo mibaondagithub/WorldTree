@@ -159,13 +159,13 @@ namespace WorldTree
             var caption=new[]{"数学と物理は同じ枝から育つ。","設計とものづくりの枝。","体と健康を守る枝。","生き物を育み、共に暮らす枝。","人と社会の関係を探る枝。","言葉・歴史・表現の枝。","時間と長さをそろえ、速さを知る。","水車と舟で、速さと道のりを結ぶ。"};
             string msg=focus<6&&focus!=0?"この枝は地図でのみ閲覧できます。":filter switch
             {
-                0 => "数学　"+mathScore+" 問　　物理　"+physicsScore+" 問\n"+(mastered?"単元をマスター！":"総合試験 4 / 5 でマスター"),
-                1 => "草原　→　木の橋　→　水路\n→　見晴らしの丘",
-                2 => "自然科学のうち、数学と物理の\n２つの地域を歩けます。",
-                3 => "時間・長さの単位　→　平均の速さ\n→　道のりと時間",
-                4 => "草原 "+(markedMath?"到達":"未踏")+"　 水路 "+(markedPhysics?"到達":"未踏")+"\n見晴らしの丘 "+(atRidge?"到達":"未踏"),
-                5 => objective+"\n"+detail,
-                _ => unlocked?"草原から水車へ　開通済み":"草原の魔物に勝つと開通します。"
+                0 => "数学　"+mathScore+" 問　　物理　"+physicsScore+" 問\n"+(mastered?"速さの単元をマスター！":"総合試験 4 / 5 でマスター"),
+                1 => "道の断面　・　星が現在地\n木の橋から水車を目指そう。",
+                2 => "数学と物理は自然科学の枝。\n下の番号でも枝を選べます。",
+                3 => "時間と長さから速さへ。\n◆ おすすめ　　! 要復習",
+                4 => "金の輪が現在の区間です。\n橋の往復　"+(returned?"達成":"未達成"),
+                5 => StudyPlan,
+                _ => unlocked?"草原から水車へ。\n帰りは木の橋を歩こう。":"草原のフクロウに勝つと\n近道が開通します。"
             };
             ui.Label(caption[focus],right,ui.Y-60,301,69,20,Foam,false,TextAnchor.MiddleCenter,true);
             ui.Label(msg,right,ui.Y+23,303,93,19,Bright,false,TextAnchor.MiddleCenter,true);
@@ -173,32 +173,56 @@ namespace WorldTree
             ui.Button("prevPin","前の枝",right-74,ui.Y+162,132,53,19,4);
             ui.Button("nextPin","次の枝",right+74,ui.Y+162,132,53,19,4);
             ui.Label("OECD  FORD  2015　　登録 6 / 6\n探索・学習　1 / 6 分野の一部",right,ui.Y+234,306,70,16,Foam);
+            ui.Button("density",smallLabels?"全ての枝を表示":"選んだ枝だけ",410,53,172,51,18,4);
+            float textWidth=w-893;
+            ui.Box(506+textWidth/2,52,textWidth,50,A(Night,.78f),25);
+            ui.Label("ドラッグで回転　・　２本指で拡縮",506+textWidth/2,51,textWidth-15,44,18,Foam);
+            float mid=(w-372)*.5f;
+            float width=Min(858,w-412);
             for(int i=0;i<8;i++)pins[i]=default;
             for(int k=0;k<8;k++)
             {
                 int i=(focus+k)%8;
                 Vector2 p=ui.ScreenPt(cam.WorldToScreenPoint(tree.Anchor(i)));
-                float a=i==2||i==3?155:139;
-                float x=Clamp(p.x,12+a/2,l-48-a/2);
-                float y=Clamp(p.y+42,110,h-160);
-                for(int pass=0;pass<10;pass++)
+                p.x=Clamp(p.x,12,l-32);p.y=Clamp(p.y,86,h-219);
+                if(smallLabels && i!=focus)
                 {
-                    var r=new Rect(x-a/2,y-20,a,40);
+                    ui.Circle(p.x,p.y,12,A(Night,.9f));
+                    ui.Star(p.x,p.y,15,Foam);
+                    continue;
+                }
+                float a=i==2||i==3?155:147;
+                float x=Clamp(p.x,12+a/2,l-48-a/2);
+                float y=Clamp(p.y+42,112,h-(filter==0?271:235));
+                // Search in both directions even when a projected island is offscreen.
+                for(int pass=0;pass<25;pass++)
+                {
+                    var r=new Rect(x-a/2,y-22,a,44);
                     bool clash=false;
                     for(int t=0;t<8;t++) if(pins[t].width>0 && pins[t].Overlaps(r)){clash=true;break;}
                     if(!clash){pins[i]=r;break;}
-                    y=Clamp(p.y+(pass%2==0?-1:1)*(1+pass/2)*47,105,h-146);
+                    y=Clamp(p.y+(pass%2==0?-1:1)*(1+pass/2)*47,112,h-(filter==0?271:235));
                 }
                 if(pins[i].width==0)continue;
                 ui.Line(x,y,p.x,p.y,1.35f,A(Gold,.86f));
                 ui.Circle(p.x,p.y,10,i==focus?Gold:Foam);
+            }
+            for(int i=0;i<8;i++)
+            {
+                if(pins[i].width==0)continue;
+                var pos=pins[i].center;
+                float x=pos.x,y=pos.y,a=pins[i].width;
                 ui.Box(x,y,a,40,i==focus?Gold:A(Night,.89f),20);
                 ui.Box(x,y,a,40,A(Gold,.82f),20,1.1f);
                 ui.Label(PinLabel(i),x,y-1,a-8,36,18,i==focus?Night:Foam);
                 ui.Register("pin"+i,x,y,a,44);
             }
-            ui.Box((w-370)/2,h-116,Min(789,w-385),44,A(Night,.74f),22);
-            ui.Label("ドラッグで回転　・　２本指で拡大　　○ 未踏　● 訪問　◆ 学習中　★ 習得", (w-370)/2,h-117,w-380,43,17,Foam);
+            if(filter==0)
+            {
+                ui.Box(mid,h-227,Min(551,width),35,A(Night,.83f),18);
+                ui.Label("○ 未踏　● 訪問　◆ 学習中　★ 習得　! 要復習",mid,h-227,Min(540,width-10),35,17,Foam);
+            }
+            HintStrip(mid,h-149,width);
             float gap=(w-52)/7;
             for(int i=0;i<7;i++)ui.Button("layer"+i,layers[i],26+gap*(i+.5f),h-54,gap-7,53,19,i==filter?1:4);
             ui.Button("smaller","−",w-324,54,63,51,26,4);
@@ -229,6 +253,7 @@ namespace WorldTree
                 case "larger":Zoom(1);break;
                 case "smaller":Zoom(-1);break;
                 case "north":mapYaw=0;mapPitch=10;mapRange=10.35f;break;
+                case "density":smallLabels=!smallLabels;break;
                 case "prevPin":focus=(focus+7)%8;break;
                 case "nextPin":focus=(focus+1)%8;break;
                 case "back":
@@ -239,7 +264,8 @@ namespace WorldTree
                     else if(page!=Page.Title)ActAdventure(id);
                     break;
                 default:
-                    if(id.StartsWith("pin"))focus=int.Parse(id.Substring(3));
+                    if(id.StartsWith("fieldPin"))focus=int.Parse(id.Substring(8));
+                    else if(id.StartsWith("pin"))focus=int.Parse(id.Substring(3));
                     else if(id.StartsWith("layer"))filter=int.Parse(id.Substring(5));
                     else ActAdventure(id);
                     break;

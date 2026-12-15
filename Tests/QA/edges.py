@@ -20,18 +20,22 @@ def check(root, mode):
     frames = dict(re.findall(r'WT snapshot (\S+) True [^\n]+field=(\w+)', data))
     if mode == 'regression':
         needed = ['H hides', 'H restores', 'pinch zoom Field', 'pinch zoom Map',
-                  *['layer ' + str(i) for i in range(7)], 'map returns to close-up',
+                  *[tag for i in range(7) for tag in (f'layer {i}', f'eight visible labels {i}')],
+                  'pick a field from the register', 'one label at close range',
+                  'eight labels when orbited', 'map returns to close-up',
                   'reach stele on foot', 'return from lesson to stele', 'walk to owl',
                   'other finger cannot answer', 'one grade for two touches',
                   'loss during prerequisite', 'long Japanese input capped',
                   'saved hint leaves typed question intact', 'tutor retry returns from unit to v01',
                   'decline warp after win', 'notebook chronology after relapse',
                   'replayed v01 never rewards twice', 'exam abort', 'three of five is not mastery',
+                  'latest gaps and walking history',
                   'one-way after warp is not a walking tour', 'all travel data cleared',
                   'canal first yields fins without warp', 'half bridge and rescue never earns round trip',
                   'forced fall returns to safe position', 'all travel data cleared']
         pages = {f'r0{i}-map': 'Map' for i in range(7)}
-        pages.update({'r10-stone': 'Stone', 'r11-long': 'Tutor', 'r12-help': 'Tutor',
+        pages.update({'r07-focused': 'Map', 'r08-orbit': 'Map', 'r18-gaps': 'Map',
+                      'r19-study': 'Map', 'r10-stone': 'Stone', 'r11-long': 'Tutor', 'r12-help': 'Tutor',
                       'r13-order': 'Notes', 'r14-page': 'Notes', 'r15-results': 'Results',
                       'r16-canal-molt': 'Molt', 'r17-rescue': 'Field'})
         require(verified.count('pinch released') == 2, 'pinch cancellation')

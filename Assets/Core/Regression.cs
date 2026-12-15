@@ -90,8 +90,18 @@ namespace WorldTree
             {
                 yield return Tap("layer"+i);
                 Expect(filter==i,"layer "+i);
+                Expect(Array.TrueForAll(pins,r=>r.width>0),"eight visible labels "+i);
                 yield return Snap("r0"+i+"-map");
             }
+            yield return Tap("layer2");yield return Tap("fieldPin4");
+            Expect(focus==4,"pick a field from the register");
+            yield return Tap("density");yield return Tap("larger");yield return Tap("larger");
+            yield return Drag(new Vector2(ui.X-42,ui.Y+106),new Vector2(248,198),39);
+            yield return Snap("r07-focused");
+            Expect(smallLabels&&Array.FindAll(pins,r=>r.width>0).Length==1,"one label at close range");
+            yield return Tap("density");
+            Expect(!smallLabels&&Array.TrueForAll(pins,r=>r.width>0),"eight labels when orbited");
+            yield return Snap("r08-orbit");
             yield return Tap("back");yield return new WaitForSecondsRealtime(1.25f);
             Expect(page==Page.Field&&range<4,"map returns to close-up");
             yield return Tap("pause");yield return Tap("home");
@@ -138,6 +148,11 @@ namespace WorldTree
             yield return Tap("answer0");yield return Tap("next");yield return Tap("answer3");yield return Tap("next");
             Expect(page==Page.Results&&exam.Count==5&&exam.Score==3&&!mastered&&unlocked,"three of five is not mastery");
             yield return Snap("r15-results");yield return Tap("field");
+            yield return Tap("map");yield return new WaitForSecondsRealtime(1.15f);
+            yield return Tap("layer3");yield return Snap("r18-gaps");
+            Expect(remedial>=0&&needsReview[remedial]&&advice>=0&&!visitedBridge,"latest gaps and walking history");
+            yield return Tap("layer5");yield return Snap("r19-study");
+            yield return Tap("back");yield return new WaitForSecondsRealtime(1.15f);
             yield return To(3);yield return Tap("fight");yield return Correct(0,"",true);
             yield return Tap("compass");yield return To(-5);
             Expect(!returned,"one-way after warp is not a walking tour");

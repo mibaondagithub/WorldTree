@@ -26,6 +26,7 @@ namespace WorldTree
         float now,yaw,pitch=11,range=4.75f,speed,zone,stageZoom,zoomGoal;
         float mapYaw,mapPitch=10,mapRange=10.35f;
         float nextButton;
+        bool visitedBridge;
         bool dirty=true,markedMath,markedPhysics,atRidge,atWheel,returned,unlocked;
         bool noHud,startCanal,initialized,quiet,quarter;
         int walked;
@@ -88,6 +89,7 @@ namespace WorldTree
         void StartSession()
         {
             ResetContacts();
+            visitedBridge=false;
             noHud=quarter=unlocked=markedMath=markedPhysics=atWheel=atRidge=returned=false;
             progressVersion=stage=lessonsDone=filter=0;
             traits=Marks.None; mood=Mood.Idle; moodUntil=0;
@@ -130,6 +132,7 @@ namespace WorldTree
             bool wheel=p.z>=46&&p.z<=58&&Abs(p.x)<9, meadow=p.z<0;
             bool home=startCanal?wheel:meadow, far=startCanal?meadow:wheel;
             bool deck=p.z>20&&p.z<40&&Abs(p.x)<=3.4f;
+            if(deck&&!visitedBridge){visitedBridge=true;progressVersion++;}
             switch(walked)
             {
                 case 1:if(deck)walked=2;break;
@@ -159,6 +162,7 @@ namespace WorldTree
             if(page!=Page.Field || stageZoom>.001f) return;
             previous=new Waypoint{position=actor.position,regionId=region,yaw=yaw,pitch=pitch,conceptId=region==Beta.Math?"speed.average":"motion.distance",spawnId="view"};
             mapOriginal=progressVersion;
+            ReadProgress();
             focus=region==Beta.Math?6:7;mapYaw=0;mapPitch=10;mapRange=10.35f;
             zoomGoal=1;SetPage(Page.Map);
         }

@@ -24,7 +24,7 @@ namespace WorldTree
         string[] labels, ids;
         int version, source;
 
-        static int Topic(string id)
+        internal static int Topic(string id)
         {
             switch (id) {
                 case "u01": case "u02": case "u03": return 0;
@@ -35,7 +35,7 @@ namespace WorldTree
             }
         }
 
-        static int Retrieve(string id, string wrong)
+        internal static int Retrieve(string id, string wrong)
         {
             if ((id == "v01" && wrong == "60") || (id == "v02" && wrong == "×")
                 || (id == "v03" && wrong == "90")) return 0;
