@@ -83,6 +83,7 @@ namespace WorldTree
                     float x = i%2==0 ? Rand(-34,34) : Rand(-11,11);
                     float z = north ? 40+9.6f*(row-5+Rand(.02f,.98f)) : -22+8.4f*(row+Rand(.02f,.98f));
                     if (!Walkable(x,z) || Abs(x-Road(z))<Rand(1.54f,2.52f)) continue;
+                    if((new Vector2(x,z-Beta.Ridge.z)).sqrMagnitude<8.62f)continue;
                     if (Abs(x)<5.7f && (Abs(z-3)<1.2f || Abs(z-51)<1.2f || Abs(z+2)<1.1f)) continue;
                     V root = new V(x,Height(x,z)-.027f,z);
                     float patch = .5f+.26f*Cos(x*1.3f+z)+.24f*Sin(x-2*z);

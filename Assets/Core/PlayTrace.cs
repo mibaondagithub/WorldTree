@@ -40,6 +40,13 @@ namespace WorldTree
             proofStart=Time.realtimeSinceStartup;
 #if UNITY_EDITOR
             original=InputSystem.settings;
+            // InputManager destroys the current temporary settings synchronously
+            // when replaced. Restore a second untouched copy of that default.
+            if(original.hideFlags==HideFlags.HideAndDontSave)
+            {
+                original=Instantiate(original);
+                original.hideFlags=HideFlags.HideAndDontSave;
+            }
             isolated=Instantiate(original);
             isolated.hideFlags=HideFlags.HideAndDontSave;
             isolated.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
@@ -64,12 +71,19 @@ namespace WorldTree
         void EndProbe(bool success)
         {
             FinishRecord();
+            try
+            {
+                simulated=false;InputSystem.RemoveDevice(automation);InputSystem.RemoveDevice(proofKeys);
+#if UNITY_EDITOR
+                InputSystem.settings=original;
+                Expect(InputSystem.settings==original && !isolated,"restored editor input");
+#endif
+            }
+            catch(Exception error){problem=true;Debug.LogException(error);}
             Debug.Log("WT finish "+(success&&!problem?"PASS":"FAIL"));
             Application.logMessageReceived-=OnLog;
-            simulated=false;InputSystem.RemoveDevice(automation);InputSystem.RemoveDevice(proofKeys);
             if(success&&!problem)File.WriteAllText(Path.Combine(proof,"pass.txt"),Application.unityVersion+" "+Application.version+" "+scenario);
 #if UNITY_EDITOR
-            InputSystem.settings=original;Destroy(isolated);
             UnityEditor.EditorApplication.Exit(success&&!problem?0:7);
 #else
             Application.Quit(success&&!problem?0:7);

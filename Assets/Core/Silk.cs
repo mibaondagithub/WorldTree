@@ -214,9 +214,9 @@ namespace WorldTree
             else Icon(name,x,y,d*.31f,Foam);
             if(label.Length>0)
             {
-                float a=y+d/2+6;
-                Label(label,x,a+1,105,31,18,Night);
-                Label(label,x,a-1,105,31,18,Foam);
+                float a=y+d/2+9;
+                Box(x,a,Max(48,17.5f*label.Length+18),25,A(Night,.77f),12.5f);
+                Label(label,x,a-1,107,30,18,Foam);
             }
         }
     }

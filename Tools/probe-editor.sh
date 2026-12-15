@@ -8,5 +8,7 @@ tag=${1:-"play-$(date -u +%Y%m%dT%H%M%SZ)"}
 mkdir -p Builds/Dev
 export WT_PROOF="$PWD/Builds/Dev/$tag" WT_CASE=${2:-walk}
 "$editor" -projectPath "$PWD" -buildTarget StandaloneOSX -executeMethod PlayProbe.Run -logFile "$WT_PROOF.log" || { grep -E 'error CS|Exception:|WT |Shader error|error:' "$WT_PROOF.log" | tail -20; exit 1; }
-test -f "$WT_PROOF/pass.txt" && grep 'WT ' "$WT_PROOF/play.log" | tail -6
+if grep -E 'Exception:|error CS|Shader error:|WT test failure' "$WT_PROOF.log" | tail -8 | grep .; then exit 1; fi
+test -s "$WT_PROOF/pass.txt"
+grep 'WT ' "$WT_PROOF/play.log" | tail -6
 test -s "$WT_PROOF/01-meadow.png"

@@ -93,20 +93,57 @@ namespace WorldTree
                 trim.Block(p+Y*.91f,.57f,.19f,.57f,Bone);
             }
 
-            for (float z=-18;z<=83;z+=1.6f)
+            // Break up the two trails with old inlaid pavers and pieces of stone.
+            var tileSeed=new System.Random(2035);
+            float R(float a,float b)=>Lerp(a,b,(float)tileSeed.NextDouble());
+            for(float z=-20;z<86;z+=R(.72f,1.18f))
             {
-                if ((z>19 && z<41) || Abs(z-Beta.Ridge.z)<3.5f) continue;
-                float x = Road(z);
-                Color slab = Color.Lerp(Bone,Ink(0x94a9aa),Rand(.05f,.49f));
-                // Three nested half ellipses, cut from the same ground profile.
-                for (int i=0;i<12;i++)
+                if(z>19&&z<41 || Abs(z-Beta.Ridge.z)<3.9f)continue;
+                bool north=z>40;
+                if(R(0,1)<(north?.21f:.37f))continue;
+                float x=Road(z)+R(-.38f,.38f);
+                Color stone= north?Color.Lerp(Ink(0x70959c),Ink(0xb9c6bc),R(.21f,.77f))
+                    :Color.Lerp(Ink(0xcfa770),Ink(0xffebb8),R(.32f,.83f));
+                float span=R(.31f,.77f),edge=R(-.34f,.34f);
+                Sliver(x,z,span,R(.16f,.34f),edge,stone);
+                int side=R(0,1)<.5f?-1:1;
+                Sliver(x+side*(span+.29f),z+R(-.17f,.17f),R(.1f,.26f),R(.09f,.24f),R(-.31f,.31f),stone*.87f);
+                if(R(0,1)>.47f)
+                    Sliver(x-side*(span+.28f),z-.13f,.18f,.15f,0,stone*.93f);
+                void Sliver(float px,float pz,float w,float h,float angle,Color wash)
                 {
-                    float a = PI*i/12, b = PI*(i+1)/12;
-                    V left = Tile(x,z,a,.58f), right = Tile(x,z,b,.58f);
-                    trim.Tri(Tile(x,z,0,0),right,left,slab,slab);
-                    V u = Tile(x,z,a,.7f), v = Tile(x,z,b,.7f);
-                    trim.Quad(left,right,v,u,i==6?Gold:Jade);
-                    trim.Quad(u,v,Tile(x,z,b,1),Tile(x,z,a,1),slab);
+                    V top=new V(px,Height(px,pz)+.029f,pz);
+                    V corner=V.zero,first=V.zero;
+                    for(int j=0;j<=7;j++)
+                    {
+                        float a=j*PI*2/7+angle;
+                        float q=px+w*Cos(a)*R(.71f,1.14f);
+                        float s=pz+h*Sin(a)*R(.75f,1.19f)+angle*(q-px)*.32f;
+                        V point=new V(q,Height(q,s)+.017f,s);
+                        if(j==0)first=point;
+                        else
+                        {
+                            if(j==7)point=first;
+                            trim.Tri(top,point,corner,wash*R(.94f,1.04f),wash*.91f);
+                        }
+                        corner=point;
+                    }
+                }
+            }
+            foreach(float z in new[]{-11f,.2f,9f,18f,43f,53f,65f,74f})
+            {
+                var tone=z<20?Jade:Slate;
+                float x=Road(z);
+                for(int j=0;j<32;j++)
+                {
+                    if(j%8==0) continue;
+                    float a=j*PI/16,b=(j+1)*PI/16;
+                    trim.Quad(Tile(x,z,a,.7f),Tile(x,z,b,.7f),Tile(x,z,b,.745f),Tile(x,z,a,.745f),j%8==4?Gold:tone);
+                }
+                for(int j=0;j<4;j++)
+                {
+                    float a=j*PI/2;
+                    trim.Tri(Tile(x,z,a-.18f,.24f),Tile(x,z,a,.81f),Tile(x,z,a+.18f,.24f),tone,Gold,true);
                 }
             }
         }
@@ -121,7 +158,7 @@ namespace WorldTree
         {
             x += 1.18f*Cos(angle)*radius;
             z += .83f*Sin(angle)*radius;
-            return new V(x,Height(x,z)+.028f,z);
+            return new V(x,Height(x,z)+.054f,z);
         }
     }
 }

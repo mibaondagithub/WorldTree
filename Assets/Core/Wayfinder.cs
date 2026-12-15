@@ -214,10 +214,10 @@ namespace WorldTree
                 case "start":StartSession(); break;
                 case "origin":startCanal=!startCanal;break;
                 case "map":OpenMap();break;
-                case "quarter":quarter=!quarter;break;
+                case "quarter":millVista=false;quarter=!quarter;break;
                 case "hide":noHud=!noHud;break;
                 case "reveal":noHud=false;break;
-                case "compass":yaw=region==Beta.Physics&&atRidge?180:0;pitch=10;quarter=false;break;
+                case "compass":millVista=false;yaw=region==Beta.Physics&&atRidge?180:0;pitch=10;quarter=false;break;
                 case "pause":SetPage(Page.Pause);break;
                 case "confirm":SetPage(Page.Confirm);break;
                 case "reset":SetPage(Page.Title);break;

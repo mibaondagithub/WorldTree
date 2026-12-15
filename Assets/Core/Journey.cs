@@ -41,6 +41,8 @@ namespace WorldTree
         string active="",near="",region=Beta.Math;
         string toast="";
         float toastUntil;
+        bool millVista;
+        float vista;
         int progressVersion;
         float musicVolume=.66f;
         string RegionJa => region==Beta.Math?"数学の草原":"物理の水路";
@@ -101,7 +103,7 @@ namespace WorldTree
         void SetPlace(Vector3 pos,float look,bool visit=true)
         {
             if (!valley.Walkable(pos.x,pos.z)) throw new InvalidOperationException("Unsafe spawn "+pos);
-            walked=0;
+            walked=0;millVista=false;vista=0;
             safe=actor.position=Surface(pos);yaw=look;avatar.rotation=Quaternion.Euler(0,look,0);
             if(visit) Visit();
         }
@@ -186,6 +188,7 @@ namespace WorldTree
             Vector3 pos=actor.position;
             if (move.sqrMagnitude>.006f)
             {
+                millVista=false;
                 avatar.rotation=Quaternion.Slerp(avatar.rotation,Quaternion.LookRotation(direction),1-Exp(-17*dt));
                 Vector3 ds=direction*(dt*5.65f);
                 int n=Max(1,CeilToInt(ds.magnitude/.14f));ds/=n;
@@ -247,12 +250,15 @@ namespace WorldTree
             float z=SmoothStep(0,1,InverseLerp(0,.71f,stageZoom));
             float close=quarter?.48f:0;
             float high=Max(close,z);
-            Vector3 point=actor.position + Vector3.up*(1.05f+.04f*stage);
-            float angle=Lerp(pitch,70,high);
+            vista=MoveTowards(vista,millVista?1f:0f,dt*1.55f);
+            float vistaBlend=SmoothStep(0,1,vista)*(1-high);
+            Vector3 point=actor.position + Vector3.up*(1.05f+.04f*stage+2.09f*vistaBlend);
+            float angle=Lerp(pitch,70,high)-14*vistaBlend;
             Quaternion view=Quaternion.Euler(angle,yaw,0);
             float distance=quarter?Lerp(12,79,z):Lerp(range,79,z*z);
+            distance=Lerp(distance,7.72f,vistaBlend);
             Vector3 back=view*Vector3.back;
-            cam.fieldOfView=Lerp(53,42,high);
+            cam.fieldOfView=Lerp(53,42,high)+8*vistaBlend;
             if(high<.3f && Physics.SphereCast(point,.17f,back,out RaycastHit hit,distance,~0,QueryTriggerInteraction.Ignore)) distance=Max(.68f,hit.distance-.12f);
             var position=point+back*distance;
             if(high<.5f&&valley.Walkable(position.x,position.z))
@@ -277,6 +283,7 @@ namespace WorldTree
             Palette.Set(zone,stageZoom>=.71f?1:0,now);
             if(world.gameObject.activeSelf)
             {
+                valley.ClearPassage(actor.position);
                 valley.Tick(now);
                 fox.Pose(now,speed,mood,traits,stage);
                 avatar.localScale=Vector3.one*(1+Min(stage,5)*.07f);

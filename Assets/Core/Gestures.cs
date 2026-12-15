@@ -73,7 +73,7 @@ namespace WorldTree
         void Zoom(float step)
         {
             if(page==Page.Map){mapRange=Clamp(mapRange-step,6.5f,14);dirty=true;}
-            if(page==Page.Field){range=Clamp(range-step,2.4f,8);quarter=false;}
+            if(page==Page.Field){millVista=false;range=Clamp(range-step,2.4f,8);quarter=false;}
         }
         void Contact(int id,Vector2 pos,Phase phase)
         {
@@ -121,7 +121,7 @@ namespace WorldTree
             if(id==lookId)
             {
                 var delta=pos-eye;eye=pos;
-                if(page==Page.Field) { yaw+=delta.x*.235f;pitch=Clamp(pitch+delta.y*.17f,-19,54); }
+                if(page==Page.Field) { if(delta.sqrMagnitude>.001f)millVista=false; yaw+=delta.x*.235f;pitch=Clamp(pitch+delta.y*.17f,-19,54); }
                 if(page==Page.Map)
                 {
                     mapYaw+=delta.x*.26f;mapPitch=Clamp(mapPitch+delta.y*.16f,-26,55);mapMoving=true;dirty=true;

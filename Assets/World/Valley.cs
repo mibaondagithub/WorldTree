@@ -62,7 +62,9 @@ namespace WorldTree
             var details = new Batch();
             Bridge(stone,details);
             Gates(stone,details);
+            SummitArt(stone,details,parent,wash);
             Mill(stone,details,parent,wash);
+            Springs(stone,details,parent,wash);
             Groves(stone,details);
             stone.Finish(parent,wash,"石と木",true);
             details.Finish(parent,wash,"葉と象嵌");
@@ -85,8 +87,18 @@ namespace WorldTree
                 Color c = Color.Lerp(Ink(north?0x427780:0x539988),Ink(north?0x96c6ae:0xc6d879),wash);
                 float path = Abs(x-Road(z)) + .27f*Sin(1.9f*z) + .17f*Sin(3.2f*x+z);
                 float width = 1.7f + 1.3f*Ease(16,10,Abs(z-30)) + Ease(4,0,Abs(z-79));
-                c = Color.Lerp(c, Color.Lerp(Ink(north?0x9da5a8:0xc59e68),Ink(0xffe4ae),wash),
+                c = Color.Lerp(c, Color.Lerp(Ink(north?0x849baf:0xc39258),Ink(north?0xe7d4ab:0xf8d697),wash),
                     Ease(width+.7f,width-.42f,path));
+                // Dapple in the grass, with a cooler wash under the three overhead arches.
+                float arches=Min(Abs(z-9+.113f*x),Min(Abs(z-16+.113f*x),Abs(z+16+.113f*x)));
+                float shade=Ease(1.87f,.04f,arches)*Ease(8.1f,5.9f,Abs(x));
+                if(north)
+                {
+                    shade=.67f*Ease(8.5f,2f,Abs(x-6)+Abs(z-52))+
+                          .66f*Ease(4f,.11f,Abs(z-53))*Ease(11,13,x);
+                }
+                float foliate=SmoothStep(0,1,InverseLerp(.29f,.76f,wash+.16f*Sin(x*.62f+z*.56f)));
+                c=Color.Lerp(c,c*Ink(0x7e9bba),.54f*shade+.26f*(1-foliate)*Ease(3,9,path));
                 int k = m.Add(new V(x,Land(x,z),z),c);
                 if (j>min*2 && i>-84)
                 {
@@ -99,6 +111,8 @@ namespace WorldTree
 
         public void Tick(float seconds)
         {
+            TurnInstruments(seconds);
+            Flow(seconds);
             wheel.localRotation = Quaternion.AngleAxis(-seconds*14,Z);
             streaks.localPosition = X*(1.4f*Sin(seconds*.54f))+Z*(.09f*Cos(seconds));
             eddies.localPosition = X*(.38f*Cos(seconds*1.43f));

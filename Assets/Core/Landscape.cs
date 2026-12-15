@@ -75,33 +75,6 @@ namespace WorldTree
             m.Finish(world,mat,"天樹と浮島");
             for(int i=0;i<2;i++)
             {
-                bool meadow=i==0;
-                int dark=meadow?0x247971:0x2e57a1, soft=meadow?0x98bc69:0x6dceeb;
-                // A leaf-eared owl and a little rain carp.
-                m.Oval(V.zero,new V(.63f,.57f,.56f),dark,19,14);
-                m.Oval(-Z*.27f-Y*.04f,new V(.53f,.5f,.38f),soft,18,10);
-                for(int s=-1;s<=1;s+=2)
-                {
-                    V eye=X*.225f*s+Y*.094f-Z*.552f;
-                    m.Oval(eye,new V(.235f,.227f,.125f),Pearl);
-                    m.Oval(eye-Z*.099f,new V(.125f,.137f,.061f),Marine);
-                    m.Pearl(eye-Z*.155f+Y*.048f-X*.025f,.037f,0xfffbcd);
-                    m.Oval(X*s*.344f-Y*.081f-Z*.6f,new V(.081f,.033f,.04f),0xff9477);
-                    for(int k=0;k<3;k++)
-                        m.Oval(X*s*(.53f+.065f*k)+Y*(.14f-.13f*k)+Z*.075f,new V(.138f,.43f,.14f),k==2?Honey:soft,9,7,s*(meadow?26:-53),.065f*s);
-                    if(meadow)
-                        m.Oval(X*s*.293f+Y*.51f,new V(.115f,.279f,.16f),0xadd453,10,6,-s*21,.025f*s);
-                    else m.Stroke(t=>X*s*(.43f+.56f*t)+Y*(-.1f+t*t*.23f)-Z*(.49f+.135f*Sin(t*PI)),.021f,.002f,Honey);
-                    m.Pearl(X*.19f*s-Y*.52f,.11f,0xffac54);
-                }
-                m.Rock(-Z*.65f-Y*.044f,new V(.094f,.099f,.093f),Honey);
-                m.Charm(Y*.404f-Z*.51f,.075f,.096f,Honey);
-                if(!meadow)
-                {
-                    m.Oval(Y*.562f,new V(.18f,.34f,.22f),0xffa467,10,9,-9);
-                    m.Ring(Y*.92f,.27f,.032f,Honey,true);
-                }
-                guardians[i]=m.Finish(world,mat,meadow?"木の葉フクロウ":"雨つぶコイ");
                 m.Rock(Y*.12f,new V(.88f,.2f,.64f),0x596576);
                 m.Rock(Y*1.04f,new V(.65f,1.15f,.28f),0x546c76,1);
                 m.Rock(Y*2.13f,new V(.76f,.14f,.34f),Honey);
@@ -156,6 +129,7 @@ namespace WorldTree
             m.Ring(Y*.14f,1.18f,.011f,Pearl,true);
             for(int j=0;j<18;j++)m.Oval(1.22f*(X*Sin(j*PI/9)+Z*Cos(j*PI/9))+Y*.18f,new V(.041f,.11f,.042f),Pearl,5,2);
             laurels=m.Finish(world,light,"星の環");
+            BuildFinsAndLeaves(mat,light);
             glowPosition=Beta.Start+Y*1.28f;
         }
         partial void TickLandscape(float dt)
@@ -169,6 +143,7 @@ namespace WorldTree
                 var face=Vector3.ProjectOnPlane(p-q,Y);
                 if(face.sqrMagnitude>.01f)guardians[i].rotation=Quaternion.LookRotation(-face)*Quaternion.Euler(0,0,6*Sin(now*2));
             }
+            AnimateFinsAndLeaves();
             bool magic=(mood==Mood.Molt||mood==Mood.Win) && page!=Page.Status&&page!=Page.Battle;
             wheelGate.gameObject.SetActive(unlocked);
             wheelGate.localRotation=Quaternion.Euler(0,0,now*21);

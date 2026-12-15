@@ -47,6 +47,24 @@ namespace WorldTree
             }
             Connect(sides,steps);
         }
+        // Rounded, curved profile along a line, with a sharp painted edge.
+        public void Leaf(V root,V end,V bow,V width,V thick,int dark,int tint,int ribs=11)
+        {
+            int sides=8;
+            for(int j=0;j<=ribs;j++)
+            {
+                float t=j/(float)ribs, w=.018f+Sin(PI*Pow(t,.87f));
+                V pos=V.Lerp(root,end,t)+bow*Sin(t*PI);
+                for(int k=0;k<sides;k++)
+                {
+                    float a=k*Tau/sides, u=Cos(a),v=Sin(a);
+                    V normal=(thick.normalized*v+width.normalized*(u*.23f)+bow.normalized*.05f);
+                    Color tone=Color.Lerp(Col(dark),Col(tint),(.19f+.81f*t)*(.77f+.23f*Abs(v)));
+                    Add(pos+w*(width*u+thick*v),normal,tone);
+                }
+            }
+            Connect(sides,ribs);
+        }
         public void Pearl(V p,float r,int color,int sides=13)=>Oval(p,V.one*r,color,sides,Max(3,sides/2));
         public void Stroke(Func<float,V> curve,float begin,float end,int color,int steps=7,int sides=7)
         {
