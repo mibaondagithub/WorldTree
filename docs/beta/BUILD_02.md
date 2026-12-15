@@ -1,0 +1,73 @@
+# 전 분야판 0.2 인도와 재현
+
+게임 제목은 「エーツ・ハッダアット・トーヴ・ヴァーラー」다. 표시에 쓰는 값은 [Beta.cs](../../Assets/Core/Beta.cs)의 `Title`, 앱 판본은 `Version`에 있다. Mac과 iOS는 같은 [게임 장면](../../Assets/Scenes/FirstWalk.unity)을 사용한다. `Builds/iPad-Smoke`와 `Assets/DeviceCheck.unity`는 별도 구체 시험에 속한다.
+
+[Mac 앱](../../Builds/Beta/0.2-476e0b3/Mac/WorldTree.app) · [일본어 조작법](PLAY_02_JA.md) · [시연 순서](DEMO_02_JA.md) · [기기별 결과](QA_02.md) · [작업 기록](STATUS.md)
+
+## 인도본 열기
+
+1. 이 Mac의 주 저장소에서 [WorldTree.app](../../Builds/Beta/0.2-476e0b3/Mac/WorldTree.app)을 연다. Apple Silicon용 로컬 서명 앱이다. 「学びの枝を選ぶ」→「さがす」→「機会費用」로 경제학에서 시작해 본다. 계곡 산책은 「風の谷ではじめる」다.
+2. 본편을 떠날 때 「記録」→「この端末にしおりを保存」→「保存する」로 한 개의 책갈피를 저장한다. 다음에는 타이틀의 「しおりから再開」를 누른다. 책갈피를 교체하기 전에 새 기록과 기존 기록의 수치를 확인한다. 서장 진척과 쓰던 질문은 보존하지 않는다.
+3. [시뮬레이터 열기](../../Tools/open-simulator.command)는 이 프로젝트의 전용 iPad 가상 기기에 설치된 앱을 시작한다. Mac의 책갈피와 분리되어 있다. 세로 테두리에 가로로 보이면 해당 창에서 ⌘→를 누른다. 시뮬레이터의 모델 사용 가능 여부는 Mac과 다르다.
+4. [오프라인 안내서](../../Builds/Beta/0.2-476e0b3/Evidence/index.html)는 한국어와 일본어를 전환할 수 있다. 학문과 높이, 분야 번호·이름·문항 일부를 검색하고 다리 반대편 단원까지 살펴볼 수 있다. 영상에는 게임의 실제 음악과 화면이 담겼다. [한일 발표 자료 압축본](../../Builds/Beta/0.2-476e0b3/index-presentation.zip)은 폴더를 모두 풀고 안의 `index.html`을 연다.
+5. [Mac 앱 압축본](../../Builds/Beta/0.2-476e0b3/WorldTree-macOS.zip)은 같은 Mac에서 따로 풀어 실행할 수 있다. 다른 Mac, App Store, 공증과 외부 배포는 확인 범위에 없다. [Unity 소스 압축본](../../Builds/Beta/0.2-476e0b3/WorldTree-Unity-source.zip)은 새 폴더에 풀어 `WorldTree/OPEN-ME.md`를 따른다. 원래 분업·검증을 이어갈 때는 비공개 Git 주 저장소를 사용한다.
+
+## 결과 대조
+
+빌드 ID는 `0.2-476e0b3`, 두 플랫폼의 게임 입력은 `476e0b341d2e2dd67fae592c2357af1315a75153`다. 이후의 시험 도구와 문서 이력은 게임 입력과 별도로 관리한다. 주 저장소에서 다음을 실행한다.
+
+```bash
+id=0.2-476e0b3
+d="Builds/Beta/$id"
+python3 -B Tools/bind_trails.py
+python3 -B Tools/quiz_audit.py summary
+python3 -B -m unittest discover -s Tests/QA
+python3 -B Services/test_experiment.py
+python3 -B Services/check_relay.py "$d/Mac/WorldTree.app/Contents/Helpers/TreeTutor"
+python3 -B Tools/replay_atlas.py "$id" check
+```
+
+마지막 명령은 [증거 검증기](../../Tools/atlas_proof.py)와 [안내서 검증기](../../Tools/atlas_album.py)를 실행한다. Git 커밋, 실행용 원고, 앱과 프로젝트, 시나리오 기록과 이미지, 합성 입력, 시뮬레이터 장면·일본어 입력·외형 차이, 영상과 오디오의 디코딩, 압축본과 원본을 대조한다. `check`는 실물 iPad를 조회하지 않는다. Apple Silicon Mac, 해당 Unity·Xcode와 명령행 도구, Python 3, ffmpeg 및 ffprobe가 필요하다.
+
+## 새 빌드
+
+기존 출력은 덮어쓰지 않는다. 게임 입력을 커밋하고 그 경로에서 Unity 에디터가 실행 중이지 않을 때 전용 ID 하나로 세 제품을 만든다. 개발과 보존 대상은 [원고](../../Curriculum/Trails/), [실행용 교재](../../Assets/Resources/Canopy.json), [런타임](../../Assets/Canopy/), [서장과 통합](../../Assets/Core/), [수호령](../../Tools/Native/Wisdom.swift)과 Unity 자산·메타·설정이다. `Tools/bind_trails.py --write`는 원고를 편집한 뒤 실행용 교재를 다시 엮을 때만 사용한다.
+
+```bash
+id="beta-$(date -u +%Y%m%dT%H%M%SZ)-$(git rev-parse --short HEAD)"
+d="Builds/Beta/$id"
+bash Tools/build-beta-mac.sh "$id"
+bash Tools/export-beta-ipad.sh "$id"
+python3 -B Tools/ipad.py "$id" compile
+python3 -B Tools/ipad.py "$id" verify
+bash Tools/build-simulator.sh "$id"
+python3 -B Tools/audit-products.py "$id"
+python3 -B Tools/source-snapshot.py "$id"
+python3 -B Tools/verify-mac-copy.py "$id"
+```
+
+`compile` 대상은 `generic/platform=iOS`다. 개발 서명과 기기 연결을 사용하지 않는다. Mac은 새 ZIP에서 꺼낸 게임이 원래 앱과 작업 트리, 프로젝트의 자산, 네트워크를 읽을 수 없는 조건에서도 한 번 더 확인한다. 이 검사는 별도 프로세스를 실행한다. 다른 창에서 사용자가 진행 중인 여행과 분리해 한 번에 한 시험만 실행한다.
+
+## 시나리오와 시연 자료
+
+```bash
+python3 -B Tools/replay_atlas.py "$id" mac
+python3 -B Tools/replay_atlas.py "$id" simulator
+python3 -B Tools/replay_atlas.py "$id" movies
+python3 -B Tools/atlas_proof.py "$id" --save
+python3 -B Tools/atlas_album.py "$id"
+python3 -B Tools/replay_atlas.py "$id" check
+```
+
+- 한 건만 실행하려면 `mac philosophy`, `mac economics`, `mac wind`, `simulator canopy`처럼 모드 이름을 붙인다. 이미 있는 결과는 다시 검사한다. 새 재시험은 예를 들어 `mac wind --retry 2`로 별도 폴더에 남긴다. 원인을 검토한 뒤 통과한 시도만 `Evidence/wind.accepted`에 `wind-r2` 한 줄로 선택한다. 시뮬레이터의 대응 위치는 `Evidence/Tablet/`이다. 기존 증거나 영상을 덮어쓰지 않는다.
+- Mac의 `live`와 `spirit`에는 일본어를 지원하고 사용 가능한 기기 내 모델이 필요하다. 그 외 시나리오는 그 앱 프로세스에만 네트워크 거부를 적용한다. 모델이 없거나 늦어도 일반 플레이에서는 저장 힌트를 읽을 수 있다. 생성 시험은 실제 응답이 한 건도 표시되지 않으면 실패한다.
+- 시뮬레이터는 XCUITest가 외부에서 입력한다. `Builds/Dev/Simulator02`의 전용 가상 기기와 시험용 책갈피를 쓴다. 원본 결과 번들과 기기 식별자는 여기에만 둔다. 조사에는 선별한 게임 화면과 익명 상태만 사용한다. Xcode 대상과 동작을 분리한 [기기 검증기](../../Tools/ipad.py)는 이 가상 기기의 결과를 실기 판정에 넣지 않는다.
+- 한일 PDF는 Python에 ReportLab·PyMuPDF와 필요한 일본어·한국어 글꼴이 있어야 재생성할 수 있다. [PDF 생성기](../../Tools/publish_trails.py)와 [대조 도구](../../Tools/check_handbook.py)를 사용한다. 0.2 안내서가 읽는 경로는 `Builds/Beta/Study-0.2-8705010`으로, 마지막 일곱 자는 원고 SHA-256의 앞부분이다. 다른 원고의 PDF를 섞지 않는다.
+
+## 실물 iPad
+
+지금은 사용자가 연결을 보류했다. 이 단락은 실물 시험을 재개한 날을 위한 절차다. [기기용 Xcode 프로젝트](../../Builds/Beta/0.2-476e0b3/iOS/Unity-iPhone.xcodeproj)는 `Unity-iPhone` 스킴, Release, iPad, `org.worldtree.knowledge.beta`다. 무서명 제품은 서명할 수 있는 소스와 기기용 컴파일의 검사용이다.
+
+1. iPad Pro를 잠금 해제하고 연결한 뒤 필요한 신뢰 확인과 이미 허용한 개발 계정의 인증을 본인이 처리한다. Xcode에서 기기 지원 여부, 개발자 모드와 기존 서명 팀·인증서·프로파일을 확인한다. 새 계약·기기 자동 등록·보안 설정 변경은 수행하지 않는다.
+2. 재개 시 `Tools/install-ipad.command --check`로 확인한다. 승인된 구성이 유효하고 같은 번들 ID가 없을 때 [설치 명령](../../Tools/install-ipad.command)이 별도 기기용 빌드·설치·실행을 시도한다. 기존 앱은 대체하거나 삭제하지 않는다. 인증 값이나 기기 ID를 채팅이나 Git에 남기지 않는다.
+3. 제목과 터치 입력을 눈으로 확인한다. 철학 단원에서 책갈피를 저장하고 앱을 완전히 닫고 다시 열어 재개한다. 새 서장에서 도보 왕복 → 지도 회전·복귀 → 패배 → 오답노트와 힌트 → 재도전 → 승리 → 탈피 → 전이문 → 타이틀을 터치만으로 진행한다. 음악과 지연·발열·10분 프레임을 별도로 평가한다. 기기 안의 실제 모델이 준비되지 않은 경우 저장 힌트로 진행하고 F는 미검증으로 남긴다.

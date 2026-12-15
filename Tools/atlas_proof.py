@@ -204,6 +204,52 @@ def verify_build(build):
     return d,revision,edition
 
 
+def reachability(rows):
+    """Check all starts independently. Walking needs no answer or portal."""
+    destinations=[]
+    allq=[]
+    need(len(rows)==42,"Field count")
+    groups=Counter(f["group"] for f in rows)
+    need(groups==Counter(dict(enumerate((7,11,5,5,9,5)))),"Fields by branch")
+    for f,field in enumerate(rows):
+        need(len(field['lessons'])==8,"Heights")
+        for h,l in enumerate(field["lessons"]):
+            dest=l["destination"]
+            need(type(dest) is int and 0<=dest<42 and dest!=f,"Self-link or invalid gate")
+            destinations.append(dest*8+h)
+            need(len(l["quiz"])==3,"Problems per height")
+            for j,q in enumerate(l["quiz"]):
+                need(q["id"]==f"{field['code']}/{h}/{j}","Lesson and ID mismatch")
+                need(len(q["choices"])==len(set(q["choices"]))==4 and q["key"] in range(4),"Question")
+                allq.append(q)
+    for key in ["prompt","hint","answer"]:
+        need(len({q[key] for q in allq})==1008,"Repeated "+key)
+    answers=[q["choices"][q["key"]] for q in allq]
+    need(all(len(a)<6 or a not in q["hint"] for q,a in zip(allq,answers)),"Long answer copied into hint")
+    def test(gates):
+        total=longest=0
+        for start in range(336):
+            dist={start:0}
+            queue=[start]
+            for n in queue:
+                h=n%8
+                steps=[n+x for x in (-1,1) if 0<=h+x<8]
+                if gates:steps.append(destinations[n])
+                else:steps.extend(((n+8)%336,(n-8)%336))
+                for k in steps:
+                    if k not in dist:
+                        dist[k]=dist[n]+1
+                        queue.append(k)
+            need(len(dist)==336,"Disconnected travel")
+            total+=len(dist)-1
+            longest=max(longest,max(dist.values()))
+        return dict(directedPairs=total,maximumSteps=longest)
+    sources=Counter(k//8 for k in destinations)
+    return dict(byFoot=test(False),verticalPlusGates=test(True),
+                incoming=[sources[x] for x in range(42)],distinctPrompts=len(allq),
+                distinctHints=len(allq),distinctExplanations=len(allq))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("id")
@@ -249,7 +295,7 @@ def main():
     need(len(rows)==42 and len(chapters)==336 and len(questions)==1008 and len({q["id"] for q in questions})==1008,"Book shape")
     payload=dict(fields=len(rows),heights=book["heights"],lessons=len(chapters),questions=len(questions),
                  crossings=sum(f["group"]!=rows[l["destination"]]["group"] for f in rows for l in f["lessons"]),
-                 sha256=hashlib.sha256(atlas).hexdigest(),bytes=len(atlas),deflateBytes=len(zlib.compress(atlas,9)))
+                 routes=reachability(rows),sha256=hashlib.sha256(atlas).hexdigest(),bytes=len(atlas),deflateBytes=len(zlib.compress(atlas,9)))
     mac=validate_set(PHASES,e,lambda p,m:check(p,m,edition))
     ipad=validate_set(TABLET,e/"Tablet",screen_report)
     ip=e/"Tablet"

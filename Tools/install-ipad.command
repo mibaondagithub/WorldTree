@@ -3,7 +3,7 @@
 # Check never signs. Install never replaces a previous app or auto-registers a device.
 set -euo pipefail
 cd -P "$(dirname "$0")/.."
-id=0.1-7a68981
+id=0.2-476e0b3
 action=install
 case "${1:-}" in
     "") ;;
@@ -21,5 +21,5 @@ if ! python3 -B Tools/ipad.py "$id" "$action"; then
     exit 1
 fi
 if [[ $action == install ]]; then
-    printf '%s\n' '게임 시작을 감지했습니다. iPad에서 「はじめる」를 눌러 주세요. 종료 후 재실행과 터치 완주는 따로 확인합니다.'
+    printf '%s\n' '게임 시작을 감지했습니다. iPad에서 「学びの枝を選ぶ」를 눌러 주세요. 종료 후 재실행과 터치 완주는 따로 확인합니다.'
 fi

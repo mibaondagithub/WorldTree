@@ -161,6 +161,15 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 }
 @media(max-width:420px){.tracks{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.unit .introText h3{font-size:23px}dialog .bar{gap:3px;font-size:14px}.pill{gap:8px}.actions{gap:12px}.navlink{font-size:14px}.counts div{padding-left:10px}h1{font-size:7.7vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.recs{margin:0 0 23px;padding:12px 18px;border:1px solid #cabea7;border-radius:4px;background:#fbf9f1}
+.recs summary{padding:7px 0;line-height:1.5}
+#journeys{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+#journeys button{display:grid;border-top:1px solid #dbd3c2;gap:6px;padding:17px 7px 18px;text-align:start;line-height:1.65;align-content:start}
+#journeys button:hover{background:#f3eddf}
+#journeys b{font:600 18px/1.5 var(--serif)}
+#journeys .tripLine{font-size:14px;color:var(--lake);letter-spacing:.03em}
+#journeys .note{font-size:15px}
+@media(max-width:740px){#journeys{grid-template-columns:1fr}.recs{padding:10px 13px}}
 </style>
 </head>
 <body id="top">
@@ -226,6 +235,7 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 <h2 data-lang="ko">어디서 시작할까요?</h2><h2 data-lang="ja">どこから始める？</h2></div>
 <p class="sub" data-lang="ko">한국어 분야명이나 일본어 키워드로 찾으세요. 본편에는 42개 분야별로 초등부터 연구까지 대표 단원이 8개씩 있습니다. 각 단원에서 다리 건너의 질문도 만나 보세요.</p>
 <p class="sub" data-lang="ja">分野名やキーワードで探せます。小学校から研究まで、各分野に代表的な章が八つ。橋の向こうの問いも読んでみましょう。</p></div>
+<details class="recs" id="picks"><summary><span data-lang="ko">추천 코스 8개　·　하나의 질문으로 두 학문 걷기</span><span data-lang="ja">一つの問いで二つの学問をたどる八つの旅</span></summary><div id="journeys"></div></details>
 <div class="controls">
 <label><span data-lang="ko">분야·단원·문항</span><span data-lang="ja">分野・章・問題</span>
 <input type="search" id="term" spellcheck="false" autocomplete="off" maxlength="90" placeholder="경제　機会費用　5.2"></label>
@@ -424,6 +434,18 @@ function filter(keep=false){
 function focusLesson(n){
  term.value=branch.value=depth.value="";chosen=n;filter(true);read.scrollIntoView({block:"nearest"})
 }
+function trips(){
+ $("journeys").replaceChildren(...data.routes.map((row,i)=>{
+  const b=action(null,()=>{
+   $("picks").open=false;focusLesson(row.seq);read.scrollIntoView({block:"start"});
+   const go=read.querySelector(".destination");if(go)go.focus({preventScroll:true})
+  });
+  const a=fields[Math.floor(row.seq/8)],q=a.lessons[i],dest=fields[q.destination];
+  b.append(text("span",lang(levels[i],heights[i])+"　 ·　"+lang(a.ko,a.name)+"　→　"+lang(dest.ko,dest.name),"tripLine"),
+    text("b",lang(row.ko,row.ja)+"　↘"),text("span",lang(row.ex,row.q),"note"));
+  return b
+ }));
+}
 function menus(){
  const options=(input,list)=>{
   const before=input.value;
@@ -449,7 +471,7 @@ function render(){
  $("build").textContent="Mac　·　β "+data.edition+"　/　"+data.revision;
  $("proof").textContent=lang("Mac 플레이 검사 "+data.modes+"건과 iPad 시뮬레이터 검사 "+data.touch+"건을 바탕으로 만들었습니다. 실물 iPad는 미검증입니다.",
  "Mac で "+data.modes+" 件、iPad シミュレータで "+data.touch+" 件の検証を行いました。実機の iPad は未確認です。");
- gallery();movie(moving);menus();music(song)
+ gallery();movie(moving);menus();trips();music(song)
 }
 $("language").onclick=()=>{document.documentElement.lang=lang("ja","ko");render()};
 render();

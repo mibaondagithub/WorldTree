@@ -64,7 +64,16 @@ def check(root, mode):
         require(len(replies) == data.count('WT hint ') == 3, 'wrong number of replies')
         require([item[:2] for item in replies] == [('ask-2', 'saved'), ('ask-3', 'saved'),
                                                    ('ask-4', 'live')], 'request binding')
-        require(int(replies[0][2]) >= 15000 and 0 < int(replies[2][2]) < 15000, 'deadline')
+        # The player timeout is part of the build contract. Preserve the
+        # original cut-off on the archived valley and test the full injected
+        # timeout as well as the fresh, bounded reply on the expanded client.
+        version=(root / 'pass.txt').read_text().split()[1]
+        limit={"0.1":15000,"0.2":32000}[version]
+        if version=="0.2":
+            source=(pathlib.Path(__file__).resolve().parents[2]/"Assets/Core/Mentor.cs").read_text()
+            secs=re.search(r'const float ReplyLimit\s*=\s*([\d.]+)f;',source)
+            require(secs and int(float(secs[1])*1000)==limit,"unrecognized timeout")
+        require(int(replies[0][2])>=limit and 0<int(replies[2][2])<limit,'deadline')
     offset = 0
     for phrase in needed:
         offset = verified.index(phrase, offset) + 1

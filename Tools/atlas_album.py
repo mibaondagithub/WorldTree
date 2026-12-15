@@ -84,7 +84,16 @@ def prepare(d,rev,edition):
     m=ledger["spirit"]["guardian"].index(response)
     lines=(ROOT/"Assets/Core/Beta.cs").read_text()
     title=re.search(r'const string Title\s*=\s*"([^"]+)"',lines)[1]
-    data=dict(title=title,book=book,revision=rev[:8],edition=edition,
+    choices=read_json(ROOT/"docs/beta/tours_02.json")
+    need(len(choices)==8,"Eight starting points")
+    for h,r in enumerate(choices):
+        f=book["fields"][r["seq"]//8]
+        unit=f["lessons"][h]
+        other=book["fields"][unit["destination"]]
+        need(r["seq"]%8==h and (r["code"],r["src"],r["p"])==(f["code"],unit["title"],unit["page"]),"Start location")
+        goal=other["lessons"][h]
+        need((r["dest"],r["goal"],r["other"])==(other["code"],goal["title"],goal["page"]),"Destination")
+    data=dict(title=title,book=book,routes=choices,revision=rev[:8],edition=edition,
         tracks=[(k,*n) for k,n in zip(TRACKS,NAMES)],films=films,
         hero=media("philosophy","07-plain"),cover=media("film","00-title"),
         live=ledger["live"]["hint"]["milliseconds"],answered=sum(
