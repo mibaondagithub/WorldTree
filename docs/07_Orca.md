@@ -21,3 +21,13 @@
 1차는 World·Art·Map, 2차는 Growth·Battle·Tutor, 3차는 통합과 QA다. 대기 작업은 계약이 정해지면 샘플 데이터로 먼저 검증할 수 있다. 작업 결과는 변경 경로·커밋·검증 로그·미결 사항으로 인계한다.
 
 [Orca 공식 오케스트레이션 문서](https://orca.dev/docs/cli/orchestration)
+
+## Mac과 서버의 Git 동기화
+
+Mac에서 사용자 로그인 작업을 등록하면 로그인 상태에서 약 120초마다 Hostinger의 worldtree 작업 폴더와 Mac의 main을 서버의 worldtree.git 저장소를 통해 맞춘다. Mac이 잠자거나 네트워크가 끊기면 다음 실행에서 다시 시도한다. 별도 브랜치와 미커밋 파일은 전송하지 않는다. 작업자는 공유할 내용만 확인한 후 main에 커밋한다.
+
+- 한쪽 이력이 다른 쪽의 연장이면 fast-forward로 반영한다. 양쪽에 서로 다른 커밋이 생기면 자동 병합하지 않는다. 총괄이 두 이력을 검토하고 통합한다.
+- 변경을 받는 폴더에 작업 중인 파일이나 Unity 잠금이 있으면 적용을 보류한다. 저장과 커밋을 마치고 해당 Unity 프로젝트를 닫으면 재시도한다.
+- Mac에서 프로젝트 루트 기준으로 `cat .git/worldtree-sync/latest.log`를 실행해 마지막 Mac과 마지막 VM의 커밋이 같은지 확인한다. `launchctl print gui/$(id -u)/org.worldtree.git-sync`로 실행 횟수와 종료 코드를 확인한다.
+- 즉시 재시도하려면 `launchctl kickstart gui/$(id -u)/org.worldtree.git-sync`를 실행한다. 일시 중지는 `launchctl bootout gui/$(id -u)/org.worldtree.git-sync`로 한다. 다음 로그인 때도 중지하려면 사용자 Library/LaunchAgents의 org.worldtree.git-sync.plist를 해당 폴더 밖으로 옮긴다.
+- 설치 시 검토한 스크립트를 .git 안에 복사해 실행한다. Git에서 새로 내려온 동기화 코드는 검토 후 Mac에서 `bash Tools/install-sync.sh`로 직접 갱신한다. SSH 개인 키는 Mac에만 둔다.
