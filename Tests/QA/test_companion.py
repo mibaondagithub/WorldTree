@@ -95,6 +95,24 @@ class CompanionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Reading mismatch"):
             album.discussion(self.raw,names,text.replace(expected,"incorrect").splitlines())
 
+    def test_all_introductory_items_including_binary(self):
+        units=album.valley_quizzes((ROOT/"Assets/Battle/Trials.cs").read_text(),self.raw)
+        self.assertEqual([u["page"] for u in units],[4,4,5,5])
+        qs={q["id"]:q for u in units for q in u["quiz"]}
+        self.assertEqual(len(qs),12)
+        for pid,answer in (("u01","120"),("v01","1"),("v02","○"),("d02","9")):
+            q=qs[pid]
+            self.assertEqual(q["choices"][q["key"]],answer)
+        self.assertEqual(qs["v02"]["choices"],["○","×"])
+
+    def test_reject_ambiguous_key_and_colliding_review_id(self):
+        source=(ROOT/"Assets/Battle/Trials.cs").read_text()
+        with self.assertRaisesRegex(ValueError,"Prologue item v02"):
+            album.valley_quizzes(source.replace('"○", "×"','"○", "○"'),self.raw)
+        self.raw["fields"][0]["lessons"][0]["quiz"][0]["id"]="u01"
+        with self.assertRaisesRegex(ValueError,"Question IDs"):
+            album.valley_quizzes(source,self.raw)
+
     def test_eight_tours_reach_named_topics(self):
         routes=album.read_json(ROOT/"docs/beta/tours_02.json")
         self.assertEqual(len(routes),8)

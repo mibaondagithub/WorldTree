@@ -206,6 +206,20 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 #journeys .tripLine{font-size:14px;color:var(--lake);letter-spacing:.03em}
 #journeys .note{font-size:15px}
 @media(max-width:740px){#journeys{grid-template-columns:1fr}.recs{padding:10px 13px}}
+
+#journal{display:flex;align-items:center;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;border-top:1px solid #c6cdbf;padding:10px 0 0;font-size:14px;color:var(--lake)}
+#journal button,.advance{color:var(--lake);font-size:14px;min-height:44px;text-align:start;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#b2c8bc}
+#valley{border-top:1px solid var(--line);background:#fffef9;margin:5px 0 27px;padding:13px clamp(17px,3vw,31px);scroll-margin-top:10px}
+#valley>.note{max-width:52em;margin:5px 0 14px}
+#valleyUnits{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;align-items:start}
+#valleyUnits details{margin-top:0;padding-block:8px}
+#valleyUnits details[open]{grid-column:1 / -1}
+#valleyUnits summary,#valley>summary{min-height:44px;line-height:1.65}
+#valleyUnits .exercise{max-width:48em;margin-inline:auto;scroll-margin-top:16px}
+.exercise .advance{margin-left:20px}
+.exercise:focus{outline:2px solid var(--lake);outline-offset:4px}
+.exercise{scroll-margin-top:17px}
+@media(max-width:740px){#valleyUnits{grid-template-columns:1fr}.exercise .advance{margin-inline-start:15px}#journal{gap:0 16px}}
 </style>
 </head>
 <body id="top">
@@ -279,17 +293,24 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 <label><span data-lang="ko">높이</span><span data-lang="ja">高さ</span><select id="depth"></select></label>
 <button id="reset" class="clear"><span data-lang="ko">조건 지우기</span><span data-lang="ja">条件を戻す</span></button></div>
 <div class="quick" id="suggest"><output id="number" aria-live="polite"></output></div>
+<div id="journal" hidden><output id="journalText" aria-live="polite"></output><button id="reviewNext" type="button" hidden></button></div>
 <div class="navigator">
 <div id="results" aria-label="Chapters"></div>
 <article id="read" class="unit" lang="ja" aria-live="polite"></article>
 </div>
+<details class="unit" id="valley">
+<summary><span data-lang="ko">서장　바람의 골짜기 · 4단원과 12문항</span><span data-lang="ja">序章　風の谷 · 四つの章と十二問</span></summary>
+<p class="note" data-lang="ko">시계의 분침과 초침에서 출발해 물레로 가는 길의 평균 속력을 구해 보세요. 「참·거짓」 문제에서는 참이면 ○, 거짓이면 ×를 고릅니다.</p>
+<p class="note" data-lang="ja">時計の長針と秒針から出発して、水車までの道で平均の速さを求めましょう。○×問題では、正しければ○、違えば×を選びます。</p>
+<div id="valleyUnits"></div>
+</details>
 <div class="books">
 <a href="Study/4.pdf" target="_blank" rel="noopener"><span data-lang="ko">한국어 색인과 일본어 본문</span><span data-lang="ja">韓国語索引付きの教科書</span><span>↗</span><small>PDF · 406 pp</small></a>
 <a href="Study/1.pdf" target="_blank" rel="noopener"><span data-lang="ko">학습 내용 한 장 목록</span><span data-lang="ja">韓国語の一覧</span><span>↗</span><small>PDF · 1 p</small></a>
 <a href="Study/2.pdf" target="_blank" rel="noopener"><span data-lang="ko">전체 단원 한일 목록</span><span data-lang="ja">日本語・韓国語の目次</span><span>↗</span><small>PDF · 12 pp</small></a>
 <a href="Study/3.pdf" target="_blank" rel="noopener"><span data-lang="ko">일본어 학습서와 풀이</span><span data-lang="ja">教科書と解き方</span><span>↗</span><small>PDF · 391 pp</small></a></div>
-<p class="note" data-lang="ko">본편 1,008문항을 여기서 풀어 볼 수 있습니다. 답을 고르면 즉시 채점됩니다. 새로 고침하면 선택이 사라지며 게임의 기록에는 영향을 주지 않습니다. 서장 12문항은 학습서 4〜5쪽에 있습니다.</p>
-<p class="note" data-lang="ja">本編の千八問をここでも解けます。答えを押すとすぐ採点します。再読み込みで選択は消え、ゲームの記録には影響しません。序章の十二問は教科書の四、五ページにあります。</p>
+<p class="note" data-lang="ko">본편 1,008문항과 서장 12문항을 여기서 풀 수 있습니다. 틀린 문제는 ‘오답 다시 풀기’로 돌아갑니다. 정답을 고르면 복습 목록에서 빠집니다. 새로 고침하면 연습 기록이 사라집니다. 게임에는 저장되지 않습니다.</p>
+<p class="note" data-lang="ja">本編の1,008問と序章の12問をここで練習できます。「間違えた問いへ」で復習し、正解すると一覧から外れます。再読み込みで練習の記録は消えます。ゲームの記録には影響しません。</p>
 </div></section>
 <section id="stills"><div class="frame block">
 <div class="heading"><div><p class="kicker">04　 /　 GALLERY</p>
@@ -333,7 +354,7 @@ const galleryLabels=[
  ["수학의 초원","数学の草原"],["물레가 보이는 물리 수로","水車が見える物理の水路"],["336단원이 놓인 입체 별자리","三百三十六の灯がある星図"],
  ["철학의 체험 공방","哲学の体験工房"],["오답과 패배","まちがいと敗北"],["다시 꺼내 본 오답노트","まちがいノート"],
  ["서장 · 저장 힌트","序章・保存済みヒント"],["서장 · 기기 내 생성 응답","序章・端末内の AI 応答"],["본편 · 기기 내 생성 응답","本編・端末内の AI 応答"],
- ["승리 후 열린 전이문","勝利後の転移門"],["세계수에 남은 지름길","世界樹に残った近道"],["전이 후 도착한 수로","転移先の水路"],
+ ["승리 후 물레 앞으로 전이","勝利後、水車へ転移"],["세계수에 남은 지름길","世界樹に残った近道"],["수로에서 다시 만난 속력 문제","水路で再び速さに挑む"],
  ["같은 체급과 다른 이력","同じ体格、違う旅"],["여섯 장식과 별 고리","六つの飾りと星の輪"],["일곱 편지의 별 축제","七通の手紙と星祭り"]];
 let photoSet=[],photoNo=0;
 function viewPhoto(step){
@@ -436,13 +457,75 @@ function revealLesson(){
  read.scrollIntoView({block:"start"});
  const head=read.querySelector("h3");if(head){head.tabIndex=-1;head.focus({preventScroll:true})}
 }
+// Local rehearsal only. No account, browser storage, network requests or game state.
+const indexOfQuestion=new Map(),mistakes=new Set(),solved=new Set();
+lessons.forEach(({l},n)=>l.quiz.forEach((q,j)=>indexOfQuestion.set(q.id,{n,j})));
+data.valley.forEach((v,vn)=>v.quiz.forEach((q,j)=>indexOfQuestion.set(q.id,{vn,j})));
+function refreshJournal(){
+ const total=indexOfQuestion.size.toLocaleString(document.documentElement.lang);
+ const count=mistakes.size;
+ $("journal").hidden=!count&&!solved.size;
+ $("journalText").textContent=lang("이 창에서 푼 문제　","この画面での練習　")+
+   lang("정답 ","正解 ")+solved.size+" / "+total+lang("　복습 ","　復習 ")+count;
+ $("reviewNext").hidden=!count;
+ $("reviewNext").textContent=lang("오답 다시 풀기 →","間違えた問いへ →");
+ for(const link of document.querySelectorAll(".advance")){
+  link.hidden=!(practice.has(link.dataset.from)||mistakes.has(link.dataset.from))||!count||(count===1&&mistakes.has(link.dataset.from));
+  link.textContent=lang("다음 오답 →","次の復習へ →")
+ }
+}
+function reviewNext(current=""){
+ const id=[...mistakes].find(item=>item!==current);if(!id)return;
+ const {n,vn,j}=indexOfQuestion.get(id);
+ let group;
+ if(vn!==undefined){
+  $("valley").open=true;group=$("valleyUnits").children[vn]
+ }else{
+  if(chosen!==n||!read.querySelector(".questions"))focusLesson(n);
+  group=read.querySelector(".questions")
+ }
+ group.open=true;
+ const dest=group.querySelectorAll(".exercise")[j];dest.tabIndex=-1;
+ dest.scrollIntoView({block:"start"});dest.focus({preventScroll:true})
+}
+$("reviewNext").onclick=()=>reviewNext();
+function exercises(container,unit){
+ unit.quiz.forEach((q,index)=>{
+  const box=text("div",null,"exercise");
+  box.lang="ja";
+  box.append(text("b","問 "+(index+1)+"　"+q.prompt));
+  attempt(box,q);
+  const clue=text("details"),answer=text("details");
+  clue.append(text("summary","保存ヒント"),text("p",q.hint));
+  answer.append(text("summary","答えと解き方"),text("p","("+String(q.key+1)+")　"+q.choices[q.key]),text("p",q.answer));
+  box.append(clue,answer);container.append(box)
+ })
+}
+function introQuizzes(){
+ const all=$("valleyUnits");
+ const openGroups=Array.from(all.children).map(el=>el.open);
+ all.replaceChildren(...data.valley.map((v,i)=>{
+  const panel=text("details");
+  panel.open=!!openGroups[i];
+  panel.append(text("summary",pad(i+1)+"　"+lang(v.ko,v.ja)+"　·　"+v.quiz.length+lang("문항"," 問")));
+  exercises(panel,v);
+  const page=text("a",lang("학습서 ","教科書 ")+v.page+lang("쪽 ↗"," ページ ↗"));
+  page.href="Study/3.pdf#page="+v.page;page.target="_blank";page.rel="noopener";
+  const link=text("div",null,"rungs");link.append(page);panel.append(link);
+  return panel
+ }))
+}
 function attempt(box,q){
  const items=text("ol",null,"options");
  const feedback=text("output",null,"response");
  feedback.setAttribute("aria-live","polite");
- const retry=action("選び直す",()=>{practice.delete(q.id);paint();items.firstElementChild.firstElementChild.focus()},"retry");
+ const retry=action("選び直す",()=>{practice.delete(q.id);solved.delete(q.id);paint();refreshJournal();items.firstElementChild.firstElementChild.focus()},"retry");
  const buttons=q.choices.map((choice,i)=>{
-  const b=action((i+1)+"　"+choice,()=>{practice.set(q.id,i);paint()});
+  const b=action((i+1)+"　"+choice,()=>{
+   practice.set(q.id,i);
+   if(i===q.key){mistakes.delete(q.id);solved.add(q.id)}else{solved.delete(q.id);mistakes.add(q.id)}
+   paint();refreshJournal()
+  });
   const li=text("li");li.append(b);items.append(li);return b
  });
  function paint(){
@@ -455,7 +538,9 @@ function attempt(box,q){
   feedback.textContent=s===undefined?"":s===q.key?"正解　"+q.answer:"もう一度　"+q.hint;
   retry.hidden=s===undefined
  }
- box.append(items,feedback,retry);paint()
+ const advance=action("",()=>reviewNext(q.id),"advance");
+ advance.lang=document.documentElement.lang;advance.dataset.from=String(q.id);
+ box.append(items,feedback,retry,advance);paint()
 }
 @@ROUTER@@
 let routeGoal=-1,gateRoute=false;
@@ -554,15 +639,7 @@ function select(k,scroll=false){
  read.append(rungs);
  const questions=text("details");questions.append(text("summary",lang("일본어 문제 3개 풀기","三つの問いに挑戦する")));
  questions.firstChild.lang=document.documentElement.lang;
- l.quiz.forEach((q,index)=>{
-  const box=text("div",null,"exercise");
-  box.append(text("b","問 "+(index+1)+"　"+q.prompt));
-  attempt(box,q);
-  const clue=text("details"),answer=text("details");
-  clue.append(text("summary","保存ヒント"),text("p",q.hint));
-  answer.append(text("summary","答えと解き方"),text("p","("+String(q.key+1)+")　"+q.choices[q.key]),text("p",q.answer));
-  box.append(clue,answer);questions.append(box)
- });
+ questions.className="questions";exercises(questions,l);
  read.append(questions);
  const ref=text("details",null,"references");
  const cap=text("summary",lang("이 분야의 연구 읽을거리","この分野の研究を読む"));cap.lang=document.documentElement.lang;
@@ -572,7 +649,7 @@ function select(k,scroll=false){
  if(lang(true,false)){
   const task=text("p",f.reading.prompt,"sample");task.lang="ko";ref.append(task)
  }
- ref.append(text("b",f.reading.credit),text("p",f.reading.why),doc);read.append(ref,routePanel(k));
+ ref.append(text("b",f.reading.credit),text("p",f.reading.why),doc);read.append(ref,routePanel(k));refreshJournal();
  if(scroll&&matchMedia("(max-width:740px)").matches)read.scrollIntoView({block:"start"})
 }
 function filter(keep=false){
@@ -639,7 +716,7 @@ function render(){
  $("build").textContent="Mac　·　β "+data.edition+"　/　"+data.revision;
  $("proof").textContent=lang("Mac 플레이 검사 "+data.modes+"건과 iPad 시뮬레이터 검사 "+data.touch+"건을 바탕으로 만들었습니다. 실물 iPad는 미검증입니다.",
  "Mac で "+data.modes+" 件、iPad シミュレータで "+data.touch+" 件の検証を行いました。実機の iPad は未確認です。");
- gallery();movie(moving);menus();trips();music(song)
+ gallery();movie(moving);introQuizzes();menus();trips();music(song);refreshJournal()
 }
 $("language").onclick=()=>{document.documentElement.lang=lang("ja","ko");render()};
 render();

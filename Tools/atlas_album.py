@@ -39,6 +39,36 @@ def extract():
     pdfs.append(ast.literal_eval(re.search(r"^OUTPUT=(.+)$",paired,re.M)[1]))
     return names,pdfs
 
+def valley_quizzes(source,book):
+    """Keep the 12 introductory items in the order and wording used in the game."""
+    units=[
+        dict(topic=key,ko=ko,ja=ja,page=page,quiz=[])
+        for key,ko,ja,page in (("time.seconds","분과 초","分と秒",4),
+                               ("length.meters","길이의 단위","長さの単位",4),
+                               ("speed.average","평균 속력","平均の速さ",5),
+                               ("motion.distance","거리와 시간","道のりと時間",5))]
+    by_topic={u["topic"]:u for u in units}
+    blocks=re.findall(r'\bMake\((".*?")\),',source,re.S)
+    answers=re.findall(r'\{ "([ulvd]\d+)", \("([^"]*)", "([^"]*)"\) \}',source)
+    keys={k:(value,solution) for k,value,solution in answers}
+    need(len(blocks)==len(answers)==len(keys)==12,"Prologue count")
+    order=[]
+    for i,block in enumerate(blocks):
+        pid,region,topic,prompt,hint,*choices=re.findall(r'"([^"]*)"',block)
+        need(pid in keys and topic in by_topic and region in ("math","physics"),"Prologue key")
+        right,solution=keys[pid]
+        need(len(choices)==len(set(choices)) and len(choices) in (2,4) and right in choices
+             and prompt and hint and solution and 4+i//6==by_topic[topic]["page"],"Prologue item "+pid)
+        entry=dict(id=pid,prompt=prompt,hint=hint,choices=choices,key=choices.index(right),answer=solution)
+        by_topic[topic]["quiz"].append(entry)
+        order.append(pid)
+    need(order==[q["id"] for u in units for q in u["quiz"]]
+         and [len(u["quiz"]) for u in units]==[3,3,4,2],"Prologue order")
+    ids=order+[q["id"] for f in book["fields"] for l in f["lessons"] for q in l["quiz"]]
+    need(len(ids)==len(set(ids))==1020,"Question IDs must be unique within the whole book")
+    return units
+
+
 def chapters(file):
     out=subprocess.check_output(["ffprobe","-v","error","-show_entries",
         "chapter=start_time:chapter_tags=title","-of","json",file])
@@ -146,7 +176,8 @@ def prepare(d,rev,edition):
         need(r["seq"]%8==h and (r["code"],r["src"],r["p"])==(f["code"],unit["title"],unit["page"]),"Start location")
         goal=other["lessons"][h]
         need((r["dest"],r["goal"],r["other"])==(other["code"],goal["title"],goal["page"]),"Destination")
-    data=dict(title=title,book=book,routes=choices,revision=rev[:8],edition=edition,
+    valley=valley_quizzes((ROOT/"Assets/Battle/Trials.cs").read_text(),book)
+    data=dict(title=title,book=book,valley=valley,routes=choices,revision=rev[:8],edition=edition,
         tracks=[(k,*n) for k,n in zip(TRACKS,NAMES)],films=films,
         hero=media("philosophy","07-plain"),cover=media("film","00-title"),
         live=ledger["live"]["hint"]["milliseconds"],answered=sum(

@@ -9,7 +9,7 @@
 1. 이 Mac의 주 저장소에서 [WorldTree.app](../../Builds/Beta/0.2-79c406b/Mac/WorldTree.app)을 연다. Apple Silicon용 로컬 서명 앱이다. 두 판은 표시 이름과 앱 식별자가 같다. 0.1이 열린 상태에서는 [0.2 새 창 열기](../../Tools/play-mac.command)를 한 번 실행한다. 이 도구는 커밋·판본·로컬 서명을 확인한 뒤 지정한 경로에서 새 창을 연다. 이미 0.2를 플레이하고 있다면 그 창의 책갈피를 쓰자. 별도 창들은 한 개의 책갈피를 공유한다. 「学びの枝を選ぶ」→「さがす」→「機会費用」로 경제학에서 시작해 본다. 계곡 산책은 「風の谷ではじめる」다.
 2. 본편을 떠날 때 「記録」→「この端末にしおりを保存」→「保存する」로 한 개의 책갈피를 저장한다. 다음에는 타이틀의 「しおりから再開」를 누른다. 책갈피를 교체하기 전에 새 기록과 기존 기록의 수치를 확인한다. 서장 진척과 쓰던 질문은 보존하지 않는다.
 3. [시뮬레이터 열기](../../Tools/open-simulator.command)는 이 프로젝트의 전용 iPad 가상 기기에 설치된 앱을 시작한다. Mac의 책갈피와 분리되어 있다. 세로 테두리에 가로로 보이면 해당 창에서 ⌘→를 누른다. 시뮬레이터의 모델 사용 가능 여부는 Mac과 다르다.
-4. [오프라인 안내서](../../Builds/Beta/0.2-79c406b/Evidence/index.html)는 한국어와 일본어를 전환할 수 있다. 학문과 높이, 분야 번호·이름·문항 일부를 검색하고 다리 반대편 단원까지 살펴볼 수 있다. 한국어 단원 제목으로도 찾을 수 있다. 목록의 사진은 긴 도보 시험에서 각 분야를 지나며 찍었다. 실제 촬영 높이에 따라 사진에서 해당 단원을 열 수 있다. 「여기서 다른 단원까지 길 찾기」로 산길·다리 또는 산길·전이문 경로를 비교한다. 안내서에서 문제에 답하면 힌트 또는 풀이가 표시된다. 선택은 탭에서만 유지되며 게임이나 책갈피에 전달하지 않는다. 영상에는 게임의 실제 음악과 화면이 담겼다. [한일 발표 자료 압축본](../../Builds/Beta/0.2-79c406b/index-presentation.zip)은 폴더를 모두 풀고 안의 `index.html`을 연다.
+4. [오프라인 안내서](../../Builds/Beta/0.2-79c406b/Evidence/index.html)는 한국어와 일본어를 전환할 수 있다. 학문과 높이, 분야 번호·이름·문항 일부를 검색하고 다리 반대편 단원까지 살펴볼 수 있다. 한국어 단원 제목으로도 찾을 수 있다. 목록의 사진은 긴 도보 시험에서 각 분야를 지나며 찍었다. 실제 촬영 높이에 따라 사진에서 해당 단원을 열 수 있다. 「여기서 다른 단원까지 길 찾기」로 산길·다리 또는 산길·전이문 경로를 비교한다. 안내서에서 산길 1,008문항과 서장 12문항을 풀 수 있다. 틀린 문제는 「오답 다시 풀기」로 찾아볼 수 있다. 선택은 한 탭에서만 유지되고 페이지를 새로 고치면 사라진다. 게임이나 책갈피에 전달하지 않는다. 영상에는 게임의 실제 음악과 화면이 담겼다. [한일 발표 자료 압축본](../../Builds/Beta/0.2-79c406b/index-presentation.zip)은 폴더를 모두 풀고 안의 `index.html`을 연다.
 5. [Mac 앱 압축본](../../Builds/Beta/0.2-79c406b/WorldTree-macOS.zip)은 같은 Mac에서 따로 풀어 실행할 수 있다. 다른 Mac, App Store, 공증과 외부 배포는 확인 범위에 없다. [Unity 소스 압축본](../../Builds/Beta/0.2-79c406b/WorldTree-Unity-source.zip)은 새 폴더에 풀어 `WorldTree/OPEN-ME.md`를 따른다. 원래 분업·검증을 이어갈 때는 비공개 Git 주 저장소를 사용한다.
 
 ## 결과 대조
@@ -30,6 +30,23 @@ python3 -B Tools/replay_atlas.py "$id" check
 ```
 
 마지막 명령은 [증거 검증기](../../Tools/atlas_proof.py)와 [안내서 검증기](../../Tools/atlas_album.py)를 실행한다. Git 커밋, 실행용 원고, 앱과 프로젝트, 시나리오 기록과 이미지, 합성 입력, 시뮬레이터 장면·일본어 입력·외형 차이, 영상과 오디오의 디코딩, 압축본과 원본을 대조한다. `check`는 실물 iPad를 조회하지 않는다. Apple Silicon Mac, 해당 Unity·Xcode와 명령행 도구, Python 3, ffmpeg 및 ffprobe가 필요하다.
+
+### 열람 도구의 브라우저 검사
+
+기존 Playwright CLI와 Chrome이 설치된 Mac에서 아래 순서로 확인한다. 안내서의 브라우저 기록을 지우지 않도록 검사용 세션만 사용한다. 새 세션은 재생을 확인할 때 그 탭 안의 음소거만 적용한다. 게임 화면과 소리는 별도 세션의 실제 녹화로 확인한다.
+
+```bash
+id=0.2-79c406b
+url=$(python3 -c 'from pathlib import Path; import sys; print(Path(sys.argv[1]).resolve().as_uri())' "Builds/Beta/$id/Evidence/index.html")
+export PLAYWRIGHT_CLI_SESSION=wt-guide-qa
+playwright-cli open "$url" --browser chrome
+playwright-cli run-code --filename Tests/QA/album-viewer.js
+playwright-cli run-code --filename Tests/QA/album-exercise.js
+playwright-cli run-code --filename Tests/QA/album-media.js
+playwright-cli close
+```
+
+검색과 다리 경로, 오답 전환, 창 너비 320–1600, 서장과 산길 1,020문항의 선택지·재시도·해설, 사진과 영상·곡의 브라우저 디코딩을 확인한다. 마지막에 페이지를 새로 고친다. 학습 기록은 게임으로 보내지 않는다.
 
 ## 새 빌드
 
