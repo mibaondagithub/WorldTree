@@ -12,7 +12,7 @@ def extract(job, sandbox, test):
     require(re.search(r"\*\* TEST (EXECUTE )?SUCCEEDED \*\*",log),"XCTest did not finish")
     info=json.loads((root/"manifest.json").read_text())
     out=job/"Screens"
-    out.mkdir(exist_ok=False)
+    out.mkdir(exist_ok=True)
     names=set()
     for run in info:
         for a in run.get("attachments",[]):
@@ -22,17 +22,21 @@ def extract(job, sandbox, test):
             p=(root/a["exportedFileName"]).resolve(strict=True)
             require(p.parent==root.resolve() and p.suffix==".png","Unexpected attachment")
             require(p.stat().st_size>30000 and name not in names,"Small or duplicate attachment")
-            shutil.copyfile(p,out/(name+".png"))
+            dest=out/(name+".png")
+            if not dest.exists(): shutil.copyfile(p,dest)
+            else: require(dest.read_bytes()==p.read_bytes(),"Different run already attached")
             names.add(name)
     expected={"launch":10,"journey":29,"resume":9}[test]
     require(sorted(n[:2] for n in names)==["%02d"%n for n in range(1,expected+1)],"Incomplete screenshot set")
     print(len(names),"screens")
-    traces=sorted((sandbox/"Documents").glob("ui-*.txt"),key=lambda p:p.stat().st_mtime_ns)
+    traces=sorted((sandbox/"Documents").glob("ui-*.txt"),key=lambda p:p.stat().st_birthtime)
     count=2 if test in ("launch","journey") else 1
-    traces=[p for p in traces if job.stat().st_birthtime - 1 <= p.stat().st_mtime <= (job/"test.log").stat().st_mtime + 1]
+    traces=[p for p in traces if job.stat().st_birthtime - 1 <= p.stat().st_birthtime <= (job/"test.log").stat().st_mtime + 1]
     require(len(traces)==count,"One trace file per process expected")
     for n,t in enumerate(traces):
-        shutil.copyfile(t,out/("states%d.txt"%(n+1)))
+        dst=out/("states%d.txt"%(n+1))
+        if not dst.exists(): shutil.copyfile(t,dst)
+        else: require(dst.read_bytes()==t.read_bytes(),"Different trace already attached")
     return out
 
 def read(path):
@@ -88,6 +92,6 @@ if __name__=="__main__":
     job=Path(sys.argv[1]).resolve()
     test=sys.argv[2]
     out=job/"Screens"
-    if not out.exists():
+    if not (out/'states1.txt').is_file():
         out=extract(job,Path(sys.argv[3]).resolve(),test)
     verify(out,test)
