@@ -119,13 +119,13 @@ namespace WorldTree
                 Shader.SetGlobalFloat("_PaperMap",1);
                 return;
             }
-            if(page==Page.Molt||page==Page.Status||page==Page.Defeat||page==Page.Victory)
+            if(OnStage)
             {
                 bool status=page!=Page.Molt;
                 var to=actor.position+Y*(stage>=4?(status?.89f:1.02f):.71f);
                 var view=Quaternion.Euler(9,avatar.eulerAngles.y+146+(status?4*Sin(now):10*Sin(now*1.2f)),0);
                 float narrow=1-InverseLerp(1.32f,1.78f,cam.aspect);
-                float dist=(status?3.04f+.69f*narrow:3.32f)+Max(0,stage-1)*(status?.34f:.143f);
+                float dist=(status?3.34f+.60f*narrow:3.32f)+Max(0,stage-1)*(status?.34f:.143f);
                 if(!status&&stage>=4)dist+=1.04f;
                 cam.fieldOfView=46;
                 // The character sits in the left opening of the character sheet.
@@ -134,10 +134,10 @@ namespace WorldTree
                     // Account for the safe-area width and for the fan behind the hips.
                     float left=ui.Pixel(new Vector2((ui.X-76)*.5f,ui.Y)).x/Max(1,Screen.width);
                     float span=dist*2*Tan(cam.fieldOfView*Deg2Rad*.5f)*cam.aspect;
-                    to+=view*Vector3.right*((.5f-left)*span+.13f-.055f*narrow);
+                    to+=view*Vector3.right*((.5f-left)*span+.075f-.025f*narrow);
                 }
                 cam.transform.SetPositionAndRotation(to+view*Vector3.back*dist,view);
-                spirit.position=actor.position+view*new Vector3(status?(stage>1?.69f:-.52f):stage>=4?-1.27f:-1.03f,(stage>1?1.66f:1.42f)+.075f*Sin(now*2),.37f);
+                spirit.position=actor.position+view*new Vector3(status?.58f+.046f*stage:stage>=4?-1.27f:-1.03f,(status?1.62f+.10f*stage:stage>1?1.66f:1.42f)+.061f*Sin(now*2),.37f);
                 spirit.rotation=Quaternion.Euler(0,view.eulerAngles.y,7*Sin(now));
             }
         }

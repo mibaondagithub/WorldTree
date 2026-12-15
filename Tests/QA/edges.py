@@ -12,7 +12,7 @@ def require(ok, msg):
 def check(root, mode):
     root = pathlib.Path(root)
     data = (root / 'play.log').read_text()
-    require(mode in ('regression', 'interrupt'), 'unrecognized mode')
+    require(mode in ('regression', 'interrupt', 'portrait'), 'unrecognized mode')
     require((root / 'pass.txt').read_text().split()[-1] == mode, 'incorrect run mode')
     require(data.strip().endswith('WT finish PASS') and data.count('WT finish') == 1, 'incomplete run')
     require('Exception:' not in data and 'WT finish FAIL' not in data, 'runtime errors')
@@ -41,6 +41,19 @@ def check(root, mode):
                       'r16-canal-molt': 'Molt', 'r17-rescue': 'Field'})
         require(verified.count('pinch released') == 2, 'pinch cancellation')
         require(verified.count('one tail in new session') == 2, 'appearance reset')
+    elif mode == 'portrait':
+        needed = ['one tail in new session', 'victory v03', 'molt 1', 'visible tails 1',
+                  'portrait sky and platform', 'body in view mask and carp excluded',
+                  'return to field mask', 'portrait preserves wheel position, camera and fins',
+                  'portrait never grants an extra level', 'carp yields to the camera', 'carp visible from the path']
+        pages = {'canal-win': 'Victory', 'canal-molt': 'Molt', 'by-wheel': 'Field',
+                 'water-fin': 'Status', 'body-compare': 'Compare', 'water-return': 'Status',
+                 'back-to-wheel': 'Field', 'repeat-win': 'Victory', 'through-carp': 'Field', 'carp-restored': 'Field'}
+        coords = re.findall(r'WT snapshot (?:by-wheel|water-fin|body-compare|water-return|back-to-wheel|repeat-win) True (\([^)]+\) yaw=[^ ]+) region=physics', data)
+        require(len(coords) == 6 and len(set(coords)) == 1, 'inconsistent camera or region')
+        require(40 < float(coords[0].split('yaw=')[1]) < 47, 'wrong starting view')
+        gains = re.findall(r'WT answer act\d+ v03\.1 v03\.b win .*gate=False .*new=(\w+) points=0/1 stage=1 traits=Physics', data)
+        require(gains == ['True', 'False'], 'repeated victory, path or trait')
     else:
         needed = ['model query pending', 'leave cancels inference', 'second request distinct',
                   'injected timeout uses saved hint', 'model retries after fallback',

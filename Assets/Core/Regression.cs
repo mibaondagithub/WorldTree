@@ -79,6 +79,37 @@ namespace WorldTree
             Expect(fox.TailCount==1&&!fox.Crowned&&!lifetime,"one tail in new session");
             Expect(trials.Errors.Count==0 && history.Count==0 && stage==0 && !returned && !mastered && !unlocked && subject==null,"all travel data cleared");
         }
+        IEnumerator PortraitCheck()
+        {
+            yield return ResetAndBegin(true);
+            yield return Tap("fight");yield return Correct(1,"canal");
+            yield return To(49.37f);
+            yield return Drag(new Vector2(ui.X+104,ui.Y-50),new Vector2(186,31));
+            yield return Snap("by-wheel");
+            var pos=actor.position;var look=yaw;int progress=progressVersion;
+            yield return Tap("status");yield return Snap("water-fin");
+            Expect(cam.cullingMask==portraitMask&&moonBase.gameObject.activeInHierarchy,"portrait sky and platform");
+            var body=actor.GetComponentsInChildren<MeshRenderer>(true);
+            var carp=guardians[1].GetComponentsInChildren<MeshRenderer>(true);
+            Expect(body.Length>0&&carp.Length>0&&
+                   Array.TrueForAll(body,r=>(portraitMask&(1<<r.gameObject.layer))!=0)&&
+                   Array.TrueForAll(carp,r=>(portraitMask&(1<<r.gameObject.layer))==0)&&
+                   Array.Exists(body,r=>r.isVisible),"body in view mask and carp excluded");
+            yield return Tap("compare");yield return Snap("body-compare");yield return Tap("back");
+            yield return Snap("water-return");
+            yield return Tap("field");yield return Snap("back-to-wheel");
+            Expect(cam.cullingMask==fieldMask&&!moonBase.gameObject.activeSelf,"return to field mask");
+            Expect(actor.position==pos&&yaw==look&&progressVersion==progress&&stage==1&&!unlocked,"portrait preserves wheel position, camera and fins");
+            yield return Tap("fight");yield return Tap("answer1");yield return Snap("repeat-win");
+            yield return Tap("next");
+            Expect(page==Page.Field&&stage==1&&lessonsDone==1,"portrait never grants an extra level");
+            yield return Drag(new Vector2(ui.X+104,ui.Y-50),new Vector2(316,-29));
+            yield return Snap("through-carp");
+            Expect(obstacles[1].Clear,"carp yields to the camera");
+            yield return Tap("compass");yield return Snap("carp-restored");
+            Expect(!obstacles[1].Clear,"carp visible from the path");
+        }
+
         IEnumerator Regression()
         {
             yield return Tap("status");yield return Snap("r25-newborn");yield return Tap("field");

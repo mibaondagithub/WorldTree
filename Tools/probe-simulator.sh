@@ -9,6 +9,7 @@ kind=${3:-journey}
 case "$kind" in
     journey) testname=testJourney ;;
     launch) testname=testLaunch ;;
+    canal) testname=testCanal ;;
     resume) testname=testResumeAndEntry ;;
     *) exit 2 ;;
 esac

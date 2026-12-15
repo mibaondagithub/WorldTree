@@ -76,6 +76,7 @@ namespace WorldTree
             atlas.gameObject.SetActive(false);
             BuildLandscape();
             BuildAdventure();
+            BuildPortrait();
             Physics.SyncTransforms();
             SetPlace(Beta.Start,0,false);
             BeginSound();
@@ -296,7 +297,7 @@ namespace WorldTree
                 avatar.localScale=Vector3.one*(1+Min(stage,5)*.07f);
                 TickLandscape(dt);
             }
-            CameraPose(dt);TickSound(dt);
+            CameraPose(dt);FramePortrait();TickSound(dt);
             if(dirty || page==Page.Map && (mapMoving || stageZoom<1))Draw();
             if(page==Page.Field&&!noHud && pad && thumb)
             {

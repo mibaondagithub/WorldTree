@@ -67,10 +67,10 @@ namespace WorldTree
             {
                 yield return Tap("type");
                 Expect(editing && hardware!=null,"open text editor");
-                const string query="60じゃだめなの？ どこで間違えたの？";
+                const string query="分で割ったのに、どうして違うの？";
                 foreach(char c in query){InputSystem.QueueTextEvent(hardware,c);yield return null;}
                 yield return null;
-                Expect(draft==query,"free Japanese committed through Input System");
+                Expect(draft==query&&draft!=Suggestion,"free Japanese committed through Input System");
                 yield return Snap("18-typed");
             }
             yield return Tap("submit");

@@ -47,7 +47,7 @@ if chapters.exists() or strip.exists():
 subprocess.run(["xcrun","swift",str(Path(__file__).with_name("Recording.swift")),
                 str(width),legend,version+"  /  "+revision,str(strip)],check=True)
 meta=[";FFMETADATA1"]
-starts=[(0,"旅立ち")]
+markers=[]
 for marker,title in [
     ("tap start -> Field","数学の草原"),
     ("music Canal ","物理の水路"),
@@ -64,6 +64,13 @@ for marker,title in [
     t=next((float(s.split()[0].replace(",",".")) for s in eventlog if " WT "+marker in s),None)
     if t is None: continue
     millis=round((t-first)*1000)
+    markers.append((millis,title))
+# In a short AI demonstration the canal is first reached by warp.
+# Sort actual event times and give that portal precedence over the audio cue.
+starts=[(0,"旅立ち")]
+for millis,title in sorted(markers):
+    if title=="物理の水路" and any(name=="転移門" and abs(t-millis)<500 for t,name in markers):
+        continue
     if starts[-1][0]+500<millis<(last-first)*1000-500:
         starts.append((millis,title))
 for (a,title), b in zip(starts,[item[0] for item in starts[1:]]+[round((last-first)*1000)]):

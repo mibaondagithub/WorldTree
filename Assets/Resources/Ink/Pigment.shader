@@ -5,6 +5,7 @@ Shader "WorldTree/Pigment"
         _BaseColor("Pigment",Color) = (1,1,1,1)
         _Glow("Gilding",Range(0,1)) = 0
         _Drift("Sway", Range(0,1)) = 0
+        [HideInInspector] _ViewOpacity("Camera visibility",Range(0,1)) = 1
     }
     SubShader
     {
@@ -17,6 +18,7 @@ Shader "WorldTree/Pigment"
             #pragma vertex vert
             #pragma fragment frag
             #pragma target 3.0
+            #pragma multi_compile_local _ WT_SIGHT
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             TEXTURE2D(_Wash);
             SAMPLER(sampler_Wash);
@@ -25,7 +27,7 @@ Shader "WorldTree/Pigment"
             float _ClockWT;
             CBUFFER_START(UnityPerMaterial)
             half4 _BaseColor;
-            half _Glow, _Drift;
+            half _Glow, _Drift, _ViewOpacity;
             CBUFFER_END
             struct A { float4 p : POSITION; half3 n : NORMAL; half4 c : COLOR; };
             struct V { float4 clip : SV_POSITION; float3 pos : TEXCOORD0; half3 n : TEXCOORD1; half3 col : COLOR; float3 local : TEXCOORD2; };
@@ -43,6 +45,10 @@ Shader "WorldTree/Pigment"
             }
             half4 frag(V i) : SV_Target
             {
+                #if defined(WT_SIGHT)
+                float paperDot=frac(52.982 * frac(dot(i.clip.xy,float2(.06711056,.00583715))));
+                clip(_ViewOpacity - lerp(.0001,.9999,paperDot));
+                #endif
                 float dist=length(_WorldSpaceCameraPos.xyz-i.pos);
                 half3 n=normalize(i.n+half3(.00001,.00003,.00008));
                 half3 v=normalize(_WorldSpaceCameraPos.xyz-i.pos);

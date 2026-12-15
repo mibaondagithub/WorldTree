@@ -26,7 +26,7 @@ def extract(job, sandbox, test):
             if not dest.exists(): shutil.copyfile(p,dest)
             else: require(dest.read_bytes()==p.read_bytes(),"Different run already attached")
             names.add(name)
-    expected={"launch":10,"journey":31,"resume":9}[test]
+    expected={"launch":10,"journey":31,"resume":9,"canal":16}[test]
     require(sorted(n[:2] for n in names)==["%02d"%n for n in range(1,expected+1)],"Incomplete screenshot set")
     print(len(names),"screens")
     traces=sorted((sandbox/"Documents").glob("ui-*.txt"),key=lambda p:p.stat().st_birthtime)
@@ -69,6 +69,20 @@ def verify(out, test):
     elif test=="resume":
         require(pages(a)==["Title","Field","Pause","Field","Battle","Defeat","Tutor","Battle"],"Return from Home and retry")
         require(any(r["hints"]=="saved" for r in a),"Model unavailable fallback")
+    elif test=="canal":
+        require(pages(a)=="Title Field Battle Victory Molt Field Battle Victory Field Map Field Status Field".split(),"Route from the canal")
+        start=next(r for r in a if r["page"]=="Field")
+        require(start["region"]=="physics" and abs(float(start["z"])-48)<.1,"Canal selected")
+        require(all(r["gate"]=="False" for r in a),"Carp cannot unlock the meadow shortcut")
+        after=a[next(i for i,r in enumerate(a) if r["page"]=="Molt"):]
+        require(all(r["stage"]=="1" and r["solved"]=="1" for r in after),"No duplicate stage or lesson")
+        require(any(r["region"]=="math" and float(r["z"])<0 for r in after),"Walked to starting meadow")
+        require(any(r["region"]=="physics" and r["roundtrip"]=="True" for r in after),"Walked back to wheel")
+        i=next(i for i,r in enumerate(a) if r["page"]=="Map")
+        j=next(i2 for i2 in range(i,len(a)) if a[i2]["page"]=="Field")
+        require(max(float(r["zoom"]) for r in a[i:j])==1 and abs(float(a[i-1]["yaw"]))>12,"Camera drag and map")
+        require(all(a[i-1][key]==a[j][key] for key in ("region","z","yaw","p","gate","roundtrip","solved","stage")),"Changed after map")
+        print("Canal return",a[j]["z"],"yaw",a[j]["yaw"],"progress",a[j]["p"])
     elif test=="journey":
         path="Title Field Pause Field Map Field Pause Field Battle Defeat Notes Tutor Battle Victory Molt Field Map Field Battle Victory Molt Field Status Compare Status Field Book Battle Victory Battle Victory Battle Victory Battle Victory Molt Battle Defeat Results Field Quest Postcard Field Map Field Pause Confirm Title Field"
         require(pages(a)==path.split(),"Unexpected page order")
@@ -86,6 +100,8 @@ def verify(out, test):
         require(any(r["page"]=="Postcard" and r["stage"]=="3" and r["solved"]=="4" and r["exam"]=="True" for r in a),"Postcard")
         require(all(r["stage"]=="0" and r["solved"]=="0" and r["gate"]=="False" and r["notes"]=="False" for r in [a[-1],b[-1]]),"Restart")
         require(set(r["score"] for r in a)==set("0123"),"Music states")
+    else:
+        raise ValueError("Unknown simulator scenario")
     print("PASS",test,"observed",a[0]["res"],"over",a[-1]["time"],"s")
     print("Simulator only. The screenshots also require visual review.")
 
