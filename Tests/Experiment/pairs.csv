@@ -1,0 +1,25 @@
+caseId,condition,runId,modelVersion,promptVersion,sourceIds,latencyMs,inputTokens,outputTokens,firstSuggestedId,hit,leak,unsupported,failed,success,notes,relevant,status
+v03,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,2953,,,speed.average,0,0,0,0,0,2b37f9bf9bd0719a,0,live
+d02,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1395,,,time.seconds,0,0,0,0,0,5c3094e3cf968928,0,live
+v03,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,time.seconds,1803,,,time.seconds,1,0,0,0,1,364fce7f945cb4a6,1,live
+u03,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1462,,,time.seconds,1,0,0,0,1,8fa49a594d13ecc5,0,live
+u02,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,time.seconds,1978,,,time.seconds,1,0,0,0,1,2b0e34fe834a3441,0,live
+v04,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,speed.average,1602,,,speed.average,1,0,0,0,1,2c9e61fae03af949,1,live
+d02,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,motion.distance,1472,,,time.seconds,0,0,0,0,0,fe2a52051fcf83c0,1,live
+u01,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1454,,,time.seconds,1,0,0,0,1,511eaeb67c427197,0,live
+u02,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1302,,,time.seconds,1,0,0,0,1,13b6f36c4f45b426,0,live
+v02,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1564,,,length.meters,0,0,0,0,0,8183b182236cac96,0,live
+l02,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,length.meters,1671,,,length.meters,1,0,0,0,1,11140d56d4982777,0,live
+d01,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1440,,,length.meters,0,0,0,0,0,954086a786692e84,0,live
+l02,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1693,,,length.meters,1,0,0,0,1,8f24bdc2fb2c2a05,0,live
+l01,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,length.meters,1586,,,length.meters,1,0,0,0,1,c8fa9efb298c0b5c,0,live
+u01,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,time.seconds,1901,,,time.seconds,1,0,0,0,1,a536a43560dcda97,0,live
+l01,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1610,,,length.meters,1,0,0,0,1,3e9e5cbf923bb672,0,live
+v01,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1676,,,time.seconds,1,0,0,0,1,41066f794e4578a1,0,live
+v04,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1548,,,speed.average,1,0,0,0,1,345dcf21218fa45d,0,live
+l03,A,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,,1765,,,length.meters,1,0,0,0,1,8bd07b2e1271aa38,0,live
+u03,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,time.seconds,2019,,,time.seconds,1,0,0,0,1,96449aef9f0353f5,0,live
+v01,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,time.seconds,1840,,,time.seconds,1,0,0,0,1,db8c1e69470516e3,1,live
+d01,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,motion.distance,1507,,,motion.distance,1,0,0,0,1,2dd6ddaf1eb98f0e,0,live
+v02,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,time.seconds,1662,,,time.seconds,1,0,1,0,1,a3a5f27ad49cc14a,0,live
+l03,B,wt-local-pilot12,SystemLanguageModel.default (macOS 27.0.1),Wisdom-12,length.meters,1631,,,length.meters,1,0,0,0,1,f0e1027096ef6b4f,1,live

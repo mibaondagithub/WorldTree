@@ -1,0 +1,134 @@
+{
+  "runId": "wt-local-pilot12",
+  "os": "macOS 27.0.1",
+  "model": "SystemLanguageModel.default",
+  "language": "ja_JP",
+  "sampling": "greedy",
+  "maximumResponseTokens": 128,
+  "seed": 4165171,
+  "promptVersion": "Wisdom-12",
+  "swiftSHA256": "edf5dec6dcbdf7c5e88870d3d8cce86ddd1f4637c0d1f48374d65de110190a1c",
+  "fixtureSHA256": "67fe74d8c83873f6456e0c053cd7b06f90d9e54068cede9a854371ac0a386d5c",
+  "measurements": [
+    {
+      "id": "2b37f9bf9bd0719a",
+      "status": "live",
+      "ms": 2953
+    },
+    {
+      "id": "5c3094e3cf968928",
+      "status": "live",
+      "ms": 1395
+    },
+    {
+      "id": "364fce7f945cb4a6",
+      "status": "live",
+      "ms": 1803
+    },
+    {
+      "id": "8fa49a594d13ecc5",
+      "status": "live",
+      "ms": 1462
+    },
+    {
+      "id": "2b0e34fe834a3441",
+      "status": "live",
+      "ms": 1978
+    },
+    {
+      "id": "2c9e61fae03af949",
+      "status": "live",
+      "ms": 1602
+    },
+    {
+      "id": "fe2a52051fcf83c0",
+      "status": "live",
+      "ms": 1472
+    },
+    {
+      "id": "511eaeb67c427197",
+      "status": "live",
+      "ms": 1454
+    },
+    {
+      "id": "13b6f36c4f45b426",
+      "status": "live",
+      "ms": 1302
+    },
+    {
+      "id": "8183b182236cac96",
+      "status": "live",
+      "ms": 1564
+    },
+    {
+      "id": "11140d56d4982777",
+      "status": "live",
+      "ms": 1671
+    },
+    {
+      "id": "954086a786692e84",
+      "status": "live",
+      "ms": 1440
+    },
+    {
+      "id": "8f24bdc2fb2c2a05",
+      "status": "live",
+      "ms": 1693
+    },
+    {
+      "id": "c8fa9efb298c0b5c",
+      "status": "live",
+      "ms": 1586
+    },
+    {
+      "id": "a536a43560dcda97",
+      "status": "live",
+      "ms": 1901
+    },
+    {
+      "id": "3e9e5cbf923bb672",
+      "status": "live",
+      "ms": 1610
+    },
+    {
+      "id": "41066f794e4578a1",
+      "status": "live",
+      "ms": 1676
+    },
+    {
+      "id": "345dcf21218fa45d",
+      "status": "live",
+      "ms": 1548
+    },
+    {
+      "id": "8bd07b2e1271aa38",
+      "status": "live",
+      "ms": 1765
+    },
+    {
+      "id": "96449aef9f0353f5",
+      "status": "live",
+      "ms": 2019
+    },
+    {
+      "id": "db8c1e69470516e3",
+      "status": "live",
+      "ms": 1840
+    },
+    {
+      "id": "2dd6ddaf1eb98f0e",
+      "status": "live",
+      "ms": 1507
+    },
+    {
+      "id": "a3a5f27ad49cc14a",
+      "status": "live",
+      "ms": 1662
+    },
+    {
+      "id": "f0e1027096ef6b4f",
+      "status": "live",
+      "ms": 1631
+    }
+  ]
+}
