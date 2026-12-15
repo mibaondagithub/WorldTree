@@ -74,7 +74,7 @@ namespace WorldTree
             else if(!unlocked){objective="草原の魔物と腕試し";detail="黄金の印を目印に近づこう";}
             else {objective=cross?"水路の魔物に挑む":"転移門の光をたどる";detail=cross?"速さが変わっても解けるかな？":"水車への近道が開いたよ";}
             if(unlocked&&trials.Explain("v03")!=null){objective="知の枝を育てる";detail="手帳から総合試験に挑めるよ";}
-            if(mastered){objective=JourneyComplete?"風と水の枝をつないだ":"旅の目標を振り返る";detail=JourneyComplete?"残りの練習と探索を楽しもう":"ここをタップして行き先を確認";}
+            if(mastered){objective=JourneyComplete?"風と水の枝をつないだ":"旅の目標を振り返る";detail=JourneyComplete?"ここを押して絵はがきを開こう":"ここをタップして行き先を確認";}
             ui.Box(182,157,322,77,A(Night,.6f),11,0,A(Night,.43f));
             ui.Shape(Form.Diamond,46,144,22,26,Gold,0,1.7f);ui.Star(46,144,10,Gold);
             ui.Left(objective,66,140,263,37,21,Gold);

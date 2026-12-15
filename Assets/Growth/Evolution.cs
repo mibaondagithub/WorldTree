@@ -83,7 +83,10 @@ namespace WorldTree
             if (a < 2) return;
 
             Learn(history, gain);
-            int next = BodyXp >= 32000 ? 3 : BodyXp >= 16000 ? 2 : BodyXp >= 8000 ? 1 : 0;
+            // Visiting the two domains in blocks must not strand a learner at
+            // three tails forever. Only distinct wins count towards the star ring.
+            bool joined = BodyXp >= 64000 && solved.Count >= 8 && math.points > 0 && physics.points > 0;
+            int next = joined ? 4 : BodyXp >= 32000 ? 3 : BodyXp >= 16000 ? 2 : BodyXp >= 8000 ? 1 : 0;
             if (next <= Stage) return;
 
             // First molt follows the dominant history. Later molts can add the
@@ -93,6 +96,7 @@ namespace WorldTree
                 Traits |= math.recent == physics.recent ? current :
                     math.recent > physics.recent ? Marks.Math : Marks.Physics;
             if (next > 1) Traits |= current;
+            if (joined) Traits |= Marks.Math | Marks.Physics;
             Stage = next;
         }
 

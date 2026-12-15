@@ -76,7 +76,7 @@ namespace WorldTree
             yield return Tap("pause");yield return Tap("confirm");yield return Tap("reset");
             if(startCanal!=alternate)yield return Tap("origin");
             yield return Tap("start");
-            Expect(fox.TailCount==1&&!lifetime,"one tail in new session");
+            Expect(fox.TailCount==1&&!fox.Crowned&&!lifetime,"one tail in new session");
             Expect(trials.Errors.Count==0 && history.Count==0 && stage==0 && !returned && !mastered && !unlocked && subject==null,"all travel data cleared");
         }
         IEnumerator Regression()
@@ -213,7 +213,7 @@ namespace WorldTree
             yield return Tap("back");yield return new WaitForSecondsRealtime(1.3f);
             Expect(page==Page.Field&&actor.position==original&&progressVersion==rev&&!markedPhysics&&!unlocked,"index is read only");
             yield return Tap("pause");if(!quiet)yield return Tap("offline");yield return Tap("resume");
-            // Anonymous expected choices from Tests/QA/solutions.json in chapter order.
+            // Independently calculated test gestures in chapter order.
             int[] answers={2,2,1,2,1,3,0,0,1,1,2,0};
             int solved=0;
             for(int i=0;i<4;i++)
@@ -229,16 +229,20 @@ namespace WorldTree
                     yield return Tap("answer"+wrong);yield return Tap("teach");yield return Tap("saved");
                     Expect(response!=null&&response.mode=="saved"&&subject.questionId==id,"saved clue "+id);
                     yield return Snap("clue-"+id);
-                    yield return Tap("retryNote");yield return Correct(correct,"");
+                    yield return Tap("retryNote");yield return Correct(correct,solved==7?"c-star":"");
                     solved++;
+                    Expect((solved>=8)==fox.Crowned,"star ring threshold "+solved);
                     Expect(page==Page.Field&&lessonsDone==solved&&trials.Errors.Count==solved&&CorrectAfter(subject),"reviewed "+id);
                 }
             }
             yield return Tap("map");yield return new WaitForSecondsRealtime(1.2f);
             yield return Tap("layer3");
-            Expect(advice<0&&remedial<0&&mathScore==6&&physicsScore==6&&!mastered&&!markedPhysics&&stage==3,"all practice without exam or travel");
+            Expect(advice<0&&remedial<0&&mathScore==6&&physicsScore==6&&!mastered&&!markedPhysics&&stage==4&&traits==(Marks.Math|Marks.Physics)&&fox.Crowned,"all practice without exam or travel");
             yield return Snap("c-complete");yield return Tap("layer5");yield return Snap("c-plan");
             yield return Tap("back");yield return new WaitForSecondsRealtime(1.2f);
+            yield return Tap("status");yield return Snap("c-earned");
+            Expect(fox.StarVisible(cam),"ring in status view");
+            yield return Tap("field");yield return Snap("c-outdoors");
             yield return Tap("journal");yield return Tap("notes");
             for(int i=0;i<3;i++)yield return Tap("nextNotes");
             Expect(wrongPage==3&&trials.Errors.Count==12,"four pages of notes");

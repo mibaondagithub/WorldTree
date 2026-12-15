@@ -43,7 +43,7 @@ namespace WorldTree
             return k<0?"？":l.choices[k];
         }
         static string MarksJa(Marks m)=>m==Marks.None?"鈴と紅のしるし":m==(Marks.Math|Marks.Physics)?"翠の角 と 水のひれ":m==Marks.Math?"翠の角":"水のひれ";
-        string Appearance=>stage==3?"三尾　／　"+MarksJa(traits):stage==2?"二尾　／　"+MarksJa(traits):MarksJa(traits);
+        string Appearance=>stage==4?"星環と三尾　／　"+MarksJa(traits):stage==3?"三尾　／　"+MarksJa(traits):stage==2?"二尾　／　"+MarksJa(traits):MarksJa(traits);
         partial void BuildAdventure()
         {
             showcase=Node("同じ体格、別の旅",transform);
@@ -122,10 +122,11 @@ namespace WorldTree
             if(page==Page.Molt||page==Page.Status||page==Page.Defeat||page==Page.Victory)
             {
                 bool status=page!=Page.Molt;
-                var to=actor.position+Y*.71f;
+                var to=actor.position+Y*(stage>=4?(status?.89f:1.02f):.71f);
                 var view=Quaternion.Euler(9,avatar.eulerAngles.y+146+(status?4*Sin(now):10*Sin(now*1.2f)),0);
                 float narrow=1-InverseLerp(1.32f,1.78f,cam.aspect);
                 float dist=(status?3.04f+.69f*narrow:3.32f)+Max(0,stage-1)*(status?.34f:.143f);
+                if(!status&&stage>=4)dist+=1.04f;
                 cam.fieldOfView=46;
                 // The character sits in the left opening of the character sheet.
                 if(status)
@@ -136,7 +137,7 @@ namespace WorldTree
                     to+=view*Vector3.right*((.5f-left)*span+.13f-.055f*narrow);
                 }
                 cam.transform.SetPositionAndRotation(to+view*Vector3.back*dist,view);
-                spirit.position=actor.position+view*new Vector3(status?-.52f:-.98f,1.42f+.075f*Sin(now*2),.37f);
+                spirit.position=actor.position+view*new Vector3(status?(stage>1?.69f:-.52f):stage>=4?-1.27f:-1.03f,(stage>1?1.66f:1.42f)+.075f*Sin(now*2),.37f);
                 spirit.rotation=Quaternion.Euler(0,view.eulerAngles.y,7*Sin(now));
             }
         }
@@ -220,6 +221,9 @@ namespace WorldTree
                 case "journal":bookReturn=Page.Field;SetPage(Page.Book);break;
                 case "notes":OpenNotes();break;
                 case "quest":SetPage(Page.Quest);break;
+                case "postcard":
+                    if(page==Page.Quest&&JourneyComplete){SetPage(Page.Postcard);Cue("molt");}
+                    break;
                 case "gate":SetPage(Page.Gate);break;
                 case "read":chapter=region==Beta.Math?0:2;SetPage(Page.Stone);break;
                 case "fight":Challenge(region==Beta.Math?"v01":"v03");break;
@@ -238,6 +242,7 @@ namespace WorldTree
                     switch(page)
                     {
                         case Page.Help:SetPage(helpReturn);break;
+                        case Page.Postcard:SetPage(Page.Quest);break;
                         case Page.Lesson:SetPage(bookReturn);break;
                         case Page.Notes:SetPage(notesReturn);break;
                         case Page.Tutor:ReturnTutor();break;

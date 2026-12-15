@@ -15,7 +15,8 @@ def validate(directory):
     ids = [line.split()[-1] for line in log if line.startswith('checked read ')]
     require(ids == EXPECTED, 'coverage')
     ordered(log, ['checked page wrap backward', 'checked page wrap forward', 'checked 42 listed two playable',
-                  'checked index is read only', 'checked all practice without exam or travel',
+                  'checked index is read only', 'checked ring in molt view',
+                  'checked all practice without exam or travel','checked ring in status view',
                   'checked four pages of notes', 'checked old note still linked', 'checked old retry no duplicate',
                   'checked all travel data cleared'])
     answers = [line for line in log if line.startswith('answer ')]
@@ -33,6 +34,10 @@ def validate(directory):
         require(fields(loss)['new']=='False' and fields(win)['new']=='True' and fields(win)['hint']=='True',
                 'reward or hint')
         require(fields(win)['notes']==str(i+1), 'duplicate note')
+        require(int(fields(win)['stage']) == sum((i+1)>=n for n in (1,2,4,8)), 'molt threshold')
+        if i >= 7:
+            require('traits=Math, Physics' in win, 'acquired both marks')
+        require(f'checked star ring threshold {i+1}' in log, 'visible ring transition')
         require(hints[i].split()[1]==loss.split()[1], 'hint target')
         ordered(log,['checked practice '+qid,loss,hints[i],'checked saved clue '+qid,win,'checked reviewed '+qid])
         file=d/('clue-'+qid+'.png')
@@ -42,7 +47,8 @@ def validate(directory):
     require(not any(e.startswith(('warp ','session physics')) for e in log), 'course altered travel')
     require(all((d/path).stat().st_size>10000 for path in (
         'c-branch1.png','c-branch2.png','c-branch3.png','c-branch4.png','c-branch5.png','c-branch6.png',
-        'c-more1.png','c-more2.png','c-more5.png','c-page1-1.png','c-page1-3.png','c-page2-10.png','c-complete.png')),
+        'c-more1.png','c-more2.png','c-more5.png','c-page1-1.png','c-page1-3.png','c-page2-10.png','c-complete.png',
+        'c-star-molt.png','c-earned.png','c-outdoors.png')),
         'screenshots')
     print('PASS 6 broad fields, 42 individually opened entries, 2 playable regions, 12 unique successes and 13 saved hints.')
 

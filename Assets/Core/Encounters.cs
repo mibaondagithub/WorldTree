@@ -47,6 +47,7 @@ namespace WorldTree
                 case Page.Results: Results();break;
                 case Page.Notes: Errors();break;
                 case Page.Quest: RouteCard();break;
+                case Page.Postcard: Postcard();break;
                 case Page.Book: Contents();break;
                 case Page.Stone:case Page.Lesson: Textbook();break;
                 case Page.Help: Manual();break;
@@ -56,6 +57,19 @@ namespace WorldTree
         partial void AnimateUI(float dt)
         {
             if(painting!=null)painting.localScale=Vector3.one*(1f+.018f*Sin(now*2.4f));
+            if(page==Page.Postcard)
+            {
+                for(int i=0;i<glints.Length;i++)
+                {
+                    float n=i*.618034f;
+                    float k=Repeat((now-revealTime)*.146f+n,1);
+                    var g=glints[i];
+                    g.localScale=Vector3.one*(Sin(PI*k)*(.82f+.18f*Cos(19*k)));
+                    g.anchoredPosition=new Vector2(ui.W*(.04f+.92f*Repeat(n,1))+18*Sin(7*k+i),
+                        -ui.H*(.68f+.21f*Sin(i*91)-.36f*k));
+                }
+                return;
+            }
             if(page!=Page.Molt)return;
             for(int i=0;i<glints.Length;i++)
             {
@@ -177,6 +191,23 @@ namespace WorldTree
             ui.Button("field","旅に戻る",x-(unlocked?132:0),y+128,231);
             if(unlocked)ui.Button("warp","転移門を使う",x+132,y+128,235,60,24,1);
         }
+        void Postcard()
+        {
+            float x=ui.X,h=ui.H;
+            var center=ui.ScreenPt(new Vector2(Screen.width*.5f,Screen.height*.5f));
+            ui.Pic("Twilight",center.x,center.y,(Screen.width+2)/ui.Scale,(Screen.height+2)/ui.Scale,true);
+            for(int i=0;i<glints.Length;i++)
+                glints[i]=ui.Shape(Form.Star,x,ui.Y,5+i%3*3,8+i%3*5,i%3==0?Foam:Gold);
+            float foot=Max(1,ui.Safe.yMin/ui.Scale+2);
+            ui.Box(x,h-156,ui.W+220,222,A(Night,0),0,0,A(Night,.88f));
+            ui.Box(x,h-22.5f+foot*.5f,ui.W+220,45+foot,A(Night,.88f),0,0,A(Night,.97f));
+            ui.Rule(x,h-182,292,Gold);
+            ui.Label("風と水のしらべ",x,h-142,510,75,40,Gold,true);
+            ui.Label("あの橋を渡った足あとが、光の道になったね。　― ユラ",x,h-89,867,59,24,Bright,true);
+            ui.Label("旅の記録　　数学 "+mathScore+" 問　・　物理 "+physicsScore+" 問　　／　　第 "+stage+" 形態",x,h-37,607,45,19,Foam);
+            ui.Button("field","旅を続ける",ui.W-145,h-51,225,60,24,1);
+            CloseSeal();
+        }
         void Results()
         {
             float x=ui.X,y=ui.Y;
@@ -184,7 +215,7 @@ namespace WorldTree
             ui.Frame(x,y,713,548);
             Heading(exam.Mastered?"単元マスター":"もう一度、知恵を磨こう","峠の総合試験",x,y-169,595);
             ui.Label(exam.Score+" / 5",x,y-48,575,106,66,exam.Mastered?Tea:Vermilion,true);
-            ui.Label(exam.Mastered?"世界樹に習得の星が灯ったよ。":"４問以上で習得。まちがいノートを見直そう。",x,y+43,600,70,24,Ink);
+            ui.Label(exam.Mastered?(JourneyComplete?"左上の旅の目標に、絵はがきが届いたよ。":"世界樹に習得の星が灯ったよ。"):"４問以上で習得。まちがいノートを見直そう。",x,y+43,600,70,24,Ink);
             ui.Button("notes","まちがいノート",x-132,y+124,241);
             ui.Button("exam","もう一度",x+132,y+124,241,56,23,2);
             ui.Button("field","旅を続ける",x,y+201,505,60,24,1);

@@ -13,7 +13,7 @@ namespace WorldTree
         enum Page
         {
             Title, Field, Map, Pause, Confirm, Choice, Battle, Defeat, Victory, Tutor, Notes,
-            Book, Lesson, Status, Quest, Trial, Results, Molt, Stone, Talk, Compare, Help, Gate
+            Book, Lesson, Status, Quest, Trial, Results, Molt, Stone, Talk, Compare, Help, Gate, Postcard
         }
         Page page=Page.Title;
         Silk ui;

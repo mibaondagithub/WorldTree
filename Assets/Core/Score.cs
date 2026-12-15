@@ -71,7 +71,7 @@ namespace WorldTree
         partial void TickSound(float dt)
         {
             KeepTime();
-            int state=page==Page.Title||page==Page.Map||page==Page.Molt||page==Page.Compare?3:
+            int state=page==Page.Title||page==Page.Map||page==Page.Molt||page==Page.Compare||page==Page.Postcard?3:
                 page==Page.Battle?2:region==Beta.Math?0:1;
             if(state!=scoreId)
             {

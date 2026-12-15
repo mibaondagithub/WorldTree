@@ -149,7 +149,8 @@ namespace WorldTree
             float start=Time.realtimeSinceStartup;
             while(!File.Exists(path)&&Time.realtimeSinceStartup-start<3)yield return null;
             if(!File.Exists(path))throw new IOException("Missing frame "+name);
-            if(film!=null)yield return new WaitForSecondsRealtime(name=="15-battle"||name=="19-advice"||name=="00-title"||name=="30-twins"?2.3f:1.08f);
+            if(film!=null)yield return new WaitForSecondsRealtime(name=="19-advice"||name=="36-postcard"?4f:
+                name=="15-battle"||name=="00-title"||name=="30-twins"||name=="08-atlas"||name=="36-quests"?2.3f:1.08f);
             Debug.Log("WT snapshot "+name+" "+File.Exists(path)+" "+actor.position.ToString("F3")+" yaw="+yaw+" region="+region+" field="+page);
             yield return null;
         }

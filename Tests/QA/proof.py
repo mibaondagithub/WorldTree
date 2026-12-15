@@ -191,6 +191,11 @@ def validate(lines, directory=None, expected_case=None):
     if learning:
         needed.update(("16-defeat", "19-advice", "25-warp", "26-shortcut", "30-twins",
                        "34-results", "39-new"))
+        if walked:
+            needed.update(("36-quests", "36-postcard"))
+            ordered(base, ["checked exam mastered with 4/5", "checked postcard preserves progress", "tap field -> Field", "checked restart"])
+        else:
+            require("36-postcard" not in snapshots and "checked needs full trip to see postcard" in base, "premature postcard")
     require(needed <= snapshots, "missing key snapshots")
     if directory:
         marker = (directory / "pass.txt").read_text(encoding="utf-8").split()

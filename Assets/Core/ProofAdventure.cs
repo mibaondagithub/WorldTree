@@ -33,8 +33,11 @@ namespace WorldTree
             {
                 yield return Tap("next");
                 Expect(page==Page.Molt,"molt "+stage);
-                Expect(fox.TailCount==stage,"visible tails "+stage);
+                int tails=Mathf.Min(stage,3);
+                Expect(fox.TailCount==tails,"visible tails "+tails);
+                Expect(fox.Crowned==(stage==4),"star ring only on fourth molt");
                 if(name!="")yield return Snap(name+"-molt");
+                if(stage>=4)Expect(fox.StarVisible(cam),"ring in molt view");
             }
             yield return Tap(go?"warp":"next");
         }
@@ -122,7 +125,22 @@ namespace WorldTree
             Expect(page==Page.Results&&exam.Score==4&&mastered&&unlocked,"exam mastered with 4/5");
             yield return Snap("34-results");
             yield return Tap("notes");yield return Snap("35-record");yield return Tap("back");
-            yield return Tap("field");yield return Tap("quest");yield return Snap("36-quests");yield return Tap("field");
+            yield return Tap("field");yield return Tap("quest");yield return Snap("36-quests");
+            if(JourneyComplete)
+            {
+                var where=actor.position;
+                int beforeCard=progressVersion;
+                yield return Tap("postcard");yield return Snap("36-postcard");
+                Expect(page==Page.Postcard&&progressVersion==beforeCard&&where==actor.position,"postcard preserves progress");
+                if(film==null)
+                {
+                    yield return Tap("back");
+                    Expect(page==Page.Quest&&progressVersion==beforeCard&&where==actor.position,"read the postcard again");
+                    yield return Tap("postcard");
+                }
+            }
+            else Expect(!ui.Hits.Exists(h=>h.Key=="postcard"),"needs full trip to see postcard");
+            yield return Tap("field");
             yield return Tap("map");yield return new WaitForSecondsRealtime(1.15f);
             yield return Tap("layer0");yield return Snap("37-master");yield return Tap("back");yield return new WaitForSecondsRealtime(1.15f);
             yield return Tap("pause");yield return Tap("home");yield return Tap("pause");

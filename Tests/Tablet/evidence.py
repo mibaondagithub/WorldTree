@@ -26,7 +26,7 @@ def extract(job, sandbox, test):
             if not dest.exists(): shutil.copyfile(p,dest)
             else: require(dest.read_bytes()==p.read_bytes(),"Different run already attached")
             names.add(name)
-    expected={"launch":10,"journey":29,"resume":9}[test]
+    expected={"launch":10,"journey":31,"resume":9}[test]
     require(sorted(n[:2] for n in names)==["%02d"%n for n in range(1,expected+1)],"Incomplete screenshot set")
     print(len(names),"screens")
     traces=sorted((sandbox/"Documents").glob("ui-*.txt"),key=lambda p:p.stat().st_birthtime)
@@ -70,7 +70,7 @@ def verify(out, test):
         require(pages(a)==["Title","Field","Pause","Field","Battle","Defeat","Tutor","Battle"],"Return from Home and retry")
         require(any(r["hints"]=="saved" for r in a),"Model unavailable fallback")
     elif test=="journey":
-        path="Title Field Pause Field Map Field Pause Field Battle Defeat Notes Tutor Battle Victory Molt Field Map Field Battle Victory Molt Field Status Compare Status Field Book Battle Victory Battle Victory Battle Victory Battle Victory Molt Battle Defeat Results Field Map Field Pause Confirm Title Field"
+        path="Title Field Pause Field Map Field Pause Field Battle Defeat Notes Tutor Battle Victory Molt Field Map Field Battle Victory Molt Field Status Compare Status Field Book Battle Victory Battle Victory Battle Victory Battle Victory Molt Battle Defeat Results Field Quest Postcard Field Map Field Pause Confirm Title Field"
         require(pages(a)==path.split(),"Unexpected page order")
         require(pages(b)==["Title"],"Cold start")
         before=next(i for i,r in enumerate(a) if r["page"]=="Battle")
@@ -83,6 +83,7 @@ def verify(out, test):
         require(any(r["page"]=="Map" and r["gate"]=="True" and r["stage"]=="1" and abs(float(r["z"])-48)<.1 and float(r["zoom"])==1 for r in a),"Warp and map")
         require(any(r["page"]=="Compare" and r["stage"]=="2" for r in a),"Form comparison")
         require(any(r["page"]=="Results" and r["exam"]=="True" and r["roundtrip"]=="True" for r in a),"Exam")
+        require(any(r["page"]=="Postcard" and r["stage"]=="3" and r["solved"]=="4" and r["exam"]=="True" for r in a),"Postcard")
         require(all(r["stage"]=="0" and r["solved"]=="0" and r["gate"]=="False" and r["notes"]=="False" for r in [a[-1],b[-1]]),"Restart")
         require(set(r["score"] for r in a)==set("0123"),"Music states")
     print("PASS",test,"observed",a[0]["res"],"over",a[-1]["time"],"s")

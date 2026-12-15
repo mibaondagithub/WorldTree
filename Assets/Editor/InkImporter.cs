@@ -12,7 +12,7 @@ public class InkImporter : AssetPostprocessor
         importer.wrapMode=fibre?TextureWrapMode.Repeat:TextureWrapMode.Clamp;
         importer.sRGBTexture=!fibre;
         importer.alphaIsTransparency=!fibre;
-        importer.mipmapEnabled=!assetPath.EndsWith("/Dawn.png");
+        importer.mipmapEnabled=!assetPath.EndsWith("/Dawn.png")&&!assetPath.EndsWith("/Twilight.png");
         importer.npotScale=TextureImporterNPOTScale.None;
         importer.textureCompression=TextureImporterCompression.Uncompressed;
         importer.maxTextureSize=2048;

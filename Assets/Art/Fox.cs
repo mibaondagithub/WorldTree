@@ -15,7 +15,7 @@ namespace WorldTree
             Red = 0xde3021, Plum = 0x851632, Gold = 0xffca52, Light = 0xfffbdc,
             Jade = 0x238f86, Mint = 0x98ffe2, Indigo = 0x34487c, Sky = 0x79dfff;
 
-        Transform spine, face, brush, ribbon, crown, fins;
+        Transform spine, face, brush, ribbon, crown, fins, garland;
         readonly Transform[] fans=new Transform[2];
         float trailing,lastPose;
         readonly Transform[] legs = new Transform[4], ears = new Transform[2], eyes = new Transform[2];
@@ -129,6 +129,7 @@ namespace WorldTree
             SculptFan(-1);SculptFan(1);
             for (int i = 0; i < 4; i++) SculptLeg(i);
             SculptMarks();
+            StarRing();
             Pose(0,0,Mood.Idle,Marks.None,1);
         }
 
@@ -261,6 +262,41 @@ namespace WorldTree
             fans[side==1?1:0]=Part(spine,side==1?"朝の火":"夕の火",Mm(side*28,430,-290));
         }
 
+        internal bool Crowned=>garland && garland.gameObject.activeSelf;
+        // An openwork astrolabe follows the head without blocking the eye-line.
+        void StarRing()
+        {
+            var m=new Carving();
+            m.Ring(Vector3.zero,.295f,.024f,0xbc601f,true);
+            m.Ring(Vector3.zero,.318f,.011f,0xffdd7b,true);
+            m.Ring(Vector3.zero,.276f,.010f,Light,true);
+            for(int i=0;i<8;i++)
+            {
+                float a=i*PI*.25f;
+                Vector3 stem=new Vector3(Cos(a),0,Sin(a));
+                Vector3 side=new Vector3(-stem.z,0,stem.x);
+                float height=i%2==0?.453f:.385f;
+                m.Ring(Vector3.zero,.387f,.0062f,Light,true,.0625f,i*.125f+.03125f);
+                for(int k=-1;k<=1;k+=2)
+                {
+                    var joint=stem*.353f+side*(k*.057f);
+                    m.Rod(stem*.267f,joint,.014f,Gold);
+                    m.Rod(joint,stem*height,.013f,Light,.006f);
+                }
+                m.Oval(stem*.342f,new Vector3(.03f,.041f,.03f),i%2==0?Mint:Sky,8,6);
+                m.Oval(stem*height,new Vector3(.017f,.037f,.017f),Light,8,6);
+            }
+            garland=m.Finish(spine,pigment,"星環");
+        }
+#if UNITY_EDITOR || UNITY_STANDALONE_OSX
+        internal bool StarVisible(Camera camera)
+        {
+            Renderer ornament=garland.GetComponent<Renderer>();
+            var center=camera.WorldToViewportPoint(ornament.bounds.center);
+            Debug.Log($"WT crown in view {center:F3} world={ornament.bounds.center:F3} extent={ornament.bounds.size:F3} rendered={ornament.isVisible}");
+            return ornament.isVisible&&center.z>0&&center.x>.04f&&center.x<.95f&&center.y>.1f&&center.y<.94f;
+        }
+#endif
         internal int TailCount=>1+(fans[0].gameObject.activeSelf?1:0)+(fans[1].gameObject.activeSelf?1:0);
 
         void FanPose(float t,float gait,float beat,float leap,float win,float bow,float molt,int stage)
@@ -343,6 +379,13 @@ namespace WorldTree
                 6*Sin(1.7f*t), 4*Sin(2*t) + 10*win - 8*bow);
             float sweep = Sin(2.6f*t);
             FanPose(t,gait,beat,leap,win,bow,molt,stage);
+            if(stage>=4)
+            {
+                if(!Crowned)garland.gameObject.SetActive(true);
+                garland.localPosition=new Vector3(0,1.33f+.029f*Sin(t*1.7f)-.07f*bow,.27f);
+                garland.localRotation=Quaternion.Euler(31+4*Sin(t),0,-6+4*Cos(t*.76f))*Quaternion.Euler(0,t*14,0);
+            }
+            else if(Crowned)garland.gameObject.SetActive(false);
             ribbon.localRotation = Quaternion.Euler(7*Sin(5*t)+12*gait,11*sweep,0);
             fins.localRotation = Quaternion.Euler(4*breath+12*molt*Sin(8*t),0,0);
             float blink = Clamp01((Sin(1.91f*t)-.991f)*110);

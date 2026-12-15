@@ -7,7 +7,7 @@ namespace WorldTree
 {
     public sealed partial class Journey
     {
-        bool JourneyComplete=>returned&&atRidge&&unlocked&&trials.Explain("v03")!=null&&mastered;
+        bool JourneyComplete=>atWheel&&returned&&atRidge&&unlocked&&trials.Explain("v03")!=null&&mastered;
         void Manual()
         {
             float x=ui.X,y=ui.Y;
@@ -56,9 +56,11 @@ namespace WorldTree
                 ui.Left(where[i],x-28,t,415,50,20,Muted);
             }
             ui.Rule(x,y+167,615,Amber);
-            ui.Label(JourneyComplete?"旅の続きも自由に。新しい模様と、まだ解いていない問いを探そう。":"順番は自由だよ。知恵比べをせずに、山道を歩くのもいいね。",x,y+207,771,53,20,Ink);
-            ui.Button("journal","学びの手帳",x-149,y+278,267);
-            ui.Button("field","旅に戻る",x+149,y+278,267,58,24,1);
+            ui.Label(JourneyComplete?"ユラから絵はがきが届いたよ。何度でも読み返せるよ。":"順番は自由だよ。知恵比べをせずに、山道を歩くのもいいね。",x,y+207,771,53,20,Ink);
+            float offset=JourneyComplete?266:149;
+            ui.Button("journal","学びの手帳",x-offset,y+278,242);
+            if(JourneyComplete)ui.Button("postcard","絵はがきを開く",x,y+278,250,58,23,1);
+            ui.Button("field","旅に戻る",x+offset,y+278,242,58,24,JourneyComplete?0:1);
         }
         void Contents()
         {
@@ -177,7 +179,7 @@ namespace WorldTree
                 ui.Label(sum>0?RoundToInt(ratio*100)+" ％":"―",x+109,t,90,47,20,Ink);
                 ui.Label(growth.Level(key)+" 問",x+194,t,79,49,20,Muted);
             }
-            ui.Label("親和度は取り組みの割合。正答率とは別です。\n初正解で成長し、脱皮。ベータ版は成長を加速中。",x,y+146,510,82,20,Muted);
+            ui.Label("親和度は取り組みの割合。正答率とは別です。\n"+(stage<3?"初正解で成長し、脱皮。ベータ版は成長を加速中。":stage==3?"両分野で合計８問に初正解すると星環が灯ります。":"二つの学びが結びつき、星環が灯りました。"),x,y+146,510,82,20,Muted);
             ui.Button("compare","２つの姿を比べる",x,y+224,368,54,22,2);
             ui.Button("field","旅に戻る",x,y+289,275,53,22,1);
         }
