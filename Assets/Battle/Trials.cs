@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 namespace WorldTree
 {
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public sealed class Trials
     {
         // Only prompts, choices and teaching hints from beta-fixture-1 belong in lessons.
@@ -88,6 +89,13 @@ namespace WorldTree
 
         public int Failures(string id) =>
             id != null && failures.TryGetValue(id, out int count) ? count : 0;
+
+        public bool NoteHint(string attemptId)
+        {
+            var match=errors.Find(a=>a.attemptId==attemptId);
+            if(match==null)return false;
+            match.hintUsed=true;return true;
+        }
 
         public string Review(string id)
         {

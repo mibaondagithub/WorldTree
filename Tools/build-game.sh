@@ -28,10 +28,17 @@ else exit 5; fi
 }
 if [[ "$platform" == Mac ]]; then
     test -s "$WT_OUTPUT/Contents/Info.plist"
-    test -x "$WT_OUTPUT/Contents/MacOS/WorldTree"
-    mkdir -p "$WT_OUTPUT/Contents/Plugins"
-    cp "$out/libTreeWisdom.dylib" "$WT_OUTPUT/Contents/Plugins/"
-    codesign --force --sign - --timestamp=none "$WT_OUTPUT/Contents/Plugins/libTreeWisdom.dylib"
+    executable=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$WT_OUTPUT/Contents/Info.plist")
+    test -x "$WT_OUTPUT/Contents/MacOS/$executable"
+    # A non-ASCII executable can be sealed twice under macOS. Keep the display name in Japanese.
+    if [[ "$executable" != WorldTree ]]; then
+        test ! -e "$WT_OUTPUT/Contents/MacOS/WorldTree"
+        mv -n "$WT_OUTPUT/Contents/MacOS/$executable" "$WT_OUTPUT/Contents/MacOS/WorldTree"
+        /usr/libexec/PlistBuddy -c 'Set CFBundleExecutable WorldTree' "$WT_OUTPUT/Contents/Info.plist"
+    fi
+    mkdir -p "$WT_OUTPUT/Contents/PlugIns"
+    cp "$out/libTreeWisdom.dylib" "$WT_OUTPUT/Contents/PlugIns/"
+    codesign --force --sign - --timestamp=none "$WT_OUTPUT/Contents/PlugIns/libTreeWisdom.dylib"
     codesign --force --sign - --timestamp=none "$WT_OUTPUT"
     codesign --verify --deep --strict "$WT_OUTPUT"
 else

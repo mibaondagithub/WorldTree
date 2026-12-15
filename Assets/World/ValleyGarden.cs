@@ -88,6 +88,7 @@ namespace WorldTree
                     float patch = .5f+.26f*Cos(x*1.3f+z)+.24f*Sin(x-2*z);
                     float h = Rand(.15f,.39f)*(.55f+patch);
                     Color low = Ink(north?0x38757b:0x50965e);
+                    low.a = 0f; // Fix the roots while the tips move in the wind.
                     Color high = Color.Lerp(Ink(north?0x7dc7ae:0x9ccc68),Ink(0xffdf85),patch);
                     for (int j=0;j<4;j++)
                     {

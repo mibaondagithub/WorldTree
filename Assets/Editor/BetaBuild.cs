@@ -114,6 +114,9 @@ public static class BetaBuild
             throw new Exception("Build failed "+report.summary.result+" "+report.summary.totalErrors);
         if (!File.Exists(Path.Combine(output,pad?"Unity-iPhone.xcodeproj/project.pbxproj":"Contents/Info.plist")))
             throw new Exception("Output absent");
+#if UNITY_IOS
+        if (pad) AppleTutor.Link(output);
+#endif
         Debug.Log("WT built " + target + " " + report.summary.totalSize + " bytes, " + report.summary.totalTime);
     }
 }

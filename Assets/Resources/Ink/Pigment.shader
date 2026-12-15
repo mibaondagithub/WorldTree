@@ -20,7 +20,7 @@ Shader "WorldTree/Pigment"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             TEXTURE2D(_Wash);
             SAMPLER(sampler_Wash);
-            float4 _Air;
+            float4 _Air, _Feet;
             float _PaperMap;
             float _ClockWT;
             CBUFFER_START(UnityPerMaterial)
@@ -34,7 +34,7 @@ Shader "WorldTree/Pigment"
                 V o;
                 o.pos = TransformObjectToWorld(a.p.xyz);
                 float phase = _ClockWT*1.9 + o.pos.x*0.53 + o.pos.z*0.25;
-                o.pos.xz += _Drift * max(a.p.y,0) * float2(sin(phase)+0.4*sin(phase*1.8),cos(phase)) * 0.14;
+                o.pos.xz += _Drift * saturate(a.c.a) * float2(sin(phase)+0.4*sin(phase*1.8),cos(phase)) * 0.14;
                 o.clip = TransformWorldToHClip(o.pos);
                 o.col = _BaseColor.rgb * a.c.rgb;
                 o.n = TransformObjectToWorldNormal(a.n);
@@ -66,7 +66,10 @@ Shader "WorldTree/Pigment"
                 half fog = (1-exp2(-.00875*max(0,dist-10)))*max(.0,1-_PaperMap);
                 fog=saturate(fog + (paper.b-.5)*fog*.115 + smoothstep(120,260,dist)*.24);
                 rgb=lerp(rgb,_Air.rgb,fog);
-                rgb+=grit*.035;
+                float2 paw=(i.pos.xz-_Feet.xz)*float2(1.68,1.51);
+                half shade=exp2(-dot(paw,paw)*2.28)*saturate(1-abs(i.pos.y-_Feet.y)*6.3);
+                rgb*=1.0-shade*half3(.49,.42,.34);
+                rgb+=grit*.042;
                 return half4(saturate(rgb),1);
             }
             ENDHLSL

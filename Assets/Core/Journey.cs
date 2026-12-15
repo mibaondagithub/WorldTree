@@ -125,7 +125,7 @@ namespace WorldTree
         void SetPage(Page p)
         {
             if(page==Page.Tutor && p!=Page.Tutor) CloseTutor();
-            page=p;dirty=true;noHud=false;
+            page=p;revealTime=now;dirty=true;noHud=false;
             nextButton=Time.unscaledTime+.12f;
             ResetContacts();
             if(p!=Page.Field) speed=0;

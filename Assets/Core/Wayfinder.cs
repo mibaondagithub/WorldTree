@@ -17,7 +17,7 @@ namespace WorldTree
         string pressLabel;
         void Draw()
         {
-            dirty=false;ui.Begin();pad=thumb=null;
+            dirty=false;ui.Begin();pad=thumb=painting=null;
             switch(page)
             {
                 case Page.Title: Cover();break;
@@ -89,6 +89,7 @@ namespace WorldTree
                 ui.Shape(Form.Diamond,x+Cos(a)*65,y+Sin(a)*65,10,10,Foam).SetParent(pad,true);
             }
             thumb=ui.Circle(x,y,55,A(Foam,.78f));ui.Circle(x,y,49,A(Tea,.63f),2).SetParent(thumb,true);
+            if(near!="" || unlocked&&region==Beta.Math)ui.Seal("compass","diamond","道を向く",w-62,307,53);
             if(!string.IsNullOrEmpty(near))
                 ui.Button(near,pressLabel,w-175,h-118,276,70,25,1);
             else if(unlocked && region==Beta.Math) ui.Button("gate","転移門を使う",w-165,h-110,228,64,23,1);

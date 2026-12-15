@@ -85,6 +85,12 @@ namespace WorldTree
             if(ui.Hit(pt)!=id) throw new Exception("Covered button "+id+" by "+ui.Hit(pt));
             int f=++finger;
             SendPoint(f,pt,Phase.Began);yield return null;yield return null;
+            if(active!=id && automation.primaryTouch.phase.ReadValue()==Phase.Ended && ui.Hit(pt)==id)
+            {
+                Debug.Log("WT no synthetic touch delivered on first frame "+id+" focused="+Application.isFocused);
+                yield return new WaitForSecondsRealtime(.11f);
+                SendPoint(f,pt,Phase.Began);yield return null;yield return null;
+            }
             if(active!=id) Debug.Log($"WT touch expected {id} got {active} device={Touchscreen.current} phase={automation.primaryTouch.phase.ReadValue()} pt={ui.Pixel(pt)} button={buttonId}");
             SendPoint(f,pt,Phase.Ended);yield return null;yield return null;
             Debug.Log("WT tap "+id+" -> "+page);
@@ -131,6 +137,7 @@ namespace WorldTree
             yield return Snap("00-title");yield return Tap("start");
             Expect(page==Page.Field,"touch start");
             yield return Snap("01-meadow");
+            if(scenario=="short"||scenario=="live"||scenario=="review"){yield return Learning(scenario=="live",scenario=="review");yield break;}
             yield return Tap("hide");yield return Snap("02-plain");yield return Tap("reveal");
             yield return To(28,"03-bridge");
             yield return To(48,"04-mill");
