@@ -16,7 +16,7 @@ namespace WorldTree
         float parkedYaw,parkedPitch,parkedRange;
         Quaternion parkedLook;
         bool parkedQuarter;
-        int backtrack=-1;
+        int backtrack=-1,guideBridge;
         Vector3 backPos;
         float backYaw;
         // Crossing the canyon and reading the field guide are independent of the original bridge.
@@ -115,6 +115,7 @@ namespace WorldTree
         }
         void StopMap()
         {
+            ShutStars();
             stageZoom=zoomGoal=0;
             world.gameObject.SetActive(true);
             atlas.gameObject.SetActive(false);
@@ -141,7 +142,7 @@ namespace WorldTree
         {
             if((uint)target>=Canopy.Leaves)throw new ArgumentOutOfRangeException(nameof(target));
             if(page==Page.Map)StopMap();
-            backtrack=-1;
+            backtrack=-1;guideBridge=0;
             if(!climbing)
             {
                 parkedPos=actor.position;parkedSafe=safe;
@@ -198,6 +199,20 @@ namespace WorldTree
         void BranchWalk(Vector3 pos,Vector3 delta)
         {
             delta*=1.39f;
+            // A straight push after pressing a bridge arrow steers toward the deck.
+            // Any deliberate side input or camera turn restores free steering.
+            if(guideBridge!=0)
+            {
+                float z=Terraces.Base+Terraces.Pace*(standing%8),dz=z-pos.z;
+                float d=delta.magnitude;
+                if(Abs(DeltaAngle(yaw,guideBridge*90))>2||delta.x*guideBridge<.96f*d||Abs(dz)>.35f*Terraces.Pace)guideBridge=0;
+                else if(Abs(dz)>.045f)
+                {
+                    float side=Min(Abs(dz),d*.71f);
+                    delta.x=guideBridge*Sqrt(Max(0,d*d-side*side));
+                    delta.z=Sign(dz)*side;
+                }
+            }
             if(Terraces.Allows(pos.x+delta.x,pos.z))pos.x+=delta.x;
             if(Terraces.Allows(pos.x,pos.z+delta.z))pos.z+=delta.z;
             pos=Terraces.Rebase(pos);
@@ -246,7 +261,7 @@ namespace WorldTree
                 case "rdhike":
                     quarter=false;yaw=standing%8==7?180:0;pitch=10;return true;
                 case "rdleft":case "rdright":
-                    quarter=false;yaw=id=="rdleft"?-90:90;pitch=11;return true;
+                    quarter=false;guideBridge=id=="rdleft"?-1:1;yaw=90*guideBridge;pitch=11;return true;
             }
             return false;
         }

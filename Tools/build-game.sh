@@ -4,7 +4,8 @@ cd -P "$(dirname "$0")/.."
 platform=$1
 version=$(awk '/^m_EditorVersion:/ {print $2}' ProjectSettings/ProjectVersion.txt)
 editor=${UNITY_EDITOR:-"/Applications/Unity/Hub/Editor/$version/Unity.app/Contents/MacOS/Unity"}
-inputs=(Assets ProjectSettings Packages Tools/Native Tools/build-game.sh)
+inputs=(Assets ProjectSettings Packages Curriculum Tools/Native Tools/build-game.sh Tools/trails.py Tools/bind_trails.py)
+python3 -B Tools/bind_trails.py
 check_state() {
     if [[ -n $(git status --porcelain --untracked-files=all -- "${inputs[@]}") ]]; then
         echo "Commit the Unity and native source inputs before creating a reproducible build."

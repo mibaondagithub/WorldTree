@@ -89,14 +89,18 @@ namespace WorldTree
                 if(key!="" || (page!=Page.Field && page!=Page.Map))return;
                 if(page==Page.Field && pos.x<ui.W*.44f && pos.y>ui.H*.35f && moveId==null && (id!=-1 || pos.x<255))
                 {moveId=id;stickAt=pos;stick=Vector2.zero;}
-                else if(lookId==null){lookId=id;eye=pos;}
-                else if(pinchId==null){pinchId=id;second=pos;span=Vector2.Distance(eye,pos);}
+                else if(lookId==null){lookId=id;eye=pos;starTap=stars&&OnChart(pos);starDown=pos;}
+                else if(pinchId==null){starTap=false;pinchId=id;second=pos;span=Vector2.Distance(eye,pos);}
                 return;
             }
             if (phase==Phase.Canceled||phase==Phase.Ended)
             {
                 if(id==moveId){moveId=null;stick=Vector2.zero;}
-                if(id==lookId){lookId=pinchId=null;mapMoving=false;}
+                if(id==lookId)
+                {
+                    if(phase==Phase.Ended&&starTap&&stars&&Vector2.Distance(starDown,pos)<12)PickStar(pos);
+                    starTap=false;lookId=pinchId=null;mapMoving=false;
+                }
                 if(id==pinchId)pinchId=null;
                 if(id==buttonId)
                 {
@@ -120,6 +124,11 @@ namespace WorldTree
             }
             if(id==lookId)
             {
+                if(starTap&&stars)
+                {
+                    if(Vector2.Distance(starDown,pos)<12)return;
+                    starTap=false;
+                }
                 var delta=pos-eye;eye=pos;
                 if(page==Page.Field) { if(delta.sqrMagnitude>.001f)millVista=false; yaw+=delta.x*.235f;pitch=Clamp(pitch+delta.y*.17f,-19,54); }
                 if(page==Page.Map)

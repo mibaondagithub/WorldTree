@@ -67,16 +67,51 @@ namespace WorldTree
         }
         void CrownStrip(float x,float y,float width)
         {
-            float gap=(width-42)/8;
-            for(int h=0;h<8;h++)
+            int f=standing/8,h=standing%8,other=canopy.Bridge(standing);
+            if(filter==3||filter==5||filter==6)
             {
-                int n=standing/8*8+h;
-                float at=x+gap*(h-3.5f);
-                bool here=n==standing;
-                if(h>0)ui.Line(at-gap,y-16,at,y-16,1.44f,Gold);
-                ui.Circle(at,y-16,33,here?Gold:logbook.Seen(n)?Tea:Slate);
-                ui.Label(logbook.Mastered(n)?"★":logbook.NeedsReview(n)?"!":logbook.Score(n)>0?"◆":logbook.Walked(n)?"●":(h+1).ToString(),at,y-17,32,31,19,here?Night:Foam);
-                ui.Label(ShortSteps[h],at,y+20,gap,33,16,here?Gold:Foam);
+                bool plan=filter==5;
+                int goal=other;
+                string left="現在の石碑",right="分野を越える問い";
+                if(plan)
+                {
+                    goal=standing;
+                    for(int k=0;k<Canopy.Leaves;k++)
+                    {
+                        int j=(standing+k)%Canopy.Leaves;
+                        if(logbook.pending>0?logbook.NeedsReview(j):logbook.Score(j)<3){goal=j;break;}
+                    }
+                    left=logbook.pending>0?"復習　"+logbook.pending+" 問":"正解　"+logbook.correct+" / 1008";
+                    right=logbook.pending>0?"まず見直す石碑":logbook.correct==1008?"全問達成":"次の一歩";
+                }
+                if(filter==6)
+                {
+                    left=logbook.Bridged(standing)?"転移済み":logbook.Score(standing)>0?"転移門　開通":"一問正解で開通";
+                    right="転移先　／　通過済み "+logbook.crossings;
+                }
+                float dx=width*.257f,cell=width*.405f;
+                ui.Label(left,x-dx,y-23,cell,38,18,Gold);
+                ui.Label(right,x+dx,y-23,cell,38,18,Jade);
+                ui.Label(canopy.Lesson(standing).title,x-dx,y+16,cell,51,20,Bright,true,TextAnchor.MiddleCenter,true);
+                ui.Label(canopy.Lesson(goal).title,x+dx,y+16,cell,51,20,Bright,true,TextAnchor.MiddleCenter,true);
+                Direction(x-30,y,x+30,Gold);
+                ui.Register("reach"+goal,x+dx,y,cell,89);
+                return;
+            }
+            float gap=(width-42)/8;
+            for(int i=0;i<8;i++)
+            {
+                int n=f*8+i;
+                float at=x+gap*(i-3.5f);
+                bool here=i==h;
+                float Elev(int j)=>filter==1?y+3-5.8f*j:y-16;
+                if(i>0)ui.Line(at-gap,Elev(i-1),at,Elev(i),1.44f,Gold);
+                ui.Circle(at,Elev(i),28,here?Gold:logbook.Seen(n)?Tea:Slate);
+                string icon=filter==4?logbook.Walked(n)?"●":logbook.Seen(n)?"◇":"○":filter==1?(i+1).ToString():MarkFor(n);
+                ui.Label(icon,at,Elev(i)-1,29,29,18,here?Night:Foam);
+                string caption=filter==4?logbook.Walked(n)?"踏破":logbook.Seen(n)?"到着":"未踏":ShortSteps[i];
+                ui.Label(caption,at,y+29,gap-3,32,16,here?Gold:Foam);
+                ui.Register("reach"+n,at,y,gap-3,90);
             }
         }
         void RidgeHud()

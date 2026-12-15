@@ -144,6 +144,7 @@ namespace WorldTree
                 ui.Box(ui.X,ui.Y,ui.W+200,ui.H+200,A(Foam,v));
                 return;
             }
+            if(stars){DrawStars();return;}
             float w=ui.W,h=ui.H;
             ui.Box(158,55,258,60,A(Night,.82f),30);
             ui.Icon("tree",69,55,22,Gold);ui.Left("世界樹",105,54,152,53,31,Gold,true);
@@ -179,8 +180,8 @@ namespace WorldTree
             }
             ui.Button("density",smallLabels?"全ての枝を表示":"選んだ枝だけ",410,53,172,51,18,4);
             float textWidth=w-893;
-            ui.Box(506+textWidth/2,52,textWidth,50,A(Night,.78f),25);
-            ui.Label("ドラッグで回転　・　２本指で拡縮",506+textWidth/2,51,textWidth-15,44,18,Foam);
+            ui.Button("stars","知の星図　・　336 の灯",506+Min(269,textWidth)*.5f,52,Min(269,textWidth),51,19,1);
+            if(textWidth>=542)ui.Label("ドラッグで回転　・　２本指で拡縮",646+textWidth/2,51,textWidth-286,44,17,Foam);
             float mid=(w-372)*.5f;
             float width=Min(858,w-412);
             for(int i=0;i<8;i++)pins[i]=default;
@@ -237,7 +238,7 @@ namespace WorldTree
         {
             Cue("click");
             dirty=true;
-            if(RidgeAction(id))return;
+            if(ChartAction(id)||RidgeAction(id))return;
             switch(id)
             {
                 case "start":StartSession(); break;

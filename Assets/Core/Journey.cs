@@ -175,6 +175,7 @@ namespace WorldTree
         void CloseMap()
         {
             if(page!=Page.Map)return;
+            ShutStars();
             zoomGoal=0;
             ResetContacts();
             dirty=true;
@@ -250,6 +251,7 @@ namespace WorldTree
             {
                 float blend=SmoothStep(0,1,InverseLerp(.71f,1,stageZoom));
                 cam.orthographic=true;
+                if(stars){SkyCamera();return;}
                 cam.orthographicSize=mapRange*Lerp(1.12f,1f,blend);
                 Quaternion rot=Quaternion.Euler(mapPitch,mapYaw,0);
                 var target=atlas.position + rot*Vector3.right*(cam.orthographicSize*3.6f/10);
