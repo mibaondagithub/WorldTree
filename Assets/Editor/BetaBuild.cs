@@ -49,6 +49,9 @@ public static class BetaBuild
             QualitySettings.renderPipeline = urp;
             QualitySettings.vSyncCount = 0;
         }
+        var icon=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Brand/Bell.png");
+        if(!icon)throw new Exception("Missing Bell icon");
+        PlayerSettings.SetIcons(NamedBuildTarget.Unknown,new[]{icon},IconKind.Application);
         PlayerSettings.companyName = "WorldTree";
         PlayerSettings.productName = Beta.Title;
         PlayerSettings.bundleVersion = Beta.Version;

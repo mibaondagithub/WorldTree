@@ -20,6 +20,8 @@ namespace WorldTree
             if(!paint || !wash) throw new InvalidOperationException("Missing pigment, sky or fibre");
             wash.wrapMode=TextureWrapMode.Repeat;
             Shader.SetGlobalTexture("_Wash",wash);
+            Shader.SetGlobalTexture("_Cloudscape",Resources.Load<Texture2D>("Ink/Horizon"));
+            Shader.SetGlobalTexture("_Firmament",Resources.Load<Texture2D>("Ink/Stars"));
             Set(0,0,0);
         }
         public static void Set(float canal,float map,float time)

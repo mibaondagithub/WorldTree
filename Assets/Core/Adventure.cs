@@ -112,7 +112,7 @@ namespace WorldTree
             if(page==Page.Compare)
             {
                 cam.orthographic=true;cam.orthographicSize=1.58f;
-                cam.transform.SetPositionAndRotation(showcase.position+new Vector3(0,1.81f,-8.95f),Quaternion.Euler(11,0,0));
+                cam.transform.SetPositionAndRotation(showcase.position+new Vector3(0,1.59f,-8.95f),Quaternion.Euler(11,0,0));
                 Shader.SetGlobalFloat("_PaperMap",1);
                 return;
             }
@@ -121,12 +121,12 @@ namespace WorldTree
                 bool status=page!=Page.Molt;
                 var to=actor.position+Y*.71f;
                 var view=Quaternion.Euler(9,avatar.eulerAngles.y+146+(status?4*Sin(now):10*Sin(now*1.2f)),0);
-                float dist=status?2.64f:2.99f;
+                float dist=status?3.22f:3.32f;
                 cam.fieldOfView=46;
                 // The character sits in the left opening of the character sheet.
-                if(status)to+=view*Vector3.right*Min(1.64f,cam.aspect*.49f);
+                if(status)to+=view*Vector3.right*Min(1.64f,cam.aspect*.51f);
                 cam.transform.SetPositionAndRotation(to+view*Vector3.back*dist,view);
-                spirit.position=actor.position+view*new Vector3(-.83f,.97f+.11f*Sin(now*2),0);
+                spirit.position=actor.position+view*new Vector3(-.98f,1.38f+.075f*Sin(now*2),.37f);
                 spirit.rotation=Quaternion.Euler(0,view.eulerAngles.y,7*Sin(now));
             }
         }

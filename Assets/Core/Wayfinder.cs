@@ -130,7 +130,7 @@ namespace WorldTree
             if(i<6) return Beta.Fields[i];
             bool math=i==6;
             bool visit=math?markedMath:markedPhysics;int score=math?mathScore:physicsScore;
-            string mark=mastered?"★":score>0?"◐":visit?"●":"○";
+            string mark=mastered?"★":score>0?"◆":visit?"●":"○";
             return mark+" "+(math?"数学の草原":"物理の水路");
         }
         void DrawMap()
@@ -194,7 +194,8 @@ namespace WorldTree
                 ui.Label(PinLabel(i),x,y-1,a-8,36,18,i==focus?Night:Foam);
                 ui.Register("pin"+i,x,y,a,44);
             }
-            ui.Label("ドラッグで回転　・　２本指で拡大　　○ 未踏　● 訪問　◐ 学習中　★ 習得", (w-370)/2,h-117,w-380,43,17,Foam);
+            ui.Box((w-370)/2,h-116,Min(789,w-385),44,A(Night,.74f),22);
+            ui.Label("ドラッグで回転　・　２本指で拡大　　○ 未踏　● 訪問　◆ 学習中　★ 習得", (w-370)/2,h-117,w-380,43,17,Foam);
             float gap=(w-52)/7;
             for(int i=0;i<7;i++)ui.Button("layer"+i,layers[i],26+gap*(i+.5f),h-54,gap-7,53,19,i==filter?1:4);
             ui.Button("smaller","−",w-324,54,63,51,26,4);

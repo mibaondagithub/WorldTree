@@ -27,15 +27,15 @@ namespace WorldTree
             for(int i=0;i<87;i++)
             {
                 float a=i*6.28318f/87+layer*.04f;
-                V v=Z*32+new V(Cos(a)*R(85,110),-10,Sin(a)*R(105,127))*(1+layer*.59f);
-                float height=(.8f+.36f*Sin(a*5)+.15f*Sin(a*14))*R(19,31)+layer*16;
-                int color=layer==0?(i%3==0?0x568085:0x548492):0x597eac;
-                m.Rock(v,new V(R(14,27),height,R(17,27)),color,.92f);
-                m.Oval(v+Y*height*.78f,new V(14,height*.27f,15),layer==0?0x86ae91:0x9eb9cc,8,4,0,6,.18f);
+                V v=Z*32+new V(Cos(a)*R(107,128),-15,Sin(a)*R(133,157))*(1+layer*.46f);
+                float height=(.91f+.21f*Sin(a*5)+.09f*Sin(a*14))*R(13,25)+layer*21;
+                int color=layer==0?(i%3==0?0x608b96:0x698aaf):0x6583c1;
+                m.Oval(v,new V(R(15,27),height,R(14,29)),color,12,8,0,7,.135f);
+                m.Oval(v+Y*height*.76f,new V(11,height*.22f,10),layer==0?0x7ab29a:0xc0d3dc,10,5,0,6,.21f);
             }
             m.Finish(world,mat,"薄藍の連峰");
             // White tree and wind-borne islands, seen between the real arches.
-            V hub=new V(-32,7,139);
+            V hub=new V(-34,2,157);
             for(int i=0;i<6;i++)
             {
                 float a=i*1.047f;
@@ -169,7 +169,7 @@ namespace WorldTree
                 var face=Vector3.ProjectOnPlane(p-q,Y);
                 if(face.sqrMagnitude>.01f)guardians[i].rotation=Quaternion.LookRotation(-face)*Quaternion.Euler(0,0,6*Sin(now*2));
             }
-            bool magic=mood==Mood.Molt||mood==Mood.Win;
+            bool magic=(mood==Mood.Molt||mood==Mood.Win) && page!=Page.Status&&page!=Page.Battle;
             wheelGate.gameObject.SetActive(unlocked);
             wheelGate.localRotation=Quaternion.Euler(0,0,now*21);
             var desired=p+Quaternion.Euler(0,yaw,0)*new V(.87f,1.16f+.11f*Sin(now*2),.27f);

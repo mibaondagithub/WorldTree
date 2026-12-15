@@ -5,7 +5,7 @@ public class InkImporter : AssetPostprocessor
 {
     void OnPreprocessTexture()
     {
-        if (!assetPath.StartsWith("Assets/Resources/Ink/")) return;
+        if (!assetPath.StartsWith("Assets/Resources/Ink/") && !assetPath.StartsWith("Assets/Brand/")) return;
         var importer=(TextureImporter)assetImporter;
         bool fibre=assetPath.EndsWith("/Fibre.png");
         importer.textureType=TextureImporterType.Default;

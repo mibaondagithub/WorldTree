@@ -100,6 +100,7 @@ namespace WorldTree
             tr.SetAsLastSibling();
             tr.anchoredPosition=new Vector2(x,-y);
             tr.sizeDelta=new Vector2(w,h);
+            tr.localScale=Vector3.one;
             tr.localEulerAngles=new Vector3(0,0,rot);
             return g;
         }
@@ -130,7 +131,7 @@ namespace WorldTree
             =>Label(msg,l+w/2,y,w,h,size,c,serif,TextAnchor.MiddleLeft,true);
         public RectTransform Shape(Form f,float x,float y,float w,float h,Color c,float r=0,float line=0,float rot=0,Color? bottom=null)
         {
-            var g=Take(shapes,ref ng,x,y,w,h,rot);g.Style(f,c,bottom??c,r,line);
+            var g=Take(shapes,ref ng,x,y,w,h,rot);g.Style(f,c,bottom??c,r,line>0?Max(1.22f/Scale,line):line);
             return g.rectTransform;
         }
         public RectTransform Box(float x,float y,float w,float h,Color c,float r=0,float edge=0,Color? bottom=null)
@@ -139,7 +140,7 @@ namespace WorldTree
             =>Shape(Form.Disc,x,y,d,d,c,0,stroke);
         public void Star(float x,float y,float d,Color c) =>Shape(Form.Star,x,y,d,d*1.18f,c);
         public void Line(float a,float b,float x,float y,float width,Color c)
-            =>Shape(Form.Panel,(a+x)/2,(b+y)/2,Vector2.Distance(new Vector2(x,y),new Vector2(a,b)),width,c,0,0,Atan2(b-y,x-a)*Rad2Deg);
+            =>Shape(Form.Panel,(a+x)/2,(b+y)/2,Vector2.Distance(new Vector2(x,y),new Vector2(a,b)),Max(1.4f/Scale,width),c,0,0,Atan2(b-y,x-a)*Rad2Deg);
         public void Rule(float x,float y,float w,Color c)
         {
             Line(x-w/2,y,x-9,y,1.25f,c);Line(x+9,y,x+w/2,y,1.25f,c);

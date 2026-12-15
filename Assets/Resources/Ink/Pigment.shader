@@ -64,11 +64,15 @@ Shader "WorldTree/Pigment"
                 rgb+=rim*saturate(sun+.11)*half3(.135,.11,.048);
                 rgb=lerp(rgb,i.col*_Glow+half3(.07,.055,.034),_Glow);
                 half fog = (1-exp2(-.00875*max(0,dist-10)))*max(.0,1-_PaperMap);
-                fog=saturate(fog + (paper.b-.5)*fog*.115 + smoothstep(120,260,dist)*.24);
+                fog=saturate(fog + (paper.b-.5)*fog*.115 + smoothstep(72,238,dist)*.31);
                 rgb=lerp(rgb,_Air.rgb,fog);
                 float2 paw=(i.pos.xz-_Feet.xz)*float2(1.68,1.51);
                 half shade=exp2(-dot(paw,paw)*2.28)*saturate(1-abs(i.pos.y-_Feet.y)*6.3);
-                rgb*=1.0-shade*half3(.49,.42,.34);
+                float2 battle=float2(i.pos.x+3, min(abs(i.pos.z-3),abs(i.pos.z-51)));
+                float2 tablet=battle-float2(6.,0.);
+                half anchors=(exp2(-dot(battle,battle)*2.15)*.53+exp2(-dot(tablet,tablet)*1.5)*.7)
+                             *saturate((.49-i.pos.y)*2.4);
+                rgb*=1.0-saturate(shade+anchors)*half3(.56,.48,.37);
                 rgb+=grit*.042;
                 return half4(saturate(rgb),1);
             }

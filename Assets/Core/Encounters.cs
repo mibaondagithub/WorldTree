@@ -74,7 +74,7 @@ namespace WorldTree
             string src=inExam?"総合試験　　"+(exam.Count+1)+" / 5":!string.IsNullOrEmpty(retryFromReview)?"もう一度　・　基礎の復習":math?"数学の草原　・　知恵比べ":"物理の水路　・　知恵比べ";
             ui.Frame(x,y,681,648);
             Heading(TopicName(lesson.conceptId),src,x,y-216,585);
-            ui.Label(lesson.promptJa,x,y-104,569,106,32,Ink,false,TextAnchor.MiddleCenter,true);
+            ui.Label(lesson.promptJa.Replace("。平均の速さ", "。\n平均の速さ"),x,y-104,569,106,32,Ink,false,TextAnchor.MiddleCenter,true);
             int n=lesson.choices.Length;
             for(int i=0;i<n;i++)
             {

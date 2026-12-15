@@ -11,6 +11,8 @@ Shader "WorldTree/Sky"
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             TEXTURE2D(_Wash); SAMPLER(sampler_Wash);
+            TEXTURE2D(_Cloudscape); SAMPLER(sampler_Cloudscape);
+            TEXTURE2D(_Firmament); SAMPLER(sampler_Firmament);
             float4 _Air;
             float _PaperMap, _ClockWT, _Canal;
             struct V { float4 clip:SV_POSITION; float3 ray:TEXCOORD0; };
@@ -36,7 +38,21 @@ Shader "WorldTree/Sky"
                 sky+=half3(1,.79,.44)*(.34*pow(sun,18)+.56*pow(sun,500));
                 half3 stars=lerp(half3(.12,.17,.29),half3(.23,.34,.44),saturate(.4-d.y));
                 stars+=half3(.28,.21,.33)*cloud.r*edge.b*.63;
-                sky=lerp(sky,stars,_PaperMap);
+                // A reflected cylindrical panorama around the 3D islands. Clouds drift independently above.
+                float lon = atan2(d.x,d.z) * .31830989 + .247;
+                float u=1-abs(2*frac(lon)-1);
+                float h=saturate(.156+d.y*1.24);
+                half3 painted=SAMPLE_TEXTURE2D(_Cloudscape,sampler_Cloudscape,float2(u,h)).rgb;
+                painted*=lerp(half3(1,.997,.978),half3(.81,.93,1),_Canal);
+                half fade=smoothstep(-.14,.04,d.y)*(1-smoothstep(.54,.80,d.y));
+                sky=lerp(sky,painted,fade*.95);
+                float2 uv=i.clip.xy/_ScreenParams.xy;
+                #if UNITY_UV_STARTS_AT_TOP
+                uv.y=1-uv.y;
+                #endif
+                uv.x=(uv.x-.5)*min(1.,_ScreenParams.x/_ScreenParams.y*.5)+.5;
+                half3 night=SAMPLE_TEXTURE2D(_Firmament,sampler_Firmament,uv).rgb;
+                sky=lerp(sky,night*.91+stars*.21,_PaperMap);
                 return half4(saturate(sky+ink*.038),1);
             }
             ENDHLSL
