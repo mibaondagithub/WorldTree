@@ -174,7 +174,12 @@ namespace WorldTree
         }
         IEnumerator Route()
         {
-            yield return Snap("00-title");yield return Tap("start");
+            yield return Snap("00-title");
+            if(scenario=="philosophy"||scenario=="economics"){yield return BranchDemo(scenario=="economics");yield break;}
+            if(scenario=="trek"){yield return Trek();yield break;}
+            if(scenario=="matrix"){yield return InspectBook();yield break;}
+            if(scenario=="landmarks"){yield return PanoramaTour();yield break;}
+            yield return Tap("start");
             Expect(page==Page.Field,"touch start");
             yield return Snap("01-meadow");
             if(scenario=="catalog"){yield return ExploreAll();yield break;}

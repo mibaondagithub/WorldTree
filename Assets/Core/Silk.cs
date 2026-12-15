@@ -61,6 +61,39 @@ namespace WorldTree
         }
         public Vector2 ScreenPt(Vector2 p) => new Vector2(p.x-Safe.xMin,Safe.yMax-p.y)/Scale;
         public Vector2 Pixel(Vector2 p) => new Vector2(Safe.xMin+p.x*Scale,Safe.yMax-p.y*Scale);
+#if UNITY_EDITOR || UNITY_STANDALONE_OSX
+        readonly TextGenerator sizeProbe=new TextGenerator();
+        readonly HashSet<string> textReports=new HashSet<string>();
+        public int CheckText(string where)
+        {
+            int issues=0;
+            for(int i=0;i<nt;i++)
+            {
+                var t=texts[i];
+                if(string.IsNullOrWhiteSpace(t.text))continue;
+                var box=t.rectTransform.rect.size;
+                var settings=t.GetGenerationSettings(box);
+                settings.resizeTextForBestFit=false;
+                settings.fontSize=t.resizeTextMinSize;
+                settings.verticalOverflow=VerticalWrapMode.Truncate;
+                sizeProbe.Populate(t.text,settings);
+                if(sizeProbe.characterCountVisible<t.text.TrimEnd().Length)
+                {
+                    if(textReports.Add(t.text)&&textReports.Count<65)
+                        Debug.Log("WT layout "+where+" size="+box+" chars="+sizeProbe.characterCountVisible+"/"+t.text.Length+" "+t.text.Replace("\n"," "));
+                    issues++;
+                }
+            }
+            for(int i=0;i<Hits.Count;i++)
+            {
+                var item=Hits[i];
+                if(Hit(item.Value.center)==item.Key)continue;
+                if(textReports.Add(item.Key))Debug.Log("WT covered "+item.Key+" at "+where);
+                issues++;
+            }
+            return issues;
+        }
+#endif
         public void Begin() { nt=ng=ni=0; Hits.Clear(); }
         public void End()
         {

@@ -125,7 +125,7 @@ namespace WorldTree
                 film=cam.gameObject.AddComponent<PlayCapture>();
                 film.Begin(proof);
             }
-            if(scenario=="endurance")
+            if(scenario=="endurance"||scenario=="trek"||scenario=="landmarks")
             {
                 perfOrigin=perfNow=Time.realtimeSinceStartupAsDouble;
                 stats=new StreamWriter(Path.Combine(proof,"frames.csv"),false);
@@ -140,7 +140,7 @@ namespace WorldTree
             long bytes=tick?Profiler.GetTotalAllocatedMemoryLong():0;
             long managed=tick?GC.GetTotalMemory(false):0;
             int playing=scoreId>=0&&orchestra[scoreId].isPlaying?1:0;
-            stats.WriteLine(FormattableString.Invariant($"{t-perfOrigin:F5},{1000*(t-perfNow):F4},{page},{region},{scoreId},{playing},{bytes},{managed}"));
+            stats.WriteLine(FormattableString.Invariant($"{t-perfOrigin:F5},{1000*(t-perfNow):F4},{page},{(climbing?canopy.fields[standing/8].code:region)},{scoreId},{playing},{bytes},{managed}"));
             perfNow=t;
         }
         partial void FinishRecord()

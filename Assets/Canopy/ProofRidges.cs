@@ -1,0 +1,228 @@
+#if UNITY_EDITOR || UNITY_STANDALONE_OSX
+using System;
+using System.Collections;
+using UnityEngine;
+using static UnityEngine.Mathf;
+using Phase=UnityEngine.InputSystem.TouchPhase;
+
+namespace WorldTree
+{
+    public sealed partial class Journey
+    {
+        IEnumerator AcrossRidges(int s)
+        {
+            int from=standing/8,entry=standing%8;
+            int dest=Canopy.Wrap(from+s),k=++finger;
+            Vector2 origin=new Vector2(127,ui.H-121),to=origin+Vector2.right*(s*74);
+            SendPoint(k,origin,Phase.Began);yield return null;yield return null;
+            SendPoint(k,to,Phase.Moved);yield return null;
+            float start=Time.realtimeSinceStartup;
+            while(Abs(actor.position.x-dest*Terraces.Span)>.36f)
+            {
+                if(Time.realtimeSinceStartup-start>14)throw new Exception("bridge timeout "+dest+" "+actor.position+" yaw="+yaw);
+                yield return null;
+            }
+            SendPoint(k,to,Phase.Ended);yield return null;yield return null;
+            Expect(standing==dest*8+entry&&logbook.Walked(standing),"horizontal walk "+canopy.fields[dest].code+" h="+entry);
+        }
+        IEnumerator BranchDemo(bool economy)
+        {
+            yield return Tap("rdstart");
+            Expect(page==Page.Courses&&desk==Desk.Routes&&selectingStart&&logbook.correct==0,"fresh independent atlas");
+            int group=economy?4:5,field=economy?29:39,alt=economy?0:7;
+            yield return Snap("01-routes");
+            yield return Tap("rdGroup"+group);yield return Tap("rdField"+field);yield return Tap("rdHeight"+alt);
+            Expect(chosen==field*8+alt,"select "+(economy?"economics":"philosophy"));
+            yield return Snap("02-selected");
+            yield return Tap("rdexhibit");yield return Tap("labcheck");
+            Expect(logbook.AwardCount()==0,"initial workshop state unearned");
+            yield return Tap("labA1");yield return Tap(economy?"labB2":"labB1");yield return Tap("labcheck");
+            Expect(logbook.AwardCount()==1&&logbook.correct==0,"earned one workshop stamp");
+            yield return Snap("03-workshop");yield return Tap("back");
+            yield return Tap("rdread");yield return Snap("04-lesson");
+            yield return Tap("rdsource");yield return Snap("05-source");yield return Tap("back");
+            yield return Tap("rdtravel");
+            Expect(climbing&&page==Page.Field&&standing==chosen&&!logbook.Walked(chosen),"chose a free origin");
+            yield return Snap("06-landing");
+            yield return Tap("hide");yield return Snap("07-plain");yield return Tap("reveal");
+            yield return To(Terraces.Base+alt*Terraces.Pace);
+            int before=standing;
+            yield return AcrossRidges(1);
+            yield return Snap("08-nextfield");
+            yield return AcrossRidges(-1);
+            Expect(standing==before&&logbook.Walked(standing)&&logbook.correct==0,"round trip before any victory");
+            int delta=economy?1:-1;
+            yield return To(Terraces.Base+(alt+delta)*Terraces.Pace);
+            Expect(standing==before+delta&&logbook.Walked(standing),"vertical height change");
+            yield return Snap("09-high");
+            yield return To(Terraces.Base+alt*Terraces.Pace);
+            yield return Drag(new Vector2(ui.X+107,ui.Y),new Vector2(142,-5));
+            var pos=actor.position;float facing=yaw;int visits=logbook.visits;
+            yield return Tap("map");yield return new WaitForSecondsRealtime(1.27f);
+            Expect(page==Page.Map&&member==field-Canopy.Bounds[group]&&Branch==group,"3D tree with exact active branch");
+            yield return Snap("10-map");yield return Tap("layer0");
+            yield return Drag(new Vector2(ui.X-82,ui.Y+93),new Vector2(158,-71));
+            yield return Snap("11-progress");yield return Tap("back");yield return new WaitForSecondsRealtime(1.28f);
+            Expect(page==Page.Field&&Vector3.Distance(actor.position,pos)<.06f&&Abs(yaw-facing)<.05f&&logbook.visits==visits,"restore high ground and camera");
+            yield return Tap("rdduel");yield return Snap("12-quiz");
+            int q=selectedQuestion;
+            yield return Tap("rdpick"+((Current.key+1)%4));
+            Expect(desk==Desk.Feedback&&logbook.Error(q)&&logbook.pending==1&&logbook.correct==0,"first defeat and sealed gate");
+            yield return Snap("13-defeat");
+            yield return Tap("rdredo");yield return Tap("rdpick"+((Current.key+2)%4));
+            Expect(logbook.Trips(q)==2&&logbook.pending==1,"two wrong, one item for review");
+            yield return Tap("rdnotes");yield return Snap("14-notes");
+            yield return Tap("rdretry");yield return Tap("rdaid");
+            Expect(aid&&logbook.GuidedOnce(q),"saved clue labelled separately");
+            yield return Snap("15-hint");yield return Tap("rdpick"+Current.key);
+            Expect(logbook.Earned(q)&&firstLight&&logbook.correct==1&&logbook.independent==0&&logbook.pending==0,"retry and unlock");
+            yield return Snap("16-win");yield return Tap("rdaward");
+            Expect(adorn==group&&logbook.awakened==(1<<group),"mark from actual learning");
+            yield return Snap("17-awaken");yield return Tap("rdwear");
+            Expect(charms[group].gameObject.activeInHierarchy,"3D mark worn");
+            yield return Snap("18-charms");yield return Tap("rdstone");
+            yield return Tap("rdask0");yield return Tap("rdpick"+Current.key);
+            Expect(!firstLight&&logbook.correct==1,"no double reward");
+            int partner=canopy.Bridge(before);
+            yield return Tap("rdcross");
+            Expect(standing==partner&&Terraces.Leaf(actor.position)==partner&&logbook.crossings==1,"warp after knowledge victory");
+            yield return Snap("19-bridge");yield return Tap("rdbacklink");
+            Expect(standing==before&&Vector3.Distance(actor.position,pos)<.08f,"optional transfer return");
+            yield return Tap("rdstone");yield return Tap("rdexam");
+            yield return Tap("rdpick"+Current.key);yield return Tap("back");
+            Expect(logbook.correct==1&&logbook.exams[before]==0,"aborted exam has no side effects");
+            yield return Tap("rdexam");
+            for(int i=0;i<5;i++)
+            {
+                if(i==1)yield return Snap("20-paired");
+                yield return Tap("rdpick"+((Current.key+(i==4?1:0))%4));
+            }
+            Expect(desk==Desk.Trial&&trialHits==4&&logbook.Mastered(before)&&logbook.pending==1,"paired mastery threshold");
+            yield return Snap("21-report");
+            yield return Tap("rdshow4");yield return Snap("22-solution");
+            yield return Tap("rdredo");yield return Tap("rdpick"+Current.key);
+            Expect(logbook.pending==0&&logbook.correct==5,"review paired test");
+            yield return Tap("rdread");yield return Tap("rdroutes");
+            yield return Tap("rdhistory");yield return Snap("23-history");
+            yield return Tap("rdsave");yield return Snap("24-save");
+            yield return Tap("rdconfirm");
+            Expect(stored!=null&&stored.correct==5&&stored.Valid(),"temporary bookmark round-trip");
+            yield return Tap("back");yield return Tap("back");
+            yield return Tap("rdlow");
+            Expect(page==Page.Field&&!climbing&&logbook.mastered==1&&lessonsDone==0,"valley preserves book and prologue independence");
+            yield return Snap("25-valley");yield return Tap("pause");yield return Tap("confirm");yield return Tap("reset");
+            yield return Tap("rdresume");
+            Expect(standing==before&&logbook.correct==5&&logbook.Mastered(before)&&logbook.Walked(before)&&logbook.AwardCount()==1,"restore saved branch after return to title");
+            yield return Snap("26-resumed");
+        }
+        IEnumerator Trek()
+        {
+            yield return Tap("rdstart");yield return Snap("01-routes");
+            yield return Tap("rdtravel");
+            yield return To(Terraces.Base);
+            for(int f=0;f<Canopy.Count;f++)
+            {
+                int h=f%2==0?7:0;
+                Expect(standing/8==f&&logbook.correct==0&&logbook.crossings==0,"entry on foot "+f);
+                yield return To(Terraces.Base+Terraces.Pace*h);
+                for(int i=0;i<8;i++)Expect(logbook.Walked(f*8+i),"marker "+f+"."+i);
+                yield return Snap("peak-"+f.ToString("00"));
+                yield return AcrossRidges(1);
+            }
+            Expect(standing==0&&logbook.visits==336&&logbook.correct==0&&logbook.crossings==0,"full ring 336 sites and no warp");
+            yield return Tap("rdhistory");yield return Snap("90-ledger");
+        }
+        IEnumerator PanoramaTour()
+        {
+            yield return Tap("rdstart");yield return Snap("01-routes");yield return Tap("rdtravel");
+            int[] fields={0,1,2,8,13,16,17,19,24,29,34,39,40,41};
+            for(int i=0;i<fields.Length;i++)
+            {
+                int f=fields[i],g=canopy.fields[f].group;
+                string k="field-"+f.ToString("00");
+                yield return Tap("rdlibrary");yield return Tap("rdGroup"+g);yield return Tap("rdField"+f);
+                yield return Tap("rdHeight7");yield return Snap(k+"-guide");
+                yield return Tap("rdread");yield return Snap(k+"-text");yield return Tap("rdsource");yield return Snap(k+"-research");
+                yield return Tap("back");yield return Tap("rdask2");yield return Tap("rdaid");yield return Snap(k+"-ask");
+                yield return Tap("rdpick"+Current.key);yield return Tap("rdread");
+                yield return Tap("rdtravel");yield return Tap("rdgate");
+                Expect(standing==8*f+7&&logbook.Score(standing)==1,"land at research height");
+                yield return Tap("hide");yield return Snap(k+"-peak");yield return Tap("reveal");
+                yield return Tap("rdlibrary");yield return Tap("rdtravel");yield return Tap("rdground");
+                yield return Tap("hide");yield return Snap(k+"-plain");yield return Tap("reveal");
+                yield return Tap("quarter");yield return Snap(k+"-view");yield return Tap("quarter");
+                Expect(scoreId==4+g&&orchestra[scoreId].isPlaying,"regional score "+g);
+            }
+            yield return Tap("rdhistory");yield return Snap("90-ledger");
+            for(int i=0;i<6;i++)
+            {
+                yield return Tap("rdaward");yield return Tap("rdwear");yield return Tap("rdhistory");
+            }
+            Expect(logbook.awakened==63,"accumulate all six history marks");
+            yield return Tap("back");yield return Tap("back");yield return Snap("91-decorations");
+            yield return Tap("rdlow");yield return Tap("map");yield return new WaitForSecondsRealtime(1.22f);
+            yield return Tap("layer2");yield return Tap("fieldPin1");yield return Tap("turnLeaf");
+            yield return Tap("catalogRow3");yield return Tap("rdatlas");
+            Expect(Area==16&&Course.code=="2.10"&&desk==Desk.Routes,"tree resolves 2.10 separately from 2.1");
+        }
+        IEnumerator InspectBook()
+        {
+            BookChecks.Routes();BookChecks.Content();
+            yield return Tap("rdstart");yield return Snap("01-routes");
+            int layouts=0,issues=0;
+            void Inspect()
+            {
+                Draw();layouts++;
+                issues+=ui.CheckText(chosen+" "+desk);
+            }
+            void Decide(string control)
+            {
+                if(ui.Hit(ui.Center(control))!=control)throw new Exception("Control "+control+" "+chosen+" "+desk);
+                DeskAction(control);
+            }
+            for(int f=0;f<42;f++)
+            {
+                for(int h=0;h<8;h++)
+                {
+                    chosen=f*8+h;
+                    Sheet(Desk.Routes);Inspect();
+                    Decide("rdread");Inspect();
+                    Decide("rdsource");Inspect();
+                    Decide("back");Inspect();
+                    for(int i=0;i<3;i++)
+                    {
+                        Decide("rdask"+i);Inspect();
+                        Decide("rdaid");Inspect();
+                        Decide("rdpick"+((Current.key+1)%4));Inspect();
+                        Decide("rdwork");Inspect();
+                        Decide("rdredo");Inspect();
+                        Decide("rdpick"+Current.key);Inspect();
+                        Decide("rdread");Inspect();
+                    }
+                    Decide("rdexam");Inspect();
+                    for(int k=0;k<5;k++){Decide("rdpick"+Current.key);Inspect();}
+                    if(!logbook.Mastered(chosen))throw new Exception("matrix trial "+chosen);
+                    yield return null;
+                }
+                Sheet(Desk.Routes);Inspect();Decide("rdexhibit");Inspect();
+                for(int i=0;i<3;i++)for(int j=0;j<3;j++)
+                {
+                    Decide("labA"+i);Decide("labB"+j);Decide("labcheck");Inspect();
+                }
+                Debug.Log("WT matrix "+canopy.fields[f].code+" layouts="+layouts+" problems="+issues);
+                yield return null;
+            }
+            Expect(logbook.correct==1008&&logbook.mastered==336&&logbook.pending==0&&logbook.AwardCount()==42,"all visible questions, exams and exhibits via desk actions");
+            ShowErrors();Inspect();
+            for(int k=0;k<reviews.Count;k++)
+            {
+                reviewIndex=k;Inspect();if(k%20==0)yield return null;
+            }
+            Sheet(Desk.History);Inspect();
+            yield return Snap("95-matrix");
+            Debug.Log("WT matrix total "+layouts+" issues="+issues);
+            Expect(issues==0,"minimum text fit and active buttons");
+        }
+    }
+}
+#endif

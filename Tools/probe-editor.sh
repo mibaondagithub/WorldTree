@@ -11,4 +11,7 @@ export WT_PROOF="$PWD/Builds/Dev/$tag" WT_CASE=${2:-walk}
 if grep -E 'Exception:|error CS|Shader error:|WT test failure' "$WT_PROOF.log" | tail -8 | grep .; then exit 1; fi
 test -s "$WT_PROOF/pass.txt"
 grep 'WT ' "$WT_PROOF/play.log" | tail -6
-test -s "$WT_PROOF/01-meadow.png"
+case "$WT_CASE" in
+  economics|philosophy|matrix|trek|landmarks) test -s "$WT_PROOF/01-routes.png";;
+  *) test -s "$WT_PROOF/01-meadow.png";;
+esac

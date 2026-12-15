@@ -7,8 +7,9 @@ namespace WorldTree
     public sealed partial class Journey
     {
         readonly Dictionary<string,AudioClip> sounds=new Dictionary<string,AudioClip>();
-        readonly AudioSource[] orchestra=new AudioSource[4];
-        readonly string[] arrangements={"Meadow","Canal","Duel","Canopy"};
+        readonly AudioSource[] orchestra=new AudioSource[10];
+        readonly string[] arrangements={"Meadow","Canal","Duel","Canopy",
+            "CanopyRain","Clockwork","GlassSky","GoldField","NightFair","MoonPoem"};
         AudioSource fx;
         int scoreId=-1;
         float stride;
@@ -50,12 +51,12 @@ namespace WorldTree
             foreach(var cue in new[]{"Win","Loss","Warp","Molt","Click","Step"})
                 sounds[cue.ToLowerInvariant()]=Resources.Load<AudioClip>("Music/"+cue);
             fx=gameObject.AddComponent<AudioSource>();fx.playOnAwake=false;
-            for(int i=0;i<4;i++)
+            for(int i=0;i<orchestra.Length;i++)
             {
                 var a=orchestra[i]=gameObject.AddComponent<AudioSource>();
                 a.playOnAwake=false;a.loop=true;a.spatialBlend=0;
                 a.clip=Resources.Load<AudioClip>("Music/"+arrangements[i]);a.volume=0;
-                if(!a.clip)throw new System.InvalidOperationException(arrangements[i]);
+                if(!a.clip||i>0&&a.clip.samples!=orchestra[0].clip.samples)throw new System.InvalidOperationException(arrangements[i]);
                 a.clip.LoadAudioData();
             }
             double start=AudioSettings.dspTime+.22;
@@ -72,14 +73,15 @@ namespace WorldTree
         {
             KeepTime();
             int state=page==Page.Title||page==Page.Map||page==Page.Molt||page==Page.Compare||page==Page.Postcard?3:
-                page==Page.Battle?2:region==Beta.Math?0:1;
+                page==Page.Battle||page==Page.Courses&&desk==Desk.Duel?2:
+                page==Page.Courses?4+Clan:climbing?4+canopy.fields[standing/8].group:region==Beta.Math?0:1;
             if(state!=scoreId)
             {
                 scoreId=state;
                 Debug.Log("WT music "+arrangements[state]+" playing="+orchestra[state].isPlaying+" samples="+orchestra[state].timeSamples);
             }
-            float duck=page==Page.Tutor||page==Page.Lesson||page==Page.Stone?.26f:page==Page.Pause||page==Page.Confirm?.38f:1f;
-            for(int i=0;i<4;i++)
+            float duck=page==Page.Courses&&desk!=Desk.Duel?.47f:page==Page.Tutor||page==Page.Lesson||page==Page.Stone?.26f:page==Page.Pause||page==Page.Confirm?.38f:1f;
+            for(int i=0;i<orchestra.Length;i++)
             {
                 float target=i==state?musicVolume*duck*.82f:0;
                 var a=orchestra[i];
