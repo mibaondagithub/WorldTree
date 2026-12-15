@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="Badge.png">
+<title>@@GAME@@ ｜ ベータ 0.1</title>
+<style>
+:root{--ink:#1b3443;--teal:#086a65;--gold:#d9ab5b;--paper:#fbf8f0;--line:#dddbcc;--muted:#506675;--night:#102737;--mincho:'Hiragino Mincho ProN','YuMincho','AppleMyungjo',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.65 'Apple SD Gothic Neo','Hiragino Sans','Yu Gothic',system-ui,sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+html:lang(ja) body{word-break:normal}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;line-height:1.4}
+:focus-visible{outline:3px solid #e49620;outline-offset:3px}
+.wrap{max-width:1370px;padding:0 clamp(18px,4.5vw,74px);margin:auto}
+header{background:#122e40;color:#fffbed;border-bottom:1px solid #b69658}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:77px}
+h1,h2,h3,p,figure{margin:0}
+h1{font:600 clamp(16px,2vw,25px)/1.45 var(--mincho);letter-spacing:.025em}
+header img{width:45px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid #e1bd69}
+.lang{margin-left:auto;display:flex;gap:4px;align-items:center;white-space:nowrap;}
+.lang button{font-size:14px;padding:7px 13px;border-radius:20px}
+.lang button[aria-pressed=true]{border:1px solid #bba265;color:#ffe4a6;background:#fff1}
+.hero{background:linear-gradient(128deg,#193c50,#102331 70%);color:#fbf8e9;box-shadow:inset 0 -1px var(--gold)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:21px 0 16px;flex-wrap:wrap}
+.eyebrow, .tag{font-weight:700;color:#e9c985;font-size:13px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:8px;height:8px;background:currentColor;transform:rotate(45deg)}
+.toggle{display:flex;gap:4px;padding:4px;background:#071e2a;border:1px solid #ffffff23;border-radius:32px}
+.toggle button,.play{border-radius:28px;font-size:15px;font-weight:600;padding:10px 18px;transition:background .2s}
+.toggle button[aria-pressed=true]{color:#203445;background:#f7edd4}
+.reel{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:clamp(18px,3vw,47px);padding:0 0 26px;align-items:stretch}
+video{display:block;background:#071725;width:100%;aspect-ratio:1194/886;border-radius:12px;outline:1px solid #ecd7a463;box-shadow:0 10px 40px #030e1633}
+.side{display:flex;flex-direction:column;min-height:0}
+.intro{padding:8px 0 18px}
+h2{font-size:clamp(24px,2.3vw,34px);font-weight:700;line-height:1.4;letter-spacing:-.025em}
+.intro p{margin-top:8px;color:#d4e5e6;font-size:15px}
+.playlist{min-height:200px;position:relative;flex:1;border-block:1px solid #e3c38447}
+.chapters{position:absolute;inset:0;overflow-y:auto;padding:6px 7px 6px 0;scrollbar-color:#bfaf76 #d3e6f710;scrollbar-width:thin}
+.chapters button{display:flex;align-items:center;gap:18px;text-align:left;width:100%;padding:12px 14px;border-radius:6px;border-bottom:1px solid #ffffff0e;min-height:48px}
+.time{font:500 14px/1.5 ui-monospace,monospace;color:#a8c2c9}
+.chapters button[aria-current=true],.chapters button:hover{background:#2c5060;color:#fff2c4}
+.chapters button[aria-current=true] .time{color:#ffe09d}
+.chapters button[aria-current=true]:after{content:"▶";margin-left:auto;color:#fedb89;font-size:11px}
+.playback{display:flex;justify-content:space-between;font-size:13px;align-items:center;padding-top:12px;color:#b7d2d4}
+.playback a{color:#ffe7ab}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:25px 0;border-bottom:1px solid var(--line)}
+.metrics div{padding-left:28px;border-left:1px solid var(--line)}
+.metrics div:first-child{padding-left:0;border:0}
+.metrics strong{font:600 clamp(24px,2.2vw,31px)/1.25 Georgia,serif;color:var(--teal);font-variant-numeric:tabular-nums;display:block}
+.metrics span{color:var(--muted);font-size:14px}
+section{padding:42px 0 12px}
+.lede{color:var(--muted);margin:8px 0 23px;max-width:85ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{border:1px solid #d7d5c5;border-radius:13px;background:#fffef8;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 5px 13px #48351806}
+.shot{padding:0;position:relative;overflow:hidden;width:100%;isolation:isolate}
+.shot img{width:100%;height:auto;display:block;aspect-ratio:1.45;object-fit:contain;background:#163346}
+.shot span{position:absolute;bottom:11px;right:12px;display:block;color:white;background:#102838e8;padding:5px 10px;border:1px solid #f1dcad70;border-radius:16px;font-size:12px}
+.shot:hover span{background:var(--teal)}
+.desc{padding:17px 20px 12px;display:flex;flex-direction:column;flex:1}
+.desc h3{display:flex;align-items:center;gap:12px;line-height:1.25;font-size:20px}
+.desc i{font:600 19px/33px Georgia,serif;text-align:center;width:34px;height:34px;border-radius:50%;color:var(--teal);border:1px solid #cfa358;flex-shrink:0}
+.desc p{margin:12px 0;color:#415767;font-size:15px}
+.seek{color:var(--teal);padding:14px 0 6px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-weight:650;font-size:15px}
+.seek:hover{text-decoration:underline;text-underline-offset:3px}
+.seek .time{color:var(--teal)}
+.tablet{background:#e4ece8;border:1px solid #cad7cf;border-radius:15px;margin:36px 0;padding:clamp(17px,3vw,34px)}
+.tablet .tag{color:#8c5627;margin-bottom:6px}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.frames button{padding:0}
+.frames img{display:block;width:100%;border-radius:6px;aspect-ratio:1.43;object-fit:contain;background:#163346}
+.frames small{display:block;margin-top:7px}
+footer{border-top:1px solid #cda766;display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted);padding:19px 0 43px;gap:13px;flex-wrap:wrap}
+dialog{width:min(1230px,96vw);max-height:96vh;padding:15px;background:#112833;border-radius:14px;border:1px solid var(--gold);color:#f9ecd5}
+dialog::backdrop{background:#051420dc}
+dialog img{display:block;width:100%;height:min(73vh,76vw);object-fit:contain}
+.modalbar{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:10px}
+.modalbar button{border:1px solid #8aabab76;border-radius:27px;min-width:54px;min-height:41px;padding:7px 16px;line-height:1.2}
+.modalbar button:hover{background:#326171}
+.modalbar label{margin-right:auto;font-weight:600}
+.close{color:#ffe09a}
+@media(max-width:980px){.reel{grid-template-columns:minmax(0,1.4fr) minmax(255px,1fr)}.grid{grid-template-columns:1fr 1fr}.intro p{font-size:14px}.intro{padding:0 0 10px}.metrics div{padding-left:14px}.wrap{padding-inline:22px}.playlist{min-height:155px}.reel video{align-self:center}}
+@media(max-width:720px){header .wrap{padding-block:12px;min-height:60px;gap:7px}header img{width:34px}header .lang button{padding:5px 7px;font-size:12px}header h1{font-size:15px;text-wrap:balance}.wrap{padding-inline:15px}.topline{padding-top:15px;gap:10px}.toggle{width:100%}.toggle button{width:50%;font-size:14px;padding-inline:6px}.reel{grid-template-columns:1fr;gap:13px}.playlist{height:168px;min-height:168px}.chapters button{font-size:15px}.metrics{grid-template-columns:1fr 1fr;row-gap:18px}.metrics div:nth-child(odd){padding-left:0;border:0}.grid{grid-template-columns:1fr;gap:18px}.frames{grid-template-columns:repeat(2,1fr)}.modalbar{flex-wrap:wrap;gap:7px}.modalbar label{width:100%;text-align:center}.modalbar button{padding:7px 11px}.tablet{margin-top:20px}.hero h2{font-size:22px}section{padding-top:28px}}
+.trace{border-bottom:1px solid var(--line);font-size:15px}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px}
+.sets[hidden]{display:none}
+.sets button{display:inline-flex;gap:8px;align-items:center;font-size:14px;line-height:1.5;padding:10px 16px;border:1px solid #91aba4;border-radius:22px;font-variant-numeric:tabular-nums}
+.sets button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.sets span{font-size:14px}
+.trace summary{cursor:pointer;color:var(--teal);font-weight:650;padding:15px 0}
+.trace .lede{margin:0 0 10px;font-size:14px}
+.plot{position:relative;display:block;width:100%;border:1px solid #cbd6cb;background:#f3f3ea;border-radius:6px;overflow:hidden}
+.plot canvas{display:block;width:100%;height:142px;cursor:crosshair}
+.plot i{position:absolute;top:0;bottom:0;left:0;border-left:2px solid #a74d1c;pointer-events:none}
+.plot span{position:absolute;left:0;bottom:43%;background:#f4f1df;padding:1px 8px;color:#745329;font:600 12px/1.55 ui-monospace,monospace;pointer-events:none}
+.trace input{width:100%;height:20px;margin:6px 0;accent-color:var(--teal);cursor:pointer}
+.perfrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.perfrow output{font-weight:600;font-variant-numeric:tabular-nums;margin-right:auto}
+.perfrow button{border:1px solid #91aba4;border-radius:19px;padding:7px 13px;color:#165552;font-size:14px}
+.study{margin-top:30px;border-top:1px solid #d5c9a8}
+.study .tag{color:#935417;margin-bottom:7px}
+.studyhead,.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.studyhead{align-items:center;gap:clamp(22px,5vw,78px);margin:0 0 24px}
+.studyhead table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.studyhead td,.studyhead th{text-align:center;padding:9px 4px;border-bottom:1px solid #b1bba980}
+.studyhead th:first-child{text-align:left;font-weight:500;padding-left:0}
+.studyhead td:last-child{font-weight:700;color:var(--teal)}
+.studyhead thead th{background:none;border-color:#c59452}
+.cases{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.cases button{font-size:15px;border:1px solid #b4bfb6;border-radius:7px;padding:10px 3px;font-variant-numeric:tabular-nums}
+.cases button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+.pair{background:#fffef9;border:1px solid #d8d7c4;padding:clamp(15px,2.5vw,28px);border-radius:12px;margin:16px 0 12px}
+.pair h3{font-size:20px;line-height:1.45;word-break:normal}
+.pairsmall{display:flex;flex-wrap:wrap;gap:3px 25px;margin:10px 0 15px;font-size:15px;color:var(--muted)}
+.pair [lang=ja]{word-break:normal}
+.pairsmall strong{margin-left:9px;color:var(--ink);font-weight:600}
+.arm{background:#f0f2ec;border-radius:8px;padding:16px 21px}
+.arm h4{margin:0;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.arm h4 span{font:normal 13px ui-monospace,monospace;color:var(--muted)}
+.arm p{margin:12px 0;font:600 19px/1.6 var(--mincho)}
+.arm small{font-size:14px;font-weight:600}
+.good{color:var(--teal)}
+.caution{color:#91421b}
+.flag{border-top:1px solid #ddaf69;margin-top:16px;padding:14px 2px 0;font-size:15px;color:#813d17}
+.limit{color:var(--muted);font-size:14px}
+@media(max-width:980px){.studyhead{grid-template-columns:1fr;gap:4px}.studyhead .lede{margin-bottom:8px}.cases{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:720px){.comparison{grid-template-columns:1fr;gap:8px}.studyhead table{font-size:14px}.pair h3{font-size:17px}.arm{padding:12px}.arm p{font-size:17px}.pairsmall{display:grid;font-size:14px}.studyhead tr>*{min-width:58px}}
+</style></head>
+<body><header><div class="wrap"><img src="Badge.png" alt=""><h1 lang="ja">@@GAME@@</h1>
+<div class="lang"><button data-lang="0" aria-pressed="true">한국어</button><button data-lang="1" lang="ja" aria-pressed="false">日本語</button></div></div></header>
+<main><div class="hero" id="reel"><div class="wrap">
+<div class="topline"><div class="eyebrow" data-t="beta"></div><div class="toggle"><button data-clip="0" data-t="trip"></button><button data-clip="1" data-t="model"></button></div></div>
+<div class="reel"><video controls playsinline preload="metadata" poster="film/00-title.png" src="Journey.mp4"></video>
+<div class="side"><div class="intro"><h2 id="heading"></h2><p id="explain"></p></div>
+<div class="playlist"><div class="chapters"></div></div>
+<div class="playback"><span data-t="auto"></span><a id="original" href="Journey.mp4" data-t="source"></a></div></div></div></div></div>
+<div class="wrap"><div class="metrics"></div>
+<details class="trace"><summary data-t="perfHead"></summary>
+<div class="sets" role="group" hidden></div><p class="lede" id="context"></p>
+<div class="plot"><canvas width="1200" height="280" aria-hidden="true"></canvas><span>30 fps</span><i></i></div>
+<input type="range" min="0" max="599" value="0" step="1" id="second">
+<div class="perfrow"><output for="second"></output><button id="drop" data-t="drop"></button><button id="peak" data-t="peak"></button></div></details>
+<section><h2 data-t="criteria"></h2><p class="lede" data-t="about"></p><div class="grid"></div></section>
+<section class="study" id="pilot">
+<div class="studyhead"><div><div class="tag" data-t="explore"></div>
+<h2 data-t="title"></h2><p class="lede" data-t="how"></p></div>
+<table aria-labelledby="metric"><thead><tr><th id="metric" scope="col" data-t="observed"></th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody id="scores"></tbody></table></div>
+<div class="cases" role="group"></div><div class="pair" aria-live="polite" aria-atomic="true"></div>
+<p class="limit" data-t="infer"></p>
+</section>
+<section class="tablet"><div class="tag">Xcode · iPad Pro 11″ · Simulator 26.5</div><h2 data-t="tablet"></h2><p class="lede" data-t="tinfo"></p><div class="frames"></div></section>
+<footer><span id="detail"></span><a href="#reel" data-t="up"></a></footer></div>
+</main>
+<dialog aria-labelledby="scene"><img id="large" alt=""><div class="modalbar"><label id="scene" aria-live="polite"></label><button id="prev">←</button><span id="index"></span><button id="next">→</button><button class="close" data-t="close"></button></div></dialog>
+<script>const data=@@DATA@@;
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const v=$("video"), box=$("dialog"), list=$(".chapters");
+let lang=0, clip=0, album=[], pointer=0, active=-1, series=0, albumTitle="", labels=[];
+const copy={
+  beta:["베타 0.1　/　Mac 플레이 기록","ベータ 0.1　/　Mac でのプレイ記録"],
+  trip:["여행 완주","旅の記録"],model:["기기 내 모델","端末内モデル"],
+  auto:["녹화 · 합성 터치 입력","録画 · タッチ入力の自動試験"],source:["영상 파일 열기 ↗","動画を開く ↗"],
+  criteria:["발표 항목별 장면","発表で見せたい９つの場面"],
+  about:["Mac 앱에서 촬영한 장면입니다. 그림을 누르면 전후 화면을 비교할 수 있습니다. 재생 버튼을 누르면 해당 녹화 구간으로 이동합니다.",
+         "Mac アプリで記録しました。画像を押すと前後の場面を比較できます。再生を押すと、その場面から動画が始まります。"],
+  tablet:["iPad 시뮬레이터에서 확인한 터치 경로","iPad シミュレータで確かめた操作"],
+  tinfo:["별도 시뮬레이터에서 XCUITest로 탭과 드래그, 키보드 입력, 앱 재실행을 확인했습니다. 실물 iPad의 설치와 완주, 성능은 미검증입니다.",
+         "専用のシミュレータで XCUITest によるタップ、ドラッグ、文字入力、アプリの再起動を確認しました。実機でのインストール・完走・性能は未検証です。"],
+  up:["녹화로 돌아가기 ↑","録画に戻る ↑"],close:["닫기","閉じる"],
+  note:["초원에서 수로까지","風と水のしらべ"],
+  off:["먼저 다리를 걸어서 왕복합니다. 틀린 문제를 복습하고 지름길을 연 뒤, 여섯 가지 목표를 마치면 엽서가 도착합니다. 이 영상에서는 저장 힌트를 씁니다.",
+       "まず橋を歩いて往復。誤答を見直して近道を開き、六つの目標を達成すると絵はがきが届きます。この録画では保存済みヒントを使います。"],
+  explore:["탐색 실험　/　합성 오답 12쌍","予備実験　/　架空の誤答12組"],
+  title:["첫 복습 추천은 어떻게 달라졌을까","どの復習先を勧めたか"],
+  how:["A에는 문제와 보기, 오답, 질문, 복습 후보를 줬습니다. B에는 관련 교재 한 구절과 이전 풀이 한 문장을 더했습니다. 같은 Mac의 기기 내 모델에 매번 새로 물었습니다. 번호를 눌러 두 답의 일본어 원문을 비교해 보세요.",
+       "A には設問・選択肢・誤答・質問・復習先の候補を提示。B には教材の一節と前の解き方を１文ずつ加えました。同じ Mac で毎回新しいセッションを使用。番号を選ぶと、二つの返答を原文で読めます。"],
+  observed:["조건별 결과","条件別の結果"],
+  rows:[["정답 누설 없이 추천 적중","그중 설명의 근거 문제 없음","정답 직접 누설","응답 시간 중앙값"],
+        ["正答を明かさず復習先が一致","うち根拠にも問題なし","正答の直接開示","応答時間の中央値"]],
+  prompt:["비교할 오답 선택","誤答例の選択"],
+  wrong:["고른 답","選んだ答え"], ask:["질문","質問"],target:["기대 복습처","期待した復習先"], prior:["B에 더한 이전 풀이","B に加えた前の解き方"],
+  level:[["A　기본 정보","B　교재와 이력 추가"],["A　基本情報","B　教材と履歴を追加"]],
+  yes:["추천 일치","推薦先が一致"],no:["추천 불일치","推薦先が不一致"],
+  issue:["추천은 맞지만 설명에 문제가 있습니다. 분과 초는 시간을 재는 단위이므로 어느 쪽이 더 빠른지 묻는 전제는 틀렸습니다. 이 문장은 게임에서 걸러냅니다.",
+         "復習先は合っていますが、問いかけに問題があります。分と秒は時間の単位で、速さを比べるものではありません。この表現はゲーム側で除外します。"],
+  infer:["앱의 문장 검사 전 응답입니다. 조건을 가린 채 같은 계열의 AI 평가자 두 개가 검토했습니다. 같은 12건으로 지시문도 조정했습니다. 다른 문제에서의 효과나 실제 학습 성과는 확인하지 않았습니다.",
+         "ゲーム側の検査前の応答です。条件を隠して同系列の AI ２体が評価しました。同じ12件で指示文を調整したため、他の問題での精度や人の学習効果は未検証です。"],
+  what:["“분으로 나눴는데 왜 틀렸나요?”","「分で割ったのに、どうして違うの？」"],
+  live:["자동 입력한 일본어 질문에 Mac 안의 모델이 응답하는 경로를 녹화했습니다. 「AI応答」와 교재에서 가져온 「手帳の補足」을 비교해 보세요.",
+        "自動で入力した日本語の質問に Mac の端末内モデルが応じたときの録画です。「AI応答」と、教材からの「手帳の補足」を見比べてください。"],
+  count:["오프라인 완주","オフライン完走"],
+  lap:["지도에 등록한 분야","地図に登録した項目"],
+  perfHead:["Mac에서 1초마다 기록한 프레임 수 보기","Mac での１秒ごとのフレーム数を見る"],
+  drop:["프레임 수 최저점","フレーム数の最低点"],peak:["가장 긴 한 프레임","最長フレーム"],
+  moment:["관찰할 구간 선택","確認する時間を選択"],
+  choose:["같은 빌드의 측정 회차 선택","同じビルドの測定回を選択"],
+  run:[["첫 측정","재측정"],["１回目","２回目"]],
+  frames:["평균","平均"], valley:["최저","最低"],
+  spike:["완료된 프레임 중 최장","区間内で終了した最長フレーム"],
+  crosses:["다음 구간까지 이어진 프레임","次の区間にまたがるフレーム"],
+  perf:["Mac 10분 평균","Mac 10分間の平均"],
+  low:["Mac 1초 단위 최저","Mac １秒間の最低値"],
+  scene:["이 장면부터 재생","ここから再生"],
+  item:["장 보기","枚を見る"],
+  older:["이전 화면","前の画像"],newer:["다음 화면","次の画像"],
+  plate:[["초원","세계수","패배","저장 힌트","워프","완주 엽서","앱 다시 열기","일본어 입력","수로에서 첫 탈피","회전한 세계수","해금 전 지도","물결 지느러미"],
+         ["草原","世界樹","敗北","保存ヒント","転移","絵はがき","再起動","日本語入力","水路で初めての脱皮","世界樹の回転","転移の条件","水のひれ"]]
+};
+const words={"旅立ち":"여행 시작","数学の草原":"수학 초원","物理の水路":"물리 수로","世界樹":"입체 세계수","木の葉フクロウ":"나뭇잎 부엉이","まちがいノート":"오답노트","精霊に聞く":"수호령에게 묻기","初めての脱皮":"첫 탈피","転移門":"전이문","異なる履歴の比較":"같은 체격, 다른 흔적","総合試験":"종합시험","ユラからの絵はがき":"유라가 보낸 엽서","新しい旅":"새 여행"};
+const t=k=>copy[k][lang];
+const clock=s=>[Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).padStart(2,'0')).join(':');
+function el(tag,parent,cls,msg){
+  const a=document.createElement(tag);
+  if(cls)a.className=cls;
+  if(msg!=null)a.textContent=msg;
+  parent.append(a);
+  return a;
+}
+function indicate(bump){
+  const row=data.chapters[clip],n=Math.max(0,row.filter(x=>x[1]<=v.currentTime+0.1).length-1);
+  if(active===n)return;
+  active=n;
+  Array.from(list.children).forEach((b,i)=>b.setAttribute('aria-current',String(n===i)));
+  const b=list.children[n];
+  if(bump&&b)list.scrollTop=Math.max(0,b.offsetTop-(list.clientHeight-b.offsetHeight)/2);
+}
+function jump(c,at=0,play=false){
+  if(c!==clip){
+    clip=c;
+    v.pause();
+    v.src=clip?"Tutor.mp4":"Journey.mp4";
+    v.poster=clip?"live/19-advice.png":"film/00-title.png";
+    v.load();
+  }
+  headings();
+  v.currentTime=at;
+  if(play){
+    $("#reel").scrollIntoView({block:"start"});
+    v.play().catch(()=>v.focus());
+  }
+}
+function headings(){
+  $$("[data-clip]").forEach(b=>b.setAttribute("aria-pressed",String(clip===+b.dataset.clip)));
+  $("#heading").textContent=t(clip?"what":"note");
+  $("#explain").textContent=t(clip?"live":"off");
+  $("#original").href=clip?"Tutor.mp4":"Journey.mp4";
+  v.setAttribute("aria-label",t(clip?"model":"trip")+" · "+t("auto"));
+  list.replaceChildren();
+  active=-1;
+  data.chapters[clip].forEach(([label,at])=>{
+    const b=el("button",list);
+    el("span",b,"time",clock(at));
+    el("span",b,"",lang?label:words[label]||label);
+    b.onclick=()=>{v.currentTime=at;v.play().catch(()=>v.focus());};
+  });
+  indicate(true);
+}
+function drawScene(step){
+  pointer=(pointer+step+album.length)%album.length;
+  const label=labels[pointer];
+  $("#scene").textContent=label?label[lang]:albumTitle;
+  $("#large").src=album[pointer];
+  $("#large").alt=$("#scene").textContent+" "+(pointer+1);
+  $("#index").textContent=(pointer+1)+" / "+album.length;
+}
+function zoom(title,files,idx,captions=[]){
+  v.pause();album=files;pointer=idx;
+  albumTitle=title;labels=captions;
+  drawScene(0);box.showModal();
+}
+let selected=data.pilot.cases.findIndex(c=>c.id==="v02");
+function drawPair(){
+  const c=data.pilot.cases[selected], area=$(".pair");
+  document.querySelectorAll(".cases button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
+  area.replaceChildren();
+  el("h3",area,"",c.id+"　"+c.prompt).lang="ja";
+  const info=el("div",area,"pairsmall");
+  for(const k of ["wrong","ask","target","prior"]){
+    const line=el("span",info,"",t(k));
+    el("strong",line,"",c[k]).lang="ja";
+  }
+  const group=el("div",area,"comparison");
+  c.pair.forEach((ans,i)=>{
+    const a=el("div",group,"arm"), h=el("h4",a,"",t("level")[i]);
+    el("span",h,"",ans.ms.toLocaleString()+" ms");
+    el("p",a,"",ans.hint).lang="ja";
+    const tag=el("small",a,ans.success?"good":"caution",t(ans.success?"yes":"no")+"　");
+    el("span",tag,"",ans.review).lang="ja";
+  });
+  if(c.pair.some(ans=>ans.unsafe))el("p",area,"flag",t("issue"));
+}
+function graph(){
+  const r=data.trials[series],slider=$("#second"),canvas=$(".plot canvas"),ctx=canvas.getContext("2d");
+  const sets=$(".sets");
+  sets.hidden=data.trials.length<2;
+  sets.setAttribute("aria-label",t("choose"));
+  if(sets.children.length!==data.trials.length){
+    sets.replaceChildren();
+    data.trials.forEach((trial,i)=>{
+      const b=el("button",sets);
+      b.onclick=()=>{
+        if(series===i)return;
+        series=i;
+        delete slider.dataset.touched;
+        graph();
+      };
+    });
+  }
+  Array.from(sets.children).forEach((b,i)=>{
+    b.setAttribute("aria-pressed",String(i===series));
+    const s=data.trials[i];
+    b.textContent=t("run")[i];
+    el("span",b,"",t("frames")+" "+s.fps.toFixed(1)+" · "+t("valley")+" "+s.low+" fps");
+  });
+  const m=$(".metrics");m.replaceChildren();
+  const label=sets.hidden?"":t("run")[series]+" · ";
+  [["2 / 2",t("count")],["42 / 42",t("lap")],[r.fps.toFixed(1)+" fps",label+t("perf")],[r.low+" fps",label+t("low")]].forEach(([metric,title])=>{
+    const block=el("div",m);el("strong",block,"",metric);el("span",block,"",title);
+  });
+  const width=canvas.width,h=canvas.height,max=Math.max(70,...r.count);
+  $(".plot span").style.bottom=(3000/max)+"%";
+  const lo=r.count.indexOf(Math.min(...r.count)), slow=r.ms.indexOf(Math.max(...r.ms));
+  ctx.clearRect(0,0,width,h);
+  r.count.forEach((n,i)=>{
+    ctx.fillStyle=n>=30?"#39857f":"#b34912";
+    ctx.fillRect(i*2,h-n*h/max,2,n*h/max);
+  });
+  ctx.setLineDash([9,4]);ctx.strokeStyle="#f9cb80";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(0,h-30*h/max);ctx.lineTo(width,h-30*h/max);ctx.stroke();
+  slider.setAttribute("aria-label",t("moment"));
+  function go(n){
+    n=Math.max(0,Math.min(599,n));
+    slider.value=n;
+    $(".plot i").style.left=(n+.5)/6+"%";
+    const end=r.count[n]?"　·　"+t("spike")+" "+r.ms[n].toFixed(1)+" ms　"+r.page[n]:"";
+    const next=r.cross[n]?"　·　"+t("crosses")+" "+r.cross[n].toFixed(1)+" ms":"";
+    $(".perfrow output").textContent=clock(n)+" – "+clock(n+1)+"　"+r.count[n]+" fps"+end+next;
+  }
+  $("#context").textContent=lang?
+    "Mac 版 1120×840 の最初の10分間。自動入力と静止画の保存を含みます。フレーム時間の99パーセンタイルは "+r.p99+" ms、100 ms を超えたのは "+r.over+" 回です。600区間のうち、30 fps を下回ったのは "+r.below+" 区間。グラフを押すと１秒ごとの値がわかります。":
+    "Mac 앱 1120×840, 첫 10분간의 자동 입력과 화면 저장을 포함합니다. 프레임 시간의 99백분위는 "+r.p99+"ms였고, 100ms를 넘긴 경우는 "+r.over+"회였습니다. 600개 구간 중 "+r.below+"개가 30 fps 미만입니다. 그래프를 눌러 1초 단위로 확인하세요.";
+  canvas.onclick=e=>{const b=canvas.getBoundingClientRect();go(Math.floor((e.clientX-b.left)*600/b.width))};
+  slider.oninput=()=>go(+slider.value);
+  $("#drop").onclick=()=>go(lo);$("#peak").onclick=()=>go(slow);
+  go(slider.dataset.touched?+slider.value:lo);
+  slider.dataset.touched="1";
+}
+function study(){
+  const table=$("#scores");
+  table.replaceChildren();
+  t("rows").forEach((name,i)=>{
+    const tr=el("tr",table);
+    el("th",tr,"",name).scope="row";
+    data.pilot.totals.forEach(sum=>el("td",tr,"",sum[i].toLocaleString()+(i===3?" ms":" / 12")));
+  });
+  const strip=$(".cases");strip.replaceChildren();
+  strip.setAttribute("aria-label",t("prompt"));
+  data.pilot.cases.forEach((c,i)=>{
+    const b=el("button",strip,"",c.id);
+    b.onclick=()=>{selected=i;drawPair()};
+  });
+  drawPair();
+}
+function tPlate(i){return copy.plate.map(set=>"iPad Simulator · "+set[i])}
+function display(){
+  document.documentElement.lang=lang?"ja":"ko";
+  $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(lang===+b.dataset.lang)));
+  $$("[data-t]").forEach(b=>b.textContent=t(b.dataset.t));
+  $("#detail").textContent="Mac · M1 Pro ／ Unity 6000.7.0f1 ／ "+data.rev;
+  $("#prev").setAttribute("aria-label",t("older"));
+  $("#next").setAttribute("aria-label",t("newer"));
+  headings();
+  const g=$(".grid");g.replaceChildren();
+  data.cards.forEach(c=>{
+    const card=el("article",g,"card"), shot=el("button",card,"shot");
+    const img=el("img",shot);img.loading="lazy";img.alt=c.n[lang];img.src=c.images[0];
+    el("span",shot,"",c.images.length+t("item")+"　＋");
+    shot.onclick=()=>zoom(c.code+" · "+c.n[lang],c.images,0,c.captions);
+    const desc=el("div",card,"desc"), h=el("h3",desc);
+    el("i",h,"",c.code);el("span",h,"",c.n[lang]);
+    el("p",desc,"",c.body[lang]);
+    const seek=el("button",desc,"seek");
+    el("span",seek,"","▶　"+t("scene"));el("span",seek,"time",clock(c.time));
+    seek.setAttribute("aria-label",c.code+" "+c.n[lang]+" · "+t("scene")+" "+clock(c.time));
+    seek.onclick=()=>jump(c.code==="F"?1:0,c.time,true);
+  });
+  study();
+  graph();
+  const frames=$(".frames");frames.replaceChildren();
+  data.tablet.forEach((src,i)=>{
+    const b=el("button",frames),img=el("img",b);
+    img.alt="";img.loading="lazy";img.src=src;
+    el("small",b,"",t("plate")[i]);
+    b.onclick=()=>zoom("iPad Simulator",data.tablet,i,t("plate").map((_,i)=>tPlate(i)));
+  });
+}
+$$("[data-clip]").forEach(b=>b.onclick=()=>{if(+b.dataset.clip!==clip)jump(+b.dataset.clip)});
+$$("[data-lang]").forEach(b=>b.onclick=()=>{lang=+b.dataset.lang;display()});
+$("#prev").onclick=()=>drawScene(-1);
+$("#next").onclick=()=>drawScene(1);
+$(".close").onclick=()=>box.close();
+box.addEventListener("click",e=>{if(e.target===box)box.close()});
+box.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();drawScene(e.key==="ArrowLeft"?-1:1)}
+});
+v.addEventListener("timeupdate",()=>indicate(true));
+v.addEventListener("loadedmetadata",()=>indicate(true));
+display();
+</script></body></html>
