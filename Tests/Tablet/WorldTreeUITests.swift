@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 
 // External UI driver. Uses only taps and drags on the rendered application.
 // Export XCTest attachments and the simulator-only anonymous trace to verify the screen assertions.
@@ -57,6 +58,72 @@ final class WorldTreeUITests: XCTestCase {
     }
     func forward(){ tap(x+226,y+248) }
     func evolved(){ tap(x,2*y-68) }
+    // On this 11-inch test device the OS can restore the Korean or English
+    // keyboard after a reboot. Check the visible five-row kana grid before
+    // using positions. No keyboard or language preferences are written.
+    func visibleKanaGrid() -> Bool {
+        // Normalize UIKit's orientation before sampling rows in landscape.
+        let source=XCUIScreen.main.screenshot().image
+        let format=UIGraphicsImageRendererFormat()
+        format.scale=1
+        format.opaque=true
+        let bounds=CGRect(x:0,y:0,width:1194,height:834)
+        let oriented=UIGraphicsImageRenderer(size:bounds.size,format:format).image { _ in
+            source.draw(in:bounds)
+        }
+        guard let cg=oriented.cgImage else {return false}
+        let width=500, height=360
+        guard let ctx=CGContext(data:nil,width:width,height:height,bitsPerComponent:8,
+                               bytesPerRow:width*4,space:CGColorSpaceCreateDeviceRGB(),
+                               bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue),
+              let raw=ctx.data else {return false}
+        ctx.interpolationQuality = .medium
+        ctx.draw(cg,in:CGRect(x:0,y:0,width:width,height:height))
+        let p=raw.assumingMemoryBound(to:UInt8.self)
+        func white(_ y:Double, _ left:Int=10, _ right:Int=40) -> Int {
+            var n=0
+            for x in left..<right {
+                let i=(Int(Double(height)*y)*width+x)*4
+                if min(p[i],p[i+1],p[i+2])>219 {n+=1}
+            }
+            return 100*n/(right-left)
+        }
+        // Gaps, selected あいう key on the left, and the wide return key.
+        print("WTUI layout",white(0.645),white(0.685),white(0.754),white(0.794),white(0.85),white(0.895),white(0.755,460,490),white(0.895,460,490),white(0.79,70,420))
+        return white(0.645)<34 && white(0.685)>48 && white(0.754)<35 &&
+               white(0.794)<35 && white(0.85)>48 && white(0.895)<35 &&
+               white(0.755,460,490)>62 && white(0.895,460,490)<46 &&
+               white(0.79,70,420)>86
+    }
+    func findKana(_ keyboard:XCUIElement) -> Bool {
+        guard keyboard.waitForExistence(timeout:4) else {return false}
+        for round in 0...5 {
+            // In the dedicated Simulator only, the first globe tap may raise
+            // the OS's non-interactive keyboard switching tutorial over the keys.
+            let tip=game.staticTexts["Quickly Change Keyboards"]
+            if tip.exists {
+                print("WTUI keyboard tutorial")
+                let next=game.buttons["Continue"]
+                if next.exists {next.tap()}
+                else {game.coordinate(withNormalizedOffset:CGVector(dx:0.5,dy:0.955)).tap()}
+                waitFor(0.85)
+            }
+            let kana=keyboard.keys["な"]
+            if !tip.exists && (visibleKanaGrid() || (kana.exists && kana.isHittable && keyboard.keys["を"].exists && keyboard.keys["す"].exists)) {
+                print("WTUI kana keyboard confirmed after \(round) switches")
+                return true
+            }
+            guard round<5,keyboard.exists else {return false}
+            let shot=XCTAttachment(screenshot:XCUIScreen.main.screenshot())
+            shot.name="layout-\(round)"
+            shot.lifetime = .keepAlways
+            add(shot)
+            // Tap the globe within this test app on the isolated Simulator.
+            game.coordinate(withNormalizedOffset:CGVector(dx:0.032,dy:0.937)).tap()
+            waitFor(0.85)
+        }
+        return false
+    }
     func testResumeAndEntry(){
         start()
         open()
@@ -75,10 +142,14 @@ final class WorldTreeUITests: XCTestCase {
         screen("04-tutor")
         tap(x+95,y-88)
         waitFor(1.8)
-        screen("05-keyboard")
         let keyboard=game.keyboards.firstMatch
-        if keyboard.exists {
-            print("WTUI keyboard true")
+        guard findKana(keyboard) else {
+            XCTFail("The Japanese kana keyboard is unavailable on this test simulator.")
+            game.terminate()
+            return
+        }
+        screen("05-keyboard")
+        do {
             // The Japanese kana keyboard in the isolated 11-inch simulator exposes
             // a Unicode key grid. Tap the keys directly as the Unity view is not a UITextField.
             let sequence:[(String,CGFloat,CGFloat)] = [
@@ -96,11 +167,9 @@ final class WorldTreeUITests: XCTestCase {
                 game.coordinate(withNormalizedOffset:CGVector(dx:0.95,dy:0.81)).tap()
                 waitFor(0.55)
             }
-        } else {
-            print("WTUI no software keyboard")
-            let done=game.toolbars.buttons.firstMatch
-            if done.exists { done.tap() }
         }
+        waitFor(0.6)
+        XCTAssertFalse(keyboard.exists, "IME must close before the app can receive a question.")
         screen("07-entry")
         tap(x-21,y+6)
         waitFor(2.8)

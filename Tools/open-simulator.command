@@ -21,7 +21,8 @@ xcrun simctl get_app_container "$sim" "$bundle" app >/dev/null
 xcrun simctl launch "$sim" "$bundle" >/dev/null
 # A simulator started without the UI test can retain its portrait bezel.
 # Use only already-granted access, and only on the focused QA window.
-if ! xcrun swift Tools/SimulatorLandscape.swift; then
-    printf '%s\n' '가로로 눕혀 보려면 Simulator에서 이 기기 창을 선택하고 ⌘←를 한 번 누르세요.'
+if ! xcrun swift Tools/SimulatorLandscape.swift "${1:-}"; then
+    printf '%s\n' '세로로 보이면 전용 가상 기기 창을 선택하고 ⌘→를 한 번 누르세요.'
 fi
+printf '%s\n' '가로 화면이 거꾸로 보이면 전용 가상 기기 창을 선택하고 ⌘←를 두 번 누르세요.'
 printf '%s\n' 'iPad 시뮬레이터에 게임을 열었습니다. 「はじめる」를 누르세요. 실제 기기의 내용은 바뀌지 않습니다.'

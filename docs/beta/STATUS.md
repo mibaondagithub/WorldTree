@@ -1,18 +1,47 @@
 # 베타 0.1 재개 기록
 
-RUN beta-20261215T072023Z · Orca run_8a01779dc6b5 · 시작 32db01b · 기준 b3bfc17b8a849db91d44aef12c1c038c16fb8f67 · 통합 codex/beta-01-072023. 주 저장소 main은 인도 전까지 유지.
+**Mac에서 플레이 가능**　[게임 열기](../../Builds/Beta/0.1-7a68981/Mac/WorldTree.app) → 「はじめる」. [일본어 안내](PLAY_JA.md) · [장면과 녹화](../../Builds/Beta/0.1-7a68981/Evidence/index.html) · [기기별 9개 항목과 실측](QA.md) · [재현](BUILD.md)
 
-| 역할 | Task | Dispatch | 원본 커밋 | 상태 |
-|---|---|---|---|---|
-| world | task_8d293e519d55 | ctx_c0310842e3e1 | 9094152 | 도보 지형 및 물레 병합 |
-| art | task_9c41e864c8f3 | ctx_965b1a076263 | a4119e4 | 여우와 8마디 악보 병합 |
-| map | task_060716eb3553 | ctx_c8d70ad1dc73 | 48aacb0 | 8개 지점과 워프 표시 병합 |
-| battle | task_67a981b51757 | ctx_b36d6520696c | cea5784 | 12문항·시험 병합 |
-| growth | task_800d1f2d96b4 | ctx_c528dbbaff14 | eba883b | 체급·탈피 병합 |
-| tutor | task_fd911fed8429 | ctx_c95806ddd157 | b4fbed0 | 검증·실험 병합 |
-| qa | task_6a63b42f795a | ctx_1b4581eb08d5 | e41fcdd | 채점 검산·경로 검증 병합 |
-| rater_a | task_54542429f104 | ctx_ba4a619f4c52 | c2f8ca1 | 가림 평가 A 병합 |
-| rater_b | task_a23cd81fb319 | ctx_dce59d06dfce | 6aea8c2 | 가림 평가 B 병합 |
+**실물 iPad에서 멈춘 곳**　[게임 프로젝트](../../Builds/Beta/0.1-7a68981/iOS/Unity-iPhone.xcodeproj)를 내보내고 일반 iOS 기기용 Release arm64 무서명 컴파일·링크·검사를 마쳤다. Xcode에서 실물 기기와 기존 개발 서명 신원을 찾지 못했다. 설치·실행·콜드 스타트·실제 터치 완주 미검증. 마지막 오류는 다음과 같다.
+
+```text
+Physical iOS devices 0 | paired and available iPad Pro 0
+Apple development identities 0 | local profiles 0 | configured teams 0
+Generic iOS destination yes
+BLOCKED. Connect and unlock one target iPad Pro, confirm trust and check its availability in Xcode.
+```
+
+**사용자에게 필요한 한 단계**　잠금 해제한 iPad Pro를 데이터 케이블로 연결해 신뢰 요청이 있으면 직접 확인하고, Xcode에서 대상 기기와 이미 허용된 개인 팀·개발 서명을 확인한다. 채팅에 비밀번호를 남기지 않는다.
+
+**재개**　주 저장소에서 `python3 -B Tools/ipad.py 0.1-7a68981 check`. 승인된 팀과 대상 기기가 확인되면 [서명·설치와 터치 순서](BUILD.md#실물-ipad)를 따른다. 이후에만 기기별 판정을 바꾼다. 시뮬레이터와 실물은 따로 기록한다.
+
+- 게임 빌드 입력은 `7a689815325552d37a800c6c19742bbbe705b826`. Mac 앱, iOS 내보내기, 시뮬레이터 Release가 같다. 실행본 경로는 `~/Developer/Tree of the Knowledge of Good and Evil/Builds/Beta/0.1-7a68981/Mac/WorldTree.app`, 기기 프로젝트는 `~/Developer/Tree of the Knowledge of Good and Evil/Builds/Beta/0.1-7a68981/iOS/Unity-iPhone.xcodeproj`다. 문서·외부 시험·실행 도구 수정 뒤에도 `python3 -B Tools/audit-products.py 0.1-7a68981`로 빌드 입력을 대조한다.
+- B0 기반·실제 Orca 배정·구체 시험과 B1 산책, B2 문항·오답·워프, B3 탈피·모델·음악, B4 독립 오프라인 2회 완주를 확인했다. B5는 위 실물 단계에서 대기 중이다. Mac A·B·C·D·E·F·G·K·L 통과, 실물은 9개 모두 미검증이다.
+- 실제 수록 범위는 자연과학 안의 두 지역, 네 개념, 12문항이다. 지도 등록은 별도로 대분류 6개와 세부 분야 42개다. 진척 보존은 한 여행 동안이다.
+
+## Orca 회수 기록
+
+RUN `beta-20261215T072023Z` · Orca `run_8a01779dc6b5` · 시작 `32db01b` · 기준 `b3bfc17b8a849db91d44aef12c1c038c16fb8f67` · QA 기준 `6a3e713f09babac77e6e6f34e3ca029af4441237` · 통합 `codex/beta-01-072023`.
+
+기존 비공개 저장소의 각 `task/beta-20261215T072023Z/<역할>`을 직접 회수했다. 아래 9건은 실제 Orca 작업의 인수 내역이다. 모든 워커가 종료됐고 결과가 통합된 뒤 작업 트리 정리를 확인했다. 대체 워커는 없다.
+
+| 역할 | Task | Dispatch | 회수한 커밋 | 병합 | 인수 결과 |
+|---|---|---|---|---|---|
+| world | task_8d293e519d55 | ctx_c0310842e3e1 | `909415250460eae6b46df97ed31686003cc45d83` | `be4afd1` | 도보 지형 및 물레 병합 |
+| art | task_9c41e864c8f3 | ctx_965b1a076263 | `a4119e4915200e62a22b63ebe711f8efd3d10d3e` | `9b900a4` | 여우와 8마디 악보 병합 |
+| map | task_060716eb3553 | ctx_c8d70ad1dc73 | `48aacb017802cbd65edf067b15f37ecd23ebadb1` | `45f4f1e` | 8개 지점과 워프 표시 병합 |
+| battle | task_67a981b51757 | ctx_b36d6520696c | `cea57846ce6b5720bb75f61ff5fd149cf8151547` | `97d6c93` | 12문항·시험 병합 |
+| growth | task_800d1f2d96b4 | ctx_c528dbbaff14 | `eba883ba13a607f33809091c3cf2df43f7965032` | `26f2f8f` | 체급·탈피 병합 |
+| tutor | task_fd911fed8429 | ctx_c95806ddd157 | `b4fbed00605d6e66d395b9a64748518e092d2d1b` | `3146c15` | 검증·실험 병합 |
+| qa | task_6a63b42f795a | ctx_1b4581eb08d5 | `e41fcdd4b4f3b2984e57db779bd280cc4ff1315f` | `d2f27d0` | 채점 검산·경로 검증 병합 |
+| rater_a | task_54542429f104 | ctx_ba4a619f4c52 | `c2f8ca15f681e5a73e2517c8ad34e049cb802e2b` | `d8ab043` | 가림 평가 A 병합 |
+| rater_b | task_a23cd81fb319 | ctx_dce59d06dfce | `6aea8c2fc74b6f18e6655ef62fec283a17131eee` | `d54db4d` | 가림 평가 B 병합 |
+
+단일 Run에서 world·art·map, battle·growth, tutor, qa·rater_a·rater_b 순으로 동시 작업을 최대 3명까지 배정했다. 마지막 세 명에게는 QA용 기준을 썼다. 팀별 기준 → 회수한 HEAD → 게임 소스의 조상 관계를 각각 확인했다. 표의 커밋은 `git show <병합 SHA>^2`로도 찾을 수 있다. 통합 작업은 Mac에서 담당했다. VM에는 Unity나 Xcode 실행을 맡기지 않았다.
+
+## 시간순 작업 기록
+
+이하의 이전 경로와 대기 상태는 해당 시점의 기록이다. 재개할 때는 첫 화면의 빌드를 쓴다.
 
 - 비공개 base/beta-20261215T072023Z 양쪽 일치. VM의 Orca 코디네이터가 직접 최대 세 명의 Codex GPT-6.3 Astra 워커 배정. 각 HEAD가 기준 SHA와 일치. task/beta-20261215T072023Z/<role> 직접 fetch하고 검토 후 병합. 2차 통합 3146c15. 이전 Run을 다시 만들지 않는다.
 - B0. Unity 6000.7.0f1 및 Xcode 26.5. 구체 시험 최초 실패의 원인은 미저장 빈 장면에 추가 장면 생성. 배치 모드에서 단일 장면으로 수정 후 내보내기와 일반 iOS 미서명 Release 컴파일 성공. 실제 게임은 다른 장면과 번들 ID.
@@ -72,3 +101,12 @@ RUN beta-20261215T072023Z · Orca run_8a01779dc6b5 · 시작 32db01b · 기준 b
 - B5 시뮬레이터 Release도 52ade3d 게임 코드에서 성공했다. 11형 4세대 가상 기기에서 XCUITest launch 40.164초·journey 129.115초·resume 42.180초. 10/31/9장과 전이 대조 및 주요 화면 확인. 실물 기기용 빌드와 분리했다. 홈에서 돌아온 뒤 가나 입력과 저장 전환 재도전 통과. 수로 출발과 반대 왕복·카메라·핀치는 추가 시험 중이다.
 - 추가 시험 canal 61.477초, 워프 없이 수로 → 초원 → 수로, 잉어 두 승리에도 물리 한 문항·지느러미만, z=49.37와 방향 43.6° 유지. 16장 중 15-body에 잉어가 카메라를 막아 여우가 보이지 않는 결함 발견. 이 빌드는 중간본으로 유지한다. Mac Game View에서 같은 위치의 상태·재승리 양쪽 가림을 재현했다. Builds/Dev/portrait01 → portrait02에서 실제 여우·정령·효과만 그리는 전용 레이어와 하늘 무대가 가림을 해소했다. 탐험 시 시야와 재연결, 시뮬레이터의 세로 베젤도 점검하고 새 쌍으로 시험을 전부 반복한다.
 - Mac portrait03에서 물레 옆 z=49.421, 시선 43.71도. 가림을 고친 후 상태·비교·닫기·동일 보상 수령 거부, 탐험 카메라에서 잉어가 가리던 117.97도와 정면 복귀까지 확인했다. 11개 순서와 10장 대조. 에디터 종료와 13개 단위 검사 및 힌트 검산 통과. 수호령 자유 입력은 질문 예시와 서로 다르게 바꿨다. 추가 카메라·검사 보강분을 네이티브 앱에서 재검증한다.
+
+### B5 시야 수정 통합 7a68981
+
+- 코드와 메타를 포함한 7a689815325552d37a800c6c19742bbbe705b826이 Mac과 Hostinger main에서 일치했다. 주 저장소 Builds/Beta/0.1-7a68981에서 Mac/WorldTree.app의 서명과 실행, iOS/Unity-iPhone.xcodeproj의 내보내기와 iPhoneOS Release 미서명 컴파일·링크·verify 성공. 유효한 서명 신원과 iPad 대상은 0이라 물리 설치 전이다.
+- 1120×840 portrait(9.795초) 11개 조건 및 10장 통과. 수정 전 시뮬레이터와 에디터의 장면은 여우 색상 0%. 수정본의 물레 옆 상태창 3.67%, 재승리 2.68%, 실제 화면도 확인. second 74.204초 및 film 137.516초. 독립 프로세스 2개에서 네트워크 거부, 도보 양방향·복습 수락/생략·시험·엽서·재시작 통과. 영상 Journey.mp4는 실제 2568장, 13개 장과 48kHz 두 채널 녹음. 두 구간 청취와 전체 디코딩을 마쳤다.
+- 「分で割ったのに、どうして違うの？」를 자유 입력한 첫 live 시도는 iOS 내보내기와 겹친 상태에서 15,033ms 시간 초과. Evidence/live-timeout에서 실제 저장 전환 증거를 보존. 이 시도는 F 실패로 기록하고 다음 요청은 별도 검증한다.
+- 두 번째 실시간 시도에서 같은 입력을 보내 Mac 기기 내 모델의 「分で考えるのに、なぜ秒を使うのかな？」를 9,082 ms에 받았다. Proof live(88.159초), 녹화 1,634장 및 끝까지 디코딩 통과. catalog(75.258초) 42개 등록 분야 및 12문항 전체, regression(58.205초) 45개 검사와 23장 통과. 다음은 Simulator 외부 터치 4개 경로와 중단 후 복구, 10분 부하, 서명 및 기기 재확인.
+- 중단 처리 23.387초. 실제 새 요청 9,956 ms, 지연 주입·화면 떠남·직접 저장 전환·새 세션에 늦은 답 없음 확인. iPad Pro 11형 4세대 Simulator 26.5 Release 생성. XCUITest launch 42.479초 10장, journey 131.010초 31장, canal 62.190초 16장과 각 상태 전이 대조. 수로 출발과 역방향 왕복, 상태창과 재승리 렌더 확인. 수정 전후 여우 색상 0% → 4.40%와 3.28%. 최초 resume은 한글 배열에 일본어 키 위치를 누른 탓에 키보드가 닫히지 않아 자체 검사 실패, kana1은 첫 지구본 도움말에 가려 실패. 시험 코드를 보강해 재확인 중이다. 실제 기기와 기존 서명은 아직 0이다.
+- 시뮬레이터의 최초 언어 전환 도움말 처리와 가로 이미지 좌표 정규화 후 0.1-7a68981-kana3의 resume 45.371초 9장 및 복귀 → 실제 가나 입력 → 확정 → 전송 → 저장 전환 → 재도전 확인. 전용 입력란 3장 모두 Vision 판독, 이전 실패 화면 거부. 앱 외부 터치 네 경로 66장 보존. 제목이 뒤집힌 창은 액세스가 허용된 이 전용 기기에만 반대 방향을 택해 복구했다. 19개 단위 검사 통과. 기기 설치 옵션, 실패 기록 보존, 팀과 대상 일치 검사 6개는 합성 응답을 썼다. 다음은 10분 실측 집계, Mac 앱 압축 복원 실행과 일반 실행, 실제 기기 확인과 문서 마감.

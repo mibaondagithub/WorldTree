@@ -38,7 +38,14 @@ def capture(cmd, timeout=40):
 
 
 def device_result(*args):
-    raw = capture(['xcrun', 'devicectl', *args, '--json-output', '-'], 75)
+    # The launch command treats trailing values after the bundle identifier
+    # as arguments for the game. Keep the JSON option before that boundary.
+    tail = ['--json-output', '-']
+    if args[:3] in (('device','process','launch'), ('device','install','app')):
+        command = [*args[:-1], *tail, args[-1]]
+    else:
+        command = [*args, *tail]
+    raw = capture(['xcrun', 'devicectl', *command], 75)
     try:
         parsed = json.loads(raw)
         if parsed.get('info', {}).get('outcome') == 'failed':
@@ -94,7 +101,7 @@ def inspect(project):
     return device, identities, teams
 
 
-def verify(app, signed=False, udid=None):
+def verify(app, signed=False, udid=None, team=None):
     root = (ROOT / 'Assets/Core/Beta.cs').read_text()
     title = re.search(r'const string Title\s*=\s*"([^"]+)"', root)[1]
     metadata = plistlib.loads((app / 'Info.plist').read_bytes())
@@ -111,6 +118,8 @@ def verify(app, signed=False, udid=None):
         capture(['codesign','--verify','--deep','--strict',str(app)])
         raw = capture(['security','cms','-D','-i',str(app/'embedded.mobileprovision')])
         profile = plistlib.loads(raw)
+        need(team and team in profile.get('TeamIdentifier', []),
+             'The development profile and the configured game team differ')
         need(udid in profile.get('ProvisionedDevices', []), 'Provisioning profile does not include this iPad')
         need(profile.get('Entitlements', {}).get('get-task-allow') is True,
              'Only an existing development profile may be used')
@@ -122,6 +131,13 @@ def build(folder, signed=None):
     project = folder/'iOS'/PROJECT
     derived = folder/('DeviceDerived' if signed else 'Derived')
     log = folder/('device-compile.log' if signed else 'release-compile.log')
+    # Keep the original logs even after a failed signing attempt. A retry
+    # always builds fresh for the current developer identity and target.
+    serial = 1
+    while signed and (log.exists() or derived.exists()):
+        serial += 1
+        derived = folder/f'DeviceDerived-{serial}'
+        log = folder/f'device-compile-{serial}.log'
     need(not log.exists() and not derived.exists(), 'Build output already exists. Use verify, or a fresh build directory.')
     args = ['xcodebuild','-project',str(project),'-scheme',TARGET,'-configuration','Release','-sdk','iphoneos',
             '-derivedDataPath',str(derived),'-jobs','5','-disableAutomaticPackageResolution','-destination']
@@ -140,7 +156,7 @@ def build(folder, signed=None):
         result = subprocess.run(args+['build'],cwd=project.parent,stdout=f,stderr=subprocess.STDOUT)
     need(result.returncode == 0 and b'** BUILD SUCCEEDED **' in log.read_bytes(), 'Compile failed. Inspect the private build log in the output folder.')
     app = derived/'Build/Products/Release-iphoneos'/PRODUCT
-    verify(app, signed is not None, udid)
+    verify(app, signed is not None, udid, next(iter(teams)) if signed else None)
     print('Built', app)
     return app
 
@@ -189,11 +205,7 @@ def main():
         need(isinstance(apps,list), 'Could not confirm installed app state')
         if args.action == 'install':
             need(not apps, 'The beta bundle ID is already present. No update, removal or replacement attempted.')
-            app = folder/'DeviceDerived/Build/Products/Release-iphoneos'/PRODUCT
-            if app.is_dir():
-                verify(app, True, device['hardwareProperties']['udid'])
-            else:
-                app = build(folder, details)
+            app = build(folder, details)
             device_result('device','install','app','--device',identifier,str(app))
             print('Install returned successfully.')
             launch(identifier)
