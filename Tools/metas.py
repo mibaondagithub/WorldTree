@@ -11,4 +11,4 @@ for root in sys.argv[1:]:
         if p.is_dir(): body = 'folderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n'
         elif p.suffix == '.cs': body = 'MonoImporter:\n  externalObjects: {}\n  serializedVersion: 2\n  defaultReferences: []\n  executionOrder: 0\n  icon: {instanceID: 0}\n'
         else: continue
-        meta.write_text('fileFormatVersion: 2\nguid: '+uuid4().hex+'\n'+body+'  userData: \n  assetBundleName: \n  assetBundleVariant: \n')
+        meta.write_text('fileFormatVersion: 2\nguid: '+uuid4().hex+'\n'+body+'  userData:\n  assetBundleName:\n  assetBundleVariant:\n')

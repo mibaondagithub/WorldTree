@@ -130,7 +130,7 @@ namespace WorldTree
             StopTyping();
             response=null;latency=0;notice="";
             requestKey="ask-"+(++ticket);
-            promptText=string.IsNullOrWhiteSpace(draft)?Suggestion:draft.Trim();
+            promptText=saved||string.IsNullOrWhiteSpace(draft)?Suggestion:draft.Trim();
             string payload=guide.Begin(requestKey,subject,subjectLesson,promptText,Previous());
             if(payload==null)
             {
@@ -177,7 +177,7 @@ namespace WorldTree
             if(id=="saved")
             {
                 if(waiting)UseSaved("待たずに手帳を開きました");
-                else {draft="";Ask(true);}
+                else Ask(true);
                 return;
             }
             if(waiting)return;
@@ -200,6 +200,16 @@ namespace WorldTree
                     }
                     break;
             }
+        }
+        // Give each thought its own line so long Japanese text stays readable.
+        static string Readable(string text)
+        {
+            if(text.Length<23)return text;
+            var cuts=new[]{'。','？','！','、',' '};
+            int best=-1;
+            for(int i=7;i<text.Length-5;i++)
+                if(Array.IndexOf(cuts,text[i])>=0 && (best<0||Abs(i-text.Length/2)<Abs(best-text.Length/2))) best=i;
+            return best>0?text.Substring(0,best+1).TrimEnd()+"\n"+text.Substring(best+1).TrimStart():text;
         }
         partial void Adviser()
         {
@@ -246,7 +256,15 @@ namespace WorldTree
                 ui.Box(x,y+84,657,47,ai?C("D2EBE1"):C("F1DDB4"),14);
                 string mode=ai?"AI応答　"+(latency/1000f).ToString("F1")+" 秒":"保存済みヒント";
                 ui.Label(mode+"　｜　"+notice,x,y+83,635,45,19,ai?Tea:Ink);
-                ui.Label(response.hintJa,x,y+177,644,126,23,Ink,false,TextAnchor.MiddleCenter,true);
+                if(ai)
+                {
+                    ui.Label(Readable(response.hintJa),x,y+142,650,69,22,Ink,false,TextAnchor.MiddleCenter,true);
+                    ui.Box(x,y+213,660,67,C("F1E6CC"),11);
+                    ui.Label("手帳の補足",x-268,y+213,121,49,19,Amber);
+                    ui.Line(x-206,y+194,x-206,y+232,1,A(Amber,.59f));
+                    ui.Left(Readable(Guide.Supplement(subject,subjectLesson)),x-192,y+212,511,65,19,Ink);
+                }
+                else ui.Label(Readable(response.hintJa),x,y+177,633,122,25,Ink,false,TextAnchor.MiddleCenter,true);
             }
             if(!waiting)
             {

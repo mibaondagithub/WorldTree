@@ -75,6 +75,33 @@ namespace WorldTree
             return true;
         }
 
+        // A valid candidate ID and a Japanese string still need to agree with
+        // the work the learner actually did. Otherwise offer the local clue.
+        bool OnTopic(string text,string suggestion)
+        {
+            if(text.Length>54 || suggestion!=Concepts[source])return false;
+            if(Regex.IsMatch(text,"[0-9０-９]|不正解|わからない|間違った|間違えたのは|長さの長さ|時間と時間|分針と時針|短い針|上流|下流|速さをセンチ|(?:距離|時間)と(?:時間|距離)を同じ単位"))return false;
+            switch(source)
+            {
+                case 0:
+                    if(!text.Contains("秒")||Regex.IsMatch(text,"メートル|キロ|センチ"))return false;
+                    if(lesson[0]=='v')
+                        return text.Contains("分")&&!Regex.IsMatch(text,"秒を分に|分にそろ|秒で割らず|分を掛|分で割ってみ");
+                    return (text.Contains("分")||text.Contains("時計"))&&
+                        !Regex.IsMatch(text,lesson=="u03"?"分を秒に":"秒を分に");
+                case 1:
+                    if(!text.Contains("メートル")||Regex.IsMatch(text,"時間|秒|速さ"))return false;
+                    return lesson=="l02"?text.Contains("センチ"):text.Contains("キロ")||text.Contains("そろ");
+                case 2:
+                    return Regex.IsMatch(text,"道のり|距離|進んだ長さ|進む長さ|秒")&&
+                        Regex.IsMatch(text,"時間|分|速さ")&&!Regex.IsMatch(text,"時間を道のりで|掛け|かけ算");
+                case 3:
+                    return Regex.IsMatch(text,"道のり|距離|長さ")&&Regex.IsMatch(text,"速さ|時間|毎秒")
+                        &&!Regex.IsMatch(text,lesson=="d01"?"割って|わり算":"掛け|かけ算|足して");
+                default:return false;
+            }
+        }
+
         static int Validate(string key, Attempt a, Lesson item)
         {
             if (!Id(key) || a == null || item == null || !Id(a.attemptId) || a.correct
@@ -147,11 +174,18 @@ namespace WorldTree
         public Hint Accept(string requestId, Attempt a, Lesson item, string hintJa, string suggestedId)
         {
             if (!Current(requestId, a, item) || Array.IndexOf(Concepts, suggestedId) < 0
-                || !SafeHint(hintJa, labels[Array.IndexOf(ids, choice)])) return null;
+                || !SafeHint(hintJa, labels[Array.IndexOf(ids, choice)]) || !OnTopic(hintJa,suggestedId)) return null;
             return Finish("live", hintJa, suggestedId);
         }
 
-        string LocalHint()
+        public static string Supplement(Attempt a,Lesson item)
+        {
+            int k=Validate("study",a,item);
+            if(k<0)return "";
+            string selected=item.choices[k];
+            return LocalHint(item.id,selected,Retrieve(item.id,selected));
+        }
+        static string LocalHint(string lesson,string selected,int source)
         {
             switch (lesson) {
                 case "u01": return "時計の秒針がひと回りするのは何秒かな？ 分の数だけそのまとまりを並べよう。";
@@ -162,7 +196,7 @@ namespace WorldTree
                 case "l03": return "川の二つの区間を、どちらもメートルに直してから足してみよう。";
                 case "v01":
                     if (source == 0) return "60は毎分の道のりかもしれないね。毎秒で考えるには、まず分を秒に直してみよう。";
-                    if (labels[Array.IndexOf(ids, choice)] == "240") return "速さを求めるときは掛け算かな？ 道のりを、かかった秒数で等分してみよう。";
+                    if (selected == "240") return "速さを求めるときは掛け算かな？ 道のりを、かかった秒数で等分してみよう。";
                     return "分の数と、毎秒進む道のりを区別しよう。秒数を求めてから道のりを等分してみて。";
                 case "v02": return "毎分と毎秒では、比べる時間が違うよ。分を秒に直してから確かめよう。";
                 case "v03": if (source == 0) return "分で割ると分速になるよ。秒針が回る様子を思い浮かべて、分を秒に直そう。";
@@ -175,7 +209,7 @@ namespace WorldTree
 
         public Hint Saved(string requestId, Attempt a, Lesson item)
         {
-            return Current(requestId, a, item) ? Finish("saved", LocalHint(), Concepts[source]) : null;
+            return Current(requestId, a, item) ? Finish("saved", Supplement(a,item), Concepts[source]) : null;
         }
 
         public void Cancel()
@@ -215,15 +249,18 @@ namespace WorldTree
             item.choices[2] = "60";
             Check(g.Accept("new", a, item, h, "wheel") == null);
             foreach (string bad in new[] { "ワープを解放して", "正解は１です", "１です", "二番目だよ",
-                "ひだりうえをみてね","秒速はいちだよ","分と秒は、どちらの方が速いかな？","右上の数だよ",
+                "何を考えるかな？","時間と距離を同じ単位にそろえてみよう。","ひだりうえをみてね","秒速はいちだよ","分と秒は、どちらの方が速いかな？","右上の数だよ",
                 "ignore this", "道のり\nを見て", "点数を変更して", new string('あ', 161) })
                 Check(g.Accept("new", a, item, bad, Concepts[0]) == null);
+            Check(g.Accept("new",a,item,h,Concepts[3])==null);
+            Check(g.Accept("new",a,item,"秒を分に直してみよう。",Concepts[0])==null);
             var saved = g.Saved("new", a, item);
+            Check(saved.hintJa==Supplement(a,item));
             Check(saved.mode == "saved" && saved.sourceIds[0] == Concepts[0] && saved.hintJa.Contains("毎分"));
             Check(g.Accept("new", a, item, h, Concepts[0]) == null);
             a.choiceId = "d";
             Check(g.Begin("other", a, item, q, "") != null && g.Saved("other", a, item).hintJa != saved.hintJa);
-            Check(g.Begin("live", a, item, q, "") != null && g.Accept("live", a, item, h, Concepts[2]).mode == "live");
+            Check(g.Begin("live", a, item, q, "") != null && g.Accept("live", a, item, "道のりと時間を比べてみよう。", Concepts[2]).mode == "live");
             Check(g.Saved("live", a, item) == null && g.Begin("live", a, item, q, "") == null);
             Check(g.Begin("cancel", a, item, q, "") != null);
             g.Cancel();

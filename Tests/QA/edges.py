@@ -1,0 +1,60 @@
+"""Check generated user-visible regression and cancellation traces, including frames."""
+import pathlib
+import re
+import sys
+
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def check(root, mode):
+    root = pathlib.Path(root)
+    data = (root / 'play.log').read_text()
+    require(mode in ('regression', 'interrupt'), 'unrecognized mode')
+    require((root / 'pass.txt').read_text().split()[-1] == mode, 'incorrect run mode')
+    require(data.strip().endswith('WT finish PASS') and data.count('WT finish') == 1, 'incomplete run')
+    require('Exception:' not in data and 'WT finish FAIL' not in data, 'runtime errors')
+    verified = re.findall(r'WT checked (.+)', data)
+    frames = dict(re.findall(r'WT snapshot (\S+) True [^\n]+field=(\w+)', data))
+    if mode == 'regression':
+        needed = ['H hides', 'H restores', 'pinch zoom Field', 'pinch zoom Map',
+                  *['layer ' + str(i) for i in range(7)], 'map returns to close-up',
+                  'reach stele on foot', 'return from lesson to stele', 'walk to owl',
+                  'other finger cannot answer', 'one grade for two touches',
+                  'loss during prerequisite', 'long Japanese input capped',
+                  'saved hint leaves typed question intact', 'tutor retry returns from unit to v01',
+                  'decline warp after win', 'notebook chronology after relapse',
+                  'replayed v01 never rewards twice', 'exam abort', 'three of five is not mastery',
+                  'one-way after warp is not a walking tour', 'all travel data cleared',
+                  'canal first yields fins without warp', 'half bridge and rescue never earns round trip',
+                  'forced fall returns to safe position', 'all travel data cleared']
+        pages = {f'r0{i}-map': 'Map' for i in range(7)}
+        pages.update({'r10-stone': 'Stone', 'r11-long': 'Tutor', 'r12-help': 'Tutor',
+                      'r13-order': 'Notes', 'r14-page': 'Notes', 'r15-results': 'Results',
+                      'r16-canal-molt': 'Molt', 'r17-rescue': 'Field'})
+        require(verified.count('pinch released') == 2, 'pinch cancellation')
+    else:
+        needed = ['model query pending', 'leave cancels inference', 'second request distinct',
+                  'injected timeout uses saved hint', 'model retries after fallback',
+                  'opt out while in flight', 'fresh answer on following request',
+                  'all travel data cleared', 'no stale answer in fresh session']
+        pages = {'r20-timeout': 'Tutor', 'r21-reconnected': 'Tutor', 'r22-clean': 'Tutor'}
+        replies = re.findall(r'WT hint \S+ request=(\S+) mode=(\w+) source=time.seconds suggested=time.seconds ms=(\d+)', data)
+        require(len(replies) == data.count('WT hint ') == 3, 'wrong number of replies')
+        require([item[:2] for item in replies] == [('ask-2', 'saved'), ('ask-3', 'saved'),
+                                                   ('ask-4', 'live')], 'request binding')
+        require(int(replies[0][2]) >= 15000 and 0 < int(replies[2][2]) < 15000, 'deadline')
+    offset = 0
+    for phrase in needed:
+        offset = verified.index(phrase, offset) + 1
+    for shot, page in pages.items():
+        require(frames.get(shot) == page, shot + ' page')
+        png = root / (shot + '.png')
+        require(png.stat().st_size > 10000 and png.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'), shot + ' PNG')
+    print(f'{mode} PASS. {len(needed)} ordered checks, {len(pages)} required frames.')
+
+
+if __name__ == '__main__':
+    check(*sys.argv[1:])
