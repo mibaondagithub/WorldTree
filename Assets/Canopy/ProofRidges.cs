@@ -188,6 +188,16 @@ namespace WorldTree
             yield return FaceBridge(1);yield return Snap("07-adjacent");yield return FaceBridge(-1);
             Expect(standing==29*8+1&&logbook.crossings==0&&logbook.correct==0,"return only by walking");
             yield return Tap("rdhike");yield return Snap("09-home");
+            yield return Tap("pause");yield return Tap("rdquicksave");yield return Tap("rdconfirm");
+            Expect(stored!=null&&stored.bookmark==standing&&stored.read==1,"save from pause");
+            yield return Tap("back");yield return Tap("back");
+            yield return Tap("pause");yield return Tap("confirm");yield return Tap("reset");
+            yield return Tap("rdstart");yield return Tap("rdread");yield return Tap("rdroutes");yield return Tap("back");
+            Expect(desk==Desk.Departure&&logbook.read==1,"protect progress before first landing");
+            yield return Snap("10-leaving");yield return Tap("back");
+            Expect(desk==Desk.Routes&&logbook.read==1,"keep unsaved reading");
+            yield return Tap("back");yield return Tap("rddrop");yield return Tap("rdresume");
+            Expect(page==Page.Field&&climbing&&standing==233&&logbook.read==1,"prior bookmark intact");
         }
 
         IEnumerator Trek()
@@ -256,7 +266,7 @@ namespace WorldTree
                 if(editing)foreach(char c in questions[k])CommitChar(c);
                 else draft=questions[k];
                 yield return Tap("submit");
-                float timeout=Time.realtimeSinceStartup+20;
+                float timeout=Time.realtimeSinceStartup+ReplyLimit+3;
                 while(waiting&&Time.realtimeSinceStartup<timeout)yield return null;
                 Expect(!waiting&&(replyType=="live"||replyType=="saved")&&logbook.GuidedOnce(n*3),"reply settled "+n);
                 if(replyType=="live")

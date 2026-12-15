@@ -294,7 +294,7 @@ namespace WorldTree
             Expect(!waiting&&page==Page.Defeat&&guide.Saved(first,subject,subjectLesson)==null,"leave cancels inference");
             yield return Tap("teach");yield return Tap("submit");
             Expect(waiting&&first!=requestKey,"second request distinct");
-            started-=16;
+            started-=ReplyLimit+1;
             yield return null;yield return null;
             Expect(!waiting&&response?.mode=="saved"&&notice.StartsWith("時間内"),"injected timeout uses saved hint");
             yield return Snap("r20-timeout");
@@ -305,7 +305,7 @@ namespace WorldTree
             yield return Tap("submit");
             var current=requestKey;
             float t=Time.realtimeSinceStartup;
-            while(waiting&&Time.realtimeSinceStartup-t<17)yield return null;
+            while(waiting&&Time.realtimeSinceStartup-t<ReplyLimit+3)yield return null;
             Expect(response!=null && response.requestId==current && current!=first && response.mode=="live","fresh answer on following request");
             yield return Snap("r21-reconnected");
             yield return Tap("submit");yield return Tap("back");yield return Tap("field");

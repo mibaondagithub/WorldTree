@@ -52,6 +52,9 @@ namespace WorldTree
                         default:ResetSheet();Sheet(Desk.Routes);break;
                     }
                     break;
+                case "rddrop":
+                    if(desk==Desk.Departure&&selectingStart){selectingStart=false;SetPage(Page.Title);}
+                    break;
                 case "rdterms": if(desk==Desk.Duel)Sheet(Desk.Premise);break;
                 case "rdreturn": if(desk==Desk.Premise)Sheet(Desk.Duel);break;
                 case "rdspirit": InviteSpirit();break;
@@ -72,6 +75,7 @@ namespace WorldTree
                 case "rdaward": Shed();break;
                 case "rdsave": Sheet(Desk.Save);break;
                 case "rdconfirm": if(desk==Desk.Save)SaveBranch();break;
+                case "windRetry": if(windExam&&desk==Desk.Trial)EnterWind(0);break;
                 case "rdexam": BeginPaired();break;
                 case "rdreport": Sheet(Desk.Trial);break;
                 case "rdaid": if(!Paired){aid=true;logbook.Guide(selectedQuestion);}break;

@@ -1,6 +1,6 @@
 """Encode a local Mac test capture. Only the game's rendered frames and audio are read."""
 from pathlib import Path
-import csv, json, math, subprocess, sys
+import csv, json, math, re, subprocess, sys
 
 d = Path(sys.argv[1]).resolve(strict=True)
 out = Path(sys.argv[2]).resolve()
@@ -38,7 +38,9 @@ version=(d/"pass.txt").read_text().split()[1]
 revision=(d.parent.parent/"revision").read_text().strip()[:8]
 header=next(line.split() for line in eventlog if " WT proof " in line)
 width=int(header[4].split("x")[0])
-hints={s.split("mode=")[1].split()[0] for s in eventlog if " WT hint " in s}
+hints={s.split("mode=")[1].split()[0] for s in eventlog if (" WT hint " in s or " WT synthetic " in s)}
+if any(" WT tap saved -> Tutor" in s for s in eventlog):
+    hints.add("saved")
 legend=({"saved"}==hints and "保存済みヒント" or {"live"}==hints and "端末内で生成した応答" or "ゲーム内の表示を参照")
 strip=out.with_suffix(".label.png")
 chapters=out.with_suffix(".chapters")
@@ -49,6 +51,23 @@ subprocess.run(["xcrun","swift",str(Path(__file__).with_name("Recording.swift"))
 meta=[";FFMETADATA1"]
 markers=[]
 for marker,title in [
+    ("tap rdstart -> Courses","学びの枝を選ぶ"),
+    ("tap idx -> Courses","ことばで探す"),
+    ("tap rdexhibit -> Courses","木霊の体験工房"),
+    ("tap rdsource -> Courses","研究の窓"),
+    ("tap rdtravel -> Field","石碑への道"),
+    ("tap windRace -> Sky","雲鯨の試練"),
+    ("tap windAgain -> Sky","星門をくぐる"),
+    ("tap windQuiz -> Courses","雲鯨の問い"),
+    ("tap stars -> Map","知の星図"),
+    ("tap rdduel -> Courses","木霊との知恵くらべ"),
+    ("tap rdspirit -> Tutor","精霊に質問する"),
+    ("tap rdnotes -> Courses","まちがいノート"),
+    ("tap rdaward -> Courses","枝の記憶"),
+    ("tap rdcross -> Field","分野を越える転移"),
+    ("tap rdexam -> Courses","二つの枝の総合試験"),
+    ("tap rdhistory -> Courses","枝の記録"),
+    ("tap rdresume -> Field","しおりから再開"),
     ("tap start -> Field","数学の草原"),
     ("music Canal ","物理の水路"),
     ("tap map -> Map","世界樹"),
@@ -84,7 +103,7 @@ subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-n","-f","concat",
     "-map","[video]","-map","1:a","-map_chapters","3",
     "-c:v","libx264","-crf","17","-threads","4","-preset","veryfast",
     "-af",sync+",apad","-c:a","aac","-b:a","224k","-shortest",
-    "-movflags","+faststart","-metadata","title=WorldTree beta 0.1 | Mac",str(out)],check=True)
+    "-movflags","+faststart","-metadata","title="+re.search(r'const string Title\s*=\s*"([^"]+)"',(Path(__file__).resolve().parents[1]/"Assets/Core/Beta.cs").read_text())[1]+" | "+version+" | Mac",str(out)],check=True)
 meta=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_entries",
     "stream=codec_name,codec_type,width,height,channels,sample_rate,duration:chapter=start_time,end_time",
     "-of","json",str(out)]))

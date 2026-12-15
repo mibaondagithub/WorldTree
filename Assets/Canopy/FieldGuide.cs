@@ -15,6 +15,15 @@ namespace WorldTree
             float x=ui.X,y=ui.Y;
             switch(desk)
             {
+                case Desk.Departure:
+                    ui.Frame(x,y,835,428);
+                    ui.Label("旅を終えますか？",x,y-134,750,68,35,Ink,true);
+                    ui.Rule(x,y-85,637,Amber);
+                    ui.Label("出発前に読んだ章や解いた問題も、しおりに残せます。\n保存せずに戻ると、今回の進み具合は失われます。",x,y-20,762,110,23,Ink);
+                    ui.Button("back","続ける",x-253,y+124,181,63,23,0);
+                    ui.Button("rdsave","しおりを保存",x-29,y+124,246,63,22,1);
+                    ui.Button("rddrop","タイトルへ",x+228,y+124,230,63,22,3);
+                    break;
                 case Desk.Tales:DrawTales(x,y);break;
                 case Desk.Closing:DrawClosing(x,y);break;
                 case Desk.Night:DrawFestival(x,y);break;

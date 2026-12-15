@@ -19,6 +19,9 @@ namespace WorldTree
         string requestKey;
         string draft="",composition="",notice="",promptText="";
         bool editing,waiting;
+        const float ReplyLimit=32f;
+        int lastTick=-1;
+        string Thinking=>"端末内で考え中…　"+Min((int)ReplyLimit,Max(0,(int)(Time.realtimeSinceStartup-started)))+" 秒";
         float started;
         int latency;
         Keyboard hardware;
@@ -168,8 +171,10 @@ namespace WorldTree
         partial void TickTutor()
         {
             if(!waiting)return;
+            int tick=(int)(Time.realtimeSinceStartup-started);
+            if(tick!=lastTick){lastTick=tick;dirty=true;}
             if(leafTutor){PollLeaf();return;}
-            if(Time.realtimeSinceStartup-started>15){UseSaved("時間内に返事が届きませんでした");return;}
+            if(Time.realtimeSinceStartup-started>ReplyLimit){UseSaved("時間内に返事が届きませんでした");return;}
             var state=provider.Poll(ticket,out var answer);
             if(state==0)return;
             if(state<0){UseSaved("AI の返事を取得できませんでした");return;}
@@ -251,7 +256,7 @@ namespace WorldTree
                 ui.Button("forget","消す",x+286,y-88,89,57,18);
                 ui.Button("submit",draft.Length==0?"例で聞く":"質問する",x-166,y+6,306,57,22,1);
             }
-            else ui.Label("端末内で考え中…",x-166,y+6,294,49,21,Tea);
+            else ui.Label(Thinking,x-166,y+6,294,49,20,Tea);
             ui.Button("saved",waiting?"待たずにヒントを見る":"保存ヒントを見る",x+166,y+6,306,57,21,2);
             if(response==null)
             {

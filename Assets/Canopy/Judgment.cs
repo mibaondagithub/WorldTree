@@ -8,6 +8,7 @@ namespace WorldTree
     public sealed partial class Journey
     {
         int selectedQuestion,picked,trialIndex,trialHits,reviewIndex,adorn=-1;
+        bool newBell;
         bool aid,showWork,firstLight,finalReport,trialPass,showAll;
         int[] schedule;
         readonly int[] responses=new int[5];
@@ -24,6 +25,7 @@ namespace WorldTree
         }
         void ResetSheet()
         {
+            windExam=newBell=false;
             schedule=null;
             trialIndex=trialHits=0;
             aid=showWork=firstLight=finalReport=trialPass=false;
@@ -36,7 +38,7 @@ namespace WorldTree
         }
         void StartLeaf(int k,bool test)
         {
-            if(!test)schedule=null;
+            if(!test){schedule=null;windExam=false;}
             selectedQuestion=test?schedule[trialIndex]:chosen*3+k;
             showWork=aid=firstLight=finalReport=false;picked=-1;adorn=-1;
             Sheet(Desk.Duel);
@@ -56,11 +58,17 @@ namespace WorldTree
             {
                 responses[trialIndex]=selection;
                 if(hit)trialHits++;
-                if(++trialIndex<5){StartLeaf(0,true);return;}
+                if(++trialIndex<5)
+                {
+                    if(windExam&&trialIndex==2)EnterWind(1);
+                    else StartLeaf(0,true);
+                    return;
+                }
                 // Only a completed assessment affects the travel record.
                 for(int k=0;k<5;k++)logbook.Answer(canopy,schedule[k],responses[k],false);
                 trialPass=logbook.FinishExam(canopy,chosen,trialHits);
                 hit=trialHits>=4;
+                newBell=hit&&windExam&&logbook.RingBell(chosen);
                 Sheet(Desk.Trial);
             }
             else
@@ -92,7 +100,7 @@ namespace WorldTree
         void DrawProblem(float x,float y)
         {
             int f=CurrentField;
-            string title=Paired?"二つの枝の総合試験":"木霊との知恵くらべ";
+            string title=windExam?"雲鯨の問い":Paired?"二つの枝の総合試験":"木霊との知恵くらべ";
             string caption=canopy.fields[f].name+"　・　"+ShortSteps[CurrentLeaf%8];
             Banner(title,caption,x,y);
             ui.Frame(x,y-74,1080,465);
@@ -188,9 +196,9 @@ namespace WorldTree
         }
         void DrawExamReport(float x,float y)
         {
-            Banner("総合試験　・　結果",Course.name+" と "+Neighbor.name,x,y);
+            Banner(windExam?"雲鯨の試練　・　結果":"総合試験　・　結果",Course.name+" と "+Neighbor.name,x,y);
             ui.Frame(x,y-16,1064,579);
-            ui.Label(trialHits+" / 5　　"+(trialHits>=4?trialPass?"習得の星が灯った":"合格":"もう一歩"),x,y-229,870,79,39,trialHits>=4?Tea:Vermilion,true);
+            ui.Label(trialHits+" / 5　　"+(trialHits>=4?newBell?"雲鯨の鈴を手に入れた":trialPass?"習得の星が灯った":"合格":"もう一歩"),x,y-229,870,79,39,trialHits>=4?Tea:Vermilion,true);
             ui.Label("4 問以上で習得。各行を押すと、選んだ答えと解き方が見られます。",x,y-161,912,42,20,Muted);
             ui.Rule(x,y-123,920,Amber);
             for(int i=0;i<5;i++)
@@ -207,7 +215,8 @@ namespace WorldTree
             }
             ui.Button("rdread","教科書",x-330,y+332,282,60,21,4);
             ui.Button("rdnotes","復習へ",x-20,y+332,286,60,21,0);
-            ui.Button("rdexam","もう一度受ける",x+314,y+332,322,62,22,1);
+            if(windExam)ui.Button("windRetry","雲鯨ともう一度",x+314,y+332,322,62,22,1);
+            else ui.Button("rdexam","もう一度受ける",x+314,y+332,322,62,22,1);
         }
     }
 }

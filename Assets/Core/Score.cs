@@ -73,7 +73,7 @@ namespace WorldTree
         {
             KeepTime();
             int state=page==Page.Title||page==Page.Map||page==Page.Molt||page==Page.Compare||page==Page.Postcard?3:
-                page==Page.Battle||page==Page.Courses&&desk==Desk.Duel?2:
+                OnWind||page==Page.Battle||page==Page.Courses&&desk==Desk.Duel?2:
                 page==Page.Courses?4+Clan:climbing?4+canopy.fields[standing/8].group:region==Beta.Math?0:1;
             if(state!=scoreId)
             {

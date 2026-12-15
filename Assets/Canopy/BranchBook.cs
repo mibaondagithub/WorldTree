@@ -7,7 +7,7 @@ namespace WorldTree
     [Serializable] internal sealed class BranchBook
     {
         const int Solved=1, Guided=2, Unaided=4, LastWrong=8, Missed=16;
-        const int Visited=1, Studied=2, Crossed=4, Passed=8, ByFoot=16;
+        const int Visited=1, Studied=2, Crossed=4, Passed=8, ByFoot=16, Chimed=32;
         public int edition=2, bookmark;
         public int[] answers=new int[Canopy.Questions], leaves=new int[Canopy.Leaves];
         public int[] exams=new int[Canopy.Leaves];
@@ -16,6 +16,21 @@ namespace WorldTree
         public int[] bonds=new int[6];
         public int visits, read, correct, mastered, crossings, pending, independent, fallen, awakened;
         public int Flags(int n)=>leaves[n];
+        public bool HasBell(int n)=>(leaves[n]&Chimed)!=0;
+        public int Bells
+        {
+            get
+            {
+                int count=0;
+                foreach(int entry in leaves)if((entry&Chimed)!=0)count++;
+                return count;
+            }
+        }
+        public bool RingBell(int n)
+        {
+            if(!Mastered(n)||HasBell(n))return false;
+            leaves[n]|=Chimed;return true;
+        }
         public bool Seen(int n)=>(leaves[n]&Visited)!=0;
         public bool Read(int n)=>(leaves[n]&Studied)!=0;
         public bool Walked(int n)=>(leaves[n]&ByFoot)!=0;
@@ -146,7 +161,7 @@ namespace WorldTree
             int v=0,r=0,c=0,m=0,x=0,p=0,a=0,f=0;
             for(int n=0;n<leaves.Length;n++)
             {
-                if((uint)leaves[n]>=32||(uint)exams[n]>999999)return false;
+                if((uint)leaves[n]>=64||(uint)exams[n]>999999||HasBell(n)&&!Mastered(n))return false;
                 if(Seen(n))v++;
                 if(Read(n))r++;
                 if(Mastered(n))m++;

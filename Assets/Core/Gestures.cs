@@ -42,6 +42,12 @@ namespace WorldTree
             if(keys!=null)
             {
                 if(keys.escapeKey.wasPressedThisFrame) {ActionFor("back");return;}
+                if(OnWind)
+                {
+                    if(keys.leftArrowKey.wasPressedThisFrame||keys.aKey.wasPressedThisFrame)ActionFor("windL");
+                    if(keys.upArrowKey.wasPressedThisFrame||keys.sKey.wasPressedThisFrame||keys.wKey.wasPressedThisFrame)ActionFor("windC");
+                    if(keys.rightArrowKey.wasPressedThisFrame||keys.dKey.wasPressedThisFrame)ActionFor("windR");
+                }
                 if(page==Page.Field)
                 {
                     if(keys.mKey.wasPressedThisFrame){OpenMap();return;}

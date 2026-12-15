@@ -75,7 +75,7 @@ namespace WorldTree
             }
             yield return Tap("submit");
             float then=Time.realtimeSinceStartup;
-            while(waiting && Time.realtimeSinceStartup-then<16)yield return null;
+            while(waiting && Time.realtimeSinceStartup-then<ReplyLimit+3)yield return null;
             yield return Snap("19-advice");
             Expect(response!=null&&response.mode==(live?"live":"saved")&&response.attemptId=="act1"&&trials.Errors[0].hintUsed,"mode & error linked to hint");
             Expect(trials.Errors.Count==1&&!unlocked&&lessonsDone==0,"hint does not score or duplicate");

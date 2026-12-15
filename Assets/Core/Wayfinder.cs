@@ -23,6 +23,7 @@ namespace WorldTree
                 case Page.Title: Cover();break;
                 case Page.Field: if(climbing)RidgeHud();else Hud();break;
                 case Page.Courses: DrawCourses();break;
+                case Page.Sky: DrawWind();break;
                 case Page.Map: DrawMap();break;
                 case Page.Pause: PauseSheet();break;
                 case Page.Confirm:
@@ -117,7 +118,9 @@ namespace WorldTree
             ui.Frame(x,y,632,626);
             ui.Label("旅のひと休み",x,y-245,520,70,39,Ink,true);
             ui.Rule(x,y-197,467,Amber);
-            ui.Label("枝の進み具合は、全分野の手帳から保存できます。",x,y-155,550,48,21,Vermilion);
+            if(climbing||logbook.visits+logbook.read+logbook.fallen+logbook.correct+logbook.AwardCount()>0)
+                ui.Button("rdquicksave","枝のしおりを保存　・　風の谷は対象外",x,y-155,471,52,20,4);
+            else ui.Label("風の谷の記録は、今回の旅の間だけです。",x,y-155,550,48,21,Vermilion);
             ui.Label("音量　"+RoundToInt(musicVolume*100)+"％",x,y-86,250,50,24,Ink);
             ui.Button("vol-","−",x-181,y-86,78,54,30);
             ui.Button("vol+","＋",x+181,y-86,78,54,30);
@@ -238,7 +241,7 @@ namespace WorldTree
         {
             Cue("click");
             dirty=true;
-            if(ChartAction(id)||RidgeAction(id))return;
+            if(WindAction(id)||ChartAction(id)||RidgeAction(id))return;
             switch(id)
             {
                 case "start":StartSession(); break;

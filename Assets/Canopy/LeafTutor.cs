@@ -99,7 +99,7 @@ namespace WorldTree
         }
         void PollLeaf()
         {
-            if(Time.realtimeSinceStartup-started>8.5f){LeafFallback("時間内に返事が届きませんでした");return;}
+            if(Time.realtimeSinceStartup-started>ReplyLimit){LeafFallback("時間内に返事が届きませんでした");return;}
             int status=provider.Poll(ticket,out var r);
             if(status==0)return;
             int k=r==null?-1:Array.IndexOf(ReadingKinds,r.suggestedId);
@@ -148,7 +148,7 @@ namespace WorldTree
                 ui.Button("forget","消す",x+293,y-77,90,54,19);
                 ui.Button("submit",draft.Length==0?"例で聞く":"質問する",x-173,y+6,326,57,21,1);
             }
-            else ui.Label("端末内で考え中…",x-173,y+6,321,53,22,Tea);
+            else ui.Label(Thinking,x-173,y+6,321,53,20,Tea);
             ui.Button("saved",waiting?"待たずに手帳を開く":"保存ヒントを読む",x+173,y+6,326,57,21,2);
             if(replyType=="")
             {

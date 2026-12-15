@@ -10,9 +10,10 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 PATHS=(".gitignore","Assets","Packages","ProjectSettings","Curriculum",
        "Tools/trails.py","Tools/bind_trails.py","Tools/quiz_audit.py","Tools/branches_music.py",
+       "Tools/publish_trails.py","Tools/check_handbook.py","docs/quality","docs/beta/ORCA_02.md",
        "Tools/Native","Tools/build-beta-mac.sh","Tools/export-beta-ipad.sh",
        "Tools/build-game.sh","Tools/build-simulator.sh","Tools/orchestra.py","Tools/Paper.swift",
-       "docs/beta/PLAY_JA.md","docs/beta/FIELDS.md","docs/beta/ASSETS.md","docs/beta/licenses",
+       "docs/beta/PLAY_02_JA.md","docs/beta/PLAY_JA.md","docs/beta/FIELDS.md","docs/beta/ASSETS.md","docs/beta/licenses",
        "docs/beta/fixture.json","Tests/QA/solutions.json","Tests/Experiment","Tests/Blind",
        "Tests/RaterA/assessment.json","Tests/RaterB/assessment.json")
 PREFIX="WorldTree/"
@@ -51,12 +52,14 @@ def instructions(sha):
 게임 입력 커밋 `{sha}`에서 추출했다. 실제 앱을 열려면 별도의 Mac 실행본을 사용한다. 이 보관본에는 게임 소스·자산과 .meta, 패키지와 프로젝트 설정, 네이티브 코드, 빌드 스크립트, 원고와 읽을거리, 글꼴 라이선스와 합성 사례가 있다. 42개 분야의 336단원은 `Assets/Resources/Canopy.json`에 들어 있다. `python3 -B Tools/bind_trails.py`로 원고와 대조할 수 있다. 서버 연결 설정과 개발자 인증서, 원본 로그, Git 이력, 외부 기기 설치 도구는 제외했다.
 
 1. 압축을 새 경로에 모두 풀고 Mac의 Unity Hub에서 Assets와 Packages가 있는 WorldTree 폴더를 추가한다.
-2. Unity 6000.7.0f1에서 `Assets/Scenes/FirstWalk.unity`를 열고 재생한다. [일본어 조작](docs/beta/PLAY_JA.md) · [제작 근거](docs/beta/ASSETS.md) · [학문 분류](docs/beta/FIELDS.md)
+2. Unity 6000.7.0f1에서 `Assets/Scenes/FirstWalk.unity`를 열고 재생한다. [일본어 조작](docs/beta/PLAY_02_JA.md) · [제작 근거](docs/beta/ASSETS.md) · [학문 분류](docs/beta/FIELDS.md)
 3. 에디터에서는 기기 내 모델용 Mac 보조 실행 파일을 별도로 만들기 전까지 저장 힌트를 사용한다. 완전한 Mac 앱의 빌드 단계가 모델 보조 파일을 포함한다.
+
+공부 자료를 다시 만들려면 Python에 ReportLab과 PyMuPDF가 필요하다. 한국어 글꼴은 Mac에 설치된 malgun.ttf와 malgunbd.ttf의 폴더를 WT_KR_FONTS로 지정한다. 배포용 파일에는 이 글꼴 원본을 포함하지 않는다. 게임 실행에 필요하지 않다.
 
 ## 이 소스로 새 빌드를 만들려면
 
-원래 Mac 저장소의 도구와 Git 이력은 그대로 보존되어 있다. 그곳에서는 docs/beta/BUILD.md를 따른다. 이 묶음만 보유한 경우 기존 저장소 밖의 새 폴더에 풀고 Unity를 처음 열기 전에 기준 소스를 로컬 Git에 먼저 커밋한다. 빌더는 입력 커밋과 변경 상태를 확인한다. 패키지 해석이나 Unity 라이선스 확인에 네트워크가 필요할 수 있다.
+원래 Mac 저장소의 도구와 Git 이력은 그대로 보존되어 있다. 그곳에서는 docs/beta/BUILD_02.md를 따른다. 이 묶음만 보유한 경우 기존 저장소 밖의 새 폴더에 풀고 Unity를 처음 열기 전에 기준 소스를 로컬 Git에 먼저 커밋한다. 빌더는 입력 커밋과 변경 상태를 확인한다. 패키지 해석이나 Unity 라이선스 확인에 네트워크가 필요할 수 있다.
 
 ```bash
 # 새 경로에 푼 WorldTree 폴더에서만 실행

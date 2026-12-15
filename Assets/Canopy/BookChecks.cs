@@ -65,6 +65,20 @@ namespace WorldTree
                     before=h;checks++;
                 }
             }
+            var wind=new CloudPath();
+            for(int n=0;n<Canopy.Leaves;n++)
+            for(int stage=0;stage<2;stage++)
+            for(int finger=-1;finger<=2;finger++)
+            {
+                wind.Start(n,stage);
+                for(int frame=0;frame<210&&!wind.ended;frame++)
+                {
+                    wind.Position(finger==2?wind.target:finger);
+                    wind.Tick(.06f);
+                }
+                Need(wind.ended&&(finger==2?wind.stars==5:!wind.enough),"sky gates "+n);
+            }
+            Debug.Log("WT cloud passes checked for 336 sites x 2 stages x 4 steering patterns");
             Debug.Log("WT 42 ridge routes OK samples="+checks+" exhibits="+combinations+" winning="+answers);
         }
         public static void Content()
@@ -102,7 +116,7 @@ namespace WorldTree
             for(int n=0;n<Canopy.Leaves;n++)
             {
                 journal.Visit(n,true);journal.Study(n);journal.Study(n);
-                Need(!journal.Cross(n),"early bridge "+n);
+                Need(!journal.Cross(n)&&!journal.RingBell(n),"early bridge or bell "+n);
                 for(int k=0;k<3;k++)
                 {
                     int q=n*3+k;
@@ -131,6 +145,7 @@ namespace WorldTree
                     Need(journal.FinishExam(data,n,3+i)==(i==1),"exam "+n);
                 }
             }
+            for(int n=0;n<Canopy.Leaves;n++)Need(journal.RingBell(n)&&!journal.RingBell(n),"unique bell "+n);
             Need(correct==1008&&wrong==3024&&journal.visits==336&&journal.read==336&&journal.crossings==336&&journal.correct==1008&&
                  journal.fallen==1008&&journal.mastered==336&&journal.pending==0&&journal.independent==0&&journal.Marks==6&&journal.Valid(),"totals");
             for(int f=0;f<42;f++)journal.badges[f]=1;
@@ -143,7 +158,7 @@ namespace WorldTree
             Need(journal.Valid(),"festival");
             string saved=JsonUtility.ToJson(journal);
             var copy=JsonUtility.FromJson<BranchBook>(saved);
-            Need(copy.Valid()&&copy.AwardCount()==42&&JsonUtility.ToJson(copy)==saved,"bookmark round trip");
+            Need(copy.Valid()&&copy.Bells==336&&copy.AwardCount()==42&&JsonUtility.ToJson(copy)==saved,"bookmark round trip");
             copy.ends[2]=3;
             Need(!copy.Valid(),"invalid ending");copy.ends[2]=1;
             copy.answers[0]=-1;

@@ -141,14 +141,31 @@ namespace WorldTree
             Debug.Log($"WT drag {f} state look={lookId} pinch={pinchId} end yaw={yaw} range={range} map={mapYaw}");
             SendPoint(f,at+delta,Phase.Ended);yield return null;yield return null;
         }
+        static bool FrameReady(string path)
+        {
+            if(!File.Exists(path))return false;
+            try
+            {
+                using(var f=File.Open(path,FileMode.Open,FileAccess.Read,FileShare.ReadWrite))
+                {
+                    if(f.Length<80)return false;
+                    f.Seek(-8,SeekOrigin.End);
+                    return f.ReadByte()=='I'&&f.ReadByte()=='E'&&f.ReadByte()=='N'&&f.ReadByte()=='D'
+                        &&f.ReadByte()==174&&f.ReadByte()==66&&f.ReadByte()==96&&f.ReadByte()==130;
+                }
+            }
+            catch(IOException){return false;}
+        }
         IEnumerator Snap(string name)
         {
             yield return new WaitForSecondsRealtime(.21f);
             var path=Path.Combine(proof,name+".png");
             ScreenCapture.CaptureScreenshot(path);
             float start=Time.realtimeSinceStartup;
-            while(!File.Exists(path)&&Time.realtimeSinceStartup-start<3)yield return null;
-            if(!File.Exists(path))throw new IOException("Missing frame "+name);
+            // CaptureScreenshot writes asynchronously. A busy machine may open the file
+            // several frames late; require the final PNG chunk, not an empty file.
+            while(!FrameReady(path)&&Time.realtimeSinceStartup-start<24f)yield return null;
+            if(!FrameReady(path))throw new IOException("Missing or incomplete frame "+name);
             if(film!=null)yield return new WaitForSecondsRealtime(name=="19-advice"||name=="36-postcard"?4f:
                 name=="15-battle"||name=="00-title"||name=="30-twins"||name=="08-atlas"||name=="36-quests"?2.3f:1.08f);
             Debug.Log("WT snapshot "+name+" "+File.Exists(path)+" "+actor.position.ToString("F3")+" yaw="+yaw+" region="+region+" field="+page);
@@ -176,6 +193,7 @@ namespace WorldTree
         {
             yield return Snap("00-title");
             if(scenario=="philosophy"||scenario=="economics"){yield return BranchDemo(scenario=="economics");yield break;}
+            if(scenario=="wind"){yield return SkyChallenge();yield break;}
             if(scenario=="index"){yield return IndexWalk();yield break;}
             if(scenario=="trek"){yield return Trek();yield break;}
             if(scenario=="spirit"){yield return ConsultBranches();yield break;}

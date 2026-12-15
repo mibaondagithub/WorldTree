@@ -13,7 +13,7 @@ namespace WorldTree
         enum Page
         {
             Title, Field, Map, Pause, Confirm, Choice, Battle, Defeat, Victory, Tutor, Notes,
-            Book, Lesson, Status, Quest, Trial, Results, Molt, Stone, Talk, Compare, Help, Gate, Postcard, Courses
+            Book, Lesson, Status, Quest, Trial, Results, Molt, Stone, Talk, Compare, Help, Gate, Postcard, Courses, Sky
         }
         Page page=Page.Title;
         Silk ui;
@@ -295,7 +295,7 @@ namespace WorldTree
             if(page==Page.Title) {actor.position=safe;avatar.rotation=Quaternion.Euler(0,145,0);}
             if(now>toastUntil&&toast.Length!=0){toast="";dirty=true;}
             if(moodUntil<=now)mood=speed>.1f?Mood.Walk:Mood.Idle;
-            TickAdventure(dt);
+            TickAdventure(dt);TickWind(dt);
             zone=MoveTowards(zone,AirTone,dt*.8f);
             Palette.Set(zone,stageZoom>=.71f?1:0,now);HighSky();
             if(world.gameObject.activeSelf)
@@ -306,7 +306,8 @@ namespace WorldTree
                 avatar.localScale=Vector3.one*(1+Min(stage,5)*.07f);
                 TickLandscape(dt);
             }
-            CameraPose(dt);FramePortrait();TickSound(dt);
+            if(InSky)skyPath.View(cam);else CameraPose(dt);
+            FramePortrait();TickSound(dt);
             if(dirty || page==Page.Map && (mapMoving || stageZoom<1))Draw();
             if(page==Page.Field&&!noHud && pad && thumb)
             {
@@ -317,8 +318,8 @@ namespace WorldTree
             AnimateUI(dt);
             RecordFrame();
         }
-        void OnApplicationPause(bool paused){ if(initialized) {ResetContacts();dirty=true;if(paused&&!simulated&&page==Page.Field)SetPage(Page.Pause);} }
-        void OnApplicationFocus(bool focused){if(initialized&&!simulated){ResetContacts();dirty=true;}}
+        void OnApplicationPause(bool paused){ if(initialized) {ResetContacts();dirty=true;if(paused&&!simulated){if(page==Page.Field)SetPage(Page.Pause);else FreezeSky();}} }
+        void OnApplicationFocus(bool focused){if(initialized&&!simulated){ResetContacts();dirty=true;if(!focused)FreezeSky();}}
         partial void StartProof();
         partial void RecordFrame();
         partial void BuildLandscape();

@@ -146,6 +146,7 @@ namespace WorldTree
             WalkingPad();
             if(near!="")
             {
+                ui.Button("windRace",logbook.HasBell(standing)?"★ 雲鯨の試練":"雲鯨の試練",w-174,h-254,268,60,22,4);
                 ui.Button("rdstone","石碑を読む",w-174,h-177,270,63,25,0);
                 ui.Button("rdduel","木霊に挑む",w-174,h-96,270,67,25,1);
             }

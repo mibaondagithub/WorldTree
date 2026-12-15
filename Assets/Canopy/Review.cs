@@ -105,11 +105,11 @@ namespace WorldTree
             }
             ui.Label(lead<0?"最初の一問から":Patrons[lead]+(second>=0?" と "+Patrons[second]:" の枝"),x+318,y-237,375,56,24,Gold,true);
             ui.Rule(x+318,y-195,331,Gold);
-            string[] names={"訪れた石碑","読んだ章","初正解","初回・ヒントなしで正解","合格した章","渡った転移門","復習する問い"};
-            int[] count={logbook.visits,logbook.read,logbook.correct,logbook.independent,logbook.mastered,logbook.crossings,logbook.pending};
+            string[] names={"訪れた石碑","読んだ章","初正解","初回・ヒントなしで正解","合格した章","渡った転移門","復習する問い","雲鯨の鈴"};
+            int[] count={logbook.visits,logbook.read,logbook.correct,logbook.independent,logbook.mastered,logbook.crossings,logbook.pending,logbook.Bells};
             for(int i=0;i<names.Length;i++)
             {
-                float v=y-158+44*i;
+                float v=y-161+40*i;
                 ui.Left(names[i],x+139,v,235,43,18,Foam);
                 ui.Label(count[i].ToString(),x+439,v,79,41,21,Jade);
             }
@@ -139,7 +139,7 @@ namespace WorldTree
             string[] title={"自由に出発","石碑と木霊","橋と転移門","総合試験","まちがいノート","保存と研究"};
             string[] desc={
                 "上の枝、左の分野、右の高さを選びます。出発後は、ふもとから歩いたり、どこからでも章を読んだりできます。",
-                "左の輪で移動、右をなぞって見回します。正面の巻物で学び、木霊に挑戦。体験で図を動かせます。",
+                "左の輪で移動、右をなぞって見回します。石碑で学び、木霊に挑戦。雲鯨の試練では、雨雲をよけて五問に答えます。",
                 "上り道で次の高さへ。左右の橋は隣の分野に続きます。章で一問正解すると、つながる枝への転移門が開きます。",
                 "この章の三問と、つながる枝の同じ高さから二問。五問中四問で習得の星です。何度でも受けられます。",
                 "最新の誤答と保存ヒントを見て再挑戦。負けたときは「精霊に質問する」から端末内の AI にも聞けます。",

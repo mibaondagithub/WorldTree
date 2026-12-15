@@ -23,7 +23,7 @@ namespace WorldTree
         const string Shelf="WT_Crown_Book_02";
         BranchBook stored;
         string snapshot="";
-        enum Desk { Routes, Index, Lesson, Source, Duel, Premise, Feedback, Trial, Notes, History, Save, Award, Guide, Project, Travel, Tales, Closing, Night }
+        enum Desk { Routes, Index, Lesson, Source, Duel, Premise, Feedback, Trial, Notes, History, Save, Award, Guide, Project, Travel, Tales, Closing, Night, Departure }
         Desk desk,afterSheet=Desk.Routes;
         int Area=>chosen/8;
         int Elevation=>chosen%8;
@@ -134,6 +134,10 @@ namespace WorldTree
             ResetSheet();
             if(selectingStart)
             {
+                if(logbook.read+logbook.fallen+logbook.correct+logbook.AwardCount()>0)
+                {
+                    Sheet(Desk.Departure);return;
+                }
                 selectingStart=false;
                 SetPage(Page.Title);return;
             }
@@ -242,6 +246,10 @@ namespace WorldTree
         }
         bool RidgeAction(string id)
         {
+            if((page==Page.Pause||page==Page.Confirm)&&id=="rdquicksave")
+            {
+                OpenCourses(climbing?standing:chosen,Desk.Save);return true;
+            }
             if(id=="rdstart"){OpenFromTitle(false);return true;}
             if(id=="rdresume"&&page==Page.Title){OpenFromTitle(true);return true;}
             if(id=="rdatlas"&&page==Page.Map)
