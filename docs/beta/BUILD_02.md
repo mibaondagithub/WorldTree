@@ -31,10 +31,13 @@ bash Tests/QA/check-pipes.sh
 bash Tests/QA/check-recording.sh
 python3 -B Tests/QA/compare_responses.py selftest
 python3 -B Services/test_experiment.py
+python3 -B Services/report.py
 python3 -B Services/check_relay.py "$d/Mac/WorldTree.app/Contents/Helpers/TreeTutor"
 python3 -B Tools/payload_check.py "$id"
 python3 -B Tools/replay_atlas.py "$id" check
 ```
+
+[이전 12쌍 실험의 재집계](../../Tests/Experiment/README.md)는 당시의 지시문과 측정값을 사용하며 모델을 호출하지 않는다. 0.2에서 새로 얻은 게임의 응답 건수와는 별도로 보고한다.
 
 녹화 자막 시험은 실제 녹화의 네 가지 가로 폭에서 저장 단서, 기기 내 생성, 그 밖의 화면에 붙일 일본어 표시를 조판한다. 글자가 겹치는 두 예시는 파일을 쓰기 전에 중단되는지도 검사한다.
 
