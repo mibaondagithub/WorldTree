@@ -9,7 +9,7 @@
 1. 이 Mac의 주 저장소에서 [WorldTree.app](../../Builds/Beta/0.2-79c406b/Mac/WorldTree.app)을 연다. Apple Silicon용 로컬 서명 앱이다. 두 판은 표시 이름과 앱 식별자가 같다. 0.1이 열린 상태에서는 [0.2 새 창 열기](../../Tools/play-mac.command)를 한 번 실행한다. 이 도구는 커밋·판본·로컬 서명을 확인한 뒤 지정한 경로에서 새 창을 연다. 이미 0.2를 플레이하고 있다면 그 창의 책갈피를 쓰자. 별도 창들은 한 개의 책갈피를 공유한다. 「学びの枝を選ぶ」→「さがす」→「機会費用」로 경제학에서 시작해 본다. 계곡 산책은 「風の谷ではじめる」다.
 2. 본편을 떠날 때 「記録」→「この端末にしおりを保存」→「保存する」로 한 개의 책갈피를 저장한다. 다음에는 타이틀의 「しおりから再開」를 누른다. 책갈피를 교체하기 전에 새 기록과 기존 기록의 수치를 확인한다. 서장 진척과 쓰던 질문은 보존하지 않는다.
 3. [시뮬레이터 열기](../../Tools/open-simulator.command)는 이 프로젝트의 전용 iPad 가상 기기에 설치된 앱을 시작한다. Mac의 책갈피와 분리되어 있다. 세로 테두리에 가로로 보이면 해당 창에서 ⌘→를 누른다. 시뮬레이터의 모델 사용 가능 여부는 Mac과 다르다.
-4. [오프라인 안내서](../../Builds/Beta/0.2-79c406b/Evidence/index.html)는 한국어와 일본어를 전환할 수 있다. 학문과 높이, 분야 번호·이름·문항 일부를 검색하고 다리 반대편 단원까지 살펴볼 수 있다. 한국어 단원 제목으로도 찾을 수 있다. 안내서에서 문제에 답하면 힌트 또는 풀이가 표시된다. 선택은 탭에서만 유지되며 게임이나 책갈피에 전달하지 않는다. 영상에는 게임의 실제 음악과 화면이 담겼다. [한일 발표 자료 압축본](../../Builds/Beta/0.2-79c406b/index-presentation.zip)은 폴더를 모두 풀고 안의 `index.html`을 연다.
+4. [오프라인 안내서](../../Builds/Beta/0.2-79c406b/Evidence/index.html)는 한국어와 일본어를 전환할 수 있다. 학문과 높이, 분야 번호·이름·문항 일부를 검색하고 다리 반대편 단원까지 살펴볼 수 있다. 한국어 단원 제목으로도 찾을 수 있다. 목록의 사진은 긴 도보 시험에서 각 분야를 지나며 찍었다. 실제 촬영 높이에 따라 사진에서 해당 단원을 열 수 있다. 「여기서 다른 단원까지 길 찾기」로 산길·다리 또는 산길·전이문 경로를 비교한다. 안내서에서 문제에 답하면 힌트 또는 풀이가 표시된다. 선택은 탭에서만 유지되며 게임이나 책갈피에 전달하지 않는다. 영상에는 게임의 실제 음악과 화면이 담겼다. [한일 발표 자료 압축본](../../Builds/Beta/0.2-79c406b/index-presentation.zip)은 폴더를 모두 풀고 안의 `index.html`을 연다.
 5. [Mac 앱 압축본](../../Builds/Beta/0.2-79c406b/WorldTree-macOS.zip)은 같은 Mac에서 따로 풀어 실행할 수 있다. 다른 Mac, App Store, 공증과 외부 배포는 확인 범위에 없다. [Unity 소스 압축본](../../Builds/Beta/0.2-79c406b/WorldTree-Unity-source.zip)은 새 폴더에 풀어 `WorldTree/OPEN-ME.md`를 따른다. 원래 분업·검증을 이어갈 때는 비공개 Git 주 저장소를 사용한다.
 
 ## 결과 대조
@@ -23,6 +23,7 @@ bash Tools/play-mac.command --check
 python3 -B Tools/bind_trails.py
 python3 -B Tools/quiz_audit.py summary
 python3 -B -m unittest discover -s Tests/QA
+node Tests/QA/itinerary.js
 python3 -B Services/test_experiment.py
 python3 -B Services/check_relay.py "$d/Mac/WorldTree.app/Contents/Helpers/TreeTutor"
 python3 -B Tools/replay_atlas.py "$id" check
@@ -61,6 +62,7 @@ python3 -B Tools/replay_atlas.py "$id" check
 ```
 
 - 한 건만 실행하려면 `mac philosophy`, `mac economics`, `mac wind`, `simulator canopy`처럼 모드 이름을 붙인다. 이미 있는 결과는 다시 검사한다. 새 재시험은 예를 들어 `mac wind --retry 2`로 별도 폴더에 남긴다. 원인을 검토한 뒤 통과한 시도만 `Evidence/wind.accepted`에 `wind-r2` 한 줄로 선택한다. 시뮬레이터의 대응 위치는 `Evidence/Tablet/`이다. 기존 증거나 영상을 덮어쓰지 않는다.
+- 기기 내 모델이 오랜만에 실행되는 경우 `python3 -B Tools/prepare_tutor.py "$id"`로 같은 빌드에 동봉된 도우미에 합성 역사 질문을 한 번 보낼 수 있다. 모델을 준비하는 선택 절차다. 외부 접속을 끄고, 사용자 기록을 읽지 않으며, 문장이나 설정을 저장하지 않는다. 결과는 게임의 성공 건수와 분리한다.
 - Mac의 `live`와 `spirit`에는 일본어를 지원하고 사용 가능한 기기 내 모델이 필요하다. 이 두 경우를 포함해 최종 17개 시험은 각 게임 프로세스의 네트워크를 차단한다. Mac 전체의 설정은 바뀌지 않는다. 모델이 없거나 늦어도 일반 플레이에서는 저장 힌트를 읽을 수 있다. 생성 시험은 실제 응답이 한 건도 표시되지 않으면 실패한다.
 - 시뮬레이터는 XCUITest가 외부에서 입력한다. `Builds/Dev/Simulator02`의 전용 가상 기기와 시험용 책갈피를 쓴다. 원본 결과 번들과 기기 식별자는 여기에만 둔다. 조사에는 선별한 게임 화면과 익명 상태만 사용한다. Xcode 대상과 동작을 분리한 [기기 검증기](../../Tools/ipad.py)는 이 가상 기기의 결과를 실기 판정에 넣지 않는다.
 - [한국어 색인 합본](../../Builds/Beta/Study-0.2-8705010/WorldTree_0.2_한국어색인_일본어학습서.pdf)에서 한국어 분야명을 누르면 한일 대조표가 열린다. 제목은 본문, 오른쪽 번호는 같은 높이의 다른 학문으로 이어진다. 앞 15장은 K1–K15다. 뒤 391장의 쪽수는 일본어판과 일치한다. 본문 하단의 ‘한국어 색인’을 누르면 대조표로 돌아간다.

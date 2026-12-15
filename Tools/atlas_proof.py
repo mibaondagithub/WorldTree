@@ -79,6 +79,22 @@ def walking(path):
                 regions=sorted(regions),music=sorted(music))
 
 
+def journey_pictures(rows,count=42):
+    """Infer the altitude from the recorded vista, never from the legacy 'peak-' file stem."""
+    views=re.findall(r"WT snapshot peak-(\d\d) True \(([-.\d]+), ([-.\d]+), ([-.\d]+)\)",rows)
+    need(len(views)==count,"Missing walking views")
+    heights=[]
+    for i,(key,x,y,z) in enumerate(views):
+        # Terraces.Base 1024, Pace 22, Rise 6.6, Span 44 in this release.
+        h=round((float(z)-1024)/22)
+        need(int(key)==i and h in (0,7) and abs(44*i-float(x))<1.5
+             and abs(float(z)-(1024+22*h))<1.5 and abs(float(y)-6.6*h)<1,
+             "View does not match the path "+key)
+        heights.append(h)
+    need(heights==[7 if i%2==0 else 0 for i in range(count)],"Unexpected height at the bridge")
+    return heights
+
+
 def check(path,mode,edition):
     case=PHASES[mode]
     rows=(path/"play.log").read_text()
@@ -144,6 +160,7 @@ def check(path,mode,edition):
         need(rows.count("WT checked horizontal walk ")==42 and "full ring 336 sites and no warp" in rows,"Walking ring")
         need("WT tap rdpick" not in rows and "WT tap rdcross" not in rows,"Quiz or warp on trek")
         info["sites"]=len(markers)
+        info["viewHeights"]=journey_pictures(rows)
         info["performance"]=walking(path)
         need(len(set(info["performance"]["regions"])-{"math","physics"})==42,"All disciplines")
     elif mode=="landmarks":

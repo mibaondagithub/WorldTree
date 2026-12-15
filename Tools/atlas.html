@@ -159,7 +159,26 @@ dialog{background:var(--dark);color:white;max-width:min(1320px,97vw);max-height:
 dialog::backdrop{background:#061929da}
 dialog img{max-height:78dvh;object-fit:contain;max-width:94vw;width:auto;margin:0 auto}
 dialog .bar{display:flex;gap:16px;align-items:center;padding:12px 15px}
-dialog .bar p{margin-right:auto;font-size:15px}
+dialog .bar p{margin-right:auto;font-size:15px;overflow-wrap:anywhere}
+#fromPhoto{font-size:14px;text-decoration:underline;text-underline-offset:.27em}
+@media(max-width:640px){dialog .bar{gap:6px;flex-wrap:wrap}dialog .bar p{flex:1 0 100%;min-width:0;font-size:14px}#fromPhoto{margin-right:auto}dialog img{max-height:max(130px,calc(94dvh - 150px))}}
+.planner .at{font-size:14px;margin:8px 0;color:var(--ink);font-weight:550}
+.planner .goals{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}
+.planner select{font-size:15px;height:45px;min-height:45px;padding:6px 23px 6px 10px}
+.planner .methods{display:flex;border:1px solid var(--lake);border-radius:4px;overflow:hidden;margin:14px 0 10px}
+.planner .methods button{flex:1;min-height:45px;color:var(--lake);padding:5px 8px;font-size:14px;line-height:1.4;text-align:center}
+.planner .methods button:focus-visible{outline-offset:-4px}
+.planner .methods [aria-pressed=true]{background:var(--lake);color:#fff}
+.routeStatus{font-size:14px;line-height:1.65;font-weight:550;padding:6px 0}
+.planner .hops{list-style:none;padding:0;margin:6px 0 14px}
+.hops li{border-bottom:1px solid var(--line)}
+.hops button{width:100%;min-height:55px;display:grid;grid-template-columns:minmax(95px,.35fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 4px}
+.hops button:hover{background:#f1f3eb}
+.hops .turn{color:#805214;font-size:13px;line-height:1.6}
+.hops .stop{font-size:14px;color:var(--lake);font-weight:550}
+.hops small{display:block;font-size:14px;color:var(--ink);margin-top:3px}
+@media(max-width:960px){.planner .goals{grid-template-columns:1fr;gap:5px}.planner .methods button{font-size:13px}.hops button{grid-template-columns:80px minmax(0,1fr)}}
+.unit .routeNote{font-size:12.5px;line-height:1.45;color:var(--lake);margin:7px 0 0}
 dialog button{color:var(--gold);font-size:24px;padding:0 9px;min-height:44px;min-width:44px;text-align:center}
 @media(max-width:960px){
 .mast>img{width:80%}.mast::after{background:linear-gradient(90deg,#0d2036 6%,#0d2036d9 35%,transparent 84%)}
@@ -291,7 +310,7 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 <footer class="night"><div class="frame"><div><p id="build"></p><p id="proof"></p></div>
 <a href="#top"><span data-lang="ko">처음으로</span><span data-lang="ja">先頭へ</span>　↑</a></div></footer>
 <dialog id="viewer" aria-labelledby="photoTitle"><img id="photo" alt=""><div class="bar">
-<p id="photoTitle"></p><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button>
+<p id="photoTitle"></p><button id="fromPhoto" type="button" hidden></button><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button>
 <button id="close" aria-label="Close">×</button>
 </div></dialog>
 <script type="application/json" id="records">@@DATA@@</script>
@@ -319,7 +338,9 @@ const galleryLabels=[
 let photoSet=[],photoNo=0;
 function viewPhoto(step){
  photoNo=(photoNo+step+photoSet.length)%photoSet.length;
- const [url,caption]=photoSet[photoNo];
+ const [url,caption,chapter]=photoSet[photoNo];
+ $("fromPhoto").hidden=!Number.isInteger(chapter);
+ $("fromPhoto").textContent=lang("단원 열기","章を開く");
  $("photo").src=url;$("photo").alt=caption;
  $("photoTitle").textContent=(photoSet.length>1?pad(photoNo+1)+" / "+pad(photoSet.length)+"　":"")+caption;
  $("prev").hidden=$("next").hidden=photoSet.length<2;
@@ -330,6 +351,11 @@ function still(url,caption,all,at=0,eager=false){
  return b
 }
 $("close").onclick=()=>$("viewer").close();
+$("fromPhoto").onclick=()=>{
+ const chapter=photoSet[photoNo][2];if(!Number.isInteger(chapter))return;
+ $("viewer").close();
+ if(chosen!==chapter)cross(chapter);else revealLesson()
+};
 $("viewer").addEventListener("click",e=>{if(e.target===$("viewer"))$("viewer").close()});
 $("prev").onclick=()=>viewPhoto(-1);$("next").onclick=()=>viewPhoto(1);
 $("viewer").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")viewPhoto(-1);if(e.key==="ArrowRight")viewPhoto(1)});
@@ -431,6 +457,68 @@ function attempt(box,q){
  }
  box.append(items,feedback,retry);paint()
 }
+@@ROUTER@@
+let routeGoal=-1,gateRoute=false;
+function routePanel(start){
+ const panel=text("details",null,"planner");panel.id="directions";panel.lang=document.documentElement.lang;
+ const summary=text("summary",lang("여기서 다른 단원까지 길 찾기","ここから別の章までの道を調べる"));
+ panel.append(summary);
+ panel.addEventListener("toggle",()=>{
+  if(!panel.open||panel.childElementCount>1)return;
+  const seed=lessons[start],target=routeGoal<0?seed.l.destination*8+seed.h:routeGoal;
+  const at=text("div",lang("출발　","出発　")+seed.f.code+" "+lang(seed.f.ko,seed.f.name)+" · "+lang(levels[seed.h],heights[seed.h]),"at");
+  const targets=text("div",null,"goals");
+  function choice(label,list,value,id){
+   const wrap=text("label",label),picker=text("select");picker.id=id;
+   list.forEach((s,i)=>{const option=text("option",s);option.value=i;picker.append(option)});
+   picker.value=value;picker.onchange=update;wrap.append(picker);targets.append(wrap);return picker
+  }
+  const destination=choice(lang("도착 분야","行き先の分野"),
+   fields.map(f=>f.code+"　"+lang(f.ko,f.name)),Math.floor(target/8),"goalField");
+  const altitude=choice(lang("도착 단계","行き先の高さ"),heights.map((v,i)=>lang(levels[i],v)),target%8,"goalHeight");
+  const methods=text("div",null,"methods"),hops=text("ol",null,"hops"),note=text("p",null,"note");
+  const status=text("p",null,"routeStatus");status.setAttribute("aria-live","polite");
+  const walks=[routeFrom(fields,start,false),routeFrom(fields,start,true)];
+  const toggles=walks.map((_,i)=>action("",()=>{gateRoute=!!i;update()}));methods.append(...toggles);
+  const hints={
+    left:lang("왼쪽 다리","左の橋"),right:lang("오른쪽 다리","右の橋"),
+    up:lang("오르막","上り坂"),down:lang("내리막","下り坂"),gate:lang("정답 후 전이","正解後に転移")
+  };
+  function update(){
+   const goal=Number(destination.value)*8+Number(altitude.value);
+   routeGoal=goal;
+   toggles.forEach((b,i)=>{
+    b.setAttribute("aria-pressed",String(gateRoute===!!i));
+    b.textContent=(i?lang("산길과 전이문","山道と転移門"):lang("산길과 다리","山道と橋"))+"　"+
+      walks[i].distance(goal)+lang("칸"," 区間")
+   });
+   const nodes=walks[Number(gateRoute)].steps(goal);
+   const end=lessons[goal];
+   status.textContent=!nodes.length?lang("지금 보고 있는 단원입니다.","今、開いている章です。"):
+     lang("도착　","到着　")+lang(end.l.ko,end.l.title);
+   const segments=[];
+   for(const n of nodes){
+    const last=segments[segments.length-1];
+    if(n.move!=="gate"&&last&&last.move===n.move){last.count++;last.to=n.to}
+    else segments.push({...n,count:1})
+   }
+   hops.replaceChildren(...segments.map(step=>{
+    const o=lessons[step.to],li=text("li");
+    const b=action(null,()=>cross(step.to));
+    const name=o.f.code+"　"+lang(o.f.ko,o.f.name)+" · "+lang(levels[o.h],heights[o.h]);
+    const tally=step.count>1?" × "+step.count:"";
+    const loc=text("span");loc.append(text("span",name,"stop"),text("small",lang(o.l.ko,o.l.title)));
+    b.append(text("span",hints[step.move]+tally,"turn"),loc);li.append(b);return li
+   }));
+   note.textContent=!nodes.length?lang("다른 도착지나 단계를 선택해 보세요.","別の分野や高さを選んでみましょう。"):
+    (gateRoute?lang("다리 없이 가는 길입니다. 전이문은 출발할 단원에서 한 문제를 맞히면 열립니다. ","橋を渡らない道です。転移元の章で一問正解すると、その門を使えます。"):
+      lang("정답 없이 걸을 수 있습니다. ‘오른쪽 다리’는 게임의 「右の橋を向く」에 해당합니다. ","正解がなくても歩けます。橋へ進むときは「右の橋を向く」か「左の橋を向く」を使います。"))+
+    lang("이웃한 비석이나 전이문을 지날 때마다 한 칸으로 셉니다. 경로의 행을 누르면 그 단원이 열립니다.","一つ先の石碑や門の先までが一区間です。行を押すとその章が開きます。")
+  }
+  panel.append(at,targets,methods,status,hops,note);update()
+ });
+ return panel
+}
 function select(k,scroll=false){
  const rec=lessons[k];
  if(!rec)return;
@@ -443,8 +531,13 @@ function select(k,scroll=false){
   const caption=text("p",l.ko,"translation");caption.lang="ko";left.append(caption)
  }
  left.append(text("p",f.place+"　 ·　 p. "+l.page,"note"));
- const note=lang("연구 단계에서 바라본 ","研究の段から見る ")+f.place;
- first.append(left,still(f.peak,note));
+ const walk=fields.map((field,idx)=>{
+  const z=field.viewHeight;
+  return [field.routeView,field.code+" "+lang(field.ko,field.name)+" · "+lang(levels[z],heights[z])+"　"+field.place,idx*8+z]
+ });
+ const pic=text("div");pic.lang=document.documentElement.lang;
+ pic.append(still(f.routeView,walk[i][1],walk,i),text("p",lang("도보 사진 42장 · "+levels[f.viewHeight]+"에서 촬영","旅の写真 42 枚 · "+heights[f.viewHeight]+"で撮影"),"routeNote"));
+ first.append(left,pic);
  read.append(first,text("p",l.idea),text("h4","たとえば"),text("p",l.example,"sample"));
  const route=text("div",null,"route"),dest=fields[l.destination],next=dest.lessons[h];
  const row=text("div");
@@ -479,7 +572,7 @@ function select(k,scroll=false){
  if(lang(true,false)){
   const task=text("p",f.reading.prompt,"sample");task.lang="ko";ref.append(task)
  }
- ref.append(text("b",f.reading.credit),text("p",f.reading.why),doc);read.append(ref);
+ ref.append(text("b",f.reading.credit),text("p",f.reading.why),doc);read.append(ref,routePanel(k));
  if(scroll&&matchMedia("(max-width:740px)").matches)read.scrollIntoView({block:"start"})
 }
 function filter(keep=false){

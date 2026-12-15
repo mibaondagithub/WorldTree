@@ -6,12 +6,24 @@ import unittest
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"Tools"))
 import atlas_album as album
+import prepare_tutor
+from atlas_proof import journey_pictures
 
 
 class CompanionTests(unittest.TestCase):
     def setUp(self):
         self.raw=album.read_json(ROOT/"Assets/Resources/Canopy.json")
         self.titles=album.read_json(ROOT/"docs/beta/titles_02.json")
+
+    def test_view_height_comes_from_the_walk(self):
+        text=("4 WT snapshot peak-00 True (0.000, 46.234, 1178.005) yaw=0\n"
+              "9 WT snapshot peak-01 True (43.741, 0.034, 1023.934) yaw=0")
+        self.assertEqual(journey_pictures(text,2),[7,0])
+        for old,new in (("0.034","46.234"),("peak-01","peak-07"),("1023.934","1178.000"),("43.741","55.000")):
+            with self.assertRaises(ValueError):
+                journey_pictures(text.replace(old,new),2)
+        with self.assertRaises(ValueError):
+            journey_pictures(text,3)
 
     def test_all_labels_and_pages(self):
         album.guide_titles(self.raw,self.titles)
@@ -42,6 +54,15 @@ class CompanionTests(unittest.TestCase):
             album.guide_titles(self.raw,self.titles)
         with self.assertRaisesRegex(ValueError,"eight labels"):
             album.guide_titles(self.raw,self.titles[:-1])
+
+    def test_preparation_uses_only_a_synthetic_history_case(self):
+        request=prepare_tutor.sample(self.raw)
+        question=self.raw["fields"][37]["lessons"][2]["quiz"][1]
+        self.assertIn(question["prompt"],request["prompt"])
+        self.assertEqual(request["choices"],list("甲乙丙丁"))
+        self.assertNotEqual(request["prior"],question["choices"][question["key"]])
+        self.assertNotIn(question["answer"],request.values())
+        self.assertEqual(request["candidates"],["leaf.clue","leaf.lesson","leaf.example"])
 
     def test_common_subject_spellings(self):
         album.guide_titles(self.raw,self.titles)

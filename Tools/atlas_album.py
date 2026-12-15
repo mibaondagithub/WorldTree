@@ -117,7 +117,8 @@ def prepare(d,rev,edition):
     discussion(book,names,(ROOT/"docs/beta/RESEARCH_02.md").read_text().splitlines())
     for i,(name,field) in enumerate(zip(names,book["fields"])):
         field["ko"]=name
-        field["peak"]=media("trek",f"peak-{i:02}")
+        field["routeView"]=media("trek",f"peak-{i:02}")
+        field["viewHeight"]=info["mac"]["trek"]["viewHeights"][i]
         for lesson in field["lessons"]:
             need(len(lesson["quiz"])==3,"Incomplete quiz")
     for i,name in enumerate(pdfs):
@@ -161,7 +162,9 @@ def prepare(d,rev,edition):
     for i in (0,8,19,24,29,39):data.setdefault("views",[]).append(media("landmarks",f"field-{i:02}-plain"))
     template=(ROOT/"Tools/atlas.html").read_text()
     encoded=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
-    html=template.replace("@@TITLE@@",escape(title)).replace("@@DATA@@",encoded)
+    pathfinder=(ROOT/"Tools/itinerary.js").read_text()
+    need(template.count("@@ROUTER@@")==1 and "</script" not in pathfinder.lower(),"Route planner")
+    html=template.replace("@@TITLE@@",escape(title)).replace("@@ROUTER@@",pathfinder).replace("@@DATA@@",encoded)
     need("@@DATA@@" not in html and "file:///" not in html and "/Users/" not in html,"Private link")
     for target in files:
         file=e/target

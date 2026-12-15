@@ -1,5 +1,7 @@
 # 베타 0.1 개발 인계
 
+> 이 문서는 보존한 0.1 빌드의 기록이다. 재현하려면 당시의 7a68981 소스와 해당 두 기기용 스크립트를 함께 사용한다. 현재 기본 브랜치의 바로가기는 [전 분야판 0.2](BUILD_02.md)를 대상으로 한다.
+
 **바로 실행**　[Mac 앱](../../Builds/Beta/0.1-7a68981/Mac/WorldTree.app)을 열어 「はじめる」를 누른다. [일본어 조작 안내](PLAY_JA.md) · [검증 기록](QA.md) · [재개 지점](STATUS.md) · [자산 출처](ASSETS.md) · [분류표](FIELDS.md)
 
 - Mac 주 저장소는 `~/Developer/Tree of the Knowledge of Good and Evil`다. 채팅 작업 폴더와 같은 저장소다. 작업 트리 경로가 없어도 실행된다.
@@ -66,13 +68,13 @@ python3 -B Tools/ipad.py "$id" install
 python3 -B Tools/ipad.py "$id" relaunch
 ```
 
-이 Mac의 인도용 빌드에는 [기기 설치 명령](../../Tools/install-ipad.command)도 두었다. `Tools/install-ipad.command --check`는 조회만 한다. 기기 연결과 기존 서명을 확인한 뒤 Finder에서 더블클릭하면 해당 빌드에 `install`을 실행한다. Python 설치와 중복 실행할 필요는 없다. 이미 설치된 같은 앱의 교체나 제거는 하지 않는다.
+이 Mac의 인도용 빌드에는 당시의 `Tools/install-ipad.command`도 두었다. `Tools/install-ipad.command --check`는 조회만 한다. 기기 연결과 기존 서명을 확인한 뒤 Finder에서 더블클릭하면 해당 빌드에 `install`을 실행한다. Python 설치와 중복 실행할 필요는 없다. 이미 설치된 같은 앱의 교체나 제거는 하지 않는다.
 
 프로세스 생존 확인과 터치 완주는 분리한다. 기기에서 처음부터 터치로 출발 → 물레 → 능선 → 지도 회전·복귀 → 도보 귀환 → 오답 → 노트 → 저장 단서 → 정답 → 탈피 → 전이문 → 물리 문제 → 시험 → 엽서 → 타이틀을 확인한다. 앱 전환과 재시작도 별도 기록한다. 실물 기기에서 Wi-Fi나 계정 설정을 자동으로 변경하지 않는다.
 
 ## Mac의 별도 iPad 시뮬레이터
 
-[전용 시뮬레이터 열기](../../Tools/open-simulator.command)는 이 Mac에 이미 설치한 전용 가상 기기를 열어 게임을 시작한다. 테스트를 실행하지 않는다. 새 환경은 iPad Pro 11인치 4세대, iOS 26.5 시뮬레이터 런타임을 사용했다. 모의 기기용 Xcode 출력은 Simulator, SimDerived에 분리한다. 실기 빌드는 `WT_SIMULATOR`를 정의하지 않는다. 실행 도구에서는 이 프로젝트의 시뮬레이터 창이 선택되어 있고 기존 접근 권한이 있을 때에만 세로 창을 가로로 돌린다. 옆으로 보이면 전용 창을 선택하고 ⌘→를 한 번 누른다. 화면이 거꾸로 남으면 ⌘←를 두 번 누르거나 `Tools/open-simulator.command --flip`으로 반대 방향을 택한다.
+당시의 `Tools/open-simulator.command`는 이 Mac에 이미 설치한 전용 가상 기기를 열어 게임을 시작한다. 테스트를 실행하지 않는다. 새 환경은 iPad Pro 11인치 4세대, iOS 26.5 시뮬레이터 런타임을 사용했다. 모의 기기용 Xcode 출력은 Simulator, SimDerived에 분리한다. 실기 빌드는 `WT_SIMULATOR`를 정의하지 않는다. 실행 도구에서는 이 프로젝트의 시뮬레이터 창이 선택되어 있고 기존 접근 권한이 있을 때에만 세로 창을 가로로 돌린다. 옆으로 보이면 전용 창을 선택하고 ⌘→를 한 번 누른다. 화면이 거꾸로 남으면 ⌘←를 두 번 누르거나 `Tools/open-simulator.command --flip`으로 반대 방향을 택한다.
 
 ```bash
 bash Tools/build-simulator.sh "$id"
