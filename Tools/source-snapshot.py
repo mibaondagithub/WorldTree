@@ -37,7 +37,17 @@ def git(*args):
 def source_paths(revision):
     # Pre-index builds retain their original, verifiable archive layout.
     sources=git("ls-tree","--name-only",revision,"--","Tools/bilingual_book.py")
-    return PATHS+STUDY if sources.strip() else PATHS
+    if not sources.strip():
+        return PATHS
+    # A later guide introduced two dependencies. Consult the archived
+    # implementation so checking an earlier build never needs today's files.
+    album=git("show",revision+":Tools/atlas_album.py")
+    fields=PATHS+STUDY
+    if b"Tools/player_guide.py" in album:
+        fields+=("Tools/player_guide.py",)
+    if b"from letter_tours import" in album:
+        fields+=("Tools/letter_tours.py","Tools/letter_tours.js")
+    return fields
 
 
 def manifest(revision):

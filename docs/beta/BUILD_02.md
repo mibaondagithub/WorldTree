@@ -28,11 +28,14 @@ python3 -B Tools/quiz_audit.py summary
 python3 -B -m unittest discover -s Tests/QA
 node Tests/QA/itinerary.js
 bash Tests/QA/check-pipes.sh
+bash Tests/QA/check-recording.sh
 python3 -B Tests/QA/compare_responses.py selftest
 python3 -B Services/test_experiment.py
 python3 -B Services/check_relay.py "$d/Mac/WorldTree.app/Contents/Helpers/TreeTutor"
 python3 -B Tools/replay_atlas.py "$id" check
 ```
+
+녹화 자막 시험은 실제 녹화의 네 가지 가로 폭에서 저장 단서, 기기 내 생성, 그 밖의 화면에 붙일 일본어 표시를 조판한다. 글자가 겹치는 두 예시는 파일을 쓰기 전에 중단되는지도 검사한다.
 
 전송 시험은 임시 앱에서 바이트를 돌려주는 독립 프로그램으로 빠른 취소 세 번, 네 번째 요청, 실행 도중의 취소와 다음 요청을 비교한다. 언어 모델을 호출하지 않는다. `compare_responses.py selftest`는 Unity의 C# 검사 코드를 그대로 컴파일해 통과와 거절 사례를 나눈다.
 
@@ -58,7 +61,7 @@ work=$(mktemp -d "$PWD/Builds/Dev/output/playwright/check.XXXXXXXX")
 )
 ```
 
-검색과 다리 경로, 오답 전환, 창 너비 320–1600, 서장과 산길 1,020문항의 선택지·재시도·해설, 사진과 영상·곡의 브라우저 디코딩을 확인한다. 마지막에 페이지를 새로 고친다. 학습 기록은 게임으로 보내지 않는다.
+일곱 편지와 14개 선택 결과, 검색과 다리 경로, 오답 전환, 창 너비 320–1600, 서장과 산길 1,020문항의 선택지·재시도·해설, 사진과 영상·곡의 브라우저 디코딩을 확인한다. 마지막에 페이지를 새로 고친다. 학습 기록은 게임으로 보내지 않는다.
 
 ## 새 빌드
 
