@@ -14,6 +14,11 @@ keys=[t['quiz'][k]['key'] for t,k in [(a,0),(b,1),(a,2),(b,0),(a,1)]]
 marker='[/* paired slots */]'
 swift=source.read_text()
 assert swift.count(marker)==1 and all(k in range(4) for k in keys)
+econ=book['fields'][29]
+assert econ['code']=='5.2' and '機会費用' in econ['lessons'][1]['title']
+number=econ['lessons'][1]['quiz'][0]['key']
+assert swift.count("0 /* economics */")==1 and number in range(4)
+swift=swift.replace("0 /* economics */",str(number))
 (out/source.name).write_text(swift.replace(marker,json.dumps(keys)))
 x = out / "Tablet.xcodeproj"
 schemes = x / "xcshareddata/xcschemes"

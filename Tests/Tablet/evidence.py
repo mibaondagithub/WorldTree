@@ -26,7 +26,7 @@ def extract(job, sandbox, test):
             if not dest.exists(): shutil.copyfile(p,dest)
             else: require(dest.read_bytes()==p.read_bytes(),"Different run already attached")
             names.add(name)
-    expected={"canopy":24,"launch":10,"journey":31,"resume":9,"canal":16}[test]
+    expected={"search":16,"canopy":24,"launch":10,"journey":31,"resume":9,"canal":16}[test]
     require(sorted(n[:2] for n in names)==["%02d"%n for n in range(1,expected+1)],"Incomplete screenshot set")
     print(len(names),"screens")
     traces=sorted((sandbox/"Documents").glob("ui-*.txt"),key=lambda p:p.stat().st_birthtime)
@@ -66,6 +66,20 @@ def verify(out, test):
     if test=="launch":
         require(pages(a)==["Title","Field","Battle","Defeat"],"Launch and loss")
         require(pages(b)==["Title","Field","Map","Field","Pause"],"Rotate and relaunch")
+    elif test=="search":
+        require(pages(a)==["Title","Courses","Tutor","Courses","Field","Map","Field"],"Index, spirit, walk and map")
+        def has(**cols):
+            return any(all(r[k]==str(v) for k,v in cols.items()) for r in a)
+        require(has(desk="Index",page="Courses") and has(desk="Lesson",pick=233),"Search result for economics")
+        require(has(desk="Index",pick=233),"Return to prior search")
+        require(has(desk="Premise",pick=233,rights=0),"Premise before answer")
+        require(has(desk="Feedback",pick=233,pending=1,rights=0),"Economics defeat")
+        require(has(page="Tutor",leafMode="saved",pending=1),"Separate stored clue")
+        require(has(desk="Feedback",rights=1,pending=0),"Correct after saved clue")
+        require(has(page="Field",leaf=233,high=True,rights=1),"Depart from economics")
+        require(has(page="Field",leaf=241,high=True,rights=1,cross=0),"Neighbour by bridge, without warp")
+        require(has(page="Map",leaf=241,rights=1),"Zoom out at the same site")
+        require(a[-1]["leaf"]=="241" and a[-1]["cross"]=="0" and a[-1]["zoom"]=="0.00","Walk preserved after map")
     elif test=="canopy":
         path="Title Courses Field Map Field Courses Field Courses Field Courses"
         require(pages(a)==path.split(),"Full course page order")

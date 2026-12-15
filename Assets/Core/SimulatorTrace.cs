@@ -22,7 +22,7 @@ namespace WorldTree
             if(string.IsNullOrEmpty(traceFile))return;
             bool touch=Touchscreen.current!=null&&Touchscreen.current.primaryTouch.press.isPressed;
             string key=page+"/"+near+"/"+progressVersion+"/"+touch;
-            var chapter=$"desk={desk} leaf={standing} high={climbing} pick={chosen} lamps={stars} hint={aid} rights={logbook.correct} pending={logbook.pending} crest={logbook.awakened} cross={logbook.crossings} pass={logbook.mastered} saved={stored!=null} mapYaw={mapYaw:F1}";
+            var chapter=$"desk={desk} leaf={standing} high={climbing} pick={chosen} lamps={stars} hint={aid} leafMode={replyType} rights={logbook.correct} pending={logbook.pending} crest={logbook.awakened} cross={logbook.crossings} pass={logbook.mastered} saved={stored!=null} mapYaw={mapYaw:F1}";
             var state=key+" "+chapter;
             if(lastView==state && recordAfter>Time.unscaledTime)return;
             lastView=state;recordAfter=Time.unscaledTime+.5f;
