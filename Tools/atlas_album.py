@@ -11,6 +11,7 @@ import subprocess
 import zipfile
 
 from atlas_proof import ROOT, PHASES, TABLET, need, verify_build
+from letter_tours import read_letters
 
 TRACKS=("Meadow","Canal","Duel","Canopy","CanopyRain","Clockwork","GlassSky","GoldField","NightFair","MoonPoem")
 NAMES=(("초원","草原"),("수로","水路"),("대결","決闘"),("세계수","世界樹"),
@@ -158,7 +159,7 @@ def lessons(rev,edition,heights,view):
 def render(data):
     template=(ROOT/"Tools/atlas.html").read_text()
     full=r"<!--FULL-->(.*?)<!--/FULL-->"
-    need(len(re.findall(full,template,re.S))==6,"Media sections changed")
+    need(len(re.findall(full,template,re.S))==10,"Guide sections changed")
     if data.get("workbook"):
         template=re.sub(full,"",template,flags=re.S)
         template=template.replace("img-src 'self' file:; media-src 'self' file:;","img-src data:; media-src 'none';")
@@ -166,13 +167,18 @@ def render(data):
         template=template.replace("전 분야판</span>","오프라인 문제집</span>").replace("全分野版</span>","練習帳</span>")
         need("Study/" not in template.split("<script")[0] and 'href="#show"' not in template,"External dependency")
     else:
-        data=dict(data,handbook="Study/3.pdf")
+        # Keep the standalone workbook byte-for-byte independent of this route.
+        tours=read_letters((ROOT/"Assets/Canopy/Tale.cs").read_text())
+        script=(ROOT/"Tools/letter_tours.js").read_text()
+        need(template.count("@@LETTERS@@")==1 and "</script" not in script.lower(),"Letter routes")
+        template=template.replace("@@LETTERS@@",script)
+        data=dict(data,handbook="Study/3.pdf",letters=tours)
         template=re.sub(full,r"\1",template,flags=re.S)
     encoded=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
     pathfinder=(ROOT/"Tools/itinerary.js").read_text()
     need(template.count("@@ROUTER@@")==1 and "</script" not in pathfinder.lower(),"Route planner")
     html=template.replace("@@TITLE@@",escape(data["title"])).replace("@@ROUTER@@",pathfinder).replace("@@DATA@@",encoded)
-    need("@@DATA@@" not in html and "file:///" not in html and "/Users/" not in html,"Private link")
+    need("@@LETTERS@@" not in html and "@@DATA@@" not in html and "file:///" not in html and "/Users/" not in html,"Private link")
     return html
 
 

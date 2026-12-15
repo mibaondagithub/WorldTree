@@ -58,6 +58,11 @@ async page=>{
   }
   ensure(ids.size===1020&&count===1020&&seen.size===42,"full coverage");
   ensure(read("#reviewNext").hidden&&read("#journalText").textContent.includes("정답 1020"),"journal");
+  if(read("#letterMap")){
+   read("#letterMap").open=true;
+   await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+   ensure(read("#letterTotal").textContent.includes("336 / 336"),"all chapters complete")
+  }
   return {lessons:topics.length+4,count,answers,views:seen.size,reviewMistakes:0}
  });
  await page.reload();

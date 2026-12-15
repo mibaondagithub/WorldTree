@@ -112,6 +112,10 @@ class CompanionTests(unittest.TestCase):
         portable=album.render(dict(data,workbook=True))
         self.assertIn("img-src data:",portable)
         self.assertNotIn('id="movie"',portable)
+        self.assertNotIn('id="letterMap"',portable)
+        self.assertIn('id="letterMap"',original)
+        self.assertIn('誰が市の鐘を鳴らす？',original)
+        self.assertNotIn('@@LETTERS@@',original+portable)
         self.assertNotIn('href="Study/',portable)
         self.assertNotIn("<!--FULL-->",portable)
         self.assertNotIn("<!--FULL-->",original)
@@ -121,6 +125,22 @@ class CompanionTests(unittest.TestCase):
             self.assertIn("店番の機会費用",html)
             self.assertIn("集団認識論と判断の集約",html)
             self.assertIn("120 mを2分で進んだ。平均の速さは何 m/s？",html)
+
+    def test_seven_letters_are_exactly_the_six_fields_in_each_game_story(self):
+        source=(ROOT/"Assets/Canopy/Tale.cs").read_text()
+        letters=album.read_letters(source)
+        self.assertEqual(len(letters),7)
+        self.assertEqual(letters[0]["fields"],[29,31,32,33,39,35])
+        chapters=sorted(f*8+h for row in letters for f in row["fields"] for h in range(8))
+        self.assertEqual(chapters,list(range(336)))
+        for letter in letters:
+            self.assertEqual(len(letter["lines"]),6)
+            self.assertIn(letter["title"][1],source)
+            for ko,ja in letter["lines"]:
+                self.assertRegex(ko,"[가-힣]")
+                self.assertIn(ja,source)
+        for bad in (source.replace("29,31","29,32"),source.replace("影絵の踊り子","影絵"),source[:-1900]):
+            with self.assertRaises(ValueError):album.read_letters(bad)
 
     def test_all_introductory_items_including_binary(self):
         units=album.valley_quizzes((ROOT/"Assets/Battle/Trials.cs").read_text(),self.raw)

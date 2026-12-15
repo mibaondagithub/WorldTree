@@ -10,7 +10,8 @@ import sys
 from atlas_proof import ROOT,PHASES,TABLET,check,need,screen_report,verify_build
 
 FILMS={"film":"Journey","live":"Tutor","philosophy":"Highlands","wind":"Whale"}
-SHAPE={"wind":(1280,800),"philosophy":(1280,800)}
+# Match the on-device tutor recording. Its 32-second response deadline is unchanged.
+SHAPE={"wind":(1280,800),"philosophy":(1280,800),"live":(896,630)}
 for key in ("second","portrait","regression","catalog","interrupt","endurance"):SHAPE[key]=(1120,840)
 
 def call(*a,env=None):

@@ -131,6 +131,6 @@ def play(page,tests):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("page",type=Path)
-    cli.add_argument("tests",nargs="+",choices=("viewer","exercise","media","shots"))
+    cli.add_argument("tests",nargs="+",choices=("viewer","exercise","letters","media","shots"))
     opts=cli.parse_args()
     play(opts.page.absolute(),opts.tests)
