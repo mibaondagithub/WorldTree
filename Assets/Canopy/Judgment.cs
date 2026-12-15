@@ -124,7 +124,13 @@ namespace WorldTree
             bool ok=picked==Current.key;
             string label=canopy.fields[CurrentField].name+"　／　"+canopy.Lesson(CurrentLeaf).title;
             if(ok&&!finalReport)StoryTitle("勝利　・　枝が灯る",label,x,y);
-            else Banner(finalReport?"試験のふり返り":"敗北　・　もう一度",label,x,y);
+            else if(finalReport)Banner("試験のふり返り",label,x,y);
+            else
+            {
+                Banner("敗北　・　もう一度","",x,y);
+                ui.Label(Course.name,x,y-355,290,48,20,Foam);
+                ui.Button("rdspirit","精霊に質問する",x+308,y-354,239,54,20,1);
+            }
             ui.Frame(x,y-17,1086,585);
             ui.Keeper(canopy.fields[CurrentField].group,x-435,y-207,137,137);
             ui.Box(x-435,y-207,137,137,Amber,1,1.6f);

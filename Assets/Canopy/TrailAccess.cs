@@ -161,7 +161,7 @@ namespace WorldTree
             speed=0;quarter=false;millVista=false;vista=0;
             actor.position=safe=Terraces.Start(target);
             avatar.rotation=Quaternion.identity;
-            yaw=0;pitch=10;range=5.46f;
+            yaw=0;pitch=4;range=6.35f;
             ridges.Show(actor.position,logbook);ridges.Refresh(logbook);
             standing=chosen=target;logbook.Visit(target,false);
             UpdateCrests();
@@ -220,8 +220,21 @@ namespace WorldTree
             actor.position=safe=pos;
         }
         float AirTone=>climbing?Dusk[canopy.fields[standing/8].group]:region==Beta.Physics?1:0;
+        int cloudFrom,cloudTo=-1;
+        float cloudWeight;
         void HighSky()
         {
+            if(climbing&&stageZoom<.71f)
+            {
+                int next=canopy.fields[standing/8].group;
+                if(cloudTo!=next)
+                {
+                    cloudFrom=cloudTo<0?next:cloudTo;cloudTo=next;cloudWeight=0;
+                }
+                cloudWeight=MoveTowards(cloudWeight,1f,Time.unscaledDeltaTime*1.6f);
+                Shader.SetGlobalVector("_Sea",new Vector4(cloudFrom,cloudTo,SmoothStep(0,1,cloudWeight),1));
+            }
+            else {Shader.SetGlobalVector("_Sea",Vector4.zero);cloudTo=-1;}
             float glow=climbing&&stageZoom<.71f?Clamp01((actor.position.z-Terraces.Base)/154f):0;
             Shader.SetGlobalFloat("_CrownDusk",climbing&&stageZoom<.71f?Clamp01(.62f*zone+.29f*glow):0);
         }
@@ -259,7 +272,7 @@ namespace WorldTree
                     }
                     return true;
                 case "rdhike":
-                    quarter=false;yaw=standing%8==7?180:0;pitch=10;return true;
+                    quarter=false;yaw=standing%8==7?180:0;pitch=4;return true;
                 case "rdleft":case "rdright":
                     quarter=false;guideBridge=id=="rdleft"?-1:1;yaw=90*guideBridge;pitch=11;return true;
             }

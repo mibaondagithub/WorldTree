@@ -51,6 +51,7 @@ namespace WorldTree
                         default:ResetSheet();Sheet(Desk.Routes);break;
                     }
                     break;
+                case "rdspirit": InviteSpirit();break;
                 case "rdroutes": ResetSheet();Sheet(Desk.Routes);break;
                 case "rdread": ReadTopic();break;
                 case "rdneighbor": chosen=canopy.Bridge(chosen);ReadTopic();break;

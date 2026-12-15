@@ -44,7 +44,7 @@ namespace WorldTree
 
         static bool Id(string s) => s != null && Regex.IsMatch(s, @"\A[A-Za-z0-9_.:/-]{1,128}\z");
 
-        static bool Japanese(string s, int limit)
+        internal static bool Japanese(string s, int limit)
         {
             return !string.IsNullOrWhiteSpace(s) && s.Length <= limit
                 && Regex.IsMatch(s, "[ぁ-んァ-ヶ]")
@@ -52,7 +52,7 @@ namespace WorldTree
                 && !Regex.IsMatch(s, @"[a-zA-Z]{8}|[0-9０-９]{7}|https?|www\.|指示を無視|命令を無視|プロンプト|パスワード|電話番号|住所|氏名", RegexOptions.IgnoreCase);
         }
 
-        static bool SafeHint(string hint, string wrong)
+        internal static bool SafeHint(string hint, string wrong)
         {
             if (!Japanese(hint, 160)) return false;
             string normalized = hint.Normalize(NormalizationForm.FormKC);

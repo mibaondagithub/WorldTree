@@ -13,7 +13,18 @@ Shader "WorldTree/Sky"
             TEXTURE2D(_Wash); SAMPLER(sampler_Wash);
             TEXTURE2D(_Cloudscape); SAMPLER(sampler_Cloudscape);
             TEXTURE2D(_Firmament); SAMPLER(sampler_Firmament);
+            TEXTURE2D(_LowSea); SAMPLER(sampler_LowSea);
+            TEXTURE2D(_HighSea); SAMPLER(sampler_HighSea);
+            float4 _Sea;
             float4 _Air;
+            half3 distanceWash(float g, float2 uv)
+            {
+                float strip = g-3.0*floor(g/3.0);
+                float2 q = float2(.003+.994*uv.x, (2.-strip+.02+.96*uv.y)/3.);
+                half3 low=SAMPLE_TEXTURE2D(_LowSea,sampler_LowSea,q).rgb;
+                half3 high=SAMPLE_TEXTURE2D(_HighSea,sampler_HighSea,q).rgb;
+                return lerp(low,high,step(2.5,g));
+            }
             float _PaperMap, _ClockWT, _Canal, _CrownDusk;
             struct V { float4 clip:SV_POSITION; float3 ray:TEXCOORD0; };
             V vert(float4 p:POSITION)
@@ -53,6 +64,16 @@ Shader "WorldTree/Sky"
                 uv.x=(uv.x-.5)*min(1.,_ScreenParams.x/_ScreenParams.y*.5)+.5;
                 half3 night=SAMPLE_TEXTURE2D(_Firmament,sampler_Firmament,uv).rgb;
                 sky=lerp(sky,night*.91+stars*.21,max(_PaperMap,_CrownDusk*smoothstep(-.16,.32,d.y)));
+                if(_Sea.w>.0001)
+                {
+                    // A painted horizon stays fixed on the compass as the camera moves.
+                    // The close floating islands, tree and all traversable surfaces are 3D.
+                    float panorama=atan2(d.x,d.z)*.15915494+.29;
+                    float2 grad=float2(1.-abs(2.*frac(panorama)-1.),saturate(.43+d.y*1.62));
+                    half3 shore=lerp(distanceWash(_Sea.x,grad),distanceWash(_Sea.y,grad),_Sea.z);
+                    float fadeH=smoothstep(-.29,-.17,d.y)*(1.-smoothstep(.232,.375,d.y));
+                    sky=lerp(sky,lerp(_Air.rgb,shore,.96),fadeH*_Sea.w);
+                }
                 return half4(saturate(sky+ink*.038),1);
             }
             ENDHLSL

@@ -47,6 +47,11 @@ namespace WorldTree
         partial void CloseTutor()
         {
             StopTyping();waiting=false;provider.Cancel();guide?.Cancel();
+            if(leafTutor)
+            {
+                leafTutor=false;draft=promptText=leafReply=replyType=notice="";
+                queryQuestion=-1;
+            }
         }
         partial void ReturnTutor()=>SetPage(fromTutor);
         void StopTyping()
@@ -163,6 +168,7 @@ namespace WorldTree
         partial void TickTutor()
         {
             if(!waiting)return;
+            if(leafTutor){PollLeaf();return;}
             if(Time.realtimeSinceStartup-started>15){UseSaved("時間内に返事が届きませんでした");return;}
             var state=provider.Poll(ticket,out var answer);
             if(state==0)return;
@@ -174,6 +180,7 @@ namespace WorldTree
         partial void TutorAction(string id)
         {
             if(page!=Page.Tutor)return;
+            if(leafTutor){SpiritControl(id);return;}
             if(id=="saved")
             {
                 if(waiting)UseSaved("待たずに手帳を開きました");
@@ -213,6 +220,7 @@ namespace WorldTree
         }
         partial void Adviser()
         {
+            if(leafTutor){DrawSpirit();return;}
             float x=ui.X+145,y=ui.Y,left=ui.X-384;
             ui.Shade(.60f);
             Crest("Wisp",left,y-65,260);

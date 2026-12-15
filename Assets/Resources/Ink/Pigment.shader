@@ -78,6 +78,17 @@ Shader "WorldTree/Pigment"
                 float2 tablet=battle-float2(6.,0.);
                 half anchors=(exp2(-dot(battle,battle)*2.15)*.53+exp2(-dot(tablet,tablet)*1.5)*.7)
                              *saturate((.49-i.pos.y)*2.4);
+                if(i.pos.z>1000 && _PaperMap<.5)
+                {
+                    float2 local=float2(i.pos.x,i.pos.z-1024.);
+                    local-=floor(local/float2(44.,22.)+.5)*float2(44.,22.);
+                    float2 d=float2(abs(local.x)-3.09,local.y-2.84);
+                    float stain=exp2(-dot(d,d)*.76);
+                    float2 support=float2(abs(local.x)-4.76,local.y-2.84);
+                    float pillar=exp2(-dot(support,support)*1.44);
+                    float inkGrad=abs(i.pos.y-clamp(floor((i.pos.z-1024.)/22.+.5),0.,7.)*6.6);
+                    anchors=saturate((.48-inkGrad)*2.5)*(.81*stain+.62*pillar);
+                }
                 rgb*=1.0-saturate(shade+anchors)*half3(.56,.48,.37);
                 rgb+=grit*.042;
                 return half4(saturate(rgb),1);

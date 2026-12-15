@@ -80,6 +80,10 @@ namespace WorldTree
             yield return Tap("rdpick"+((Current.key+1)%4));
             Expect(desk==Desk.Feedback&&logbook.Error(q)&&logbook.pending==1&&logbook.correct==0,"first defeat and sealed gate");
             yield return Snap("13-defeat");
+            yield return Tap("rdspirit");yield return Tap("saved");
+            Expect(leafTutor&&replyType=="saved"&&leafReply==Current.hint,"saved only on demand");
+            yield return Snap("13a-spirit");yield return Tap("back");
+            Expect(desk==Desk.Feedback&&page==Page.Courses&&logbook.pending==1,"return from spirit");
             yield return Tap("rdredo");yield return Tap("rdpick"+((Current.key+2)%4));
             Expect(logbook.Trips(q)==2&&logbook.pending==1,"two wrong, one item for review");
             yield return Tap("rdnotes");yield return Snap("14-notes");
@@ -180,6 +184,42 @@ namespace WorldTree
             yield return Tap("layer2");yield return Tap("fieldPin1");yield return Tap("turnLeaf");
             yield return Tap("catalogRow3");yield return Tap("rdatlas");
             Expect(Area==16&&Course.code=="2.10"&&desk==Desk.Routes,"tree resolves 2.10 separately from 2.1");
+        }
+        IEnumerator ConsultBranches()
+        {
+            yield return Tap("rdstart");yield return Snap("01-routes");
+            int liveCount=0;
+            int[] origins={39*8+7,29*8+1,36*8+1,0*8+2,40*8+3,5*8+2};
+            string[] questions={"二つの条件をどう整理するの？","別の仕事をしたらどうなるの？","同じ動きでも意味が違うの？","石の数とすき間が合わないのはなぜ？","平行な線はどこへ続くの？","草を食べる動物が減ったら？"};
+            for(int k=0;k<origins.Length;k++)
+            {
+                int n=origins[k],f=n/8,group=canopy.fields[f].group;
+                yield return Tap("rdGroup"+group);yield return Tap("rdField"+f);yield return Tap("rdHeight"+(n%8));
+                yield return Tap("rdread");yield return Tap("rdask0");yield return Tap("rdpick"+((Current.key+1)%4));
+                yield return Tap("rdspirit");Expect(page==Page.Tutor&&leafTutor&&selectedQuestion==n*3,"spirit linked "+n);
+                yield return Tap("type");
+                if(editing)foreach(char c in questions[k])CommitChar(c);
+                else draft=questions[k];
+                yield return Tap("submit");
+                float timeout=Time.realtimeSinceStartup+20;
+                while(waiting&&Time.realtimeSinceStartup<timeout)yield return null;
+                Expect(!waiting&&(replyType=="live"||replyType=="saved")&&logbook.GuidedOnce(n*3),"reply settled "+n);
+                if(replyType=="live")
+                {
+                    liveCount++;
+                    Expect(SafeClue(Current,Topic,leafReply)&&leafReply!=Current.hint,"independent local prompt");
+                }
+                Debug.Log("WT synthetic "+Current.id+" mode="+replyType+" latencyMs="+latency+" / "+leafReply);
+                yield return Snap("1"+k+"-"+replyType);
+                yield return Tap("saved");
+                Expect(replyType=="saved"&&leafReply==Current.hint,"ready-made hint separate");
+                if(k==0)yield return Snap("20-saved");
+                yield return Tap("spiritRetry");
+                Expect(page==Page.Courses&&desk==Desk.Duel&&!leafTutor&&!waiting&&draft=="","close and retry");
+                yield return Tap("rdpick"+Current.key);yield return Tap("rdread");yield return Tap("rdroutes");
+            }
+            Debug.Log("WT leaf AI accepted "+liveCount+" of "+origins.Length);
+            Expect(liveCount>=1&&logbook.pending==0&&logbook.correct==origins.Length,"at least one accepted live and six corrections");
         }
         IEnumerator SevenStories()
         {

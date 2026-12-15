@@ -50,6 +50,10 @@ namespace WorldTree
             lamp=pal.Glow("FFFFFF");
             petal=new Material(paint);petal.SetFloat("_Drift",.64f);
             root=Parent(owner,"天の枝道");
+            var low=Resources.Load<Texture2D>("Ink/Realm0");
+            var high=Resources.Load<Texture2D>("Ink/Realm1");
+            if(!low||!high)throw new InvalidOperationException("Missing sky paintings");
+            Shader.SetGlobalTexture("_LowSea",low);Shader.SetGlobalTexture("_HighSea",high);
             BuildHorizon();
         }
         static Transform Parent(Transform owner,string title)

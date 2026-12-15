@@ -267,13 +267,14 @@ namespace WorldTree
             float vistaBlend=SmoothStep(0,1,vista)*(1-high);
             float closeUp=(1-InverseLerp(2.4f,4.5f,range))*(1-high)*(1-vistaBlend);
             Vector3 point=actor.position + Vector3.up*(1.05f+.04f*stage+2.09f*vistaBlend-.28f*closeUp);
+            if(climbing)point+=Vector3.up*(.81f*(1-closeUp)*(1-high));
             float angle=Lerp(pitch,70,high)-14*vistaBlend;
             Quaternion view=Quaternion.Euler(angle,yaw,0);
             float framing=Max(0,stage-1)*(.15f+closeUp*.41f);
-            float distance=quarter?Lerp(12,79,z):Lerp(range+framing,79,z*z);
+            float distance=quarter?Lerp(climbing?18:12,79,z):Lerp(range+framing,79,z*z);
             distance=Lerp(distance,7.72f,vistaBlend);
             Vector3 back=view*Vector3.back;
-            cam.fieldOfView=Lerp(53,42,high)+8*vistaBlend;
+            cam.fieldOfView=Lerp(climbing?61:53,42,high)+8*vistaBlend;
             if(high<.3f && Physics.SphereCast(point,.17f,back,out RaycastHit hit,distance,~0,QueryTriggerInteraction.Ignore)) distance=Max(.68f,hit.distance-.12f);
             var position=point+back*distance;
             if(climbing)position.y=Max(position.y,Terraces.Ground(position.x,position.z)+.38f);

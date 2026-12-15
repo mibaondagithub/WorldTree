@@ -15,7 +15,7 @@ namespace WorldTree
             float R(float a,float b)=>Lerp(a,b,(float)dice.NextDouble());
             var m=new Carving();
             var g=new Carving();
-            V heart=new V(-27,20,238);
+            V heart=new V(-57,23,277);
             for(int i=0;i<13;i++)
             {
                 float a=2*PI*i/13;
@@ -24,8 +24,21 @@ namespace WorldTree
                 V tip=heart+Y*R(42,74)+X*15+new V(Cos(a)*R(49,100),0,Sin(a)*55);
                 m.Stroke(s=>V.Lerp(heart+Y*25,tip,s)-Y*17*Sin(s*PI),8,2,0xb18e88,12,8);
                 g.Stroke(s=>V.Lerp(heart+Y*25-Z*6,tip,s)-Y*17*Sin(s*PI),.26f,.11f,Brass,14,4);
-                m.Oval(tip,new V(41,24,29),i%3==0?0x7fc3ba:i%3==1?0x68a3a6:0x9cd5b3,15,9,0,6,.17f);
+                m.Oval(tip,new V(29,13,22),i%3==0?0x7fc3ba:i%3==1?0x68a3a6:0x9cd5b3,15,9,0,6,.17f);
+                for(int k=0;k<23;k++)
+                {
+                    float b=k*2.4f;
+                    V tuft=tip+new V(Cos(b)*R(12,31),R(-8,12),Sin(b)*R(12,27));
+                    m.Oval(tuft,new V(13,7,11),k%5==0?0xf8b681:k%2==0?0x94dbaf:0x5abdbe,9,4,0,0,.2f);
+                    g.Pearl(tuft-Y*7,R(.35f,1.05f),Brass,5);
+                }
                 g.Stroke(s=>tip-Y*57*s+X*3*Sin(s*4),.54f,.13f,0xf4edc3,8,4);
+            }
+            // Keep the nearest tendrils well beyond all 42 summits. Reuse one
+            // compact silhouette as a physical compass with painted vistas behind.
+            foreach(var t in new[]{m.Finish(orbit,paint,"世界樹の遠景"),g.Finish(orbit,lamp,"世界樹の脈")})
+            {
+                t.localScale=V.one*.46f;t.localPosition=heart*(1-.46f);
             }
             for(int j=0;j<97;j++)
             {
@@ -54,7 +67,7 @@ namespace WorldTree
                 m.Pearl(new V(Cos(a)*39,0,Sin(a)*39),i%3==0?.74f:.32f,Ivory,6);
             }
             leafCrown=m.Finish(orbit,lamp,"天の目");
-            leafCrown.localPosition=heart+Y*65;
+            leafCrown.localScale=V.one*.46f;leafCrown.localPosition=heart+Y*30;
             for(int i=0;i<83;i++)m.Pearl(new V(R(-11,11),R(-2,6),R(-8,18)),R(.012f,.038f),i%2==0?Brass:Ivory,4);
             dust=m.Finish(root,lamp,"星屑");
         }
