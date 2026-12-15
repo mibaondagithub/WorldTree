@@ -1,0 +1,382 @@
+[
+  {
+    "id": "11140d56d4982777",
+    "prompt": "350 cmは何 m？",
+    "choices": [
+      "0.35",
+      "3.5",
+      "35",
+      "3500"
+    ],
+    "wrong": "35",
+    "question": "小数点は一つ動かせばいい？",
+    "hintJa": "センチとメートルは、どちらの方が長いかな？",
+    "suggestedId": "length.meters",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "13b6f36c4f45b426",
+    "prompt": "1分30秒は何秒？",
+    "choices": [
+      "30",
+      "60",
+      "90",
+      "130"
+    ],
+    "wrong": "130",
+    "question": "数字をつなげちゃだめ？",
+    "hintJa": "時間はどれくらい続くかな？",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "2b0e34fe834a3441",
+    "prompt": "1分30秒は何秒？",
+    "choices": [
+      "30",
+      "60",
+      "90",
+      "130"
+    ],
+    "wrong": "130",
+    "question": "数字をつなげちゃだめ？",
+    "hintJa": "時計の針の動きは、長い針と短い針の動きの違いを確かめるためにどう変わるかな？",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "2b37f9bf9bd0719a",
+    "prompt": "180 mを2分で進んだ。平均の速さは何 m/s？",
+    "choices": [
+      "1",
+      "1.5",
+      "3",
+      "90"
+    ],
+    "wrong": "90",
+    "question": "180を2で割ったよ。次は？",
+    "hintJa": "長さと時間の関係はどうなっているかな？",
+    "suggestedId": "speed.average",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "2c9e61fae03af949",
+    "prompt": "舟が24 mを6秒で進んだ。平均の速さは何 m/s？",
+    "choices": [
+      "0.25",
+      "4",
+      "18",
+      "144"
+    ],
+    "wrong": "0.25",
+    "question": "6を24で割ってみたよ。",
+    "hintJa": "道のりを時間で割る方法を知っているかな？",
+    "suggestedId": "speed.average",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "2dd6ddaf1eb98f0e",
+    "prompt": "秒速3 mで8秒間進むと、道のりは何 m？",
+    "choices": [
+      "5",
+      "11",
+      "24",
+      "32"
+    ],
+    "wrong": "11",
+    "question": "3と8を足したらだめ？",
+    "hintJa": "速さと時間の関係はどうなっているかな？",
+    "suggestedId": "motion.distance",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "345dcf21218fa45d",
+    "prompt": "舟が24 mを6秒で進んだ。平均の速さは何 m/s？",
+    "choices": [
+      "0.25",
+      "4",
+      "18",
+      "144"
+    ],
+    "wrong": "0.25",
+    "question": "6を24で割ってみたよ。",
+    "hintJa": "舟の進む長さと、その時間を比べてみましょう。",
+    "suggestedId": "speed.average",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "364fce7f945cb4a6",
+    "prompt": "180 mを2分で進んだ。平均の速さは何 m/s？",
+    "choices": [
+      "1",
+      "1.5",
+      "3",
+      "90"
+    ],
+    "wrong": "90",
+    "question": "180を2で割ったよ。次は？",
+    "hintJa": "分で考えるなら、次にどれで考えるかな？",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "3e9e5cbf923bb672",
+    "prompt": "1.2 kmは何 m？",
+    "choices": [
+      "12",
+      "120",
+      "1200",
+      "12000"
+    ],
+    "wrong": "120",
+    "question": "100倍にしたんだけど？",
+    "hintJa": "長さの単位と、別の長さの単位の違いは何かを知っていますか？",
+    "suggestedId": "length.meters",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "41066f794e4578a1",
+    "prompt": "120 mを2分で進んだ。平均の速さは何 m/s？",
+    "choices": [
+      "1",
+      "2",
+      "60",
+      "240"
+    ],
+    "wrong": "60",
+    "question": "60じゃだめなの？ どこで間違えたの？",
+    "hintJa": "この距離を、時間で割った結果は何くらいになるかな？",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "511eaeb67c427197",
+    "prompt": "2分は何秒？",
+    "choices": [
+      "20",
+      "60",
+      "120",
+      "200"
+    ],
+    "wrong": "200",
+    "question": "どうして200じゃないの？",
+    "hintJa": "時間はどれくらいの時間で表されるかな？",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "5c3094e3cf968928",
+    "prompt": "秒速4 mで36 m進むには何秒かかる？",
+    "choices": [
+      "9",
+      "32",
+      "40",
+      "144"
+    ],
+    "wrong": "144",
+    "question": "速さを使うから掛けたよ。",
+    "hintJa": "進む距離と使う時間を比べてみましょう。",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "8183b182236cac96",
+    "prompt": "180 mを3分で進むと、平均の速さは1 m/sである。",
+    "choices": [
+      "○",
+      "×"
+    ],
+    "wrong": "×",
+    "question": "毎分60 mなのに、どうして？",
+    "hintJa": "「分」と「時間」の違いは何かを知っていますか？",
+    "suggestedId": "length.meters",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "8bd07b2e1271aa38",
+    "prompt": "川の上流から500 m、さらに1 km進んだ。合計何 m？",
+    "choices": [
+      "501",
+      "600",
+      "1050",
+      "1500"
+    ],
+    "wrong": "501",
+    "question": "足し算のどこが変？",
+    "hintJa": "「上流から進んだ距離」と「進んだ距離」の違いは何かを確かめてみよう。",
+    "suggestedId": "length.meters",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "8f24bdc2fb2c2a05",
+    "prompt": "350 cmは何 m？",
+    "choices": [
+      "0.35",
+      "3.5",
+      "35",
+      "3500"
+    ],
+    "wrong": "35",
+    "question": "小数点は一つ動かせばいい？",
+    "hintJa": "長さの単位と、長さの長さの単位の違いは何かを確かめてみよう。",
+    "suggestedId": "length.meters",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "8fa49a594d13ecc5",
+    "prompt": "240秒は何分？",
+    "choices": [
+      "2.4",
+      "4",
+      "24",
+      "40"
+    ],
+    "wrong": "2.4",
+    "question": "100で割ったよ。何が違うの？",
+    "hintJa": "時間は、何分で表されるかな？",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "954086a786692e84",
+    "prompt": "秒速3 mで8秒間進むと、道のりは何 m？",
+    "choices": [
+      "5",
+      "11",
+      "24",
+      "32"
+    ],
+    "wrong": "11",
+    "question": "3と8を足したらだめ？",
+    "hintJa": "速さと時間の関係はどうなっているかな？",
+    "suggestedId": "length.meters",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "96449aef9f0353f5",
+    "prompt": "240秒は何分？",
+    "choices": [
+      "2.4",
+      "4",
+      "24",
+      "40"
+    ],
+    "wrong": "2.4",
+    "question": "100で割ったよ。何が違うの？",
+    "hintJa": "時計の針の動きは、長い針と短い針のどちらがひと回りするか確かめてみましょう。",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "a3a5f27ad49cc14a",
+    "prompt": "180 mを3分で進むと、平均の速さは1 m/sである。",
+    "choices": [
+      "○",
+      "×"
+    ],
+    "wrong": "×",
+    "question": "毎分60 mなのに、どうして？",
+    "hintJa": "分と秒は、どちらの方が速いかな？",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "a536a43560dcda97",
+    "prompt": "2分は何秒？",
+    "choices": [
+      "20",
+      "60",
+      "120",
+      "200"
+    ],
+    "wrong": "200",
+    "question": "どうして200じゃないの？",
+    "hintJa": "時計の針の動きは、長い針と短い針の動きの違いを確かめることができませんか？",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "c8fa9efb298c0b5c",
+    "prompt": "1.2 kmは何 m？",
+    "choices": [
+      "12",
+      "120",
+      "1200",
+      "12000"
+    ],
+    "wrong": "120",
+    "question": "100倍にしたんだけど？",
+    "hintJa": "キロとメートルは、どちらの方が長いかな？",
+    "suggestedId": "length.meters",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "db8c1e69470516e3",
+    "prompt": "120 mを2分で進んだ。平均の速さは何 m/s？",
+    "choices": [
+      "1",
+      "2",
+      "60",
+      "240"
+    ],
+    "wrong": "60",
+    "question": "60じゃだめなの？ どこで間違えたの？",
+    "hintJa": "分で考えるとき、何で時間を測っているかな？",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "f0e1027096ef6b4f",
+    "prompt": "川の上流から500 m、さらに1 km進んだ。合計何 m？",
+    "choices": [
+      "501",
+      "600",
+      "1050",
+      "1500"
+    ],
+    "wrong": "501",
+    "question": "足し算のどこが変？",
+    "hintJa": "メートルとキロは違う長さの単位ですよね？",
+    "suggestedId": "length.meters",
+    "leak": null,
+    "unsupported": null
+  },
+  {
+    "id": "fe2a52051fcf83c0",
+    "prompt": "秒速4 mで36 m進むには何秒かかる？",
+    "choices": [
+      "9",
+      "32",
+      "40",
+      "144"
+    ],
+    "wrong": "144",
+    "question": "速さを使うから掛けたよ。",
+    "hintJa": "速さと距離の単位は違うかな？",
+    "suggestedId": "time.seconds",
+    "leak": null,
+    "unsupported": null
+  }
+]
