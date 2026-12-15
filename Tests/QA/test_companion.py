@@ -95,6 +95,31 @@ class CompanionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Reading mismatch"):
             album.discussion(self.raw,names,text.replace(expected,"incorrect").splitlines())
 
+    def test_portable_and_media_edition_share_the_same_1020_questions(self):
+        levels=[7,0]*21
+        data,pdfs,digest=album.lessons("a"*40,"0.2",levels,lambda i:"peak-"+str(i))
+        self.assertEqual(len(digest),64)
+        self.assertEqual(len(pdfs),4)
+        self.assertEqual([f["viewHeight"] for f in data["book"]["fields"]],levels)
+        annotated=[unit for row in data["book"]["fields"] for unit in row["lessons"]]+data["valley"]
+        self.assertEqual(len(annotated),340)
+        self.assertEqual(sum(len(row["quiz"]) for row in annotated),1020)
+        original=album.render(data)
+        self.assertIn('id="movie"',original)
+        self.assertIn('href="Study/4.pdf"',original)
+        portable=album.render(dict(data,workbook=True))
+        self.assertIn("img-src data:",portable)
+        self.assertNotIn('id="movie"',portable)
+        self.assertNotIn('href="Study/',portable)
+        self.assertNotIn("<!--FULL-->",portable)
+        self.assertNotIn("<!--FULL-->",original)
+        for html in (portable,original):
+            self.assertIn("connect-src 'none'",html)
+            self.assertNotIn("@@ROUTER@@",html)
+            self.assertIn("店番の機会費用",html)
+            self.assertIn("集団認識論と判断の集約",html)
+            self.assertIn("120 mを2分で進んだ。平均の速さは何 m/s？",html)
+
     def test_all_introductory_items_including_binary(self):
         units=album.valley_quizzes((ROOT/"Assets/Battle/Trials.cs").read_text(),self.raw)
         self.assertEqual([u["page"] for u in units],[4,4,5,5])

@@ -75,12 +75,26 @@ async page=>{
    ensure(await el("#viewer").evaluate(n=>n.scrollWidth<=n.clientWidth+1),"photo overflow "+width);
    await step("#close")
   }
-  await step("#gallery button");ensure(await el("#fromPhoto").isHidden(),"gallery is separate");
-  await step("#prev");ensure((await el("#photoTitle").innerText()).startsWith("15 / 15"),"image wrap");
+  const workbook=await el("#movie").count()===0;
+  await step("#gallery button");ensure(await el("#fromPhoto").isVisible()===workbook,"gallery context");
+  await step("#prev");ensure((await el("#photoTitle").innerText()).startsWith(workbook?"42 / 42":"15 / 15"),"image wrap");
   await page.keyboard.press("Escape");
+  if(workbook){
+   const stills=await page.evaluate(async()=>{
+    const data=JSON.parse(document.getElementById("records").textContent);
+    const urls=[data.hero,data.cover,...data.book.fields.map(f=>f.routeView)];
+    for(const src of urls){
+     if(!src.startsWith("data:image/jpeg;base64,"))throw Error("Not embedded");
+     const img=new Image();img.src=src;await img.decode();
+     if(img.naturalWidth<600)throw Error("Low resolution")
+    }
+    return urls.length
+   });
+   ensure(stills===44&&await el('a:not([href^="#"])').count()===0,"standalone files")
+  }
   await page.reload();await el("#read .still").waitFor();
   ensure(await el("#journal").isHidden(),"page retained records");
   ensure(!bad.length,bad.join(","));
-  return {filters,routes,prologueAndMainReview:true,errors:bad.length}
+  return {workbook,filters,routes,prologueAndMainReview:true,errors:bad.length}
  }finally{page.off("request",remote);page.off("pageerror",errorListener)}
 }

@@ -43,7 +43,8 @@ async page=>{
    topics[i].click();
    const group=read("#read .questions");group.open=true;
    ensure(read("#read h3").textContent===l.title&&read("#read .translation").textContent===l.ko,"caption "+i);
-   ensure(read("#read .route a").getAttribute("href")==="Study/3.pdf#page="+l.page,"handbook "+i);
+   if(data.workbook)ensure(!read("#read .route a"),"offline page "+i);
+   else ensure(read("#read .route a").getAttribute("href")==="Study/3.pdf#page="+l.page,"handbook "+i);
    const picture=read("#read .still img");seen.add(picture.getAttribute("src"));
    ensure(read("#read .destination").textContent.endsWith(fields[l.destination].lessons[i%8].title),"destination "+i);
    verify(group,l.quiz);

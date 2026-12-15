@@ -16,6 +16,8 @@ PATHS=(".gitignore","Assets","Packages","ProjectSettings","Curriculum",
        "docs/beta/PLAY_02_JA.md","docs/beta/PLAY_JA.md","docs/beta/FIELDS.md","docs/beta/ASSETS.md","docs/beta/licenses",
        "docs/beta/fixture.json","Tests/QA/solutions.json","Tests/Experiment","Tests/Blind",
        "Tests/RaterA/assessment.json","Tests/RaterB/assessment.json")
+STUDY=("Tools/bilingual_book.py","Tools/atlas_proof.py","Tools/atlas_album.py","Tools/itinerary.js",
+       "Tools/atlas.html","docs/beta/titles_02.json","docs/beta/tours_02.json","docs/beta/RESEARCH_02.md")
 PREFIX="WorldTree/"
 SUFFIXES=(".key",".p12",".cer",".mobileprovision",".pem",".log",".keystore")
 
@@ -29,28 +31,39 @@ def git(*args):
     return subprocess.check_output(["git",*args],cwd=ROOT)
 
 
+def source_paths(revision):
+    # Pre-index builds retain their original, verifiable archive layout.
+    sources=git("ls-tree","--name-only",revision,"--","Tools/bilingual_book.py")
+    return PATHS+STUDY if sources.strip() else PATHS
+
+
 def manifest(revision):
     result={}
-    for entry in git("ls-tree","-r","-z",revision,"--",*PATHS).split(b"\0"):
+    paths=source_paths(revision)
+    for entry in git("ls-tree","-r","-z",revision,"--",*paths).split(b"\0"):
         if not entry:
             continue
         header,path=entry.decode("utf-8").split("\t",1)
         mode,kind,digest=header.split()
         need(kind=="blob" and mode in ("100644","100755"),"Unexpected link in source")
         need(not path.lower().endswith(SUFFIXES) and not Path(path).name.startswith(".env"),"Private path in source")
-        need(any(path==p or path.startswith(p+"/") for p in PATHS),"Unlisted path")
+        need(any(path==p or path.startswith(p+"/") for p in paths),"Unlisted path")
         result[PREFIX+path]=digest
-    for path in PATHS:
+    for path in paths:
         name=PREFIX+path
         need(any(f==name or f.startswith(name+"/") for f in result),f"Missing {path}")
     return result
 
 
 def instructions(sha):
+    extra=("" if source_paths(sha)==PATHS else
+           "\n한국어 찾아보기가 붙은 학습서의 원본은 [단원 대조표](docs/beta/titles_02.json)와 "
+           "[색인 제작기](Tools/bilingual_book.py)다. [42개 토론 질문](docs/beta/RESEARCH_02.md)과 "
+           "열람 페이지의 템플릿도 들어 있다. 실제 영상과 사진은 별도 발표 자료에 보관했다.\n")
     return f"""# 전 분야판 0.2 Unity 소스 보관본
 
 게임 입력 커밋 `{sha}`에서 추출했다. 실제 앱을 열려면 별도의 Mac 실행본을 사용한다. 이 보관본에는 게임 소스·자산과 .meta, 패키지와 프로젝트 설정, 네이티브 코드, 빌드 스크립트, 원고와 읽을거리, 글꼴 라이선스와 합성 사례가 있다. 42개 분야의 336단원은 `Assets/Resources/Canopy.json`에 들어 있다. `python3 -B Tools/bind_trails.py`로 원고와 대조할 수 있다. 서버 연결 설정과 개발자 인증서, 원본 로그, Git 이력, 외부 기기 설치 도구는 제외했다.
-
+{extra}
 1. 압축을 새 경로에 모두 풀고 Mac의 Unity Hub에서 Assets와 Packages가 있는 WorldTree 폴더를 추가한다.
 2. Unity 6000.7.0f1에서 `Assets/Scenes/FirstWalk.unity`를 열고 재생한다. [일본어 조작](docs/beta/PLAY_02_JA.md) · [제작 근거](docs/beta/ASSETS.md) · [학문 분류](docs/beta/FIELDS.md)
 3. 에디터에서는 기기 내 모델용 Mac 보조 실행 파일을 별도로 만들기 전까지 저장 힌트를 사용한다. 완전한 Mac 앱의 빌드 단계가 모델 보조 파일을 포함한다.
@@ -114,7 +127,7 @@ def run(build,read):
     need(file.resolve()==file,"Source archive may not be a link")
     if not read:
         with file.open("xb") as f:
-            subprocess.run(["git","archive","--format=zip","--prefix="+PREFIX,rev,"--",*PATHS],cwd=ROOT,stdout=f,check=True)
+            subprocess.run(["git","archive","--format=zip","--prefix="+PREFIX,rev,"--",*source_paths(rev)],cwd=ROOT,stdout=f,check=True)
         with zipfile.ZipFile(file,"a") as z:
             z.writestr(PREFIX+"OPEN-ME.md",instructions(rev))
     verify(file,rev,entries)

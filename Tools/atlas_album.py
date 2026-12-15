@@ -124,16 +124,63 @@ def discussion(book,names,lines):
         del ref["url"]
 
 
+def lessons(rev,edition,heights,view):
+    """Both guides use the same questions, translations, tours and observed camera heights."""
+    source=ROOT/"Assets/Resources/Canopy.json"
+    book=read_json(source)
+    guide_titles(book,read_json(ROOT/"docs/beta/titles_02.json"),local_only=False)
+    checksum=sha(source)
+    need(len(heights)==42 and all(level in (0,7) for level in heights),"Photo levels")
+    names,pdfs=extract()
+    need(len(names)==len(book["fields"])==42,"Names")
+    discussion(book,names,(ROOT/"docs/beta/RESEARCH_02.md").read_text().splitlines())
+    for i,(name,field) in enumerate(zip(names,book["fields"])):
+        field["ko"]=name
+        field["routeView"]=view(i)
+        field["viewHeight"]=heights[i]
+        for lesson in field["lessons"]:
+            need(len(lesson["quiz"])==3,"Incomplete quiz")
+    lines=(ROOT/"Assets/Core/Beta.cs").read_text()
+    title=re.search(r'const string Title\s*=\s*"([^"]+)"',lines)[1]
+    choices=read_json(ROOT/"docs/beta/tours_02.json")
+    need(len(choices)==8,"Eight starting points")
+    for h,r in enumerate(choices):
+        f=book["fields"][r["seq"]//8]
+        unit=f["lessons"][h]
+        other=book["fields"][unit["destination"]]
+        need(r["seq"]%8==h and (r["code"],r["src"],r["p"])==(f["code"],unit["title"],unit["page"]),"Start location")
+        goal=other["lessons"][h]
+        need((r["dest"],r["goal"],r["other"])==(other["code"],goal["title"],goal["page"]),"Destination")
+    valley=valley_quizzes((ROOT/"Assets/Battle/Trials.cs").read_text(),book)
+    return dict(title=title,book=book,valley=valley,routes=choices,revision=rev[:8],edition=edition),pdfs,checksum
+
+
+def render(data):
+    template=(ROOT/"Tools/atlas.html").read_text()
+    full=r"<!--FULL-->(.*?)<!--/FULL-->"
+    need(len(re.findall(full,template,re.S))==6,"Media sections changed")
+    if data.get("workbook"):
+        template=re.sub(full,"",template,flags=re.S)
+        template=template.replace("img-src 'self' file:; media-src 'self' file:;","img-src data:; media-src 'none';")
+        template=template.replace("03　 /　 ATLAS","02　 /　 ATLAS").replace("04　 /　 GALLERY","03　 /　 GALLERY")
+        template=template.replace("전 분야판</span>","오프라인 문제집</span>").replace("全分野版</span>","練習帳</span>")
+        need("Study/" not in template.split("<script")[0] and 'href="#show"' not in template,"External dependency")
+    else:
+        data=dict(data,handbook="Study/3.pdf")
+        template=re.sub(full,r"\1",template,flags=re.S)
+    encoded=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
+    pathfinder=(ROOT/"Tools/itinerary.js").read_text()
+    need(template.count("@@ROUTER@@")==1 and "</script" not in pathfinder.lower(),"Route planner")
+    html=template.replace("@@TITLE@@",escape(data["title"])).replace("@@ROUTER@@",pathfinder).replace("@@DATA@@",encoded)
+    need("@@DATA@@" not in html and "file:///" not in html and "/Users/" not in html,"Private link")
+    return html
+
+
 def prepare(d,rev,edition):
     e=d/"Evidence"
     info=read_json(e/"verification.json")
     need(rev==info["revision"] and edition==info["edition"],"Mixed album and build")
     need(set(info["mac"])==set(PHASES) and set(info["simulator"])==set(TABLET),"Partial album")
-    source=ROOT/"Assets/Resources/Canopy.json"
-    book=read_json(source)
-    guide_titles(book,read_json(ROOT/"docs/beta/titles_02.json"),local_only=False)
-    checksum=sha(source)
-    need(checksum==info["syllabus"]["sha256"],"Book mismatch")
     external={}
     files={"verification.json"}
     def media(key,filename):
@@ -142,15 +189,8 @@ def prepare(d,rev,edition):
         path=f"{entry}/{filename}.png"
         files.add(path)
         return path
-    names,pdfs=extract()
-    need(len(names)==len(book["fields"])==42,"Names")
-    discussion(book,names,(ROOT/"docs/beta/RESEARCH_02.md").read_text().splitlines())
-    for i,(name,field) in enumerate(zip(names,book["fields"])):
-        field["ko"]=name
-        field["routeView"]=media("trek",f"peak-{i:02}")
-        field["viewHeight"]=info["mac"]["trek"]["viewHeights"][i]
-        for lesson in field["lessons"]:
-            need(len(lesson["quiz"])==3,"Incomplete quiz")
+    data,pdfs,checksum=lessons(rev,edition,info["mac"]["trek"]["viewHeights"],lambda i:media("trek",f"peak-{i:02}"))
+    need(checksum==info["syllabus"]["sha256"],"Book mismatch")
     for i,name in enumerate(pdfs):
         need(name==Path(name).name and name.endswith(".pdf"),"Unexpected edition")
         external[f"Study/{i+1}.pdf"]=d.parent/("Study-"+edition+"-"+checksum[:7])/name
@@ -165,19 +205,7 @@ def prepare(d,rev,edition):
     ledger=info["mac"]
     response=next(r for r in ledger["spirit"]["guardian"] if r["mode"]=="live")
     m=ledger["spirit"]["guardian"].index(response)
-    lines=(ROOT/"Assets/Core/Beta.cs").read_text()
-    title=re.search(r'const string Title\s*=\s*"([^"]+)"',lines)[1]
-    choices=read_json(ROOT/"docs/beta/tours_02.json")
-    need(len(choices)==8,"Eight starting points")
-    for h,r in enumerate(choices):
-        f=book["fields"][r["seq"]//8]
-        unit=f["lessons"][h]
-        other=book["fields"][unit["destination"]]
-        need(r["seq"]%8==h and (r["code"],r["src"],r["p"])==(f["code"],unit["title"],unit["page"]),"Start location")
-        goal=other["lessons"][h]
-        need((r["dest"],r["goal"],r["other"])==(other["code"],goal["title"],goal["page"]),"Destination")
-    valley=valley_quizzes((ROOT/"Assets/Battle/Trials.cs").read_text(),book)
-    data=dict(title=title,book=book,valley=valley,routes=choices,revision=rev[:8],edition=edition,
+    data.update(
         tracks=[(k,*n) for k,n in zip(TRACKS,NAMES)],films=films,
         hero=media("philosophy","07-plain"),cover=media("film","00-title"),
         live=ledger["live"]["hint"]["milliseconds"],answered=sum(
@@ -191,12 +219,7 @@ def prepare(d,rev,edition):
             ("film","25-warp"),("film","26-shortcut"),("film","27-transfer"),
             ("film","30-twins"),("landmarks","shape-6"),("stories","89-festival")]])
     for i in (0,8,19,24,29,39):data.setdefault("views",[]).append(media("landmarks",f"field-{i:02}-plain"))
-    template=(ROOT/"Tools/atlas.html").read_text()
-    encoded=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
-    pathfinder=(ROOT/"Tools/itinerary.js").read_text()
-    need(template.count("@@ROUTER@@")==1 and "</script" not in pathfinder.lower(),"Route planner")
-    html=template.replace("@@TITLE@@",escape(title)).replace("@@ROUTER@@",pathfinder).replace("@@DATA@@",encoded)
-    need("@@DATA@@" not in html and "file:///" not in html and "/Users/" not in html,"Private link")
+    html=render(data)
     for target in files:
         file=e/target
         need(file.is_file() and file.resolve()==file and file.stat().st_size>64,target)

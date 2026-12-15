@@ -1,9 +1,15 @@
 #!/bin/bash
 # Open this precise build even if another release shares the bundle identifier.
 set -euo pipefail
-cd -P "$(dirname "$0")/.."
-revision=79c406b0359c9390f99570fa0650f9102146990d
-build="$PWD/Builds/Beta/0.2-79c406b"
+here=$(cd -P "$(dirname "$0")" && pwd)
+source_path="$here/$(basename "$0")"
+if [[ -f "$here/revision" && -d "$here/Mac/WorldTree.app" ]]; then
+    cd -P "$here/../../.."
+else
+    cd -P "$here/.."
+fi
+revision=78c1ba343415f0b25ea70113d167be06a8bb7c59
+build="$PWD/Builds/Beta/0.2-78c1ba3"
 app="$build/Mac/WorldTree.app"
 info="$app/Contents/Info.plist"
 
@@ -18,6 +24,14 @@ fi
 case "${1:-}" in
     --check)
         printf 'Ready %s\n' "$app" ;;
+    --pin)
+        launcher="$build/Play-0.2.command"
+        if [[ ! -e "$launcher" && ! -L "$launcher" ]]; then
+            /bin/cp -pn "$source_path" "$launcher"
+        fi
+        [[ -x "$launcher" && ! -L "$launcher" ]]
+        /usr/bin/cmp -s "$launcher" "$source_path"
+        printf 'Pinned %s\n' "$launcher" ;;
     --launch-check)
         # Run only an isolated developer check on an unused, non-player shelf.
         mkdir -p "$PWD/Builds/Dev/Launcher02"
@@ -32,6 +46,6 @@ case "${1:-}" in
         printf '%s\n' '0.2  「学びの枝を選ぶ」から始められます。'
         /usr/bin/open -n "$app" ;;
     *)
-        printf '%s\n' 'play-mac.command [--check | --launch-check]' >&2
+        printf '%s\n' 'play-mac.command [--check | --launch-check | --pin]' >&2
         exit 2 ;;
 esac
