@@ -124,7 +124,8 @@ namespace WorldTree
                 bool status=page!=Page.Molt;
                 var to=actor.position+Y*.71f;
                 var view=Quaternion.Euler(9,avatar.eulerAngles.y+146+(status?4*Sin(now):10*Sin(now*1.2f)),0);
-                float dist=(status?3.04f:3.32f)+Max(0,stage-1)*(status?.34f:.143f);
+                float narrow=1-InverseLerp(1.32f,1.78f,cam.aspect);
+                float dist=(status?3.04f+.69f*narrow:3.32f)+Max(0,stage-1)*(status?.34f:.143f);
                 cam.fieldOfView=46;
                 // The character sits in the left opening of the character sheet.
                 if(status)
@@ -132,7 +133,7 @@ namespace WorldTree
                     // Account for the safe-area width and for the fan behind the hips.
                     float left=ui.Pixel(new Vector2((ui.X-76)*.5f,ui.Y)).x/Max(1,Screen.width);
                     float span=dist*2*Tan(cam.fieldOfView*Deg2Rad*.5f)*cam.aspect;
-                    to+=view*Vector3.right*((.5f-left)*span+.13f);
+                    to+=view*Vector3.right*((.5f-left)*span+.13f-.055f*narrow);
                 }
                 cam.transform.SetPositionAndRotation(to+view*Vector3.back*dist,view);
                 spirit.position=actor.position+view*new Vector3(status?-.52f:-.98f,1.42f+.075f*Sin(now*2),.37f);

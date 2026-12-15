@@ -6,7 +6,7 @@ import re
 
 from catalog import HERE, ROOT, TOPICS, load, region
 
-CASES = ("walk", "offline", "offline2", "short", "review", "live")
+CASES = ("walk", "offline", "offline2", "short", "review", "live", "endurance")
 ANSWERS = load(HERE / "solutions.json")
 OPTIONS = {row["id"]: row["options"] for row in load(ROOT / "Tests/Blind/questions.json")}
 
@@ -61,7 +61,8 @@ def check_answers(rows, review, walked):
     points = Counter()
     notes = stage = 0
     marks = set()
-    progress = 6 if walked else 1
+    # Six journey changes plus the first *walked* bridge crossing.
+    progress = 7 if walked else 1
     for n, (line, (qid, wrong)) in enumerate(zip(rows, route), 1):
         prefix = f"answer {n}: "
         parts = line.split()
@@ -132,14 +133,25 @@ def validate(lines, directory=None, expected_case=None):
     _, case, size, unity = headers[0]
     require(case in CASES and expected_case in (None, case), "scenario")
     require(re.fullmatch(r"[1-9]\d*x[1-9]\d*", size), "display dimensions")
-    walked = case in ("walk", "offline", "offline2")
+    walked = case in ("walk", "offline", "offline2", "endurance")
     learning = case != "walk"
     sessions = [e for e in events if e.startswith("session ")]
     require(sessions == ["session math"] + ["session physics"] * learning, "sessions")
     require(events[0].startswith("proof "), "proof must start the trace")
     ordered(events, ["session math", "checked touch start"])
     restores = [e for e in events if e.startswith("restore ")]
-    require(len(restores) == int(walked) + 2 * learning and
+    cycles = [e for e in events if e.startswith("endurance cycle ")]
+    if case == "endurance":
+        require(len(cycles) >= 3 and cycles == [f"endurance cycle {i+1}" for i in range(len(cycles))],
+                "repeated endurance cycles")
+        ordered(events, ["checked new start in canal, session clear", "checked endurance start",
+                         *cycles, "checked ten minutes invariants"])
+        extra = events[events.index("checked endurance start"):]
+        require(not any(e.startswith("warp ") or "mode=live" in e for e in extra), "endurance shortcut or model")
+        require(sum(e.startswith("answer ") and "new=True" in e for e in extra) == 2, "repeated reward")
+    else:
+        require(not cycles, "unexpected endurance cycles")
+    require(len(restores) == int(walked) + 2 * learning + len(cycles) and
             all(fields(e).get("ok") == "True" for e in restores), "map restore")
     for event in restores:
         data = fields(event)
@@ -148,13 +160,16 @@ def validate(lines, directory=None, expected_case=None):
             require(re.fullmatch(r"\d+(?:\.\d+)?", value) and float(value) < limit,
                     "map drift")
     if walked:
+        require(fields(restores[0]).get("progress") == "5", "first bridge and ridge history")
         ordered(events, [*(f"checked walk to {z} without warp" for z in (28, 48, 79)),
                          *(f"checked FORD {i}" for i in range(1, 7)),
                          "checked map orbit", "checked restore pose and progress",
                          "checked walk to -5 without warp", "checked round trip before lessons",
                          *(["checked three self-tests passed, fresh session"] if learning else [])])
     if learning:
-        check_learning(events, case, walked)
+        base = events[:events.index("checked endurance start")] if case == "endurance" else events
+        check_learning(base, case, walked)
+        ordered(base, [f"checked visible tails {n}" for n in (1, 2, 3)])
     else:
         require(not any(e.startswith(("warp ", "hint ", "answer ")) for e in events),
                 "unexpected activity during walk")

@@ -29,16 +29,18 @@ def check(root, mode):
                   'saved hint leaves typed question intact', 'tutor retry returns from unit to v01',
                   'decline warp after win', 'notebook chronology after relapse',
                   'replayed v01 never rewards twice', 'exam abort', 'three of five is not mastery',
-                  'latest gaps and walking history',
+                  'three tails after exam', 'affinity totals', 'latest gaps and walking history',
                   'one-way after warp is not a walking tour', 'all travel data cleared',
                   'canal first yields fins without warp', 'half bridge and rescue never earns round trip',
                   'forced fall returns to safe position', 'all travel data cleared']
         pages = {f'r0{i}-map': 'Map' for i in range(7)}
         pages.update({'r07-focused': 'Map', 'r08-orbit': 'Map', 'r18-gaps': 'Map',
-                      'r19-study': 'Map', 'r10-stone': 'Stone', 'r11-long': 'Tutor', 'r12-help': 'Tutor',
+                      'r19-study': 'Map', 'r23-three': 'Field', 'r24-detail': 'Status',
+                      'r25-newborn': 'Status', 'r26-total': 'Status', 'r10-stone': 'Stone', 'r11-long': 'Tutor', 'r12-help': 'Tutor',
                       'r13-order': 'Notes', 'r14-page': 'Notes', 'r15-results': 'Results',
                       'r16-canal-molt': 'Molt', 'r17-rescue': 'Field'})
         require(verified.count('pinch released') == 2, 'pinch cancellation')
+        require(verified.count('one tail in new session') == 2, 'appearance reset')
     else:
         needed = ['model query pending', 'leave cancels inference', 'second request distinct',
                   'injected timeout uses saved hint', 'model retries after fallback',

@@ -4,6 +4,15 @@ cd -P "$(dirname "$0")/.."
 platform=$1
 version=$(awk '/^m_EditorVersion:/ {print $2}' ProjectSettings/ProjectVersion.txt)
 editor=${UNITY_EDITOR:-"/Applications/Unity/Hub/Editor/$version/Unity.app/Contents/MacOS/Unity"}
+inputs=(Assets ProjectSettings Packages Tools/Native Tools/build-game.sh)
+check_state() {
+    if [[ -n $(git status --porcelain --untracked-files=all -- "${inputs[@]}") ]]; then
+        echo "Commit the Unity and native source inputs before creating a reproducible build."
+        git status --short -- "${inputs[@]}"
+        exit 6
+    fi
+}
+check_state
 sha=$(git rev-parse HEAD)
 id=${2:-"beta-$(date -u +%Y%m%dT%H%M%SZ)-${sha:0:8}"}
 [[ "$id" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && -x "$editor" && ! -e Temp/UnityLockfile ]] || { echo "Invalid tag or editor unavailable"; exit 2; }
@@ -16,7 +25,9 @@ if [[ "$platform" == Mac ]]; then
     method=Mac
     export WT_OUTPUT="$out/Mac/WorldTree.app"
     mkdir "$out/Mac"
-    xcrun swiftc -O -swift-version 5 -target arm64-apple-macosx13.0 -parse-as-library -emit-library Tools/Native/Wisdom.swift -o "$out/libTreeWisdom.dylib" -Xlinker -install_name -Xlinker @rpath/libTreeWisdom.dylib
+    swift=(xcrun swiftc -O -swift-version 5 -target arm64-apple-macosx13.0 -parse-as-library)
+    "${swift[@]}" Tools/Native/Wisdom.swift Tools/Native/LocalRelay.swift -o "$out/TreeTutor"
+    "${swift[@]}" -emit-library Tools/Native/PipeBridge.swift -o "$out/libTreeWisdom.dylib" -Xlinker -install_name -Xlinker @rpath/libTreeWisdom.dylib
 elif [[ "$platform" == iOS || "$platform" == Simulator ]]; then
     target=iOS
     method=Pad
@@ -37,7 +48,10 @@ if [[ "$platform" == Mac ]]; then
         mv -n "$WT_OUTPUT/Contents/MacOS/$executable" "$WT_OUTPUT/Contents/MacOS/WorldTree"
         /usr/libexec/PlistBuddy -c 'Set CFBundleExecutable WorldTree' "$WT_OUTPUT/Contents/Info.plist"
     fi
-    mkdir -p "$WT_OUTPUT/Contents/PlugIns"
+    mkdir -p "$WT_OUTPUT/Contents/PlugIns" "$WT_OUTPUT/Contents/Helpers"
+    cp "$out/TreeTutor" "$WT_OUTPUT/Contents/Helpers/"
+    codesign --force --sign - --timestamp=none "$WT_OUTPUT/Contents/Helpers/TreeTutor"
+    codesign --verify --strict "$WT_OUTPUT/Contents/Helpers/TreeTutor"
     cp "$out/libTreeWisdom.dylib" "$WT_OUTPUT/Contents/PlugIns/"
     codesign --force --sign - --timestamp=none "$WT_OUTPUT/Contents/PlugIns/libTreeWisdom.dylib"
     codesign --force --sign - --timestamp=none "$WT_OUTPUT"
@@ -46,5 +60,7 @@ else
     test -s "$WT_OUTPUT/Unity-iPhone.xcodeproj/project.pbxproj"
     xcodebuild -list -json -project "$WT_OUTPUT/Unity-iPhone.xcodeproj" > "$out/Evidence/$platform-schemes.json"
 fi
+check_state
+[[ "$(git rev-parse HEAD)" = "$sha" ]] || { echo 'Source revision changed during build'; exit 7; }
 grep 'WT built' "$out/$platform.log"
 echo "$WT_OUTPUT"

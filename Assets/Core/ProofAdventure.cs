@@ -16,6 +16,7 @@ namespace WorldTree
         partial void TraceHint(Hint h)
         {
             if(string.IsNullOrEmpty(proof))return;
+            if(h.mode=="live")Debug.Log("WT local route "+(Application.isEditor?"editor/in-process":"Mac/bundled-pipe"));
             Debug.Log($"WT hint {h.attemptId} request={h.requestId} mode={h.mode} source={h.sourceIds[0]} suggested={h.suggestedConceptIds[0]} ms={latency}");
         }
         partial void ExtendedRoute(ref IEnumerator extra)
