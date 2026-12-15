@@ -128,6 +128,9 @@ private final class Inbox: @unchecked Sendable {
         value = nil
         job = Task.detached(priority: .userInitiated) { [weak self] in
             do {
+                // Do not reserve the model for a question abandoned immediately.
+                try await Task.sleep(nanoseconds: 500_000_000)
+                try Task.checkCancellation()
                 let reply = try await Wisdom.generate(data)
                 if !Task.isCancelled { self?.deliver(try JSONEncoder().encode(reply), to: id) }
             } catch {

@@ -23,6 +23,11 @@ private final class Relay: @unchecked Sendable {
         defer { lock.unlock() }
         clearLocked()
     }
+    private func current(_ nonce: UInt64) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return generation == nonce && ticket > 0
+    }
     private func attach(_ task: Process, _ nonce: UInt64) -> Bool {
         lock.lock()
         defer { lock.unlock() }
@@ -45,8 +50,10 @@ private final class Relay: @unchecked Sendable {
         ticket = id
         let nonce = generation
         lock.unlock()
-        worker.async { [weak self] in
-            guard let self = self else { return }
+        // A rapid opt-out or return to the lesson should not start a helper.
+        // Pending work on the serial queue may already belong to another request.
+        worker.asyncAfter(deadline:.now()+0.5) { [weak self] in
+            guard let self = self, self.current(nonce) else { return }
             let task = Process()
             let input = Pipe(), output = Pipe()
             task.executableURL = url
@@ -62,6 +69,7 @@ private final class Relay: @unchecked Sendable {
                 // spawning so cancellation never results in a broken writer.
                 try input.fileHandleForWriting.write(contentsOf:data)
                 try input.fileHandleForWriting.close()
+                guard self.current(nonce) else { return }
                 try task.run()
                 if !self.attach(task, nonce) {
                     if task.isRunning { task.terminate() }
