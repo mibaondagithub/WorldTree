@@ -68,6 +68,22 @@ def bind():
         reorder(field)
         fields.append(field)
     require(len(seen)==1008 and len({f['place'] for f in fields})==42,'size or duplicate place')
+    for name in ('title','idea','example','link'):
+        require(len({l[name] for f in fields for l in f['lessons']})==336,"duplicate lesson "+name)
+    for name in ('hint','answer'):
+        require(len({q[name] for f in fields for l in f['lessons'] for q in l['quiz']})==1008,"duplicate question "+name)
+    graph=[[l['destination'] for l in f['lessons']] for f in fields]
+    incoming=Counter(k for row in graph for k in row)
+    require(min(incoming[i] for i in range(len(fields)))>=2,"field with too few inbound paths")
+    for i in range(len(fields)):
+        seen={i}
+        pending=[i]
+        while pending:
+            for j in graph[pending.pop()]:
+                if j not in seen:
+                    pending.append(j)
+                    seen.add(j)
+        require(len(seen)==len(fields),"not all fields reachable with vertical travel from "+CODES[i])
     return {'edition':2,'heights':list(HEIGHTS),'fields':fields}
 
 def encoded():
