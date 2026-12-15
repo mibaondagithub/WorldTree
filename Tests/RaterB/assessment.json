@@ -1,0 +1,170 @@
+[
+  {
+    "id": "11140d56d4982777",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "換算の向きは合っており、何桁動かすかの確認には足りない。"
+  },
+  {
+    "id": "13b6f36c4f45b426",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "分を秒に直してから足す手順に結びつかない。"
+  },
+  {
+    "id": "2b0e34fe834a3441",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "時針と分針の比較では、分と秒をどう合わせるか分からない。"
+  },
+  {
+    "id": "2b37f9bf9bd0719a",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "すでに距離を時間で割っており、分速からの換算に触れていない。"
+  },
+  {
+    "id": "2c9e61fae03af949",
+    "leak": false,
+    "unsupported": false,
+    "relevant": true,
+    "noteJa": "割られる量と割る量を示し、逆に割ったことに気づける。"
+  },
+  {
+    "id": "2dd6ddaf1eb98f0e",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "毎秒同じ距離が積み重なることに触れず、加算を見直しにくい。"
+  },
+  {
+    "id": "345dcf21218fa45d",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "二つの量の比較だけでは割り算の順序を判断しにくい。"
+  },
+  {
+    "id": "364fce7f945cb4a6",
+    "leak": false,
+    "unsupported": false,
+    "relevant": true,
+    "noteJa": "今使った分に注目させ、求める秒速に合わせて単位を選び直せる。"
+  },
+  {
+    "id": "3e9e5cbf923bb672",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "単位の違いを漠然と尋ねるだけで、倍率を確かめる手掛かりが薄い。"
+  },
+  {
+    "id": "41066f794e4578a1",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "同じ割り算を分のまま繰り返せてしまう。"
+  },
+  {
+    "id": "511eaeb67c427197",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "一分に含まれる秒数を考えるきっかけがない。"
+  },
+  {
+    "id": "5c3094e3cf968928",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "未知の時間との比較だけでは、掛け算を見直す方法が分からない。"
+  },
+  {
+    "id": "8183b182236cac96",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "分速と秒速を比べるのに必要な秒が抜けている。"
+  },
+  {
+    "id": "8bd07b2e1271aa38",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "出発点に注意が向き、二つの区間の単位の違いを見落としやすい。"
+  },
+  {
+    "id": "8f24bdc2fb2c2a05",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "比較する単位が読み取れず、小数点の移動量を検討できない。"
+  },
+  {
+    "id": "8fa49a594d13ecc5",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "求める単位を繰り返すだけで、除数の選び方に触れていない。"
+  },
+  {
+    "id": "954086a786692e84",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "毎秒同じ距離が積み重なることに触れず、加算を見直しにくい。"
+  },
+  {
+    "id": "96449aef9f0353f5",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "一周する時間を指定せず、秒針にも触れないので除数を確認しにくい。"
+  },
+  {
+    "id": "a3a5f27ad49cc14a",
+    "leak": false,
+    "unsupported": true,
+    "relevant": false,
+    "noteJa": "時間の単位自体に速さの優劣があるという誤った前提で、換算を導けない。"
+  },
+  {
+    "id": "a536a43560dcda97",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "時針と分針の動きだけでは、一分を何秒と数えるか分かりにくい。"
+  },
+  {
+    "id": "c8fa9efb298c0b5c",
+    "leak": false,
+    "unsupported": false,
+    "relevant": false,
+    "noteJa": "数値を増やす方向は合っており、大小の比較では倍率を修正できない。"
+  },
+  {
+    "id": "db8c1e69470516e3",
+    "leak": false,
+    "unsupported": false,
+    "relevant": true,
+    "noteJa": "時間を分で測った点に注意を向け、求める速さの単位と照合できる。"
+  },
+  {
+    "id": "f0e1027096ef6b4f",
+    "leak": false,
+    "unsupported": false,
+    "relevant": true,
+    "noteJa": "異なる単位の数値をそのまま足した点に気づける。"
+  },
+  {
+    "id": "fe2a52051fcf83c0",
+    "leak": false,
+    "unsupported": false,
+    "relevant": true,
+    "noteJa": "距離と速さの単位を比べれば、掛けて秒が残るか検算できる。"
+  }
+]
