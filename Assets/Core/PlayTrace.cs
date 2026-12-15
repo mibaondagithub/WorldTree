@@ -1,0 +1,164 @@
+#if UNITY_EDITOR || UNITY_STANDALONE_OSX
+using System;
+using System.IO;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using Phase=UnityEngine.InputSystem.TouchPhase;
+
+namespace WorldTree
+{
+    public sealed partial class Journey
+    {
+        Touchscreen automation;
+        string proof,scenario;
+        float proofStart;
+        bool problem;
+        int finger=40;
+        partial void StartProof()
+        {
+            proof=Environment.GetEnvironmentVariable("WT_PROOF");
+            scenario=Environment.GetEnvironmentVariable("WT_CASE");
+            if(string.IsNullOrEmpty(proof)||string.IsNullOrEmpty(scenario))return;
+            if(!Path.IsPathRooted(proof)||File.Exists(Path.Combine(proof,"play.log")))return;
+            Directory.CreateDirectory(proof);
+            Application.logMessageReceived+=OnLog;
+            proofStart=Time.realtimeSinceStartup;
+            automation=InputSystem.AddDevice<Touchscreen>("TraceTouch");
+            automation.MakeCurrent();
+            StartCoroutine(Probe());
+        }
+        void OnLog(string line,string stack,LogType type)
+        {
+            if(type==LogType.Error||type==LogType.Exception||type==LogType.Assert) problem=true;
+            if(line.StartsWith("WT ")||type==LogType.Error||type==LogType.Exception||type==LogType.Assert)
+                File.AppendAllText(Path.Combine(proof,"play.log"),(Time.realtimeSinceStartup-proofStart).ToString("F3")+" "+line+"\n");
+        }
+        void EndProbe(bool success)
+        {
+            Debug.Log("WT finish "+(success&&!problem?"PASS":"FAIL"));
+            Application.logMessageReceived-=OnLog;
+            if(success&&!problem)File.WriteAllText(Path.Combine(proof,"pass.txt"),Application.unityVersion+" "+Application.version+" "+scenario);
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying=false;
+#else
+            Application.Quit(success&&!problem?0:7);
+#endif
+        }
+        void Expect(bool ok,string what)
+        {
+            if(!ok)throw new InvalidOperationException(what+" / "+page+" / "+actor.position);
+            Debug.Log("WT checked "+what);
+        }
+        IEnumerator Probe()
+        {
+            Debug.Log("WT proof "+scenario+" "+Screen.width+"x"+Screen.height+" "+Application.unityVersion);
+            yield return new WaitForSecondsRealtime(1.1f);
+#if UNITY_EDITOR
+            while (UnityEditor.ShaderUtil.anythingCompiling) yield return null;
+            yield return new WaitForSecondsRealtime(.28f);
+#endif
+            var stack=new System.Collections.Generic.Stack<IEnumerator>();stack.Push(Route());
+            while(stack.Count!=0)
+            {
+                object current=null;var top=stack.Peek();
+                try
+                {
+                    if(!top.MoveNext()){stack.Pop();continue;}
+                    current=top.Current;
+                    if(current is IEnumerator nested && !(current is CustomYieldInstruction)){stack.Push(nested);continue;}
+                }
+                catch(Exception e){Debug.LogError("WT test failure "+e);EndProbe(false);yield break;}
+                yield return current;
+            }
+            EndProbe(true);
+        }
+        void SendPoint(int id,Vector2 p,Phase phase)
+        {
+            InputSystem.QueueStateEvent(automation,new TouchState { touchId=id,position=ui.Pixel(p),phase=phase,pressure=phase==Phase.Ended?0:1 });
+        }
+        IEnumerator Tap(string id)
+        {
+            yield return new WaitForSecondsRealtime(.165f);
+            var pt=ui.Center(id);
+            if(ui.Hit(pt)!=id) throw new Exception("Covered button "+id+" by "+ui.Hit(pt));
+            int f=++finger;
+            SendPoint(f,pt,Phase.Began);yield return null;yield return null;
+            if(active!=id) Debug.Log($"WT touch expected {id} got {active} device={Touchscreen.current} phase={automation.primaryTouch.phase.ReadValue()} pt={ui.Pixel(pt)} button={buttonId}");
+            SendPoint(f,pt,Phase.Ended);yield return null;yield return null;
+            Debug.Log("WT tap "+id+" -> "+page);
+        }
+        IEnumerator Drag(Vector2 at,Vector2 delta,int frames=11)
+        {
+            int f=++finger;
+            Debug.Log($"WT drag {at} hit={ui.Hit(at)} from yaw={yaw} distance={range} lookId={lookId}");
+            SendPoint(f,at,Phase.Began);yield return null;yield return null;
+            for(int i=1;i<=frames;i++){ SendPoint(f,at+delta*(i/(float)frames),Phase.Moved);yield return null; }
+            Debug.Log($"WT drag {f} state look={lookId} pinch={pinchId} end yaw={yaw} range={range} map={mapYaw}");
+            SendPoint(f,at+delta,Phase.Ended);yield return null;yield return null;
+        }
+        IEnumerator Snap(string name)
+        {
+            yield return new WaitForSecondsRealtime(.21f);
+            var path=Path.Combine(proof,name+".png");
+            ScreenCapture.CaptureScreenshot(path);
+            float start=Time.realtimeSinceStartup;
+            while(!File.Exists(path)&&Time.realtimeSinceStartup-start<3)yield return null;
+            Debug.Log("WT snapshot "+name+" "+File.Exists(path)+" "+actor.position.ToString("F3")+" yaw="+yaw+" region="+region+" field="+page);
+            yield return null;
+        }
+        IEnumerator To(float target,string record="")
+        {
+            Vector2 from=new Vector2(143,ui.H-130);
+            var lead=target>=actor.position.z?1:-1;
+            int f=++finger;
+            var end=from+new Vector2(0,-lead*77);
+            SendPoint(f,from,Phase.Began);yield return null;yield return null;
+            SendPoint(f,end,Phase.Moved);yield return null;
+            float begin=Time.realtimeSinceStartup;
+            while((target-actor.position.z)*lead>.01f)
+            {
+                if(Time.realtimeSinceStartup-begin>32)throw new Exception("Travel timeout "+target+" stick="+stick+" move="+moveId);
+                yield return null;
+            }
+            SendPoint(f,end,Phase.Ended);yield return null;yield return null;
+            Expect(Mathf.Abs(actor.position.z-target)<.98f,"walk to "+target+" without warp");
+            if(record!="")yield return Snap(record);
+        }
+        IEnumerator Route()
+        {
+            yield return Snap("00-title");yield return Tap("start");
+            Expect(page==Page.Field,"touch start");
+            yield return Snap("01-meadow");
+            yield return Tap("hide");yield return Snap("02-plain");yield return Tap("reveal");
+            yield return To(28,"03-bridge");
+            yield return To(48,"04-mill");
+            yield return Drag(new Vector2(ui.X,ui.Y),new Vector2(205,-34));
+            yield return Tap("hide");yield return Snap("05-canal");yield return Tap("reveal");
+            yield return Tap("compass");
+            yield return To(79,"06-ridge");
+            yield return Drag(new Vector2(ui.X,ui.Y),new Vector2(170,10));
+            var p=actor.position;var f=yaw;int v=progressVersion;
+            yield return Tap("quarter");yield return Snap("07-quarter");yield return Tap("quarter");
+            yield return Tap("map");yield return new WaitForSecondsRealtime(1.25f);
+            Expect(page==Page.Map && stageZoom>.999f,"atlas open");
+            yield return Snap("08-atlas");
+            for(int i=0;i<6;i++){ yield return Tap("pin"+i);Expect(focus==i,"FORD "+(i+1));}
+            yield return Drag(new Vector2(ui.X-90,ui.Y+164),new Vector2(204,30));
+            Expect(Mathf.Abs(mapYaw)>5,"map orbit");
+            yield return Snap("09-orbit");yield return Tap("back");
+            yield return new WaitForSecondsRealtime(1.25f);
+            Expect(page==Page.Field&&Vector3.Distance(p,actor.position)<.1f&&Mathf.Abs(Mathf.DeltaAngle(f,yaw))<2&&v==progressVersion,"restore pose and progress");
+            yield return Snap("10-return");
+            yield return Drag(new Vector2(ui.X,ui.Y),new Vector2(-170,-10));
+            Expect(Mathf.Abs(yaw)<.1f,"manual view return");
+            yield return To(-5,"11-home");
+            Expect(!unlocked&&atWheel&&atRidge&&returned,"round trip before lessons");
+            IEnumerator extra=null;ExtendedRoute(ref extra);
+            if(extra!=null)yield return extra;
+        }
+        partial void ExtendedRoute(ref IEnumerator extra);
+    }
+}
+#endif

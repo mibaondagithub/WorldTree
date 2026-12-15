@@ -1,0 +1,244 @@
+using System;
+using UnityEngine;
+using static UnityEngine.Mathf;
+using static WorldTree.Silk;
+using static WorldTree.Filigree;
+
+namespace WorldTree
+{
+    public sealed partial class Journey
+    {
+        static readonly string[] layers={"習得状況","地形","学問領域","知識網","探索状況","推奨経路","転移門"};
+        readonly Rect[] pins=new Rect[8];
+        string objective="橋の向こうの水車を探す";
+        string detail="草原の道をまっすぐ進もう";
+        bool mastered;
+        int mathScore,physicsScore;
+        string pressLabel;
+        void Draw()
+        {
+            dirty=false;ui.Begin();pad=thumb=null;
+            switch(page)
+            {
+                case Page.Title: Cover();break;
+                case Page.Field: Hud();break;
+                case Page.Map: DrawMap();break;
+                case Page.Pause: PauseSheet();break;
+                case Page.Confirm:
+                    ui.Shade();ui.Frame(ui.X,ui.Y,620,280);
+                    ui.Label("新しい旅をはじめますか？",ui.X,ui.Y-76,555,60,33,Ink,true);
+                    ui.Label("今の旅の記録は、ここで消えます。",ui.X,ui.Y-10,550,55,23,Muted);
+                    ui.Button("back","戻る",ui.X-135,ui.Y+66,225);
+                    ui.Button("reset","タイトルへ",ui.X+135,ui.Y+66,225,56,22,3);break;
+                default: DrawAdventure();break;
+            }
+            ui.End();
+        }
+        void Cover()
+        {
+            float x=ui.W*.266f,y=ui.H*.415f;
+            ui.Pic("Dawn",ui.X,ui.Y,Screen.width/ui.Scale,Screen.height/ui.Scale,true);
+            var split=Beta.Title.IndexOf("・ト",StringComparison.Ordinal);
+            ui.Icon("tree",x,y-159,35,Tea);
+            ui.Rule(x,y-110,268,Amber);
+            ui.Label(Beta.Title.Substring(0,split+1),x+10,y-51,ui.W*.505f,88,58,Ink,true);
+            ui.Label(Beta.Title.Substring(split+1),x,y+20,ui.W*.5f,89,62,Ink,true);
+            ui.Rule(x,y+80,342,Amber);
+            ui.Label("知 の 樹 を め ぐ る 旅",x,y+111,460,52,23,Ink,true);
+            float bottom=ui.H*.734f;
+            ui.Button("start","はじめる",x,bottom,335,75,31,1);
+            ui.Button("origin",startCanal?"出発地　物理の水路　〉":"出発地　数学の草原　〉",x,bottom+81,297,50,20,4);
+            ui.Seal("help","book","遊び方",ui.W-63,57);
+            ui.Box(ui.W-88,ui.H-32,133,32,A(Night,.6f),17);
+            ui.Label("ベータ "+Beta.Version,ui.W-88,ui.H-33,125,30,17,Bright);
+        }
+        void Hud()
+        {
+            float w=ui.W,h=ui.H;
+            if(noHud) { ui.Register("reveal",w-52,48,104,96);return; }
+            ui.Box(163,63,258,54,A(Night,.76f),27);
+            ui.Left(RegionJa,104,62,163,44,25,Foam,true);
+            ui.Icon("arrow",265,62,13,Gold);
+            ui.Seal("map","tree","世界樹",61,59,78);
+            ui.Register("map",193,63,190,54);
+            ui.Seal("journal","book","手帳",w-305,52,58);
+            ui.Seal("status","fox","姿",w-225,52,58);
+            ui.Seal("ask","orb","精霊",w-145,52,58);
+            ui.Seal("pause","pause","休憩",w-65,52,58);
+            bool cross=region==Beta.Physics;
+            if(!atWheel && !startCanal){objective="橋の向こうの水車へ";detail="問題を解かずに歩いて行けるよ";}
+            else if(!atRidge && !unlocked){objective="見晴らしの丘に登る";detail="水車の先、坂を上がろう";}
+            else if(!returned && !unlocked){objective="草原の魔物と腕試し";detail="橋を渡って元の場所へ";}
+            else if(!unlocked){objective="草原の魔物と腕試し";detail="黄金の印を目印に近づこう";}
+            else {objective=cross?"水路の魔物に挑む":"転移門の光をたどる";detail=cross?"速さが変わっても解けるかな？":"水車への近道が開いたよ";}
+            if(mathScore>0&&physicsScore>0){objective="知の枝を育てる";detail="手帳から総合試験に挑めるよ";}
+            ui.Box(182,157,322,77,A(Night,.6f),11,0,A(Night,.43f));
+            ui.Shape(Form.Diamond,46,144,22,26,Gold,0,1.7f);ui.Star(46,144,10,Gold);
+            ui.Left(objective,66,140,263,37,21,Gold);
+            ui.Left(detail,45,173,296,32,17,Bright);
+            ui.Register("quest",182,157,322,77);
+            ui.Seal("quarter","diamond",quarter?"近景":"俯瞰",w-62,156,53);
+            ui.Seal("hide","eye","",w-62,231,47);
+            float x=125,y=h-132;
+            pad=ui.Circle(x,y,152,A(Night,.27f));
+            ui.Circle(x,y,149,A(Foam,.84f),2).SetParent(pad,true);
+            ui.Circle(x,y,113,A(Bright,.48f),1.4f).SetParent(pad,true);
+            for(int k=0;k<4;k++)
+            {
+                float a=k*PI*.5f;
+                ui.Shape(Form.Diamond,x+Cos(a)*65,y+Sin(a)*65,10,10,Foam).SetParent(pad,true);
+            }
+            thumb=ui.Circle(x,y,55,A(Foam,.78f));ui.Circle(x,y,49,A(Tea,.63f),2).SetParent(thumb,true);
+            if(!string.IsNullOrEmpty(near))
+                ui.Button(near,pressLabel,w-175,h-118,276,70,25,1);
+            else if(unlocked && region==Beta.Math) ui.Button("gate","転移門を使う",w-165,h-110,228,64,23,1);
+            else ui.Seal("compass","diamond","道を向く",w-80,h-114,76);
+            if(!string.IsNullOrEmpty(toast))
+            {
+                float msgW=Min(682,w-600);
+                ui.Box(ui.X,h-75,msgW,56,A(Ink,.78f),28);
+                ui.Label(toast,ui.X,h-76,msgW-30,45,21,Bright);
+            }
+            if(unlocked)
+            {
+                ui.Box(ui.X,h-25,270,26,A(Night,.69f),13);
+                ui.Label("転移門 開通　・　成長加速中",ui.X,h-26,262,26,16,Gold);
+            }
+            FieldOverlay();
+        }
+        partial void FieldOverlay();
+        void PauseSheet()
+        {
+            ui.Shade();
+            float x=ui.X,y=ui.Y;
+            ui.Frame(x,y,632,626);
+            ui.Label("旅のひと休み",x,y-245,520,70,39,Ink,true);
+            ui.Rule(x,y-197,467,Amber);
+            ui.Label("記録はこの旅の間だけ残ります。",x,y-155,550,48,21,Vermilion);
+            ui.Label("音量　"+RoundToInt(musicVolume*100)+"％",x,y-86,250,50,24,Ink);
+            ui.Button("vol-","−",x-181,y-86,78,54,30);
+            ui.Button("vol+","＋",x+181,y-86,78,54,30);
+            ui.Button("resume","旅に戻る",x,y-4,467,65,26,1);
+            ui.Button("home","安全な場所へ",x-122,y+78,223);
+            ui.Button("help","遊び方",x+122,y+78,223);
+            ui.Button("offline",quiet?"保存ヒントのみ":"端末内の AI を使う",x,y+151,467,55,22,2);
+            ui.Button("confirm","旅を終える",x,y+229,467,55,22,3);
+        }
+        string PinLabel(int i)
+        {
+            if(i<6) return Beta.Fields[i];
+            bool math=i==6;
+            bool visit=math?markedMath:markedPhysics;int score=math?mathScore:physicsScore;
+            string mark=mastered?"★":score>0?"◐":visit?"●":"○";
+            return mark+" "+(math?"数学の草原":"物理の水路");
+        }
+        void DrawMap()
+        {
+            if(stageZoom<.999f)
+            {
+                float v=SmoothStep(0,1,1-Abs(stageZoom-.71f)/.23f);
+                ui.Shade(v*.32f);
+                ui.Box(ui.X,ui.Y,ui.W+200,ui.H+200,A(Foam,v));
+                return;
+            }
+            float w=ui.W,h=ui.H;
+            ui.Box(158,55,258,60,A(Night,.82f),30);
+            ui.Icon("tree",69,55,22,Gold);ui.Left("世界樹",105,54,152,53,31,Gold,true);
+            ui.Seal("back","x","戻る",w-54,49,59);
+            float right=w-198,l=w-352;
+            ui.Frame(right,ui.Y-6,354,586,true);
+            ui.Label("第 "+(focus<6?(focus+1).ToString():"1")+" 枝　／　"+(focus<6?"学問領域":focus==6?"1.1":"1.3"),right,ui.Y-249,300,46,18,Gold);
+            ui.Label(focus<6?Beta.Fields[focus]:focus==6?"数学の草原":"物理の水路",right,ui.Y-197,322,65,31,Bright,true);
+            ui.Rule(right,ui.Y-153,279,Gold);
+            string status=focus==0?"地図登録　／　２地域を実装":focus<6?"地図登録済み　／　準備中":"地図登録　・　探索可　・　学習可";
+            ui.Label(status,right,ui.Y-112,311,48,19,Jade);
+            var caption=new[]{"数学と物理は同じ枝から育つ。","設計とものづくりの枝。","体と健康を守る枝。","生き物を育み、共に暮らす枝。","人と社会の関係を探る枝。","言葉・歴史・表現の枝。","時間と長さをそろえ、速さを知る。","水車と舟で、速さと道のりを結ぶ。"};
+            string msg=focus<6&&focus!=0?"この枝は地図でのみ閲覧できます。":filter switch
+            {
+                0 => "数学　"+mathScore+" 問　　物理　"+physicsScore+" 問\n"+(mastered?"単元をマスター！":"総合試験 4 / 5 でマスター"),
+                1 => "草原　→　木の橋　→　水路\n→　見晴らしの丘",
+                2 => "自然科学のうち、数学と物理の\n２つの地域を歩けます。",
+                3 => "時間・長さの単位　→　平均の速さ\n→　道のりと時間",
+                4 => "草原 "+(markedMath?"到達":"未踏")+"　 水路 "+(markedPhysics?"到達":"未踏")+"\n見晴らしの丘 "+(atRidge?"到達":"未踏"),
+                5 => objective+"\n"+detail,
+                _ => unlocked?"草原から水車へ　開通済み":"草原の魔物に勝つと開通します。"
+            };
+            ui.Label(caption[focus],right,ui.Y-60,301,69,20,Foam,false,TextAnchor.MiddleCenter,true);
+            ui.Label(msg,right,ui.Y+23,303,93,19,Bright,false,TextAnchor.MiddleCenter,true);
+            ui.Label(unlocked?"黄金の近道　開通":"徒歩の橋　通行可",right,ui.Y+101,302,47,22,Gold,true);
+            ui.Button("prevPin","前の枝",right-74,ui.Y+162,132,53,19,4);
+            ui.Button("nextPin","次の枝",right+74,ui.Y+162,132,53,19,4);
+            ui.Label("OECD  FORD  2015　　登録 6 / 6\n探索・学習　1 / 6 分野の一部",right,ui.Y+234,306,70,16,Foam);
+            for(int i=0;i<8;i++)pins[i]=default;
+            for(int k=0;k<8;k++)
+            {
+                int i=(focus+k)%8;
+                Vector2 p=ui.ScreenPt(cam.WorldToScreenPoint(tree.Anchor(i)));
+                float a=i==2||i==3?155:139;
+                float x=Clamp(p.x,12+a/2,l-48-a/2);
+                float y=Clamp(p.y+42,110,h-160);
+                for(int pass=0;pass<10;pass++)
+                {
+                    var r=new Rect(x-a/2,y-20,a,40);
+                    bool clash=false;
+                    for(int t=0;t<8;t++) if(pins[t].width>0 && pins[t].Overlaps(r)){clash=true;break;}
+                    if(!clash){pins[i]=r;break;}
+                    y=Clamp(p.y+(pass%2==0?-1:1)*(1+pass/2)*47,105,h-146);
+                }
+                if(pins[i].width==0)continue;
+                ui.Line(x,y,p.x,p.y,1.35f,A(Gold,.86f));
+                ui.Circle(p.x,p.y,10,i==focus?Gold:Foam);
+                ui.Box(x,y,a,40,i==focus?Gold:A(Night,.89f),20);
+                ui.Box(x,y,a,40,A(Gold,.82f),20,1.1f);
+                ui.Label(PinLabel(i),x,y-1,a-8,36,18,i==focus?Night:Foam);
+                ui.Register("pin"+i,x,y,a,44);
+            }
+            ui.Label("ドラッグで回転　・　２本指で拡大　　○ 未踏　● 訪問　◐ 学習中　★ 習得", (w-370)/2,h-117,w-380,43,17,Foam);
+            float gap=(w-52)/7;
+            for(int i=0;i<7;i++)ui.Button("layer"+i,layers[i],26+gap*(i+.5f),h-54,gap-7,53,19,i==filter?1:4);
+            ui.Button("smaller","−",w-324,54,63,51,26,4);
+            ui.Button("larger","＋",w-250,54,63,51,26,4);
+            ui.Button("north","正面",w-158,54,96,51,19,4);
+        }
+        void ActionFor(string id)
+        {
+            Cue("click");
+            dirty=true;
+            switch(id)
+            {
+                case "start":StartSession(); break;
+                case "origin":startCanal=!startCanal;break;
+                case "map":OpenMap();break;
+                case "quarter":quarter=!quarter;break;
+                case "hide":noHud=true;break;
+                case "reveal":noHud=false;break;
+                case "compass":yaw=region==Beta.Physics&&atRidge?180:0;pitch=10;quarter=false;break;
+                case "pause":SetPage(Page.Pause);break;
+                case "confirm":SetPage(Page.Confirm);break;
+                case "reset":SetPage(Page.Title);break;
+                case "resume":SetPage(Page.Field);break;
+                case "home":SetPlace(region==Beta.Math?Beta.Start:Beta.Arrival,0);pitch=10;quarter=false;SetPage(Page.Field);Say("近くの拠点へ戻ったよ。");break;
+                case "vol-":musicVolume=Max(0,musicVolume-.1f);break;
+                case "vol+":musicVolume=Min(1,musicVolume+.1f);break;
+                case "offline":quiet=!quiet;break;
+                case "larger":Zoom(1);break;
+                case "smaller":Zoom(-1);break;
+                case "north":mapYaw=0;mapPitch=10;mapRange=10.35f;break;
+                case "prevPin":focus=(focus+7)%8;break;
+                case "nextPin":focus=(focus+1)%8;break;
+                case "back":
+                    if(page==Page.Map)CloseMap();
+                    else if(page==Page.Field&&noHud)noHud=false;
+                    else if(page==Page.Field||page==Page.Confirm)SetPage(Page.Pause);
+                    else if(page==Page.Pause)SetPage(Page.Field);
+                    else if(page!=Page.Title)ActAdventure(id);
+                    break;
+                default:
+                    if(id.StartsWith("pin"))focus=int.Parse(id.Substring(3));
+                    else if(id.StartsWith("layer"))filter=int.Parse(id.Substring(5));
+                    else ActAdventure(id);
+                    break;
+            }
+        }
+    }
+}
