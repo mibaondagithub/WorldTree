@@ -143,3 +143,9 @@ RUN `beta-20261215T072023Z` · Orca `run_8a01779dc6b5` · 시작 `32db01b` · �
 
 - 기준 `1a2cd9dbd5ffccbf17981d59249acf200207cf2d`을 Mac과 VM 양쪽에서 대조했다. Orca 1차는 polis `task_b169731fbdc0`, logos `task_af845dcfb31a`, proof `task_8b2195a31f8e`로 분리했고 각 첫 원고를 확인했다. 회수 SHA는 종료 뒤 별도 기록한다.
 - 42개 코드와 지도 일치, 예제를 늘린 합성 자료에서 각 정답 칸 6회씩과 해답 보존 확인. 고유 첫 정답과 바로 맞힌 문항, 힌트, 복습, 분야별 흔적, 교차 평가용 자료 구조 및 수호자 원화 준비. 실원고 전체 묶기 및 Unity 검증 전이다.
+
+### 0.2 · 지형 소스 및 첫 두 묶음
+
+통합 완료한 원고는 12분야 96수업 288문항. `python3 -B Tools/trails.py Curriculum/Trails/*.txt` 통과. 기준 SHA 계보, 담당 경로, 스키마와 원고 표본, Orca의 worker_done 및 비공개 반환 SHA를 대조했다. 1차 polis c2b5a41, logos 88f7dfb, proof a14d3d1. 2차 orbit 85e89c3, earth 24651e3, clay 5ee54d2. 터미널은 완료 확인 후 해제했다.
+
+6개 건축 양식, 42개 표식, 분야 양쪽 다리, 8단계 지형에 사용할 메시 코드와 세계수 그림을 넣었다. Unity 6000.7.0f1 첫 배치 임포트 및 컴파일 `Builds/Dev/ridge01.log` 종료 0. 아직 실행 경로에 연결하기 전이다. 3차 flow, pulse, scale은 같은 기준에서 집필 중이다.

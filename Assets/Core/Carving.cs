@@ -7,7 +7,7 @@ using V=UnityEngine.Vector3;
 namespace WorldTree
 {
     // Small original parametric sculptures. Each finished group is a single draw.
-    internal class Carving
+    internal partial class Carving
     {
         readonly List<V> p=new List<V>(), n=new List<V>();
         readonly List<Color32> c=new List<Color32>();
