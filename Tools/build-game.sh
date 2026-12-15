@@ -17,10 +17,11 @@ if [[ "$platform" == Mac ]]; then
     export WT_OUTPUT="$out/Mac/WorldTree.app"
     mkdir "$out/Mac"
     xcrun swiftc -O -swift-version 5 -target arm64-apple-macosx13.0 -parse-as-library -emit-library Tools/Native/Wisdom.swift -o "$out/libTreeWisdom.dylib" -Xlinker -install_name -Xlinker @rpath/libTreeWisdom.dylib
-elif [[ "$platform" == iOS ]]; then
+elif [[ "$platform" == iOS || "$platform" == Simulator ]]; then
     target=iOS
     method=Pad
-    export WT_OUTPUT="$out/iOS"
+    if [[ "$platform" == Simulator ]]; then method=Simulator; fi
+    export WT_OUTPUT="$out/$platform"
 else exit 5; fi
 "$editor" -batchmode -quit -buildTarget "$target" -projectPath "$PWD" -executeMethod "BetaBuild.$method" -logFile "$out/$platform.log" || {
     grep -E 'error CS|Exception:|Shader error|BuildFailed|error:|Build completed' "$out/$platform.log" | tail -22
@@ -43,7 +44,7 @@ if [[ "$platform" == Mac ]]; then
     codesign --verify --deep --strict "$WT_OUTPUT"
 else
     test -s "$WT_OUTPUT/Unity-iPhone.xcodeproj/project.pbxproj"
-    xcodebuild -list -json -project "$WT_OUTPUT/Unity-iPhone.xcodeproj" > "$out/Evidence/schemes.json"
+    xcodebuild -list -json -project "$WT_OUTPUT/Unity-iPhone.xcodeproj" > "$out/Evidence/$platform-schemes.json"
 fi
 grep 'WT built' "$out/$platform.log"
 echo "$WT_OUTPUT"

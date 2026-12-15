@@ -55,7 +55,7 @@ namespace WorldTree
         void Hud()
         {
             float w=ui.W,h=ui.H;
-            if(noHud) { ui.Register("reveal",w-52,48,104,96);return; }
+            if(noHud) { ui.Register("reveal",w-52,48,104,96);ui.Register("reveal",w-62,231,91,91);return; }
             ui.Box(163,63,258,54,A(Night,.76f),27);
             ui.Left(RegionJa,104,62,163,44,25,Foam,true);
             ui.Icon("arrow",265,62,13,Gold);
@@ -68,10 +68,11 @@ namespace WorldTree
             bool cross=region==Beta.Physics;
             if(!atWheel && !startCanal){objective="橋の向こうの水車へ";detail="問題を解かずに歩いて行けるよ";}
             else if(!atRidge && !unlocked){objective="見晴らしの丘に登る";detail="水車の先、坂を上がろう";}
-            else if(!returned && !unlocked){objective="草原の魔物と腕試し";detail="橋を渡って元の場所へ";}
+            else if(!returned && !unlocked){objective="橋を歩いて往復する";detail=walked>=3?"橋を渡って元の場所へ":startCanal?"橋を渡って草原の奥へ":"水路の水車まで歩こう";}
             else if(!unlocked){objective="草原の魔物と腕試し";detail="黄金の印を目印に近づこう";}
             else {objective=cross?"水路の魔物に挑む":"転移門の光をたどる";detail=cross?"速さが変わっても解けるかな？":"水車への近道が開いたよ";}
-            if(mathScore>0&&physicsScore>0){objective="知の枝を育てる";detail="手帳から総合試験に挑めるよ";}
+            if(unlocked&&trials.Explain("v03")!=null){objective="知の枝を育てる";detail="手帳から総合試験に挑めるよ";}
+            if(mastered){objective=JourneyComplete?"風と水の枝をつないだ":"旅の目標を振り返る";detail=JourneyComplete?"残りの練習と探索を楽しもう":"ここをタップして行き先を確認";}
             ui.Box(182,157,322,77,A(Night,.6f),11,0,A(Night,.43f));
             ui.Shape(Form.Diamond,46,144,22,26,Gold,0,1.7f);ui.Star(46,144,10,Gold);
             ui.Left(objective,66,140,263,37,21,Gold);
@@ -96,14 +97,14 @@ namespace WorldTree
             else ui.Seal("compass","diamond","道を向く",w-80,h-114,76);
             if(!string.IsNullOrEmpty(toast))
             {
-                float msgW=Min(682,w-600);
+                float msgW=Min(657,w-675);
                 ui.Box(ui.X,h-75,msgW,56,A(Ink,.78f),28);
                 ui.Label(toast,ui.X,h-76,msgW-30,45,21,Bright);
             }
             if(unlocked)
             {
                 ui.Box(ui.X,h-25,270,26,A(Night,.69f),13);
-                ui.Label("転移門 開通　・　成長加速中",ui.X,h-26,262,26,16,Gold);
+                ui.Label("転移門 開通　・　初正解　"+lessonsDone+" / 12",ui.X,h-26,262,26,16,Gold);
             }
             FieldOverlay();
         }
@@ -212,7 +213,7 @@ namespace WorldTree
                 case "origin":startCanal=!startCanal;break;
                 case "map":OpenMap();break;
                 case "quarter":quarter=!quarter;break;
-                case "hide":noHud=true;break;
+                case "hide":noHud=!noHud;break;
                 case "reveal":noHud=false;break;
                 case "compass":yaw=region==Beta.Physics&&atRidge?180:0;pitch=10;quarter=false;break;
                 case "pause":SetPage(Page.Pause);break;

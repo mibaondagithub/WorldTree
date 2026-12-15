@@ -194,7 +194,7 @@ namespace WorldTree
         void Warp()
         {
             if(!unlocked||!trials.Unlocked||inExam)return;
-            SetPlace(Beta.Arrival,37);pitch=6;quarter=false;
+            SetPlace(Beta.Arrival,Beta.WarpYaw);pitch=6;quarter=false;
             SetPage(Page.Field);Cue("warp");Say("物理の水路　　雨つぶコイにも挑戦しよう。");
             Debug.Log("WT warp destination="+Beta.Wheel+" region="+region+" pos="+actor.position.ToString("F3"));
         }

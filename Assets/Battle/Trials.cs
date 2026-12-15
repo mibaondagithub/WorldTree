@@ -140,6 +140,9 @@ namespace WorldTree
                    a.correct == expected.correct && a.outcome == expected.outcome;
         }
 
+        internal static bool Valid(Attempt a,string region) =>
+            Valid(a) && Find(a.questionId).region==region;
+
         public Attempt Submit(string attemptId, string questionId, string choiceId, bool hintUsed)
         {
             var result = Grade(attemptId, questionId, choiceId, hintUsed);

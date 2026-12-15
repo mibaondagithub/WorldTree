@@ -16,7 +16,7 @@ namespace WorldTree
             string[] a={"歩く","見回す","大樹の地図","知恵比べ","成長","ひと休み"};
             string[] b={
                 "左下を押したまま進みたい方向へ。遠くの水車を探そう。\n橋はいつでも歩いて渡れるよ。",
-                "右側をなぞると向きを変えられるよ。２本指の間を広げると近くに。\n「俯瞰」で道を上から見渡そう。",
+                "右側をなぞると向きを変えられるよ。２本指の間を広げると近くに。\n「俯瞰」で上から。表示を消したら右上をタップで復帰。",
                 "左上の「世界樹」で地図を回し、枝を選んでみよう。\n右上の「戻る」で同じ場所へ。",
                 "魔物や石碑に近づいて右下をタップ。困ったら精霊に相談。\n木の葉フクロウに勝つと水車への転移門が開くよ。",
                 "新しい問題を解いて脱皮しよう。学んだ分野で姿が変わるよ。\n「手帳」に復習と試験、「姿」に成長の記録があるよ。",
@@ -38,8 +38,8 @@ namespace WorldTree
             ui.Frame(x,y,893,691);
             Heading(JourneyComplete?"風と水の枝をつないだ":"風と水のしらべ","旅の目標",x,y-240,680);
             var done=new[]{atWheel,atRidge,returned,unlocked,trials.Explain("v03")!=null,mastered};
-            string[] lines={"水車を見つける","見晴らしの丘に登る","橋を渡って戻る","木の葉フクロウに勝つ","雨つぶコイに勝つ","総合試験で４問正解"};
-            string[] where={"木の橋の向こう、青い草の水辺","水車の横の坂を上がった先","水車から草原の出発地まで","草原の出発地のそば、道の左手","水車の前の道に浮かんでいるよ","峠の石柱か手帳から、いつでも"};
+            string[] lines={"水車を見つける","見晴らしの丘に登る","橋を歩いて往復する","木の葉フクロウに勝つ","雨つぶコイに勝つ","総合試験で４問正解"};
+            string[] where={"木の橋の向こう、青い草の水辺","水車の横の坂を上がった先","草原の出発地と水車の間を往復","草原の出発地のそば、道の左手","水車の前の道に浮かんでいるよ","峠の石柱か手帳から、いつでも"};
             for(int i=0;i<lines.Length;i++)
             {
                 float t=y-149+55*i;
@@ -112,6 +112,11 @@ namespace WorldTree
             }
             ui.Button("back",stone?"旅に戻る":"前のページへ",x,y+262,271);
         }
+        bool CorrectAfter(Attempt a)
+        {
+            int ix=history.FindIndex(t=>t.attemptId==a.attemptId);
+            return ix>=0&&history.FindIndex(ix+1,t=>t.correct&&t.questionId==a.questionId)>=0;
+        }
         void Errors()
         {
             float x=ui.X,y=ui.Y;
@@ -136,8 +141,8 @@ namespace WorldTree
                 string where=origin.regionId==Beta.Math?"草原":"水路";
                 ui.Left((i+1)+"　"+where+" で挑戦　／　"+TopicName(item.conceptId)+"　・　"+(a.hintUsed?"ヒントあり":"ヒントなし"),x-422,t-38,677,38,18,Amber);
                 ui.Left(item.promptJa,x-422,t,654,51,22,Ink);
-                string why=trials.Explain(item.id);
-                ui.Left("選んだ答え　"+LabelFor(a,item)+(why==null?"":"　　その後に正解"),x-422,t+39,635,38,20,Vermilion);
+                bool later=CorrectAfter(a);
+                ui.Left("選んだ答え　"+LabelFor(a,item)+(later?"　　その後に正解":""),x-422,t+39,635,38,20,Vermilion);
                 ui.Button("noted"+i,"精霊に聞く",x+332,t,184,58,21,1);
             }
             if(wrongPage>0)ui.Button("prevNotes","新しい記録",x-319,y+283,200);
@@ -163,7 +168,7 @@ namespace WorldTree
                 ui.Label(RoundToInt(ratio*100)+" ％",x+109,t,90,47,20,Ink);
                 ui.Label(growth.Level(key)+" 問",x+194,t,79,49,20,Muted);
             }
-            ui.Label("初めて正解した問題に応じて成長。\n脱皮の時、これまでの学びが姿に現れます。",x,y+146,510,82,20,Muted);
+            ui.Label("初正解で成長。ベータ版は成長を加速中。\n脱皮の時、これまでの学びが姿に現れます。",x,y+146,510,82,20,Muted);
             ui.Button("compare","２つの姿を比べる",x,y+224,368,54,22,2);
             ui.Button("field","旅に戻る",x,y+289,275,53,22,1);
         }

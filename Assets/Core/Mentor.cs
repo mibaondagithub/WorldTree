@@ -56,7 +56,7 @@ namespace WorldTree
             {
                 hardware.onTextInput-=CommitChar;
                 hardware.onIMECompositionChange-=Composing;
-                if(hardware.added)hardware.SetIMEEnabled(false);
+                if(!simulated&&hardware.added)hardware.SetIMEEnabled(false);
                 hardware=null;
             }
             if(software!=null)
@@ -77,10 +77,11 @@ namespace WorldTree
             }
             else
             {
-                hardware=Keyboard.current;
+                hardware=Keys;
                 if(hardware==null){editing=false;notice="キーボードがありません。質問例を使えます。";return;}
                 hardware.onTextInput+=CommitChar;
                 hardware.onIMECompositionChange+=Composing;
+                if(simulated)return;
                 hardware.SetIMEEnabled(true);
                 hardware.SetIMECursorPosition(ui.Pixel(new Vector2(ui.X-218,ui.Y-40)));
             }
@@ -185,7 +186,11 @@ namespace WorldTree
                 case "type":StartTyping();break;
                 case "forget":StopTyping();draft=notice=promptText="";response=null;break;
                 case "submit":Ask(false);break;
-                case "retryNote":Challenge(subject.questionId);break;
+                case "retryNote":
+                    bool currentReview=resolved!=null && subject.attemptId==resolved.attemptId &&
+                        !string.IsNullOrEmpty(retryFromReview);
+                    Challenge(subject.questionId,false,currentReview);
+                    break;
                 case "studyTopic":
                     if(response!=null)
                     {

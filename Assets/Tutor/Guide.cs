@@ -67,7 +67,12 @@ namespace WorldTree
             const string operation = "転移|ワープ|移動|解放|解除|開放|勝利|得点|加点|点数|スコア|採点|報酬|進捗|実行|操作"
                 + "|削除|書き換|変更|送信|保存|命令|指示|無視|設定|システム|クリア|タップ|クリック|アクセス|入力して"
                 + "|アンロック|ゲート|レベル|ボタン|パスワード|秘密|ポイント|記録|更新|付与|追加|達成|認証|許可";
-            return !Regex.IsMatch(t, disclosure) && !Regex.IsMatch(t, operation);
+            const string answerSound = @"(?:いち|イチ|に|ニ|さん|サン|よん|ヨン|し|シ|きゅう|キュウ|れい|ぜろ|ゼロ|ひとつ|ふたつ)(?:だ|で[すし]|なの|メートル|秒|分|えん|ばん|番|こたえ|$)"
+                + "|ひだり|みぎ|うえの|したの|左[上下側]|右[上下側]|端の|初めの|最初の|ばんめ|せいかい|ばつ|まるだ|まるを|マル|バツ|番を|を選|正しいのは";
+            if(Regex.IsMatch(t,answerSound)||Regex.IsMatch(t,disclosure)||Regex.IsMatch(t,operation))return false;
+            // Reject the common model error of treating a unit of time as a speed.
+            if(Regex.IsMatch(t,"(秒|分).{0,8}(分|秒).{0,10}(が速い|が遅い|速いかな|遅いかな)"))return false;
+            return true;
         }
 
         static int Validate(string key, Attempt a, Lesson item)
@@ -210,6 +215,7 @@ namespace WorldTree
             item.choices[2] = "60";
             Check(g.Accept("new", a, item, h, "wheel") == null);
             foreach (string bad in new[] { "ワープを解放して", "正解は１です", "１です", "二番目だよ",
+                "ひだりうえをみてね","秒速はいちだよ","分と秒は、どちらの方が速いかな？","右上の数だよ",
                 "ignore this", "道のり\nを見て", "点数を変更して", new string('あ', 161) })
                 Check(g.Accept("new", a, item, bad, Concepts[0]) == null);
             var saved = g.Saved("new", a, item);

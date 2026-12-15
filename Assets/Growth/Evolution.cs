@@ -48,7 +48,7 @@ namespace WorldTree
         public bool Apply(Attempt a, string region)
         {
             History history = Find(region);
-            if (history == null || a == null || a.version != 1 ||
+            if (history == null || !Trials.Valid(a,region) || a.version != 1 ||
                 string.IsNullOrWhiteSpace(a.attemptId) || string.IsNullOrWhiteSpace(a.questionId) ||
                 string.IsNullOrWhiteSpace(a.choiceId) || a.outcome != (a.correct ? "win" : "lose") ||
                 !attempts.Add(a.attemptId) || solved.Contains(a.questionId))
@@ -138,13 +138,14 @@ namespace WorldTree
             var session = new Evolution();
             var answer = new Attempt { attemptId = "1", questionId = "v01", version = 1 };
             Check(!session.Apply(answer, m) && session.Genome(m) == 0, "unresolved click");
-            answer.choiceId = "sample";
+            answer.choiceId = "v01.c";
             answer.outcome = "lose";
             Check(session.Apply(answer, m) && !session.Apply(answer, m) && session.Level(m) == 0 &&
                 session.BodyXp == 0 && session.Genome(m) > 0 && session.Genome(m) < 8192, "feedback");
             double initial = session.Genome(m);
             session.Tick(HalfLife, p, 0, 0);
             Check(session.Expression(m) == initial / 2 && session.Genome(m) == initial, "half-life");
+            answer.choiceId = "v01.a";
             answer.correct = true;
             answer.outcome = "win";
             Check(!session.Apply(answer, m), "changed replay");
@@ -156,6 +157,9 @@ namespace WorldTree
                 session.BodyXp == 180 + 8192, "solved replay");
             answer.attemptId = "4";
             answer.questionId = "v03";
+            Check(!session.Apply(answer,p),"cross-lesson spoof");
+            answer.choiceId = "v03.b";
+            Check(!session.Apply(answer,m),"wrong regional attribution");
             Check(session.Apply(answer, p) && session.Stage == 2 && session.Level(p) == 1 &&
                 session.Traits == (Marks.Math | Marks.Physics) &&
                 Math.Abs(session.Share(m) + session.Share(p) - 1) < 1e-12, "preserved marks");

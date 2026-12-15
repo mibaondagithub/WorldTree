@@ -27,7 +27,8 @@ namespace WorldTree
         float mapYaw,mapPitch=10,mapRange=10.35f;
         float nextButton;
         bool dirty=true,markedMath,markedPhysics,atRidge,atWheel,returned,unlocked;
-        bool noHud,startCanal,initialized,modal,quiet,quarter;
+        bool noHud,startCanal,initialized,quiet,quarter;
+        int walked;
         int stage,focus=6,filter;
         int lessonsDone;
         Marks traits;
@@ -99,6 +100,7 @@ namespace WorldTree
         void SetPlace(Vector3 pos,float look,bool visit=true)
         {
             if (!valley.Walkable(pos.x,pos.z)) throw new InvalidOperationException("Unsafe spawn "+pos);
+            walked=0;
             safe=actor.position=Surface(pos);yaw=look;avatar.rotation=Quaternion.Euler(0,look,0);
             if(visit) Visit();
         }
@@ -116,7 +118,26 @@ namespace WorldTree
             }
             if(w&&!atWheel){atWheel=true;Say("水車を発見　　丘の上から谷を見渡そう");dirty=true;progressVersion++;}
             if(hill&&!atRidge){atRidge=true;Say("見晴らしの丘　　振り返ると草原が見えるよ");dirty=true;progressVersion++;}
-            if(atWheel&&pos.z<0&&!returned) {returned=true;Say("橋の往復を達成　　草原の魔物と腕試し！");dirty=true;progressVersion++;}
+            if(walked==0 && (startCanal?w:pos.z<0))walked=1;
+        }
+        // Only an uninterrupted walk from the chosen origin counts. SetPlace resets an unfinished leg.
+        void TrackCrossing(Vector3 p)
+        {
+            if(returned)return;
+            bool wheel=p.z>=46&&p.z<=58&&Abs(p.x)<9, meadow=p.z<0;
+            bool home=startCanal?wheel:meadow, far=startCanal?meadow:wheel;
+            bool deck=p.z>20&&p.z<40&&Abs(p.x)<=3.4f;
+            switch(walked)
+            {
+                case 1:if(deck)walked=2;break;
+                case 2:if(far)walked=3;break;
+                case 3:if(deck)walked=4;break;
+                case 4:
+                    if(!home)break;
+                    returned=true;Say("橋の往復を達成！　次は魔物と腕試し。");
+                    dirty=true;progressVersion++;
+                    break;
+            }
         }
         void Say(string line,float seconds=3.1f)
         {
@@ -149,7 +170,7 @@ namespace WorldTree
         void Walk(float dt)
         {
             var move=stick;
-            var keys=Keyboard.current;
+            var keys=Keys;
             if(keys!=null)
             {
                 if(keys.leftArrowKey.isPressed||keys.aKey.isPressed)move.x--;
@@ -175,11 +196,11 @@ namespace WorldTree
                 pos=Surface(pos);
                 actor.position=pos;
                 if(IsSafe(pos))safe=pos;
-                Visit();
+                Visit();TrackCrossing(pos);
             }
             if(!IsSafe(actor.position))
             {
-                actor.position=safe; speed=0;Say("足元が危ないよ。安全な場所へ戻ったよ。");
+                walked=0;actor.position=safe; speed=0;Say("足元が危ないよ。安全な場所へ戻ったよ。");
             }
             FindNearby();
         }
@@ -270,8 +291,8 @@ namespace WorldTree
             }
             AnimateUI(dt);
         }
-        void OnApplicationPause(bool paused){ if(initialized) {ResetContacts();dirty=true;if(paused&&page==Page.Field)SetPage(Page.Pause);} }
-        void OnApplicationFocus(bool focused){if(initialized){ResetContacts();dirty=true;}}
+        void OnApplicationPause(bool paused){ if(initialized) {ResetContacts();dirty=true;if(paused&&!simulated&&page==Page.Field)SetPage(Page.Pause);} }
+        void OnApplicationFocus(bool focused){if(initialized&&!simulated){ResetContacts();dirty=true;}}
         partial void StartProof();
         partial void BuildLandscape();
         partial void TickLandscape(float dt);

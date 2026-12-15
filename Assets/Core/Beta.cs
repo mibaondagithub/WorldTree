@@ -9,7 +9,7 @@ namespace WorldTree
         public const string Version = "0.1";
         public const string Math = "math", Physics = "physics";
         public const string Edge = "speed.average:wheel", Wheel = "wheel", Home = "meadow";
-        public const float Border = 30f;
+        public const float Border = 30f, WarpYaw = 23f;
         public static readonly Vector3 Start = new Vector3(0,0,-5);
         public static readonly Vector3 Arrival = new Vector3(0,0,48);
         public static readonly Vector3 Ridge = new Vector3(0,0,79);

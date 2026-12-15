@@ -120,7 +120,7 @@ namespace WorldTree
             if(win)
             {
                 ui.Label(trials.Explain(lesson.id),x,y+41,498,107,24,Ink,false,TextAnchor.MiddleCenter,true);
-                string extra=gain?(lesson.region==Beta.Math?"数学":"物理")+" ＋1　　体格 ＋8192":"復習完了　・　初回の報酬は受け取り済み";
+                string extra=gain?(lesson.region==Beta.Math?"数学":"物理")+" ＋1　　体格 ＋8192（加速中）":"復習完了　・　初回の報酬は受け取り済み";
                 ui.Label(extra,x,y+122,519,43,22,Tea);
                 ui.Label(newWin?"転移門が開いた！　橋も今まで通り渡れるよ。":molted?"脱皮の時だよ。姿の変化を見てみよう。":"新しい知識を次の一歩に。",x,y+174,529,52,21,Amber);
                 bool warp=!molted&&CanWarp();
@@ -159,7 +159,7 @@ namespace WorldTree
                 glints[i]=ui.Shape(Form.Star,ui.X,ui.Y,9+i%3*6,14+i%3*9,i%2==0?Foam:Gold);
             ui.Box(ui.X,ui.H-116,ui.W+220,267,A(Night,.10f),0,0,A(Night,.96f));
             ui.Label("第 "+stage+" 形態　・　"+MarksJa(traits),ui.X,ui.H-195,846,71,35,Gold,true);
-            ui.Label("旅のしるしを残したまま、新しい姿に成長した。",ui.X,ui.H-143,873,54,22,Foam);
+            ui.Label("これまでのしるしはそのままに。ベータ版は成長を加速中。",ui.X,ui.H-143,873,54,22,Foam);
             ui.Button("next",NextText(),ui.X-(warp?152:0),ui.H-68,265,66,25,warp?0:1);
             if(warp)ui.Button("warp","転移門を使う",ui.X+152,ui.H-68,265,66,25,1);
         }

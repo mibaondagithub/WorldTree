@@ -5,13 +5,24 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.InputSystem.Layouts;
 using Phase=UnityEngine.InputSystem.TouchPhase;
 
 namespace WorldTree
 {
+    // Only these two test devices continue to receive synthetic events while unfocused.
+    [InputControlLayout(canRunInBackground=true)]
+    internal sealed class TraceTouch : Touchscreen {}
+    [InputControlLayout(canRunInBackground=true)]
+    internal sealed class TraceKeys : Keyboard {}
+
     public sealed partial class Journey
     {
-        Touchscreen automation;
+        TraceTouch automation;
+        TraceKeys proofKeys;
+#if UNITY_EDITOR
+        InputSettings original,isolated;
+#endif
         string proof,scenario;
         float proofStart;
         bool problem;
@@ -25,7 +36,20 @@ namespace WorldTree
             Directory.CreateDirectory(proof);
             Application.logMessageReceived+=OnLog;
             proofStart=Time.realtimeSinceStartup;
-            automation=InputSystem.AddDevice<Touchscreen>("TraceTouch");
+#if UNITY_EDITOR
+            original=InputSystem.settings;
+            isolated=Instantiate(original);
+            isolated.hideFlags=HideFlags.HideAndDontSave;
+            isolated.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            isolated.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+            InputSystem.settings=isolated;
+#endif
+            InputSystem.RegisterLayout<TraceTouch>();
+            InputSystem.RegisterLayout<TraceKeys>();
+            automation=InputSystem.AddDevice<TraceTouch>();
+            proofKeys=InputSystem.AddDevice<TraceKeys>();
+            proofKeys.MakeCurrent();
+            simulated=true;
             automation.MakeCurrent();
             StartCoroutine(Probe());
         }
@@ -39,9 +63,11 @@ namespace WorldTree
         {
             Debug.Log("WT finish "+(success&&!problem?"PASS":"FAIL"));
             Application.logMessageReceived-=OnLog;
+            simulated=false;InputSystem.RemoveDevice(automation);InputSystem.RemoveDevice(proofKeys);
             if(success&&!problem)File.WriteAllText(Path.Combine(proof,"pass.txt"),Application.unityVersion+" "+Application.version+" "+scenario);
 #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying=false;
+            InputSystem.settings=original;Destroy(isolated);
+            UnityEditor.EditorApplication.Exit(success&&!problem?0:7);
 #else
             Application.Quit(success&&!problem?0:7);
 #endif
@@ -85,13 +111,7 @@ namespace WorldTree
             if(ui.Hit(pt)!=id) throw new Exception("Covered button "+id+" by "+ui.Hit(pt));
             int f=++finger;
             SendPoint(f,pt,Phase.Began);yield return null;yield return null;
-            if(active!=id && automation.primaryTouch.phase.ReadValue()==Phase.Ended && ui.Hit(pt)==id)
-            {
-                Debug.Log("WT no synthetic touch delivered on first frame "+id+" focused="+Application.isFocused);
-                yield return new WaitForSecondsRealtime(.11f);
-                SendPoint(f,pt,Phase.Began);yield return null;yield return null;
-            }
-            if(active!=id) Debug.Log($"WT touch expected {id} got {active} device={Touchscreen.current} phase={automation.primaryTouch.phase.ReadValue()} pt={ui.Pixel(pt)} button={buttonId}");
+            if(active!=id) throw new Exception($"touch expected {id} got {active} phase={automation.primaryTouch.phase.ReadValue()} focused={Application.isFocused}");
             SendPoint(f,pt,Phase.Ended);yield return null;yield return null;
             Debug.Log("WT tap "+id+" -> "+page);
         }
@@ -111,6 +131,7 @@ namespace WorldTree
             ScreenCapture.CaptureScreenshot(path);
             float start=Time.realtimeSinceStartup;
             while(!File.Exists(path)&&Time.realtimeSinceStartup-start<3)yield return null;
+            if(!File.Exists(path))throw new IOException("Missing frame "+name);
             Debug.Log("WT snapshot "+name+" "+File.Exists(path)+" "+actor.position.ToString("F3")+" yaw="+yaw+" region="+region+" field="+page);
             yield return null;
         }

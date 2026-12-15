@@ -11,7 +11,23 @@ namespace WorldTree
         int? moveId,lookId,buttonId,pinchId;
         Vector2 eye,second,down;
         float span;
-        bool mapMoving;
+        bool mapMoving,simulated;
+        Keyboard Keys {
+            get {
+#if UNITY_EDITOR || UNITY_STANDALONE_OSX
+                if(simulated)return proofKeys;
+#endif
+                return Keyboard.current;
+            }
+        }
+        Touchscreen Touch {
+            get {
+#if UNITY_EDITOR || UNITY_STANDALONE_OSX
+                if(simulated)return automation;
+#endif
+                return Touchscreen.current;
+            }
+        }
         void ResetContacts()
         {
             buttonId=moveId=lookId=pinchId=null;
@@ -21,7 +37,7 @@ namespace WorldTree
         void ReadInput()
         {
             if(page==Page.Tutor) EditQuestion();
-            var keys=Keyboard.current;
+            var keys=Keys;
             if(keys!=null)
             {
                 if(keys.escapeKey.wasPressedThisFrame) {ActionFor("back");return;}
@@ -33,15 +49,16 @@ namespace WorldTree
                 }
                 if(page==Page.Map && keys.mKey.wasPressedThisFrame){CloseMap();return;}
             }
-            if(Touchscreen.current!=null)
+            if(Touch!=null)
             {
-                foreach(TouchControl t in Touchscreen.current.touches)
+                foreach(TouchControl t in Touch.touches)
                 {
                     var phase=t.phase.ReadValue();
                     if(phase==Phase.None||phase==Phase.Stationary)continue;
                     Contact(t.touchId.ReadValue(),ui.ScreenPt(t.position.ReadValue()),phase);
                 }
             }
+            if(simulated)return;
             var mouse=Mouse.current;
             if(mouse==null) return;
             var pos=ui.ScreenPt(mouse.position.ReadValue());

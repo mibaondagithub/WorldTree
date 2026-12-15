@@ -96,7 +96,7 @@ namespace WorldTree
             yield return Tap("map");yield return new WaitForSecondsRealtime(1.17f);
             yield return Tap("layer6");yield return Snap("26-shortcut");
             yield return Tap("back");yield return new WaitForSecondsRealtime(1.17f);
-            Expect(Vector3.Distance(dest,actor.position)<.1f&&progressVersion==rev&&unlocked&&Mathf.Abs(yaw-37)<.05f,"shortcut persists and camera returns");
+            Expect(Vector3.Distance(dest,actor.position)<.1f&&progressVersion==rev&&unlocked&&Mathf.Abs(yaw-Beta.WarpYaw)<.05f,"shortcut persists and camera returns");
             yield return Tap("fight");
             Expect(lesson.id=="v03","transfer problem");
             yield return Snap("27-transfer");

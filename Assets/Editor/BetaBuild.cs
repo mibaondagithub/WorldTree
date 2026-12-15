@@ -88,7 +88,23 @@ public static class BetaBuild
     }
 
     public static void Mac() => Build(BuildTarget.StandaloneOSX);
-    public static void Pad() => Build(BuildTarget.iOS);
+    public static void Pad() => Apple(iOSSdkVersion.DeviceSDK);
+    public static void Simulator() => Apple(iOSSdkVersion.SimulatorSDK);
+    static void Apple(iOSSdkVersion sdk)
+    {
+        var saved=PlayerSettings.iOS.sdkVersion;
+        try
+        {
+            PlayerSettings.iOS.sdkVersion=sdk;
+            Debug.Log("WT iPad SDK "+PlayerSettings.iOS.sdkVersion);
+            Build(BuildTarget.iOS);
+        }
+        finally
+        {
+            PlayerSettings.iOS.sdkVersion=saved;
+            AssetDatabase.SaveAssets();
+        }
+    }
 
     static void Build(BuildTarget target)
     {
@@ -111,6 +127,7 @@ public static class BetaBuild
             throw new Exception("Choose a fresh absolute WT_OUTPUT path");
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
             scenes = new [] { Scene }, locationPathName = output, target = target,
+            extraScriptingDefines = pad && PlayerSettings.iOS.sdkVersion==iOSSdkVersion.SimulatorSDK ? new[]{"WT_SIMULATOR"} : new string[0],
             options = BuildOptions.StrictMode
         });
         if (report.summary.result != BuildResult.Succeeded || report.summary.totalErrors > 0)
