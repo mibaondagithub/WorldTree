@@ -108,9 +108,18 @@ namespace WorldTree
             Need(correct==1008&&wrong==3024&&journal.visits==336&&journal.read==336&&journal.crossings==336&&journal.correct==1008&&
                  journal.fallen==1008&&journal.mastered==336&&journal.pending==0&&journal.independent==0&&journal.Marks==6&&journal.Valid(),"totals");
             for(int f=0;f<42;f++)journal.badges[f]=1;
+            Tale.Validate();
+            for(int i=0;i<7;i++)
+            {
+                Need(Tale.All[i].Lights(journal)==6,"story coverage "+i);
+                journal.ends[i]=1+(i%2);
+            }
+            Need(journal.Valid(),"festival");
             string saved=JsonUtility.ToJson(journal);
             var copy=JsonUtility.FromJson<BranchBook>(saved);
             Need(copy.Valid()&&copy.AwardCount()==42&&JsonUtility.ToJson(copy)==saved,"bookmark round trip");
+            copy.ends[2]=3;
+            Need(!copy.Valid(),"invalid ending");copy.ends[2]=1;
             copy.answers[0]=-1;
             Need(!copy.Valid(),"invalid marks");
             Debug.Log("WT loaded 336 / keys 1008 / rejected 3024 / repeats 1008 / cross-field tests 1008 / bookmarks roundtrip OK");

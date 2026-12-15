@@ -122,7 +122,9 @@ namespace WorldTree
         void DrawJudgment(float x,float y)
         {
             bool ok=picked==Current.key;
-            Banner(finalReport?"試験のふり返り":ok?"勝利　・　枝が灯る":"敗北　・　もう一度",canopy.fields[CurrentField].name+"　／　"+canopy.Lesson(CurrentLeaf).title,x,y);
+            string label=canopy.fields[CurrentField].name+"　／　"+canopy.Lesson(CurrentLeaf).title;
+            if(ok&&!finalReport)StoryTitle("勝利　・　枝が灯る",label,x,y);
+            else Banner(finalReport?"試験のふり返り":"敗北　・　もう一度",label,x,y);
             ui.Frame(x,y-17,1086,585);
             ui.Keeper(canopy.fields[CurrentField].group,x-435,y-207,137,137);
             ui.Box(x-435,y-207,137,137,Amber,1,1.6f);

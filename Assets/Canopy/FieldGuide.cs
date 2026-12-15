@@ -15,6 +15,9 @@ namespace WorldTree
             float x=ui.X,y=ui.Y;
             switch(desk)
             {
+                case Desk.Tales:DrawTales(x,y);break;
+                case Desk.Closing:DrawClosing(x,y);break;
+                case Desk.Night:DrawFestival(x,y);break;
                 case Desk.Routes:DrawRoutes(x,y);break;
                 case Desk.Lesson:DrawTextbook(x,y);break;
                 case Desk.Source:DrawReference(x,y);break;
@@ -47,7 +50,7 @@ namespace WorldTree
         }
         void DrawRoutes(float x,float y)
         {
-            Banner(selectingStart?"出発の枝を選ぶ":"全分野の手帳","全 42 分野　／　8 段階　／　初正解 "+logbook.correct+" 問",x,y);
+            StoryTitle(selectingStart?"出発の枝を選ぶ":"全分野の手帳","全 42 分野　／　8 段階　／　初正解 "+logbook.correct+" 問",x,y);
             float start=x-542;
             for(int i=0;i<6;i++)
             {
@@ -121,7 +124,7 @@ namespace WorldTree
         }
         void DrawTextbook(float x,float y)
         {
-            Banner(Course.name,Course.place+"　　"+canopy.heights[Elevation],x,y);
+            StoryTitle(Course.name,Course.place+"　　"+canopy.heights[Elevation],x,y);
             ui.Frame(x,y-12,1086,594);
             ui.Keeper(Clan,x-449,y-220,119,119);
             ui.Box(x-449,y-220,119,119,Amber,0,1.7f);

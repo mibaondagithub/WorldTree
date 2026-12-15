@@ -12,6 +12,6 @@ if grep -E 'Exception:|error CS|Shader error:|WT test failure' "$WT_PROOF.log" |
 test -s "$WT_PROOF/pass.txt"
 grep 'WT ' "$WT_PROOF/play.log" | tail -6
 case "$WT_CASE" in
-  economics|philosophy|matrix|trek|landmarks) test -s "$WT_PROOF/01-routes.png";;
+  economics|philosophy|matrix|trek|landmarks|stories) test -s "$WT_PROOF/01-routes.png";;
   *) test -s "$WT_PROOF/01-meadow.png";;
 esac

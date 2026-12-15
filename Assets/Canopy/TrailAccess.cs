@@ -23,7 +23,7 @@ namespace WorldTree
         const string Shelf="WT_Crown_Book_02";
         BranchBook stored;
         string snapshot="";
-        enum Desk { Routes, Lesson, Source, Duel, Feedback, Trial, Notes, History, Save, Award, Guide, Project, Travel }
+        enum Desk { Routes, Lesson, Source, Duel, Feedback, Trial, Notes, History, Save, Award, Guide, Project, Travel, Tales, Closing, Night }
         Desk desk,afterSheet=Desk.Routes;
         int Area=>chosen/8;
         int Elevation=>chosen%8;
@@ -39,7 +39,7 @@ namespace WorldTree
         bool DryRun=>simulated||!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WT_PROOF"));
         void BuildCanopy()
         {
-            canopy=Canopy.Open();
+            Tale.Validate();canopy=Canopy.Open();
             logbook=new BranchBook();
             if(!DryRun)ReadBook();
             Debug.Log("WT crown ready fields=42 leaves=336 questions=1008");

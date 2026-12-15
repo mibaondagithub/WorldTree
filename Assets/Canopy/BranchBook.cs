@@ -11,6 +11,7 @@ namespace WorldTree
         public int edition=2, bookmark;
         public int[] answers=new int[Canopy.Questions], leaves=new int[Canopy.Leaves];
         public int[] exams=new int[Canopy.Leaves];
+        public int[] ends=new int[7];
         public int[] badges=new int[Canopy.Count];
         public int[] bonds=new int[6];
         public int visits, read, correct, mastered, crossings, pending, independent, fallen, awakened;
@@ -141,7 +142,7 @@ namespace WorldTree
         public bool Valid()
         {
             if(edition!=2||(uint)bookmark>=Canopy.Leaves||leaves?.Length!=Canopy.Leaves||exams?.Length!=Canopy.Leaves||
-               answers?.Length!=Canopy.Questions||badges?.Length!=Canopy.Count||bonds?.Length!=6||(uint)awakened>63)return false;
+               answers?.Length!=Canopy.Questions||badges?.Length!=Canopy.Count||ends?.Length!=7||bonds?.Length!=6||(uint)awakened>63)return false;
             int v=0,r=0,c=0,m=0,x=0,p=0,a=0,f=0;
             for(int n=0;n<leaves.Length;n++)
             {
@@ -160,6 +161,8 @@ namespace WorldTree
                 if(Independent(i))a++;
             }
             for(int i=0;i<6;i++)if((uint)bonds[i]>20000)return false;
+            for(int i=0;i<ends.Length;i++)
+                if((uint)ends[i]>2||(ends[i]>0&&Tale.All[i].Lights(this)!=6))return false;
             foreach(int badge in badges)if((uint)badge>1)return false;
             return visits==v&&read==r&&correct==c&&mastered==m&&crossings==x&&pending==p&&independent==a&&fallen==f;
         }

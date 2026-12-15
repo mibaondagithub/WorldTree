@@ -181,6 +181,41 @@ namespace WorldTree
             yield return Tap("catalogRow3");yield return Tap("rdatlas");
             Expect(Area==16&&Course.code=="2.10"&&desk==Desk.Routes,"tree resolves 2.10 separately from 2.1");
         }
+        IEnumerator SevenStories()
+        {
+            yield return Tap("rdstart");yield return Snap("01-routes");
+            yield return Tap("rdtales");
+            for(int i=0;i<7;i++)
+            {
+                yield return Tap("taleList"+i);
+                Expect(Scroll.Lights(logbook)==0&&Closures==i,"new letter "+i);
+                for(int j=0;j<6;j++)
+                {
+                    int step=(i*6+j)%8;
+                    yield return Tap("taleStep"+step);
+                    if(j==0)yield return Snap("letter-"+i);
+                    yield return Tap(j==0?"taleSite0":"taleNext");
+                    Expect(Elevation==step&&Area==Scroll.fields[j]&&desk==Desk.Lesson,"chapter "+i+" "+j);
+                    yield return Tap("rdask"+(j%3));
+                    yield return Tap("rdpick"+Current.key);
+                    Expect(logbook.correct==i*6+j+1,"story solved "+i+" "+j);
+                    yield return Tap("rdtales");
+                }
+                yield return Tap("taleNext");yield return Tap("taleA");
+                Expect(desk==Desk.Closing&&logbook.ends[i]==1,"first outcome "+i);
+                yield return Snap("answer-"+i+"-a");
+                yield return Tap("taleB");
+                Expect(logbook.ends[i]==2&&Closures==i+1&&logbook.Valid(),"second outcome "+i);
+                yield return Snap("answer-"+i+"-b");
+                if(i%2==0)yield return Tap("taleA");
+                yield return Tap("taleTurn");
+            }
+            Expect(desk==Desk.Night&&logbook.correct==42&&logbook.Marks==6,"seven letters completed");
+            yield return Snap("89-festival");
+            yield return Tap("rdroutes");yield return Tap("rdhistory");
+            yield return Tap("rdsave");yield return Tap("rdconfirm");
+            Expect(stored!=null&&stored.Valid()&&stored.ends[2]==1&&stored.ends[5]==2,"seven choices persisted");
+        }
         IEnumerator InspectBook()
         {
             BookChecks.Routes();BookChecks.Content();
@@ -234,6 +269,16 @@ namespace WorldTree
             {
                 reviewIndex=k;Inspect();if(k%20==0)yield return null;
             }
+            for(int i=0;i<7;i++)
+            {
+                chosen=Tale.All[i].fields[0]*8;
+                OpenStory();Inspect();
+                for(int h=0;h<8;h++){Decide("taleStep"+h);Inspect();}
+                Decide("taleNext");Inspect();
+                Decide("taleA");Inspect();Decide("taleB");Inspect();
+            }
+            Decide("taleTurn");Inspect();
+            Expect(desk==Desk.Night&&logbook.Valid(),"full festival and story choices");
             Sheet(Desk.History);Inspect();
             yield return Snap("95-matrix");
             Debug.Log("WT matrix total "+layouts+" issues="+issues);

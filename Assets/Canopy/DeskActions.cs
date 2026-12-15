@@ -9,6 +9,7 @@ namespace WorldTree
         // updates are allowed while drawing, hovering, resizing or reading the map.
         void DeskAction(string key)
         {
+            if(StoryAction(key))return;
             if(key.StartsWith("rdGroup"))
             {
                 int g=int.Parse(key.Substring(7));
