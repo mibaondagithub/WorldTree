@@ -241,11 +241,17 @@ namespace WorldTree
             yield return Tap("rdhistory");yield return Snap("90-ledger");
             for(int i=0;i<6;i++)
             {
-                yield return Tap("rdaward");yield return Tap("rdwear");yield return Tap("rdhistory");
+                yield return Tap("rdaward");yield return Tap("rdwear");
+                Expect(BodyStage==new[]{1,2,2,3,3,4}[i]&&stage==0,"mountain form "+i);
+                if(i==1||i==3||i==5)
+                {
+                    yield return Tap("hide");yield return Snap("shape-"+(i+1));yield return Tap("reveal");
+                }
+                yield return Tap("rdhistory");
             }
-            Expect(logbook.awakened==63,"accumulate all six history marks");
+            Expect(logbook.awakened==63&&fox.Crowned,"accumulate all six history marks");
             yield return Tap("back");yield return Tap("back");yield return Snap("91-decorations");
-            yield return Tap("rdlow");yield return Tap("map");yield return new WaitForSecondsRealtime(1.22f);
+            yield return Tap("rdlow");Expect(BodyStage==0&&!fox.Crowned,"preserve independent valley form");yield return Tap("map");yield return new WaitForSecondsRealtime(1.22f);
             yield return Tap("layer2");yield return Tap("fieldPin1");yield return Tap("turnLeaf");
             yield return Tap("catalogRow3");yield return Tap("rdatlas");
             Expect(Area==16&&Course.code=="2.10"&&desk==Desk.Routes,"tree resolves 2.10 separately from 2.1");

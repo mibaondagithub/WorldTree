@@ -37,7 +37,11 @@ namespace WorldTree
             ui.Icon("tree",x+246,y-171,43,FieldLight(adorn));
             ui.Label(MarksShort[adorn],x+246,y-77,451,75,40,Gold,true);
             ui.Rule(x+246,y-21,396,Gold);
-            ui.Label(Beta.Fields[adorn]+"の学びが、新しい飾りになった。\nほかの枝の飾りも重ねてまとえるよ。",x+246,y+70,437,143,23,Foam,false,TextAnchor.MiddleCenter,true);
+            string promise=logbook.Shape>=4?"六つの飾りがそろい、三尾に星の輪が灯った。":
+                logbook.Shape==3?"山道で三尾に。六つそろうと星の輪が灯るよ。":
+                logbook.Shape==2?"山道で二尾に。四つそろうと三尾になるよ。":
+                "別の枝で飾りをもう一つ集めると、山道で二尾になるよ。";
+            ui.Label(Beta.Fields[adorn]+"のしるしを手に入れた。\n"+promise,x+246,y+69,465,147,22,Foam,false,TextAnchor.MiddleCenter,true);
             ui.Button("rdwear","飾りをつけて歩く",x+246,y+192,378,60,24,1);
         }
         void ShowErrors()

@@ -67,7 +67,7 @@ namespace WorldTree
             Expect(windExam&&desk==Desk.Trial&&trialHits==4&&logbook.Bells==1&&logbook.HasBell(source)
                 &&logbook.correct==4&&logbook.pending==1&&logbook.mastered==1,"four hits in complete sky trial");
             yield return Snap("13-bell");
-            yield return Tap("windRetry");yield return Tap("windGo");yield return Tap("back");yield return Tap("back");
+            yield return Tap("windRetry");yield return Tap("windGo");yield return Tap("windStop");yield return Tap("back");
             Expect(page==Page.Field&&standing==source&&avatar.parent==actor&&avatar.localRotation==look&&
                 Vector3.Distance(actor.position,origin)<.01f&&!windExam&&logbook.Bells==1&&logbook.exams[source]==1,
                 "abandon restores camera actor and original record");

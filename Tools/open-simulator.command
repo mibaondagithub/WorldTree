@@ -4,7 +4,7 @@ set -euo pipefail
 cd -P "$(dirname "$0")/.."
 private="$PWD/Builds/Dev/Simulator02"
 if [[ ! -s "$private/device" ]]; then
-    echo '테스트용 시뮬레이터가 없습니다. docs/beta/BUILD.md의 기기 모의 시험 절차를 먼저 실행하세요.'
+    echo '테스트용 시뮬레이터가 없습니다. docs/beta/BUILD_02.md의 기기 모의 시험 절차를 먼저 실행하세요.'
     exit 2
 fi
 sim=$(cat "$private/device")

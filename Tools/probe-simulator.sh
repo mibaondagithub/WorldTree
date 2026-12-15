@@ -10,6 +10,7 @@ case "$kind" in
     journey) testname=testJourney ;;
     canopy) testname=testCanopy ;;
     search) testname=testSearch ;;
+    sky) testname=testSky ;;
     launch) testname=testLaunch ;;
     canal) testname=testCanal ;;
     resume) testname=testResumeAndEntry ;;

@@ -10,7 +10,7 @@ cd "$d/Simulator"
 xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release \
     -destination 'generic/platform=iOS Simulator' -sdk iphonesimulator \
     -derivedDataPath "$d/SimDerived" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
-    -jobs 5 build > "$d/sim-build.log" 2>&1 || {
+    -jobs 3 build > "$d/sim-build.log" 2>&1 || {
         grep -E 'error: |Undefined symbols|BUILD FAILED|failed with' "$d/sim-build.log" | cut -c1-250 | tail -16
         exit 1
     }

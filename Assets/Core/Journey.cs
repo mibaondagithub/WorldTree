@@ -31,6 +31,9 @@ namespace WorldTree
         bool noHud,startCanal,initialized,quiet,quarter;
         int walked;
         int stage,focus=6,filter;
+        // The valley and the mountain retain separate records. Carry the
+        // older valley form uphill without altering its score or the proof.
+        int BodyStage=>climbing?Max(stage,logbook.Shape):stage;
         int lessonsDone;
         Marks traits;
         Mood mood;
@@ -266,11 +269,11 @@ namespace WorldTree
             vista=MoveTowards(vista,millVista?1f:0f,dt*1.55f);
             float vistaBlend=SmoothStep(0,1,vista)*(1-high);
             float closeUp=(1-InverseLerp(2.4f,4.5f,range))*(1-high)*(1-vistaBlend);
-            Vector3 point=actor.position + Vector3.up*(1.05f+.04f*stage+2.09f*vistaBlend-.28f*closeUp);
+            Vector3 point=actor.position + Vector3.up*(1.05f+.04f*BodyStage+2.09f*vistaBlend-.28f*closeUp);
             if(climbing)point+=Vector3.up*(.81f*(1-closeUp)*(1-high));
             float angle=Lerp(pitch,70,high)-14*vistaBlend;
             Quaternion view=Quaternion.Euler(angle,yaw,0);
-            float framing=Max(0,stage-1)*(.15f+closeUp*.41f);
+            float framing=Max(0,BodyStage-1)*(.15f+closeUp*.41f);
             float distance=quarter?Lerp(climbing?18:12,79,z):Lerp(range+framing,79,z*z);
             distance=Lerp(distance,7.72f,vistaBlend);
             Vector3 back=view*Vector3.back;
@@ -302,8 +305,8 @@ namespace WorldTree
             {
                 if(climbing)ridges.Tick(now,actor.position,standing);
                 else {valley.ClearPassage(actor.position);valley.Tick(now);}
-                fox.Pose(now,speed,mood,traits,stage);
-                avatar.localScale=Vector3.one*(1+Min(stage,5)*.07f);
+                fox.Pose(now,speed,mood,traits,BodyStage);
+                avatar.localScale=Vector3.one*(1+Min(BodyStage,5)*.07f);
                 TickLandscape(dt);
             }
             if(InSky)skyPath.View(cam);else CameraPose(dt);

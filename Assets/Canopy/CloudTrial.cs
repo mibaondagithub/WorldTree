@@ -175,6 +175,11 @@ namespace WorldTree
                     string id=i<0?"windL":i==0?"windC":"windR";
                     bool lit=wind.requested==i;
                     ui.Button(id,LaneName(i)+"へ",l,h-66,205,74,26,lit?1:4);
+                    if(i==wind.target)
+                    {
+                        ui.Circle(l-65,h-66,36,Night);
+                        ui.Star(l-65,h-66,29,Gold);
+                    }
                 }
                 return;
             }

@@ -140,7 +140,7 @@ def build(folder, signed=None):
         log = folder/f'device-compile-{serial}.log'
     need(not log.exists() and not derived.exists(), 'Build output already exists. Use verify, or a fresh build directory.')
     args = ['xcodebuild','-project',str(project),'-scheme',TARGET,'-configuration','Release','-sdk','iphoneos',
-            '-derivedDataPath',str(derived),'-jobs','5','-disableAutomaticPackageResolution','-destination']
+            '-derivedDataPath',str(derived),'-jobs','3','-disableAutomaticPackageResolution','-destination']
     udid = None
     if signed:
         device, identities, teams = signed

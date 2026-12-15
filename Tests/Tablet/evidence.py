@@ -26,7 +26,7 @@ def extract(job, sandbox, test):
             if not dest.exists(): shutil.copyfile(p,dest)
             else: require(dest.read_bytes()==p.read_bytes(),"Different run already attached")
             names.add(name)
-    expected={"search":16,"canopy":24,"launch":10,"journey":31,"resume":9,"canal":16}[test]
+    expected={"sky":14,"search":16,"canopy":24,"launch":10,"journey":31,"resume":9,"canal":16}[test]
     require(sorted(n[:2] for n in names)==["%02d"%n for n in range(1,expected+1)],"Incomplete screenshot set")
     print(len(names),"screens")
     traces=sorted((sandbox/"Documents").glob("ui-*.txt"),key=lambda p:p.stat().st_birthtime)
@@ -66,6 +66,15 @@ def verify(out, test):
     if test=="launch":
         require(pages(a)==["Title","Field","Battle","Defeat"],"Launch and loss")
         require(pages(b)==["Title","Field","Map","Field","Pause"],"Rotate and relaunch")
+    elif test=="sky":
+        require(pages(a)=="Title Courses Field Sky Courses Sky Courses Sky Field Courses".split(),"Two sky runs and two quiz sections")
+        require(any(r["page"]=="Sky" and r["wind"]=="Running" and r["score"]=="2" for r in a),"In-flight cue")
+        for part in range(2):
+            require(any(r["page"]=="Sky" and int(r["leg"])==part and r["wind"]=="Clear" and
+                        int(r["gates"])>=3 and int(r["rights"])==0 for r in a),"Clear gates before assessment")
+        require(any(r["desk"]=="Trial" and r["bells"]=="1" and r["pass"]=="1" and
+                    r["rights"]=="4" and r["pending"]=="1" for r in a),"Complete with one error")
+        require(a[-1]["leaf"]=="319" and a[-1]["bells"]=="1" and a[-1]["desk"]=="History","Return with one bell")
     elif test=="search":
         require(pages(a)==["Title","Courses","Tutor","Courses","Field","Map","Field"],"Index, spirit, walk and map")
         def has(**cols):

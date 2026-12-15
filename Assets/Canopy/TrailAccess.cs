@@ -20,7 +20,23 @@ namespace WorldTree
         Vector3 backPos;
         float backYaw;
         // Crossing the canyon and reading the field guide are independent of the original bridge.
-        const string Shelf="WT_Crown_Book_02";
+        static string Shelf
+        {
+            get
+            {
+#if WT_SIMULATOR && UNITY_IOS && !UNITY_EDITOR
+                // UI tests restart a real app process. Never show a synthetic
+                // bookmark to someone opening the same simulator afterwards.
+                if(Environment.GetEnvironmentVariable("WT_UI_TRACE")=="1")
+                {
+                    string run=Environment.GetEnvironmentVariable("WT_UI_BOOK");
+                    if(!Guid.TryParseExact(run,"N",out var qa))throw new InvalidOperationException("Invalid simulator shelf");
+                    return "WT_UI_02_"+qa.ToString("N");
+                }
+#endif
+                return "WT_Crown_Book_02";
+            }
+        }
         BranchBook stored;
         string snapshot="";
         enum Desk { Routes, Index, Lesson, Source, Duel, Premise, Feedback, Trial, Notes, History, Save, Award, Guide, Project, Travel, Tales, Closing, Night, Departure }
@@ -134,7 +150,8 @@ namespace WorldTree
             ResetSheet();
             if(selectingStart)
             {
-                if(logbook.read+logbook.fallen+logbook.correct+logbook.AwardCount()>0)
+                if(logbook.read+logbook.fallen+logbook.correct+logbook.AwardCount()>0&&
+                    (stored==null||JsonUtility.ToJson(logbook)!=JsonUtility.ToJson(stored)))
                 {
                     Sheet(Desk.Departure);return;
                 }

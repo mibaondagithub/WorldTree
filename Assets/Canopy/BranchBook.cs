@@ -133,6 +133,15 @@ namespace WorldTree
             bonds[data.fields[n/8].group]+=8;
             return true;
         }
+        public int Shape
+        {
+            get
+            {
+                int count=0;
+                for(int i=0;i<6;i++)if((awakened&(1<<i))!=0)count++;
+                return count>=6?4:count>=4?3:count>=2?2:count;
+            }
+        }
         public int Marks
         {
             get

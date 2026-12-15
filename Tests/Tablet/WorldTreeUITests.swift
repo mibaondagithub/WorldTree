@@ -4,6 +4,7 @@ import UIKit
 // External UI driver. Uses only taps and drags on the rendered application.
 // Export XCTest attachments and the simulator-only anonymous trace to verify the screen assertions.
 final class WorldTreeUITests: XCTestCase {
+    private let testShelf=UUID().uuidString.replacingOccurrences(of:"-",with:"")
     let game = XCUIApplication(bundleIdentifier:"org.worldtree.knowledge.beta")
     var w:CGFloat = 1194, h:CGFloat = 834, s:CGFloat = 1, x:CGFloat=597, y:CGFloat=407
     func waitFor(_ seconds:Double){Thread.sleep(forTimeInterval:seconds)}
@@ -31,6 +32,7 @@ final class WorldTreeUITests: XCTestCase {
         continueAfterFailure=false
         XCUIDevice.shared.orientation = .landscapeLeft
         game.launchEnvironment["WT_UI_TRACE"]="1"
+        game.launchEnvironment["WT_UI_BOOK"]=testShelf
         game.launch()
         XCTAssertTrue(game.wait(for:.runningForeground,timeout:30))
         waitFor(5.0)
@@ -359,6 +361,104 @@ final class WorldTreeUITests: XCTestCase {
         tap(2*x-54,49)
         waitFor(1.5)
         screen("16-again")
+        game.terminate()
+    }
+    // Read the three visible gold lane markers in a screenshot. The game
+    // receives only taps; timing does not depend on a simulator frame rate.
+    func skyLane(_ shot:XCUIScreenshot) -> Int? {
+        let format=UIGraphicsImageRendererFormat()
+        format.scale=1
+        format.opaque=true
+        let size=CGSize(width:w,height:h)
+        let frame=UIGraphicsImageRenderer(size:size,format:format).image{ _ in
+            shot.image.draw(in:CGRect(origin:.zero,size:size))
+        }
+        guard let cg=frame.cgImage, let context=CGContext(data:nil,width:Int(w),height:Int(h),
+            bitsPerComponent:8,bytesPerRow:4*Int(w),space:CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue),let data=context.data else {return nil}
+        context.draw(cg,in:CGRect(origin:.zero,size:size))
+        let rgb=data.assumingMemoryBound(to:UInt8.self)
+        var found=[Int]()
+        for i in -1...1 {
+            let u=Int(((x+CGFloat(i)*221-65)*s).rounded())
+            let v=Int(((2*y-66)*s).rounded())
+            var warm=0
+            for dy in -3...3 {
+                for dx in -3...3 {
+                    let start=((v+dy)*Int(w)+u+dx)*4
+                    let r=Int(rgb[start]),g=Int(rgb[start+1]),b=Int(rgb[start+2])
+                    if r>206 && g>157 && b<204 && r-b>45 {warm+=1}
+                }
+            }
+            if warm>=22 {found.append(i)}
+        }
+        return found.count==1 ? found[0]:nil
+    }
+    func steer(_ name: String) {
+        var previous=7, changes=0, clear=0
+        let began=ProcessInfo.processInfo.systemUptime
+        while ProcessInfo.processInfo.systemUptime-began < 85 {
+            let shot=XCUIScreen.main.screenshot()
+            if let i=skyLane(shot) {
+                clear=0
+                if i != previous {
+                    if changes==0 {
+                        let image=XCTAttachment(screenshot:shot)
+                        image.name=name
+                        image.lifetime = .keepAlways
+                        add(image)
+                    }
+                    print("WTUI observed lane",i)
+                    previous=i
+                    changes+=1
+                    point(x+CGFloat(i)*221,2*y-66).tap()
+                }
+            } else {
+                clear+=1
+                if (clear>=3 && changes>=1) || (changes==0 && clear>=9) {break}
+            }
+            waitFor(0.16)
+        }
+        XCTAssertGreaterThanOrEqual(changes,3)
+    }
+    func testSky(){
+        let keys:[Int] = [/* cloud slots */]
+        XCTAssertEqual(keys.count,5)
+        guard keys.count==5 else{return}
+        start()
+        screen("01-title")
+        tap(2*x*0.264,2*y*0.578)
+        tap(x+452,y-278)
+        tap(x-383,y-61)
+        tap(x+161,y+238)
+        tap(x+391,y+337)
+        waitFor(1.6)
+        screen("02-home")
+        tap(2*x-174,2*y-254)
+        screen("03-whale")
+        tap(x+169,2*y-93)
+        steer("04-first")
+        screen("05-first-gates")
+        tap(x+169,2*y-93)
+        screen("06-first-quiz")
+        pick(keys[0])
+        pick(keys[1])
+        screen("07-half")
+        tap(x+169,2*y-93)
+        steer("08-second")
+        screen("09-second-gates")
+        tap(x+169,2*y-93)
+        screen("10-last-quiz")
+        pick(keys[2])
+        pick(keys[3])
+        pick((keys[4]+1)%4)
+        screen("11-bell")
+        tap(x+314,y+332)
+        screen("12-retry")
+        tap(x-207,2*y-93)
+        screen("13-arrival")
+        tap(2*x-148,51)
+        screen("14-history")
         game.terminate()
     }
     func testCanopy(){
