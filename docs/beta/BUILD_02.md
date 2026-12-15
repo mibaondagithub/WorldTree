@@ -12,6 +12,8 @@
 4. [오프라인 안내서](../../Builds/Beta/0.2-101d2ef/Evidence/index.html)는 한국어와 일본어를 전환할 수 있다. 학문과 높이, 분야 번호·이름·문항 일부를 검색하고 다리 반대편 단원까지 살펴볼 수 있다. 한국어 단원 제목으로도 찾을 수 있다. 「일곱 편지」에서 [한 이야기의 여섯 학문](TOURS_02.md#편지-한-통으로-시작하기)을 열고, 분야마다 한 문제를 맞히면 두 답장과 결말을 한국어와 일본어로 읽을 수 있다. 목록의 사진은 긴 도보 시험에서 각 분야를 지나며 찍었다. 실제 촬영 높이에 따라 사진에서 해당 단원을 열 수 있다. 「여기서 다른 단원까지 길 찾기」로 산길·다리 또는 산길·전이문 경로를 비교한다. 안내서에서 산길 1,008문항과 서장 12문항을 풀 수 있다. 틀린 문제는 「오답 다시 풀기」로 찾아볼 수 있다. 선택은 한 탭에서만 유지되고 페이지를 새로 고치면 사라진다. 게임이나 책갈피에 전달하지 않는다. 영상에는 게임의 실제 음악과 화면이 담겼다. [한일 발표 자료 압축본](../../Builds/Beta/0.2-101d2ef/index-presentation.zip)은 폴더를 모두 풀고 안의 `index.html`을 연다.
 5. [Mac 앱 압축본](../../Builds/Beta/0.2-101d2ef/WorldTree-macOS.zip)은 같은 Mac에서 따로 풀어 실행할 수 있다. 보관용 실행 도구는 주 저장소의 `bash Tools/play-mac.command --pin`으로 원래 빌드 폴더에 한 번만 복제할 수 있다. 다른 Mac, App Store, 공증과 외부 배포는 확인 범위에 없다. [Unity 소스 압축본](../../Builds/Beta/0.2-101d2ef/WorldTree-Unity-source.zip)은 새 폴더에 풀어 `WorldTree/OPEN-ME.md`를 따른다. 원래 분업·검증을 이어갈 때는 비공개 Git 주 저장소를 사용한다.
 
+[여행 학습장](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Journeys.html)에서 **배울 곳 고르기**로 바로 단원에 들어가거나 **일곱 편지 열기**와 **방울시장 투표**로 이야기부터 읽는다. 편지 일곱 통, 두 갈래 결말 14개, 경제학과 철학을 잇는 [방울시장 실험](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Journeys.html#council)을 아래 문제집에 추가한 단일 파일이다. 창을 닫거나 새로 고치면 선택과 투표가 초기화된다. 필요한 이미지와 학습 내용은 모두 파일 안에 있다.
+
 [한 파일로 푸는 문제집](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Workbook.html)은 인터넷·게임·별도 폴더 없이 로컬 브라우저에서 연다. 본편의 한일 단원명과 336개 연결, 서장 12문항을 포함한 총 1,020문항, 복습 목록, 산길 사진 42장과 여덟 추천 코스를 담았다. 게임의 실시간 수호령은 호출하지 않으며 표시되는 단서는 미리 쓴 문장이다. 올바른 답과 해설도 앱과 같은 원고를 쓴다. 새로 고침하면 연습 결과가 사라진다.
 
 ## 결과 대조
@@ -23,6 +25,7 @@ id=0.2-101d2ef
 d="Builds/Beta/$id"
 bash Tools/play-mac.command --check
 python3 -B Tools/study_page.py "$id" --check
+python3 -B Tools/study_page.py "$id" --journeys --check
 python3 -B Tools/bind_trails.py
 python3 -B Tools/quiz_audit.py summary
 python3 -B -m unittest discover -s Tests/QA
@@ -58,12 +61,14 @@ id=0.2-101d2ef
 base="$PWD"
 page="$PWD/Builds/Beta/$id"
 xcrun swift Tests/QA/Workbook.swift "$page/WorldTree-0.2-Workbook.html"
+xcrun swift Tests/QA/Workbook.swift "$page/WorldTree-0.2-Journeys.html"
 python3 -B Tests/QA/offline_album.py "$id"
 mkdir -p Builds/Dev/output/playwright
 work=$(mktemp -d "$PWD/Builds/Dev/output/playwright/check.XXXXXXXX")
 (
   cd "$work" || exit 1
   python3 -B "$base/Tests/QA/guide_loop.py" "$page/WorldTree-0.2-Workbook.html" viewer exercise
+  python3 -B "$base/Tests/QA/guide_loop.py" "$page/WorldTree-0.2-Journeys.html" viewer exercise letters council
   python3 -B "$base/Tests/QA/guide_loop.py" "$page/Evidence/index.html" viewer exercise letters council media shots
 )
 ```
@@ -98,6 +103,7 @@ python3 -B Tools/replay_atlas.py "$id" simulator
 python3 -B Tools/replay_atlas.py "$id" movies
 python3 -B Tools/introduction.py "$id"
 python3 -B Tools/study_page.py "$id"
+python3 -B Tools/study_page.py "$id" --journeys
 python3 -B Tools/atlas_proof.py "$id" --save
 python3 -B Tools/player_guide.py "$id"
 python3 -B Tools/atlas_album.py "$id"

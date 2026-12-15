@@ -29,6 +29,10 @@ async page=>{
      const button=all(".letterCard")[j],n=Number(button.dataset.chapter);
      check(n===field*8+h&&!seen.has(n)&&button.querySelector("b").textContent===l.ko,"chapter "+n);
      seen.add(n);
+     if(h>j){
+      const reached=$("#letterHeight").options[j].text;
+      check(button.lastElementChild.textContent==="이 단원 0 / 3　◆ "+reached+"에서 정답","credit from another height");
+     }
      if(h!==j)continue;
      button.click();
      check(!entryOpen()&&$("#read h3").textContent===l.title,"lesson "+n);
@@ -45,6 +49,7 @@ async page=>{
      $("#letterBack").click();solutions++;
      check(entryOpen()&&$("#letterDone").textContent.endsWith((j+1)+" / 6"),"lights "+n);
      check(all(".letterCard")[j].classList.contains("lit"),"mark");
+     check(all(".letterCard")[j].lastElementChild.textContent==="이 단원 1 / 3　◆ 이 단계에서 밝힘","this chapter");
      if(j<5)check(!$(".letterOptions"),"early response")
     }
     check(document.documentElement.scrollWidth<=innerWidth+1,"chapter overflow "+h);

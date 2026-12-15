@@ -68,7 +68,8 @@ def main():
         need(args.mode is None and args.retry is None,"Check the whole build")
         for script,opts in (("source-snapshot.py",["--verify","--standalone"]),
                             ("atlas_proof.py",[]),("introduction.py",["--check"]),
-                            ("study_page.py",["--check"]),("atlas_album.py",["--check"])):
+                            ("study_page.py",["--check"]),("study_page.py",["--journeys","--check"]),
+                            ("atlas_album.py",["--check"])):
             call(sys.executable,"-B",ROOT/"Tools"/script,args.id,*opts)
         return
     if args.action=="movies":

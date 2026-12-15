@@ -159,15 +159,25 @@ def lessons(rev,edition,heights,view):
 def render(data):
     template=(ROOT/"Tools/atlas.html").read_text()
     full=r"<!--FULL-->(.*?)<!--/FULL-->"
-    need(len(re.findall(full,template,re.S))==10,"Guide sections changed")
-    if data.get("workbook"):
+    play=r"<!--ACTIVITY-->(.*?)<!--/ACTIVITY-->"
+    start=r"<!--JOURNEYS-->(.*?)<!--/JOURNEYS-->"
+    need([len(re.findall(k,template,re.S)) for k in (full,play,start)]==[6,4,1],"Guide sections changed")
+    local=bool(data.get("workbook"))
+    guided=bool(data.get("journeys"))
+    need(local or not guided,"Use journeys only in a local workbook")
+    template=re.sub(start,r"\1" if guided else "",template,flags=re.S)
+    if local:
         template=re.sub(full,"",template,flags=re.S)
         template=template.replace("img-src 'self' file:; media-src 'self' file:;","img-src data:; media-src 'none';")
         template=template.replace("03　 /　 ATLAS","02　 /　 ATLAS").replace("04　 /　 GALLERY","03　 /　 GALLERY")
-        template=template.replace("전 분야판</span>","오프라인 문제집</span>").replace("全分野版</span>","練習帳</span>")
+        badge=("여행 학습장","旅の練習帳") if guided else ("오프라인 문제집","練習帳")
+        template=template.replace("전 분야판</span>",badge[0]+"</span>").replace("全分野版</span>",badge[1]+"</span>")
         need("Study/" not in template.split("<script")[0] and 'href="#show"' not in template,"External dependency")
     else:
-        # Keep the standalone workbook byte-for-byte independent of this route.
+        template=re.sub(full,r"\1",template,flags=re.S)
+    template=re.sub(play,r"\1" if guided or not local else "",template,flags=re.S)
+    if guided or not local:
+        # Keep the first standalone workbook byte-for-byte independent of this route.
         tours=read_letters((ROOT/"Assets/Canopy/Tale.cs").read_text())
         script=(ROOT/"Tools/letter_tours.js").read_text()
         need(template.count("@@LETTERS@@")==1 and "</script" not in script.lower(),"Letter routes")
@@ -179,8 +189,9 @@ def render(data):
             token="@@COUNCIL_"+key+"@@"
             need(template.count(token)==1,"Council "+key)
             template=template.replace(token,content.strip())
-        data=dict(data,handbook="Study/3.pdf",letters=tours)
-        template=re.sub(full,r"\1",template,flags=re.S)
+        data=dict(data,letters=tours)
+        if not local:
+            data["handbook"]="Study/3.pdf"
     encoded=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
     pathfinder=(ROOT/"Tools/itinerary.js").read_text()
     need(template.count("@@ROUTER@@")==1 and "</script" not in pathfinder.lower(),"Route planner")

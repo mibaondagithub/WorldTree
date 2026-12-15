@@ -8,6 +8,8 @@
 
 두 경우 모두 비석 간 이동을 한 칸씩 센다. 메뉴에서 출발지를 새로 고르거나 이전 전이 지점으로 복귀하는 동작과 실제 이동 시간은 계산에서 뺐다. 안내서는 게임 책갈피를 읽지 않는다.
 
+[한 파일로 여는 여행 학습장](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Journeys.html)　·　[일곱 편지](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Journeys.html#letterMap)　·　[방울시장 투표](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Journeys.html#council)
+
 ## 안내서에서 여는 방울시장
 
 [방울시장의 표결](../../Builds/Beta/0.2-101d2ef/Evidence/index.html#council)은 철학과 경제학의 연구 단원 두 개를 이어 만든 한일 활동이다. 3D 게임에서 두 단원을 따로 방문하려면 「さがす」에서 5.2 또는 6.3을 고르고 「研究の最前線」을 연다.

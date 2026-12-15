@@ -171,7 +171,7 @@ function councilVote(forecasts){
   $("bellLinks").replaceChildren(...["5.2","6.3"].map(code=>{
    const i=fields.findIndex(f=>f.code===code);
    const f=fields[i],lesson=f.lessons[7];
-   const b=action(null,()=>{panel.open=false;focusLesson(8*i+7)});
+   const b=action(null,()=>{panel.open=false;visitVoteLesson(8*i+7)});
    b.dataset.seq=String(8*i+7);
    b.append(text("b",code+"　"+lang(f.ko,f.name)+"　↗"),text("span",lang(lesson.ko,lesson.title)));return b
   }));

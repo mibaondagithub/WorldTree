@@ -65,7 +65,10 @@ async page=>{
   await el('#bellLinks button[data-seq="'+id+'"]').click();
   demand(await el('#results [aria-current="true"]').getAttribute("data-key")===String(id),"dest "+id);
   titles.push(await el("#read h3").textContent());
-  await box.locator("summary").first().click()
+  demand(await el("#bellBack").isVisible()&&!await el("#letterBack").isVisible(),"single return link");
+  const before=await el("#bellLoss1").inputValue();
+  await el("#bellBack").click();
+  demand(await el("#bellLoss1").isVisible()&&before===await el("#bellLoss1").inputValue(),"return to same votes")
  }
  demand(titles.join("/")==="隣店への外部性と安定性/集団認識論と判断の集約","chapter");
  await box.locator("summary").first().click();
@@ -76,6 +79,23 @@ async page=>{
  await page.waitForFunction(()=>document.querySelector("#council").open&&document.querySelector("#bellGain0")?.value==="2");
  demand(await el("#journal").isHidden(),"practice changed");
  await page.evaluate(()=>{location.hash=""});await page.reload();
+ const links=el('.actions a[href="#letterMap"]');
+ if(await links.count()){
+  await page.setViewportSize({width:360,height:780});
+  for(const [target,content] of [["letterMap",".letterCard"],["council","#bellLoss1"]]){
+   const link=el('.actions a[href="#'+target+'"]');
+   const panel=el("#"+target);
+   for(let visit=0;visit<2;visit++){
+    await link.click();
+    await el(content).first().waitFor({state:"visible"});
+    await panel.locator("summary").first().click();
+    demand(!await el(content).first().isVisible(),"close "+target);
+   }
+   await page.reload();
+   await el(content).first().waitFor({state:"visible"});
+  }
+  await page.evaluate(()=>{location.hash=""});await page.reload();
+ }
  demand(!fail.length,fail.join(" / "));
  return {...stats,widthChecks:widths.length*2,titles}
 }

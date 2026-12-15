@@ -1,10 +1,23 @@
-// Optional reading route in the full guide. It never changes the game bookmark.
+// Optional reading route in the guide and the single-file travel edition. It never changes the game bookmark.
 const envelope=$("letterMap"),backToLetter=$("letterBack");
 let letterId=0,letterHeight=1,letterStarted=false;
 const replies=new Map();
+let votingLesson=-1;
+const returnToPoll=$("bellBack");
+function visitVoteLesson(n){
+ votingLesson=n;
+ focusLesson(n)
+}
+returnToPoll.onclick=()=>{
+ const council=$("council");
+ council.open=true;
+ council.scrollIntoView({block:"start"});
+ council.querySelector("summary").focus({preventScroll:true})
+};
 const chapterScore=n=>lessons[n].l.quiz.reduce((s,q)=>s+Number(solved.has(q.id)),0);
 const lit=f=>fields[f].lessons.some((_,h)=>chapterScore(f*8+h)>0);
 function openLetterUnit(n){
+ votingLesson=-1;
  letterStarted=true;
  envelope.open=false;
  focusLesson(n);
@@ -16,8 +29,18 @@ function reopenLetter(){
  envelope.querySelector("summary").focus({preventScroll:true})
 }
 function syncLetter(){
+ if(votingLesson!==chosen)votingLesson=-1;
+ const questions=read.querySelector(".questions");
+ const voting=votingLesson>=0&&questions;
+ returnToPoll.hidden=!voting;
+ if(voting){
+  if(!read.contains(returnToPoll))questions.after(returnToPoll);
+  returnToPoll.lang=document.documentElement.lang;
+  returnToPoll.textContent="↖ "+lang("방울시장 투표로 돌아가기","鈴の市の投票に戻る")
+ }
+ backToLetter.hidden=!!voting||!letterStarted;
  // This button only appears after deliberately entering from the story.
- if(letterStarted){
+ if(letterStarted&&!voting){
   if(!read.contains(backToLetter)&&read.querySelector(".questions")){
    read.querySelector(".questions").after(backToLetter)
   }
@@ -53,8 +76,11 @@ function showLetters(){
   card.dataset.chapter=String(n);
   const label=text("span",f.code+"　"+lang(f.ko,f.name));
   card.append(label,text("b",lang(l.ko,l.title)));
-  const state=text("span",score+" / 3"+(lit(i)?lang("　◆ 분야를 밝힘","　◆ 灯りあり"):""));
-  card.append(state);card.classList.toggle("lit",lit(i));
+  const solvedAt=f.lessons.findIndex((_,h)=>chapterScore(i*8+h)>0);
+  let status=lang("이 단원 ","この章 ")+score+" / 3";
+  if(score)status+=lang("　◆ 이 단계에서 밝힘","　◆ この段階で点灯");
+  else if(solvedAt>=0)status+=lang("　◆ "+levels[solvedAt]+"에서 정답","　◆ "+heights[solvedAt]+"で正解");
+  card.append(text("span",status));card.classList.toggle("lit",solvedAt>=0);
   return card
  }));
  const response=$("letterResponse");
@@ -79,3 +105,16 @@ $("letterName").onchange=e=>{letterId=Number(e.target.value);syncLetter()};
 $("letterHeight").onchange=e=>{letterHeight=Number(e.target.value);syncLetter()};
 backToLetter.onclick=reopenLetter;
 envelope.addEventListener("toggle",()=>{if(envelope.open)showLetters()});
+function arriveAtLetter(){
+ if(location.hash==="#letterMap")reopenLetter()
+}
+addEventListener("hashchange",arriveAtLetter);
+addEventListener("load",arriveAtLetter,{once:true});
+// A second click on the same hash fires no hashchange event.
+for(const link of document.querySelectorAll('.actions a[href="#letterMap"],.actions a[href="#council"]')){
+ link.addEventListener("click",()=>{
+  const panel=$(link.hash.slice(1));
+  panel.open=true;
+  if(location.hash===link.hash)panel.scrollIntoView({block:"start"})
+ })
+}

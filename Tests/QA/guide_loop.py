@@ -90,7 +90,7 @@ def handler_for(page,path):
 
 
 def play(page,tests):
-    if (page.name not in ("index.html",BOOK) or page!=page.resolve() or not page.is_file()
+    if (page.name not in ("index.html",BOOK,"WorldTree-0.2-Journeys.html") or page!=page.resolve() or not page.is_file()
             or b'id="records"' not in page.read_bytes()):
         raise ValueError("Use a generated local study page")
     token=secrets.token_hex(14)
@@ -100,7 +100,7 @@ def play(page,tests):
     with ThreadingHTTPServer(("127.0.0.1",0),handler_for(page,prefix)) as server, tempfile.TemporaryDirectory(dir=".") as work:
         def call(*args):
             res=subprocess.run([env.get("PWCLI","playwright-cli"),*args],env=env,capture_output=True,
-                               text=True,timeout=164)
+                               text=True,timeout=480 if args[0]=='run-code' else 180)
             raw=res.stdout+"\n"+res.stderr
             if res.returncode or "### Error" in raw or (args[0]=="run-code" and "### Result" not in raw):
                 print(args[0],raw.replace(token,"(test)")[:860],flush=True)
@@ -119,6 +119,7 @@ def play(page,tests):
                 src=TESTS/("album-"+name+".js")
                 file=Path(work)/src.name
                 shutil.copyfile(src,file)
+                print("Testing",name,flush=True)
                 ok=call("run-code","--filename",str(file)) and ok
             if not ok:
                 raise SystemExit(1)

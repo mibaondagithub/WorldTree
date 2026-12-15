@@ -40,9 +40,10 @@ import WebKit
         const fields=data.book.fields;
         const locations=[data.cover,data.hero,...fields.map(f=>f.routeView)];
         const guidance=!data.workbook;
-        if(guidance!==expectGuide||locations.length!==44)return 'edition';
-        if(guidance){
-            if(data.letters.length!==7||data.films.length!==4||data.tracks.length!==10)return 'menu';
+        const travel=Boolean(data.journeys);
+        if(guidance!==expectGuide||travel!==expectTravel||locations.length!==44)return 'edition';
+        if(travel||guidance){
+            if(data.letters.length!==7)return 'letters';
             const area=$('#letterMap');
             area.open=true;
             const select=$('#letterName');
@@ -53,6 +54,25 @@ import WebKit
             $('#letterBack').click();
             if(!area.open)return 'letter return';
             area.open=false;
+            const poll=$('#council');
+            poll.open=true;
+            poll.dispatchEvent(new Event('toggle'));
+            const verdict=()=>all('.bellResult [data-yes]').map(x=>x.dataset.yes).join(',');
+            if(verdict()!=='yes,no')return 'split decision';
+            $('#bellLoss1').value='4';
+            $('#bellLoss1').dispatchEvent(new Event('change'));
+            if(verdict()!=='yes,yes')return 'consensus';
+            $('#bellReset').click();
+            if(verdict()!=='yes,no')return 'reset';
+            $('#bellLinks button').click();
+            if(poll.open||$('#results [aria-current="true"]')?.dataset.key!=='239')return 'economics';
+            if($('#bellBack').hidden||$('#letterBack')?.hidden===false)return 'no return';
+            $('#bellBack').click();
+            if(!poll.open||verdict()!=='yes,no')return 'lost vote';
+            poll.open=false;
+        }
+        if(guidance){
+            if(data.films.length!==4||data.tracks.length!==10)return 'menu';
             if(all('a[href]').some(a=>new URL(a.href).protocol!=='file:'))return 'external';
             const assets=[...data.films.map(f=>[f.file,f.seconds]),['Introduction.mp4',90],
                           ...data.tracks.map(row=>['Music/'+row[0]+'.wav',0])];
@@ -110,10 +130,11 @@ import WebKit
         """#
         Task { @MainActor in
             do {
-                let value=try await webView.callAsyncJavaScript(test, arguments:["expectGuide":guide], in:nil, contentWorld:.page)
+                let value=try await webView.callAsyncJavaScript(test, arguments:["expectGuide":guide,"expectTravel":source.lastPathComponent=="WorldTree-0.2-Journeys.html"], in:nil, contentWorld:.page)
                 guard value as? String == "OK" else { print("Unexpected", String(describing:value)); exit(5) }
                 print("macOS WebKit file open PASS, 44 images, 1020 items, query, retry, transfer, Japanese")
-                if guide { print("Extracted guide, letter, five local movies and ten tracks, metadata PASS") }
+                if guide || source.lastPathComponent=="WorldTree-0.2-Journeys.html" { print("Letter, council and research, PASS") }
+                if guide { print("Extracted guide, five local movies and ten tracks, metadata PASS") }
                 exit(0)
             } catch {
                 print("WebKit check",error.localizedDescription)
@@ -130,7 +151,7 @@ let folder=parent.deletingLastPathComponent()
 let guide=path.lastPathComponent=="index.html" && parent.lastPathComponent=="WorldTree" &&
     folder.lastPathComponent.hasPrefix("worldtree-album-") &&
     folder.deletingLastPathComponent().path==FileManager.default.temporaryDirectory.resolvingSymlinksInPath().path
-guard guide || path.lastPathComponent=="WorldTree-0.2-Workbook.html",path==path.resolvingSymlinksInPath(),
+guard guide || ["WorldTree-0.2-Workbook.html","WorldTree-0.2-Journeys.html"].contains(path.lastPathComponent),path==path.resolvingSymlinksInPath(),
       FileManager.default.isReadableFile(atPath:path.path) else { exit(2) }
 MainActor.assumeIsolated {
 let app=NSApplication.shared
