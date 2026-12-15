@@ -174,9 +174,19 @@ namespace WorldTree
             float foot=Max(1,ui.Safe.yMin/ui.Scale+2);
             ui.Box(ui.X,ui.H-175,ui.W+220,198,A(Night,0),0,0,A(Night,.91f));
             ui.Box(ui.X,ui.H-38+foot*.5f,ui.W+220,76+foot,A(Night,.91f),0,0,A(Night,.97f));
-            ui.Box(ui.X,ui.H-193,stage==1?644:740,61,A(Night,.81f),31);
+            // Keep the complete inherited mark list inside the rounded ends,
+            // including both disciplines and the star ring on a 4:3 screen.
+            string caption="第 "+stage+" 形態　・　"+Appearance;
+            float width=Clamp(35f*caption.Length+64,644,ui.W-96);
+            var ribbon=ui.Box(ui.X,ui.H-193,width,61,A(Night,.83f),31);
             ui.Rule(ui.X,ui.H-228,301,Gold);
-            ui.Label("第 "+stage+" 形態　・　"+Appearance,ui.X,ui.H-195,846,71,35,Gold,true);
+            var title=ui.Label(caption,ui.X,ui.H-195,width-52,71,35,Gold,true);
+            width=Clamp(Ceil(title.preferredWidth)+76,644,ui.W-96);
+            ribbon.sizeDelta=new Vector2(width,61);
+            title.rectTransform.sizeDelta=new Vector2(width-48,71);
+#if UNITY_EDITOR || UNITY_STANDALONE_OSX
+            if(simulated)Expect(title.preferredWidth<=width-44,"molt caption fits "+stage);
+#endif
             ui.Label("これまでのしるしはそのままに。ベータ版は成長を加速中。",ui.X,ui.H-143,873,54,22,Foam);
             ui.Button("next",NextText(),ui.X-(warp?152:0),ui.H-68,265,66,25,warp?0:1);
             if(warp)ui.Button("warp","転移門を使う",ui.X+152,ui.H-68,265,66,25,1);

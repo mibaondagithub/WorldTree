@@ -23,6 +23,7 @@ def validate(directory):
     require(len(answers)==25, 'attempt count')
     hints = [line for line in log if line.startswith('hint ')]
     require(len(hints)==13 and all(fields(h).get('mode')=='saved' for h in hints), 'offline hints')
+    ordered(log, [f'checked molt caption fits {n}' for n in range(1,5)])
     seen=set()
     for i in range(12):
         loss,win=answers[2*i:2*i+2]
