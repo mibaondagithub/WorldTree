@@ -16,14 +16,19 @@ public static class WorldTreeBuild
         const string scene = "Assets/DeviceCheck.unity";
         if (!File.Exists(scene))
         {
-            var check = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects,NewSceneMode.Additive);
+            // Batch imports start with an unsaved untitled scene on Unity 6000.7.
+            // Never replace an interactive editor scene.
+            var mode = Application.isBatchMode ? NewSceneMode.Single : NewSceneMode.Additive;
+            if (!Application.isBatchMode && string.IsNullOrEmpty(SceneManager.GetActiveScene().path))
+                throw new System.InvalidOperationException("Save the active scene before the smoke test.");
+            var check = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects,mode);
             try {
                 var sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
                 SceneManager.MoveGameObjectToScene(sphere,check);
                 if (!EditorSceneManager.SaveScene(check,scene)) throw new IOException(scene);
-            } finally { EditorSceneManager.CloseScene(check,true); }
+            } finally { if (mode == NewSceneMode.Additive) EditorSceneManager.CloseScene(check,true); }
         }
-        PlayerSettings.productName = "エーツ・ハッダアット・トーヴ・ヴァーラー";
+        PlayerSettings.productName = WorldTree.Beta.Title;
         PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.iOS,"org.worldtree.knowledge.dev");
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {

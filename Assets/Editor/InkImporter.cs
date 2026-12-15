@@ -1,0 +1,20 @@
+using UnityEditor;
+using UnityEngine;
+
+public class InkImporter : AssetPostprocessor
+{
+    void OnPreprocessTexture()
+    {
+        if (!assetPath.StartsWith("Assets/Resources/Ink/")) return;
+        var importer=(TextureImporter)assetImporter;
+        bool fibre=assetPath.EndsWith("/Fibre.png");
+        importer.textureType=TextureImporterType.Default;
+        importer.wrapMode=fibre?TextureWrapMode.Repeat:TextureWrapMode.Clamp;
+        importer.sRGBTexture=!fibre;
+        importer.alphaIsTransparency=!fibre;
+        importer.mipmapEnabled=fibre;
+        importer.npotScale=TextureImporterNPOTScale.None;
+        importer.textureCompression=TextureImporterCompression.Uncompressed;
+        importer.maxTextureSize=2048;
+    }
+}
