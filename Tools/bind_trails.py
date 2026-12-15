@@ -24,19 +24,26 @@ def field_names():
     require([k for k,v in pairs]==CODES,'map and curriculum IDs differ')
     return dict(pairs)
 
-def hashed(s):
-    return sha256(('prologue2/'+s).encode()).hexdigest()
+def read_order():
+    """Freeze which option appears where so a copy edit cannot silently move the key."""
+    lines = (ROOT/'Curriculum/Order.txt').read_text(encoding='ascii').splitlines()
+    orders = {}
+    for row in lines:
+        code, data = row.split('|')
+        parts = data.split()
+        require(code not in orders and len(parts)==24 and
+                all(sorted(part)==list('0123') for part in parts), 'option order '+code)
+        orders[code] = parts
+    require(list(orders)==CODES,'missing or unordered answer sheet')
+    return orders
 
-def reorder(field):
-    """Assign a balanced key, then shuffle the three distractors around it."""
+def reorder(field, order):
+    """Map the four source slots to the fixed display positions of this edition."""
     items = [q for lesson in field['lessons'] for q in lesson['quiz']]
-    for i,q in enumerate(sorted(items, key=lambda q: hashed(q['prompt']))):
-        choices = q['choices']
-        correct = choices[0]
-        distractors = sorted(choices[1:],key=lambda s:hashed(q['prompt']+s))
-        slot = i%4
-        distractors.insert(slot,correct)
-        q['choices'],q['key'] = distractors,slot
+    require(len(items)==len(order), field['code'])
+    for q,perm in zip(items, order):
+        q['choices'] = [q['choices'][int(i)] for i in perm]
+        q['key'] = perm.index('0')
     require(Counter(q['key'] for q in items)==Counter({i:6 for i in range(4)}),field['code'])
 
 def read_refs():
@@ -53,6 +60,7 @@ def read_refs():
 def bind():
     names = field_names()
     sources = read_refs()
+    orders = read_order()
     fields = []
     seen = set()
     for i,code in enumerate(CODES):
@@ -65,7 +73,7 @@ def bind():
                 p = ''.join(q['prompt'].split())
                 require(p not in seen,f"duplicate {q['id']}")
                 seen.add(p)
-        reorder(field)
+        reorder(field, orders[code])
         fields.append(field)
     require(len(seen)==1008 and len({f['place'] for f in fields})==42,'size or duplicate place')
     for name in ('title','idea','example','link'):
