@@ -52,6 +52,17 @@ python3 -B Tools/replay_atlas.py "$id" check
 
 [교재와 음원 확인](../../Tools/payload_check.py)은 Mac 앱, 기기용 내보내기와 무서명 앱, 시뮬레이터용 내보내기와 앱 안을 직접 읽는다. 이번 Unity 판의 `resources.assets`에서 이름·크기·원문을 확인한다. 교재와 같은 이름의 음악 `Canopy`는 외부 음원 위치로 구분한다. 서장과 편지의 문자열은 Mac의 `Assembly-CSharp.dll`과 iOS의 `global-metadata.dat`에서 찾는다. 이 검사만으로 채점, 재생, 화면 도달까지 판정할 수 없으므로 별도 플레이 기록과 함께 본다. 새 Unity 버전에서 직렬화 형식이 바뀌면 검사기도 대조해야 한다.
 
+### 압축본을 새로 빌드해 보기
+
+실행용 [소스 ZIP](../../Builds/Beta/0.2-101d2ef/WorldTree-Unity-source.zip)의 독립 복구는 [별도 검사기](../../Tools/roundtrip_source.py)로 진행한다. 내부에 원격이 없는 임시 Git을 만들고 새 Unity 프로젝트를 가져온다. 이 Mac의 편집기와 라이선스, 패키지 캐시는 사용한다. 플레이어 실행에만 네트워크 차단을 적용한다. 복구한 앱을 검사한 뒤 자체 임시 폴더를 정리하고 `Builds/Dev/Source02`에 개발 기록, `Evidence/restoreNN`에 화면과 검증표를 보관한다. 인도본 실행 파일과 원래 Unity 프로젝트는 바꾸지 않는다.
+
+```bash
+# 이 Mac에 보관한 결과 재검사
+python3 -B Tools/roundtrip_source.py 0.2-101d2ef restore01 --check
+# 다시 빌드해 시험할 경우 새 번호를 사용
+python3 -B Tools/roundtrip_source.py 0.2-101d2ef restore02
+```
+
 ### 열람 도구의 브라우저 검사
 
 전용 시험에서만 쓰는 브라우저를 연다. Mac WebKit은 단일 문제집을 시험할 때 해당 파일에만 읽기 권한을 준다. 종합 안내서는 ZIP의 파일 명단과 내용을 대조하고 임시 폴더에 풀어 `file:` 주소로 연다. 이때 WebKit의 읽기 범위는 새로 푼 안내서 폴더에 한정한다. 별도 웹 서버 없이 열어 영상과 음악의 재생 시간, 편지의 첫 장면을 확인한다. Playwright CLI와 Chrome 시험은 이 Mac의 127.0.0.1에서 실행하는 동안만 안내서와 해당 자료를 읽을 수 있다. 시험 탭의 재생음만 끄고 실행 후 브라우저와 임시 서버를 닫는다. CLI는 이미 설치된 `playwright-cli`를 사용하거나 환경 변수 `PWCLI`에 경로를 지정한다. 작업 폴더는 이번 검증을 위해 따로 만든다.
