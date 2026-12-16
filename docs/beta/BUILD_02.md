@@ -20,6 +20,19 @@
 
 ## 결과 대조
 
+### 전원 종료나 파일 이동 뒤 빠른 확인
+
+0.2 인도 당시 기준으로 실행 도구, Mac 실행 파일·수호령과 앱 내 주요 데이터, Unity와 Mac 압축본, iOS·시뮬레이터의 프로젝트 파일, 영상, 발표 자료와 교재 등 35개 파일을 골라 [SHA-256 목록](RELEASE_02.sha256)에 기록했다. 주 저장소 최상위에서 실행한다. 네트워크, 모델, 서명 신원이나 실물 기기 조회가 필요하지 않다.
+
+```bash
+shasum -a 256 -c docs/beta/RELEASE_02.sha256
+bash Tools/play-mac.command --check
+```
+
+첫 줄은 선택한 35개 파일의 내용, 다음 줄은 Mac 앱의 판본과 로컬 코드 서명을 확인한다. 검증에 실패하면 그 파일을 따로 보존하고 원래 ZIP이나 아래 재빌드 절차로 비교한다. Xcode가 프로젝트 파일을 변경하거나 나중에 서명 설정을 갱신한 경우에도 해시가 달라질 수 있다. 이 목록은 서명과 실제 플레이 시험을 대신하지 않는다.
+
+### 인도본 전체 대조
+
 빌드 ID는 `0.2-101d2ef`, 두 플랫폼의 게임 입력은 `101d2efc5ce3fbf79255b175bf96a765040229ee`다. 이후의 시험 도구와 문서 이력은 게임 입력과 별도로 관리한다. 주 저장소에서 다음을 실행한다.
 
 ```bash
@@ -54,6 +67,27 @@ python3 -B Tools/replay_atlas.py "$id" check
 이어서 [증거 검증기](../../Tools/atlas_proof.py)와 [안내서 검증기](../../Tools/atlas_album.py)를 실행한다. Git 커밋, 실행용 원고, 앱과 프로젝트, 시나리오 기록과 이미지, 합성 입력, 시뮬레이터 장면·일본어 입력·외형 차이, 영상과 오디오의 디코딩, 압축본과 원본을 대조한다. `check`는 실물 iPad를 조회하지 않는다. Apple Silicon Mac, 해당 Unity·Xcode와 명령행 도구, Python 3, ffmpeg 및 ffprobe가 필요하다.
 
 [교재와 음원 확인](../../Tools/payload_check.py)은 Mac 앱, 기기용 내보내기와 무서명 앱, 시뮬레이터용 내보내기와 앱 안을 직접 읽는다. 이번 Unity 판의 `resources.assets`에서 이름·크기·원문을 확인한다. 교재와 같은 이름의 음악 `Canopy`는 외부 음원 위치로 구분한다. 서장과 편지의 문자열은 Mac의 `Assembly-CSharp.dll`과 iOS의 `global-metadata.dat`에서 찾는다. 이 검사만으로 채점, 재생, 화면 도달까지 판정할 수 없으므로 별도 플레이 기록과 함께 본다. 새 Unity 버전에서 직렬화 형식이 바뀌면 검사기도 대조해야 한다.
+
+### 전원 복구 뒤 두 여행의 기록 다시 검사
+
+두 경로 모두 Mac 앱에서 실행했다. 두 번째 이름의 tablet은 화면 비율을 나타낸다. 원래 발표 영상과 독립된 시험이므로 녹화와 승인 경로를 바꾸지 않는다.
+
+```bash
+id=0.2-101d2ef
+python3 -B Tools/atlas_proof.py "$id" --mode film --label cold-mac
+python3 -B Tools/atlas_proof.py "$id" --mode second --label cold-tablet
+```
+
+같은 조건으로 다시 플레이하려면 `cold-mac-r2`와 `cold-tablet-r2`가 아직 없는지 확인하고 두 프로세스를 순서대로 실행한다. 화면 크기는 요청한 가로·세로 픽셀이다. 표시 환경에 따라 실제 창 크기가 달라질 수 있으므로 검사기의 출력을 확인한다.
+
+```bash
+id=0.2-101d2ef
+d="Builds/Beta/$id"
+WT_NO_NETWORK=1 WT_FILM=0 bash Tools/probe-mac.sh "$d" cold-mac-r2 offline 1440 900 &&
+python3 -B Tools/atlas_proof.py "$id" --mode film --label cold-mac-r2
+WT_NO_NETWORK=1 WT_FILM=0 bash Tools/probe-mac.sh "$d" cold-tablet-r2 offline2 1366 1024 &&
+python3 -B Tools/atlas_proof.py "$id" --mode second --label cold-tablet-r2
+```
 
 ### 압축본을 새로 빌드해 보기
 

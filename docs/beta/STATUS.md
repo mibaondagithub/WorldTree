@@ -8,6 +8,12 @@
 
 [사진으로 조작해 보기](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html) · [재부팅 뒤 실시간 응답](../../Builds/Beta/0.2-101d2ef/Evidence/TutorAfterRestart.mp4#t=22) · [시연 자료](../../Builds/Beta/0.2-101d2ef/Evidence/index.html) · [Mac과 시뮬레이터 검증표](QA_02.md) · [재현 명령](BUILD_02.md) · [일본어 발표 순서](DEMO_02_JA.md)
 
+### 0.2 현재 인도 상태
+
+- [실제 Mac 창](../../Builds/Beta/0.2-101d2ef/Evidence/Mac-0.2.png)과 [전용 시뮬레이터 창](../../Builds/Beta/0.2-101d2ef/Evidence/Tablet/Simulator-0.2.png)에서 타이틀을 열었다. 0.2 판의 흰색 「学びの枝を選ぶ」를 고르면 본편이다. 「さがす」에서 「５．２ 機会費用」를 찾는다. 「記録」에서 이 기기의 책갈피 1개를 수동으로 저장한다. 골짜기의 진척은 이번 여행에만 남는다.
+- B0–B4의 진행과 B5의 Mac 인도·iOS 내보내기·일반 기기용 무서명 빌드를 확인했다. [9개 항목의 기기별 근거](QA_02.md#발표-아홉-항목), [소스 ZIP](../../Builds/Beta/0.2-101d2ef/WorldTree-Unity-source.zip), [실행 ZIP](../../Builds/Beta/0.2-101d2ef/WorldTree-macOS.zip), [발표 ZIP](../../Builds/Beta/0.2-101d2ef/index-presentation.zip), [35개 파일 검사](BUILD_02.md#전원-종료나-파일-이동-뒤-빠른-확인)를 보관했다.
+- **남은 실물 단계**　사용자가 실물 iPad 연결을 재개할 때까지 기기 조회와 서명·설치 대기를 보류한다. [기기용 게임 프로젝트](../../Builds/Beta/0.2-101d2ef/iOS/Unity-iPhone.xcodeproj)의 일반 기기용 컴파일과 링크가 마지막 확인 단계다. 실물에 연결하는 날 신뢰 또는 기존 계정 확인을 사용자가 처리한 뒤 [실물 절차](BUILD_02.md#실물-ipad)로 이어 간다. 아래의 예전 0.1 조회 결과는 0.2의 현재 기기 상태를 뜻하지 않는다.
+
 ## 베타 0.1 재개 기록
 
 **Mac에서 플레이 가능**　[게임 열기](../../Builds/Beta/0.1-7a68981/Mac/WorldTree.app) → 「はじめる」. [일본어 안내](PLAY_JA.md) · [장면과 녹화](../../Builds/Beta/0.1-7a68981/Evidence/index.html) · [기기별 9개 항목과 실측](QA.md) · [재현](BUILD.md)
@@ -442,3 +448,10 @@ RUN `beta-20261215T072023Z` · Orca `run_8a01779dc6b5` · 시작 `32db01b` · �
 - [사진 조작 안내](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html) 29,344,087바이트를 보관했다. 시뮬레이터와 Mac 기록 6건에서 장면 71장, 금색 표시 64개, 한일 문구 142개를 WebKit과 Chrome에서 확인했다. 잘못된 경로·기기·순서·촬영 기록·좌표를 걸러내는 시험도 추가했다. 단위 검사 71건 통과.
 - 게임에서 새로 얻은 4.182초 [실시간 녹화](../../Builds/Beta/0.2-101d2ef/Evidence/TutorAfterRestart.mp4)와 원래의 30.916초 녹화를 구별했다. [별도 합성 요청 진단](QA_02.md#별도-진단에서-채택하지-않은-문장)은 본편 같은 예시 4/6, 다른 예시 1/6, 서장 2/2가 응답 기준을 통과했다. 교수 효과, 일반적인 응답률이나 재부팅 효과로 추정하지 않았다.
 - 첫 진입에서 음악 사진과 길이가 늦게 표시되던 문제를 고쳤다. 안내서 검토본에서 6개 영상, 음악 10곡, 사진 66개, 모든 1,020문항·선택지 4,078개, 편지와 투표 조합을 대조했다. 두 독립 문제집의 바이트는 그대로였다. 다음은 주 저장소의 ZIP 제작과 새 폴더에서의 재생, 최종 Mac 실행 확인이다. 사용자가 미룬 실물 iPad는 조회하지 않는다.
+
+### 2026-12-16 JST · 복구한 0.2 인도 확인
+
+- 게임 입력 `101d2ef`, 소스 복원과 가상 기기 검증 `98140d4`, 한일 사진 안내 `9499030`, WebKit 재생 검증 `32fd48e`까지 Mac과 비공개 Hostinger main에 통합했다. [Orca 27건](ORCA_02.md)에서 반환한 커밋 33개는 모두 게임의 조상이다. 별도 대시보드 작업과 그 README는 건드리지 않았다.
+- [첫 Mac 재시험](../../Builds/Beta/0.2-101d2ef/Evidence/cold-mac/play.log)과 [두 번째](../../Builds/Beta/0.2-101d2ef/Evidence/cold-tablet/play.log)에서 각 앱의 네트워크를 차단해 73.869초와 75.099초에 새 경로를 끝냈다. 두 프로세스 합계 122건의 확인, 162회 탭, 90장이다. 각각 도보 왕복과 저장 힌트, 재도전·전이·탈피를 거쳤다. 두 번째는 별도 선수 문제를 거쳐 재도전했다. [일반 실행](../../Builds/Beta/0.2-101d2ef/Evidence/Mac-0.2.png)과 [시뮬레이터 안내](../../Builds/Beta/0.2-101d2ef/Evidence/Tablet/Simulator-0.2.png)도 별도로 확인했다.
+- 89개 항목의 [발표 ZIP](../../Builds/Beta/0.2-101d2ef/index-presentation.zip)을 새 폴더에 풀었을 때 창 없는 WebKit에서 첫 영상의 정보 읽기가 멈췄다. 화면 유무에 따라 로딩을 대조하고 전용 비활성 창으로 시험해 로컬 영상 6편의 재생·구간 이동과 10곡 재생, 사진 71장을 확인했다. [재현 절차](BUILD_02.md)와 35개 파일의 [SHA-256](RELEASE_02.sha256)을 추가했다. 단위 시험은 복구 검사용 여섯 건을 더해 77건이다.
+- 이 Mac의 0.2 인도본은 주 저장소 `Builds/Beta/0.2-101d2ef`에 있다. 전원 이상 시 먼저 `shasum -a 256 -c docs/beta/RELEASE_02.sha256`와 `bash Tools/play-mac.command --check`로 확인한다. 다음 기기 작업은 사용자가 연결을 재개했을 때만 [기존 서명 준비와 실기 시험](BUILD_02.md#실물-ipad)으로 진행한다.
