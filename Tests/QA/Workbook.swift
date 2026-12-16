@@ -9,6 +9,17 @@ import WebKit
     let source: URL
     let view: WKWebView
     let guide: Bool
+    // Offscreen WKWebViews suspend local media loading. Show only the
+    // extracted guide in a nonactivating panel, without taking key focus.
+    var panel: NSPanel?
+    func showGuide() {
+        let w = NSPanel(contentRect: NSRect(x:25, y:25, width:900, height:650),
+                        styleMask:[.titled,.nonactivatingPanel], backing:.buffered, defer:false)
+        w.title = "WorldTree 0.2 · WebKit"
+        w.contentView = view
+        panel = w
+        w.orderFrontRegardless()
+    }
     init(_ file: URL, guide: Bool) {
         source = file
         self.guide = guide
@@ -19,6 +30,7 @@ import WebKit
         view.navigationDelegate = self
     }
     func start() {
+        if guide { showGuide() }
         view.loadFileURL(source, allowingReadAccessTo: guide ? source.deletingLastPathComponent() : source)
     }
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
@@ -132,6 +144,69 @@ import WebKit
                 item.onloadedmetadata=null;item.onerror=null;item.removeAttribute('src');item.load();
                 if(check!=='OK')return file+' '+check;
             }
+            if(document.visibilityState!=="visible")return "no visible WebKit guide window";
+            // Exercise the controls actually created by the guide in addition
+            // to inspecting the durations of all the packaged recordings.
+            const video=$('#movie'), audio=$('#track');
+            const waitFor=async test=>{
+                const until=performance.now()+9000;
+                while(!test()){
+                    if(performance.now()>=until)return false;
+                    await new Promise(resolve=>setTimeout(resolve,40));
+                }
+                return true;
+            };
+            if(!await waitFor(()=>video.readyState>=1&&audio.readyState>=1))return "menu metadata";
+            if(!video.paused||!audio.paused||!Number.isFinite(audio.duration)||audio.duration<=10)return "initial playback";
+            await $('#musicView img').decode();
+            if($('#musicView img').naturalWidth<600)return "initial cover";
+            audio.muted=video.muted=true;
+            for(const [menu,entries,player,other] of [
+                ['#films button',data.films.map(row=>row.file),video,audio],
+                ['#songs button',data.tracks.map(row=>'Music/'+row[0]+'.wav'),audio,video]
+            ]){
+                if(all(menu).length!==entries.length)return 'playlist';
+                player.scrollIntoView({block:'center',behavior:'instant'});
+                for(const [i,file] of entries.entries()){
+                    all(menu)[i].click();
+                    if(player.getAttribute('src')!==file)return 'selection '+file;
+                    if(!await waitFor(()=>player.error||(!player.paused&&player.currentTime>.04&&player.readyState>=2)))
+                        return 'playback timeout '+file+' '+player.networkState+' '+player.readyState+' '+player.paused;
+                    if(player.error||!other.paused||!player.muted)return 'playback '+file;
+                    if(player===video){
+                        const points=data.films[i].points;
+                        const index=Math.floor(points.length/2),at=points[index][0];
+                        all('#timeline button')[index].click();
+                        if(!await waitFor(()=>!video.seeking&&video.readyState>=2&&Math.abs(video.currentTime-at)<3))
+                            return 'chapter '+file;
+                    }else await $('#musicView img').decode();
+                }
+            }
+            audio.pause();
+            video.pause();
+            // Standalone films have no in-page control. Play the referenced
+            // files muted for a moment, then seek within each of them.
+            const clips=[['#tourFilm','Introduction.mp4']];
+            if(data.repeat)clips.push(['#repeat','TutorAfterRestart.mp4']);
+            for(const [selector,name] of clips){
+                if($(selector)?.getAttribute('href')!==name)return 'missing link '+name;
+                const clip=document.createElement('video');
+                clip.muted=clip.playsInline=true;
+                clip.style.cssText="position:fixed;left:10%;top:10%;width:80%;z-index:1024";
+                document.body.appendChild(clip);
+                clip.src=$(selector).href;
+                clip.play().catch(()=>{});
+                if(!await waitFor(()=>clip.error||(!clip.paused&&clip.currentTime>.04&&clip.readyState>=2))||clip.error)
+                    return 'external playback '+name;
+                const half=clip.duration/2;
+                clip.currentTime=half;
+                if(!await waitFor(()=>!clip.seeking&&clip.readyState>=2&&Math.abs(clip.currentTime-half)<3))
+                    return 'external seek '+name;
+                clip.pause();
+                clip.removeAttribute('src');
+                clip.load();
+                clip.remove();
+            }
         }
         for(const src of locations) {
             if(guidance?!/^[a-z0-9-]+\/[a-z0-9-]+\.png$/.test(src):!src.startsWith('data:image/jpeg;base64,'))return 'photo path';
@@ -174,7 +249,7 @@ import WebKit
                 }
                 print("macOS WebKit file open PASS, 44 images, 1020 items, query, retry, transfer, Japanese")
                 if guide || source.lastPathComponent=="WorldTree-0.2-Journeys.html" { print("Letter, council and research, PASS") }
-                if guide { print("Extracted guide, local movies, picture guide and ten tracks, metadata PASS") }
+                if guide { print("Extracted guide, movie playback and seek, ten tracks, local metadata PASS") }
                 exit(0)
             } catch {
                 print("WebKit check",error.localizedDescription)
@@ -195,7 +270,7 @@ guard guide || ["WorldTree-0.2-Touch.html","WorldTree-0.2-Workbook.html","WorldT
       FileManager.default.isReadableFile(atPath:path.path) else { exit(2) }
 MainActor.assumeIsolated {
 let app=NSApplication.shared
-app.setActivationPolicy(.prohibited)
+app.setActivationPolicy(guide ? .accessory : .prohibited)
 let book=Book(path,guide:guide)
 DispatchQueue.main.async { book.start() }
 DispatchQueue.main.asyncAfter(deadline:.now()+(guide ? 220 : 60)) { print("Timeout");exit(7) }
