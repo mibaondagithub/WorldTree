@@ -13,7 +13,8 @@ import threading
 
 TESTS=Path(__file__).resolve().parent
 BOOK="WorldTree-0.2-Workbook.html"
-MEDIA=r"(?:Journey|Tutor|Highlands|Whale|Introduction)\.mp4|Music/[A-Za-z]+\.wav|Study/[1-4]\.pdf|(?:trek|film|philosophy|live|spirit|landmarks|stories|wind)(?:-r[1-9]\d*)?/[a-zA-Z0-9-]+\.png"
+TOUCH="WorldTree-0.2-Touch.html"
+MEDIA=r"WorldTree-0\.2-Touch\.html|(?:Journey|Tutor|TutorAfterRestart|Highlands|Whale|Introduction)\.mp4|Music/[A-Za-z]+\.wav|Study/[1-4]\.pdf|(?:trek|film|philosophy|live|spirit|landmarks|stories|wind)(?:-r[1-9]\d*)?/[a-zA-Z0-9-]+\.png"
 
 
 def resolve(page,tail):
@@ -90,7 +91,9 @@ def handler_for(page,path):
 
 
 def play(page,tests):
-    if (page.name not in ("index.html",BOOK,"WorldTree-0.2-Journeys.html") or page!=page.resolve() or not page.is_file()
+    if (("touch" in tests and (tests != ["touch"] or page.name != TOUCH)) or
+            (page.name == TOUCH and tests != ["touch"]) or
+            page.name not in ("index.html",TOUCH,BOOK,"WorldTree-0.2-Journeys.html") or page!=page.resolve() or not page.is_file()
             or b'id="records"' not in page.read_bytes()):
         raise ValueError("Use a generated local study page")
     token=secrets.token_hex(14)
@@ -132,6 +135,6 @@ def play(page,tests):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("page",type=Path)
-    cli.add_argument("tests",nargs="+",choices=("viewer","exercise","letters","council","media","shots"))
+    cli.add_argument("tests",nargs="+",choices=("viewer","exercise","letters","council","media","shots","touch"))
     opts=cli.parse_args()
     play(opts.page.absolute(),opts.tests)

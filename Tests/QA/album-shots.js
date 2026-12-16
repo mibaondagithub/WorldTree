@@ -5,6 +5,14 @@ async page=>{
    if(sel==="top") await page.evaluate(()=>scrollTo(0,0));
    else if(sel)await page.locator(sel).first().evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))});
+   if(s==="score"){
+     await page.locator("#musicView img").evaluate(img=>img.decode());
+     await page.waitForFunction(()=>{
+       const t=document.querySelector("#track");
+       if(t.error)throw Error("Initial track failed to load");
+       return t.readyState>=1&&Number.isFinite(t.duration)&&t.duration>10&&t.paused
+     },undefined,{timeout:12000})
+   }
    const file="study-"+s;
    await page.screenshot({path:file+".png",animations:"disabled"});shots.push(file)
  }

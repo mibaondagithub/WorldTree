@@ -161,7 +161,7 @@ def render(data):
     full=r"<!--FULL-->(.*?)<!--/FULL-->"
     play=r"<!--ACTIVITY-->(.*?)<!--/ACTIVITY-->"
     start=r"<!--JOURNEYS-->(.*?)<!--/JOURNEYS-->"
-    need([len(re.findall(k,template,re.S)) for k in (full,play,start)]==[6,4,1],"Guide sections changed")
+    need([len(re.findall(k,template,re.S)) for k in (full,play,start)] == [8,4,1],"Guide sections changed")
     local=bool(data.get("workbook"))
     guided=bool(data.get("journeys"))
     need(local or not guided,"Use journeys only in a local workbook")
@@ -195,6 +195,14 @@ def render(data):
     encoded=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
     pathfinder=(ROOT/"Tools/itinerary.js").read_text()
     need(template.count("@@ROUTER@@")==1 and "</script" not in pathfinder.lower(),"Route planner")
+    repeat=data.get("repeat")
+    extra=""
+    if repeat:
+        delay=round(repeat["latencyMs"]/1000,1)
+        extra=(f'<p><a id="repeat" class="navlink" href="TutorAfterRestart.mp4" target="_blank" rel="noopener">'
+               f'<span data-lang="ko">재부팅 후 수호령 응답 {delay}초　↗</span>'
+               f'<span data-lang="ja">再起動後の精霊の応答 {delay} 秒　↗</span></a></p>')
+    template=template.replace("@@REPLAY@@",extra)
     html=template.replace("@@TITLE@@",escape(data["title"])).replace("@@ROUTER@@",pathfinder).replace("@@DATA@@",encoded)
     need("@@COUNCIL" not in html and "@@LETTERS@@" not in html and "@@DATA@@" not in html and "file:///" not in html and "/Users/" not in html,"Private link")
     return html
@@ -208,7 +216,9 @@ def prepare(d,rev,edition):
     orientation=read_json(d/"Introduction.json")
     need(orientation["metadata"]["revision"]==rev and orientation["seconds"]==90
          and orientation["sha256"]==sha(d/"Introduction.mp4"),"Introduction and game differ")
-    external={"Introduction.mp4":d/"Introduction.mp4"}
+    from touch_guide import make as check_touch, NAME as touch
+    check_touch(d,rev,edition,d/touch,True)
+    external={"Introduction.mp4":d/"Introduction.mp4",touch:d/touch}
     files={"verification.json"}
     def media(key,filename):
         entry=info["mac"][key]["label"]
@@ -248,6 +258,20 @@ def prepare(d,rev,edition):
             ("film","25-warp"),("film","26-shortcut"),("film","27-transfer"),
             ("film","30-twins"),("landmarks","shape-6"),("stories","89-festival")]])
     for i in (0,8,19,24,29,39):data.setdefault("views",[]).append(media("landmarks",f"field-{i:02}-plain"))
+    # An extra session after the power interruption. Keep it distinct from
+    # the continuous recording used for the original presentation cut.
+    replay=e/"TutorAfterRestart.mp4"
+    if replay.exists():
+        from atlas_proof import check as verify_run, verify_video
+        folder=e/"live-fresh-3"
+        need(replay.resolve()==replay and folder.resolve()==folder,"Supplement path")
+        attempt=verify_run(folder,"live",edition)
+        movie=verify_video(replay,"TutorAfterRestart")
+        need(attempt["hint"]["mode"]=="live" and movie["width"]==attempt["width"]
+             and movie["height"]==attempt["height"]+52
+             and abs(movie["seconds"]-attempt["duration"])<2,"Different supplementary recording")
+        data["repeat"]=dict(latencyMs=attempt["hint"]["milliseconds"],**movie)
+        files.add(replay.name)
     html=render(data)
     for target in files:
         file=e/target

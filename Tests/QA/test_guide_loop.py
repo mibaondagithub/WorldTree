@@ -15,6 +15,12 @@ class LocalPreview(unittest.TestCase):
             movie.touch()
             self.assertEqual(resolve(page,movie.name),movie)
             self.assertIsNone(resolve(root/BOOK,movie.name))
+            for name in ("WorldTree-0.2-Touch.html","TutorAfterRestart.mp4"):
+                item=root/name
+                item.touch()
+                self.assertEqual(resolve(page,name),item)
+                self.assertIsNone(resolve(root/BOOK,name))
+                self.assertIsNone(resolve(page,"../"+name))
             for path in ("","../index.html","%2E%2e/Journey.mp4","player.log","film/play.log","Music/../Journey.mp4"):
                 self.assertIsNone(resolve(page,path))
             (root/"Music").mkdir()

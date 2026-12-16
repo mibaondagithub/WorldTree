@@ -9,6 +9,10 @@ async page=>{
   for(const player of document.querySelectorAll("video,audio"))player.muted=true;
   return JSON.parse(document.getElementById("records").textContent)
  });
+ await page.waitForFunction(()=>{
+  const track=document.getElementById("track"),art=document.querySelector("#musicView img");
+  return track.readyState>=1&&track.duration>10&&track.paused&&art.complete&&art.naturalWidth>600;
+ },undefined,{timeout:12000});
  const images=await page.evaluate(async()=>{
   const data=JSON.parse(document.getElementById("records").textContent);
   const urls=new Set([data.cover,data.hero,data.map,data.festival,...data.views,...data.gallery,
@@ -32,6 +36,18 @@ async page=>{
   v.removeAttribute("src");v.load();return size
  });
  ensure(preview.join(",")==="1600,900,90","preview");
+ const tour=await page.evaluate(async()=>{
+    for(const [id,hash] of [["walk","#field-1"],["walkJa","#field-1-ja"]]){
+      if(document.getElementById(id).getAttribute("href")!=="WorldTree-0.2-Touch.html"+hash)throw Error("touch link")
+    }
+    const a=document.getElementById("repeat");
+    if(!a)return null;
+    const v=document.createElement("video");v.muted=true;
+    await new Promise((ok,fail)=>{v.onloadeddata=ok;v.onerror=()=>fail(Error("additional clip"));v.src=a.href});
+    const shape=[v.videoWidth,v.videoHeight,v.duration];v.removeAttribute("src");v.load();
+    return shape
+ });
+ if(data.repeat)ensure(tour&&tour[0]===data.repeat.width&&tour[1]===data.repeat.height&&Math.abs(tour[2]-data.repeat.seconds)<.5,"restart video");
  const clips=[],songs=[];
  for(let i=0;i<data.films.length;i++){
   const f=data.films[i];
@@ -53,9 +69,11 @@ async page=>{
    if(a.error)throw Error("audio "+a.error.code);
    return a.getAttribute("src")==="Music/"+key+".wav"&&a.currentTime>0&&a.readyState>=2&&!a.paused&&document.getElementById("movie").paused
   },song,{timeout:6000});
+  await el("#musicView img").evaluate(img=>img.decode());
+  ensure((await el("#track").evaluate(t=>Number.isFinite(t.duration)&&t.duration>10)),song+" duration");
   songs.push(song)
  }
  await el("#track").evaluate(a=>a.pause());
  await page.reload();
- return {images,clips,songs,preview}
+ return {images,clips,songs,preview,tour}
 }

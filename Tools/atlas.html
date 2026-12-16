@@ -248,7 +248,11 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 #letterBack,#bellBack{margin:12px 0 2px}
 @media(max-width:950px){.letterTools{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px 12px}#letterTotal{grid-column:1/-1;padding:0}#letterCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.letterTools,#letterCards{grid-template-columns:minmax(0,1fr)}.letterTools select{font-size:15px;padding-left:9px}.letterHeading h3{font-size:20px}.letterCard{gap:5px;padding:12px 14px}}
-<!--/ACTIVITY--></style>
+<!--/ACTIVITY--><!--FULL-->
+@media(min-width:741px){.mast>img{mask-image:linear-gradient(to right,transparent,#000 16%)}}
+.mast .actions .navlink{text-shadow:0 1px 4px #061c36,0 0 8px #001328}
+#repeat{font-size:14px;line-height:1.6}
+<!--/FULL--></style>
 </head>
 <body id="top">
 <header class="night">
@@ -270,7 +274,9 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 <p class="deck" data-lang="ja">何かを選んだら、何をあきらめたことになるだろう。経済学から心理学へ。六つの枝が、同じ高さの橋でつながります。</p>
 <div class="actions">
 <a href="#catalog" class="pill"><span data-lang="ko">배울 곳 고르기</span><span data-lang="ja">学ぶ場所を選ぶ</span> <span aria-hidden="true">↓</span></a>
-<!--FULL--><a id="tourFilm" href="Introduction.mp4" target="_blank" rel="noopener" class="navlink">▷ <span data-lang="ko">90초 한일 안내 영상</span><span data-lang="ja">日韓字幕の９０秒ガイド</span></a><!--/FULL--><!--JOURNEYS-->
+<!--FULL--><a id="tourFilm" href="Introduction.mp4" target="_blank" rel="noopener" class="navlink">▷ <span data-lang="ko">90초 한일 안내 영상</span><span data-lang="ja">日韓字幕の９０秒ガイド</span></a>
+<a id="walk" href="WorldTree-0.2-Touch.html#field-1" target="_blank" rel="noopener" data-lang="ko" class="navlink">사진으로 배우는 조작법　↗</a>
+<a id="walkJa" href="WorldTree-0.2-Touch.html#field-1-ja" target="_blank" rel="noopener" data-lang="ja" class="navlink">写真でたどる遊び方　↗</a><!--/FULL--><!--JOURNEYS-->
 <a href="#letterMap" class="navlink"><span data-lang="ko">일곱 편지 열기</span><span data-lang="ja">七通の手紙</span> ↓</a>
 <a href="#council" class="navlink"><span data-lang="ko">방울시장 투표</span><span data-lang="ja">鈴の市で投票</span> ↓</a><!--/JOURNEYS-->
 </div></div></div>
@@ -307,7 +313,7 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 <video id="movie" playsinline controls preload="metadata" aria-label="Gameplay"></video>
 <div id="timeline" lang="ja"></div></div>
 <div><div class="tracks" id="films"></div><p id="filmSummary"></p>
-<a target="_blank" rel="noopener" id="filmFile"><span data-lang="ko">이 영상만 열기</span><span data-lang="ja">映像を別に開く</span>　↗</a>
+<a target="_blank" rel="noopener" id="filmFile"><span data-lang="ko">이 영상만 열기</span><span data-lang="ja">映像を別に開く</span>　↗</a>@@REPLAY@@
 </div></div></div></section><!--/FULL-->
 <section id="catalog"><div class="frame block">
 <div class="heading"><div>
@@ -373,7 +379,7 @@ figcaption{font-size:14px}#timeline{gap:7px}.tracks button{grid-template-columns
 </div>
 <div class="listening"><div><div id="musicView"></div><p id="screenLabel"></p></div>
 <div><div class="songs" id="songs"></div><p id="trackName"></p>
-<audio id="track" controls preload="none" aria-label="Music"></audio></div></div></div>
+<audio id="track" controls preload="metadata" aria-label="Music"></audio></div></div></div>
 </section><!--/FULL--></main>
 <footer class="night"><div class="frame"><div><p id="build"></p><p id="proof"></p></div>
 <a href="#top"><span data-lang="ko">처음으로</span><span data-lang="ja">先頭へ</span>　↑</a></div></footer>
@@ -486,7 +492,7 @@ function music(i,play=false){
    const b=action(null,()=>music(j,true));b.append(text("span",i===j?"▷":pad(j+1)),lang(row[1],row[2]));
    b.setAttribute("aria-pressed",String(i===j));return b
  }));
- $("musicView").replaceChildren(still(art[i],label));
+ $("musicView").replaceChildren(still(art[i],label<!--FULL-->,null,0,true<!--/FULL-->));
  $("screenLabel").textContent=i<4?label:lang(fields[[0,8,19,24,29,39][i-4]].ko,fields[[0,8,19,24,29,39][i-4]].name);
  $("trackName").textContent=pad(i+1)+"　"+label+"　·　"+key;
  const url="Music/"+key+".wav";

@@ -49,6 +49,9 @@ def source_paths(revision):
         fields+=("Tools/letter_tours.py","Tools/letter_tours.js")
     if b"Tools/council.html" in album:
         fields+=("Tools/council.html",)
+    if b"from touch_guide import" in album:
+        fields+=("Tools/touch_guide.py","Tools/touch.html","Tools/study_page.py",
+                 "docs/beta/touch_02.txt","Tests/Tablet/evidence.py")
     if b"from payload_check import" in git("show",revision+":Tools/atlas_proof.py"):
         fields+=("Tools/payload_check.py",)
     return fields

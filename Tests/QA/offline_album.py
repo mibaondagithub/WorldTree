@@ -39,6 +39,8 @@ def check_pack(build):
         print("Clean extraction",len(names),"files",rev[:8],flush=True)
         subprocess.run(["xcrun","swift",ROOT/"Tests/QA/Workbook.swift",root/"index.html"],
                        check=True,cwd=root,timeout=300)
+        subprocess.run(["xcrun","swift",ROOT/"Tests/QA/Workbook.swift",root/"WorldTree-0.2-Touch.html"],
+                       check=True,cwd=root,timeout=120)
 
 
 if __name__=="__main__":

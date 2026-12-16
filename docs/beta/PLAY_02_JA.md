@@ -3,6 +3,10 @@
 
 夜市で店番をする朝、好きなことをひとつしか選べなかったら、何をあきらめたことになるだろう。考えたら、丘を越えて別の学問へ。どこから歩き始めてもかまいません。
 
+[写真で操作を見る](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html#field-1-ja)　[経済学を探す](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html#market-4-ja) ・ [しおりを残す](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html#summit-16-ja) ・ [雲鯨](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html#sky-1-ja) ・ [保存ヒントと端末内の応答](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html#tutor-5-ja)
+
+金色の枠を押すと次の写真に移ります。最後の二枚は Mac、ほかの写真は iPad シミュレータで撮ったものです。写真をめくってもゲームのしおりは変わりません。
+
 ## どこから始める？
 
 | 遊びたいこと | タイトルからの道順 |

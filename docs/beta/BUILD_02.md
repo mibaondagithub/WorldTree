@@ -12,6 +12,8 @@
 4. [오프라인 안내서](../../Builds/Beta/0.2-101d2ef/Evidence/index.html)는 한국어와 일본어를 전환할 수 있다. 학문과 높이, 분야 번호·이름·문항 일부를 검색하고 다리 반대편 단원까지 살펴볼 수 있다. 한국어 단원 제목으로도 찾을 수 있다. 「일곱 편지」에서 [한 이야기의 여섯 학문](TOURS_02.md#편지-한-통으로-시작하기)을 열고, 분야마다 한 문제를 맞히면 두 답장과 결말을 한국어와 일본어로 읽을 수 있다. 목록의 사진은 긴 도보 시험에서 각 분야를 지나며 찍었다. 실제 촬영 높이에 따라 사진에서 해당 단원을 열 수 있다. 「여기서 다른 단원까지 길 찾기」로 산길·다리 또는 산길·전이문 경로를 비교한다. 안내서에서 산길 1,008문항과 서장 12문항을 풀 수 있다. 틀린 문제는 「오답 다시 풀기」로 찾아볼 수 있다. 선택은 한 탭에서만 유지되고 페이지를 새로 고치면 사라진다. 게임이나 책갈피에 전달하지 않는다. 영상에는 게임의 실제 음악과 화면이 담겼다. [한일 발표 자료 압축본](../../Builds/Beta/0.2-101d2ef/index-presentation.zip)은 폴더를 모두 풀고 안의 `index.html`을 연다.
 5. [Mac 앱 압축본](../../Builds/Beta/0.2-101d2ef/WorldTree-macOS.zip)은 같은 Mac에서 따로 풀어 실행할 수 있다. 보관용 실행 도구는 주 저장소의 `bash Tools/play-mac.command --pin`으로 원래 빌드 폴더에 한 번만 복제할 수 있다. 다른 Mac, App Store, 공증과 외부 배포는 확인 범위에 없다. [Unity 소스 압축본](../../Builds/Beta/0.2-101d2ef/WorldTree-Unity-source.zip)은 새 폴더에 풀어 `WorldTree/OPEN-ME.md`를 따른다. 원래 분업·검증을 이어갈 때는 비공개 Git 주 저장소를 사용한다.
 
+[화면으로 배우는 조작법](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html#field-1)은 한 파일로 연다. 방향키나 금색 테두리로 다음 사진을 본다. [기회비용 찾기](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html#market-4), [철학과 책갈피](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html#summit-16), [구름고래](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html#sky-1), [시뮬레이터의 저장 힌트와 Mac의 실시간 질문](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Touch.html#tutor-5)을 따로 열 수도 있다. 사진에서 버튼을 눌러도 게임의 진행이나 책갈피는 바뀌지 않는다.
+
 [여행 학습장](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Journeys.html)에서 **배울 곳 고르기**로 바로 단원에 들어가거나 **일곱 편지 열기**와 **방울시장 투표**로 이야기부터 읽는다. 편지 일곱 통, 두 갈래 결말 14개, 경제학과 철학을 잇는 [방울시장 실험](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Journeys.html#council)을 아래 문제집에 추가한 단일 파일이다. 창을 닫거나 새로 고치면 선택과 투표가 초기화된다. 필요한 이미지와 학습 내용은 모두 파일 안에 있다.
 
 [한 파일로 푸는 문제집](../../Builds/Beta/0.2-101d2ef/WorldTree-0.2-Workbook.html)은 인터넷·게임·별도 폴더 없이 로컬 브라우저에서 연다. 본편의 한일 단원명과 336개 연결, 서장 12문항을 포함한 총 1,020문항, 복습 목록, 산길 사진 42장과 여덟 추천 코스를 담았다. 게임의 실시간 수호령은 호출하지 않으며 표시되는 단서는 미리 쓴 문장이다. 올바른 답과 해설도 앱과 같은 원고를 쓴다. 새로 고침하면 연습 결과가 사라진다.
@@ -26,6 +28,7 @@ d="Builds/Beta/$id"
 bash Tools/play-mac.command --check
 python3 -B Tools/study_page.py "$id" --check
 python3 -B Tools/study_page.py "$id" --journeys --check
+python3 -B Tools/touch_guide.py "$id" --check
 python3 -B Tools/bind_trails.py
 python3 -B Tools/quiz_audit.py summary
 python3 -B -m unittest discover -s Tests/QA
@@ -73,6 +76,7 @@ base="$PWD"
 page="$PWD/Builds/Beta/$id"
 xcrun swift Tests/QA/Workbook.swift "$page/WorldTree-0.2-Workbook.html"
 xcrun swift Tests/QA/Workbook.swift "$page/WorldTree-0.2-Journeys.html"
+xcrun swift Tests/QA/Workbook.swift "$page/WorldTree-0.2-Touch.html"
 python3 -B Tests/QA/offline_album.py "$id"
 mkdir -p Builds/Dev/output/playwright
 work=$(mktemp -d "$PWD/Builds/Dev/output/playwright/check.XXXXXXXX")
@@ -80,6 +84,7 @@ work=$(mktemp -d "$PWD/Builds/Dev/output/playwright/check.XXXXXXXX")
   cd "$work" || exit 1
   python3 -B "$base/Tests/QA/guide_loop.py" "$page/WorldTree-0.2-Workbook.html" viewer exercise
   python3 -B "$base/Tests/QA/guide_loop.py" "$page/WorldTree-0.2-Journeys.html" viewer exercise letters council
+  python3 -B "$base/Tests/QA/guide_loop.py" "$page/WorldTree-0.2-Touch.html" touch
   python3 -B "$base/Tests/QA/guide_loop.py" "$page/Evidence/index.html" viewer exercise letters council media shots
 )
 ```
@@ -116,12 +121,15 @@ python3 -B Tools/introduction.py "$id"
 python3 -B Tools/study_page.py "$id"
 python3 -B Tools/study_page.py "$id" --journeys
 python3 -B Tools/atlas_proof.py "$id" --save
+python3 -B Tools/touch_guide.py "$id"
 python3 -B Tools/player_guide.py "$id"
 python3 -B Tools/atlas_album.py "$id"
 python3 -B Tools/payload_check.py "$id"
 python3 -B Tools/replay_atlas.py "$id" check
 ```
 
+- [사진 안내 제작기](../../Tools/touch_guide.py)는 [한일 설명과 좌표](touch_02.txt)를 검증서가 지정한 장면에만 연결한다. 여섯 기록에서 사용한 사진 순서와 시뮬레이터·Mac 구분을 확인한다. 재시도 기록을 채택할 때는 검증서, 사진 안내, 발표 자료 순서로 새 빌드 경로에 만든다.
+- [재부팅 뒤 실시간 질문](../../Builds/Beta/0.2-101d2ef/Evidence/TutorAfterRestart.mp4)은 기기 응답 속도가 실행마다 달라진다는 점을 보여 주기 위한 추가 녹화다. 이 파일이 있으면 안내서 제작기가 `live-fresh-3`의 실시간 판정과 길이, 화면 크기와 음성을 대조해 포함한다. 기본 4편, 90초 편집본과 분리했다. 새 빌드에서도 이런 녹화를 추가할 때에는 아래 절차를 안내서 제작 전에 실행한다. 기존 인도본에는 다시 실행하지 않는다.
 - [90초 안내](../../Builds/Beta/0.2-101d2ef/Introduction.mp4)는 네 연속 녹화본에서 실제 속도로 5초씩 뽑은 18장면이다. 서장의 저장 단서와 실시간 기기 생성은 각각 다른 세션이다. 대기는 줄였고 실제 걸린 시간은 오른쪽에 표시한다. [편집표](../../Builds/Beta/0.2-101d2ef/Introduction.json)는 입력 기록의 시각, 출처와 각 파일의 해시를 담는다. [안내서](../../Builds/Beta/0.2-101d2ef/Evidence/index.html)에서도 편집본과 네 녹화본을 각각 연다.
 - 산길은 `mac bridges`로 다리 방향 전환 8회와 첫 도착 화면을 검사한다. `mac trek`은 정답이나 전이 없이 336개 비석을 일주하는 시험이다. 먼 곳으로 전이할 때는 배경 그림과 단원명이 바뀌고, 화면 아래의 다섯 표시가 주변 산길이 완성된 수만큼 채워진다. 이때 음악은 계속되고 이동은 도착 후 다시 시작된다.
 - 한 건만 실행하려면 `mac philosophy`, `mac economics`, `mac wind`, `simulator canopy`처럼 모드 이름을 붙인다. 이미 있는 결과는 다시 검사한다. 새 재시험은 예를 들어 `mac wind --retry 2`로 별도 폴더에 남긴다. 원인을 검토한 뒤 통과한 시도만 `Evidence/wind.accepted`에 `wind-r2` 한 줄로 선택한다. 시뮬레이터의 대응 위치는 `Evidence/Tablet/`이다. 기존 증거나 영상을 덮어쓰지 않는다.
@@ -132,6 +140,17 @@ python3 -B Tools/replay_atlas.py "$id" check
 - [한국어 색인 합본](../../Builds/Beta/Study-0.2-8705010/WorldTree_0.2_한국어색인_일본어학습서.pdf)에서 한국어 분야명을 누르면 한일 대조표가 열린다. 제목은 본문, 오른쪽 번호는 같은 높이의 다른 학문으로 이어진다. 앞 15장은 K1–K15다. 뒤 391장의 쪽수는 일본어판과 일치한다. 본문 하단의 ‘한국어 색인’을 누르면 대조표로 돌아간다.
 - [410쪽 합본](../../Builds/Beta/0.2-101d2ef/WorldTree_0.2_플레이가이드와학습서.pdf)은 기존 406쪽 앞에 G1~G4를 붙였다. 그래도 한국어 찾아보기는 K1~K15, 일본어 교재는 1~391쪽이다. 학습 제목을 누르면 해당 쪽으로 이동한다. 발표 ZIP의 `Study/4.pdf`에는 이 합본을 쓴다. [제작기](../../Tools/player_guide.py)는 같은 빌드의 검색, 오프라인 완주, 실제 생성 응답 화면을 사용한다. `live-screen`의 독립적인 비녹화 증거가 있으면 그 실시간 화면을 사용하며 없으면 검증된 `live`를 따른다. 인도 후 대조하려면 `python3 -B Tools/player_guide.py "$id" --check`를 쓴다.
 - 한일 PDF는 Python에 ReportLab·PyMuPDF와 필요한 일본어·한국어 글꼴이 있어야 재생성할 수 있다. [PDF 생성기](../../Tools/publish_trails.py)와 [대조 도구](../../Tools/check_handbook.py)를 사용한다. 0.2 안내서가 읽는 경로는 `Builds/Beta/Study-0.2-8705010`으로, 마지막 일곱 자는 원고 SHA-256의 앞부분이다. 출판할 때는 새 폴더에서 기존 세 권을 먼저 만든 다음 `python3 -B Tools/bilingual_book.py <새 폴더>`로 합본을 제작한다. 기존 파일을 다시 대조하려면 같은 명령에 `--check`를 붙인다. [한일 검색어](titles_02.json)의 일본어 제목과 순서가 원고와 달라지면 합본과 안내서 제작이 중단된다.
+
+### 추가 실시간 녹화가 필요한 경우
+
+새 빌드에만 적용한다. 모델이 준비되지 않아 저장 힌트로 넘어가면 실시간 시연을 위해 그 영상을 쓰지 않는다.
+
+```bash
+d="Builds/Beta/$id"
+WT_NO_NETWORK=1 WT_FILM=1 bash Tools/probe-mac.sh "$d" live-fresh-3 live 1194 834 &&
+python3 -B Tools/atlas_proof.py "$id" --mode live --label live-fresh-3 &&
+python3 -B Tools/film.py "$d/Evidence/live-fresh-3" "$d/Evidence/TutorAfterRestart.mp4"
+```
 
 ## 실물 iPad
 
