@@ -147,7 +147,7 @@ namespace WorldTree
             yield return Tap("inq.transfer"+keys[0]);
             InspectIq();
             Expect(iqDuel.Complete&&iqSession.completed.Contains(p.profileId),"completed "+code);
-            ProofRow("journey",code,"11",Mark(!live||label=="missing_b"),label,keys[0].ToString(),(iqEvents-initial).ToString());
+            ProofRow("journey",code,"11",Mark(!live||label=="contradiction"),label,keys[0].ToString(),(iqEvents-initial).ToString());
             yield return Tap("inq.link");
             var next=iqRegistry.At(iqPreview,canopy);
             if(next!=null&&next.fieldCode!=code)

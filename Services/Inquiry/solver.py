@@ -234,15 +234,18 @@ class Solver:
         kind=p["labKind"]
         permitted=['half','double','same','other'] if kind in ('QUANT','DATA') else (
             ['supported','contradicted','undecided'] if kind=='SOURCE' else ['elements','same'])
-        c=self.choose("実験結果を分類する。照合結果の示す分類を正確に選ぶ。",data+"\nこの照合結果はどれ？",
-            [v+' '+CHANGE[v] for v in permitted]+['不明'])
+        difference={"GRAPH":"道筋や状態が変化","RULE":"規則の適用結果が変化"}.get(kind,CHANGE["elements"])
+        descriptions={**CHANGE,"elements":difference}
+        c=self.choose("ゲーム内の測定器の記録を読み取る。照合結果の最後の丸括弧と一致する語句を選ぶ。",
+            data+"\n照合結果の最後に記された分類は？",
+            [descriptions[v] for v in permitted]+['記録がない'])
         if c==len(permitted):return {}
         # Attribute only text chosen by the model to the model. The local
         # calculator separately owns numbers, ratios and the comparison string.
         # Extract one verbatim fact, never synthesize a cause or a new value.
         tag=permitted[c]
         focus=self.choose("実験の問いと照らして、結論の根拠として特に注目すべき記録を一つ選ぶ。",
-            f"{data}\n問い「{question}」\n読み取った変化「{CHANGE[tag]}」は何からわかる？",
+            f"{data}\n問い「{question}」\n読み取った変化「{descriptions[tag]}」は何からわかる？",
             ["変更後の記録 "+q['observationB'],"固定した前提 "+premise,"変えた条件 "+p['variants'][VARIANTS.index(variant)]])
         item=[q['observationB'],premise,p['variants'][VARIANTS.index(variant)]][focus].rstrip("。")
         title=["B の記録","前提","B の条件"][focus]
@@ -250,6 +253,7 @@ class Solver:
             "other":"A から変わったね。","elements":"変化した要素があるね。",
             "supported":"資料がこの読みを支えるよ。","contradicted":"資料と矛盾するよ。",
             "undecided":"資料だけでは決められないね。"}[tag]
+        if tag=="elements" and kind in ("GRAPH","RULE"):conclusion=difference+"したね。"
         if len(item)>60:
             title="B の条件"
             item=p['variants'][VARIANTS.index(variant)].rstrip("。")

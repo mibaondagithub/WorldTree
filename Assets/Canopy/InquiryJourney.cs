@@ -103,6 +103,7 @@ namespace WorldTree
         {
             iqPhotograph=false;
             bool busy=iqPending!=null;
+            if(busy&&iqPending.step=="lookup")iqSearchSource="検索を中止";
             iqSession?.ClearRequest();
             iqPending=null;
             if(busy||unload)iqBackend?.Cancel();
@@ -328,7 +329,7 @@ namespace WorldTree
                 case "inq.lab" when Has(InquiryFeatures.Lab):StartLab();return true;
                 case "inq.teach" when Has(InquiryFeatures.Teach):StartTeach();return true;
                 case "inq.example":
-                    inqDraft=iqPage==InquiryPage.Teach?iqProfile.rubric[0].TrimEnd('。')+"。":iqPage==InquiryPage.Lab?iqProfile.experimentJa:iqProfile.promptJa;
+                    inqDraft=iqPage==InquiryPage.Teach?iqProfile.misconceptionJa:iqPage==InquiryPage.Lab?iqProfile.experimentJa:iqProfile.promptJa;
                     return true;
                 case "inq.last":AskInquiry(iqLastFind);return true;
                 case "inq.find":case "inq.keyword":FindInquiry(id=="inq.keyword");return true;

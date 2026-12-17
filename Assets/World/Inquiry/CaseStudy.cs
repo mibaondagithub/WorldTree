@@ -55,7 +55,8 @@ namespace WorldTree
             {
                 double? ratio=a.Value==0?(double?)null:b.Value/a.Value;
                 tag=a.Value==b.Value?"same":ratio==.5?"half":ratio==2?"double":"other";
-                comparison=p.readoutJa+"　"+a.Amount+" → "+b.Amount+"　差 "+Reading.Number(b.Value-a.Value)+b.Unit+
+                string differenceUnit=b.Unit=="％"||b.Unit=="%"?"ポイント":b.Unit;
+                comparison=p.readoutJa+"　"+a.Amount+" → "+b.Amount+"　差 "+Reading.Number(b.Value-a.Value)+differenceUnit+
                     (ratio.HasValue?"　比 "+Reading.Number(ratio.Value):"　比なし");
             }
             else
@@ -65,7 +66,9 @@ namespace WorldTree
             }
             int i=Array.IndexOf(Changes,tag);
             if(i<0)throw new InvalidOperationException("Bad comparison");
-            comparison+="　（"+Meaning[i]+"）";
+            string word=tag=="elements"?p.labKind switch{
+                "GRAPH"=>"道筋や状態が変化","RULE"=>"規則の適用結果が変化",_=>"形や要素の差"}:Meaning[i];
+            comparison+="　（"+word+"）";
             return tag;
         }
     }

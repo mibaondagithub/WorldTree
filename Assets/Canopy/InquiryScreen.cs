@@ -373,7 +373,7 @@ namespace WorldTree
                 if(live){
                     IqType(r,y-124,571,"自分のことばで説明　・　カードだけでも遊べます");
                     ui.Button("inq.clear","書き直す",r-197,y-39,172,54,19,2);
-                    ui.Button("inq.example","例を使う",r-13,y-39,168,54,19,2);
+                    ui.Button("inq.example","相手の説",r-13,y-39,168,54,19,2);
                     ui.Button("inq.submit","AI に伝える",r+184,y-39,200,54,20,1);
                 }
                 else ui.Left("保存資料　"+iqProfile.sourceJa,r-275,y-92,550,158,21,Slate);
