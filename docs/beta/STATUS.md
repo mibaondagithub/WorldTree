@@ -455,3 +455,8 @@ RUN `beta-20261215T072023Z` · Orca `run_8a01779dc6b5` · 시작 `32db01b` · �
 - [첫 Mac 재시험](../../Builds/Beta/0.2-101d2ef/Evidence/cold-mac/play.log)과 [두 번째](../../Builds/Beta/0.2-101d2ef/Evidence/cold-tablet/play.log)에서 각 앱의 네트워크를 차단해 73.869초와 75.099초에 새 경로를 끝냈다. 두 프로세스 합계 122건의 확인, 162회 탭, 90장이다. 각각 도보 왕복과 저장 힌트, 재도전·전이·탈피를 거쳤다. 두 번째는 별도 선수 문제를 거쳐 재도전했다. [일반 실행](../../Builds/Beta/0.2-101d2ef/Evidence/Mac-0.2.png)과 [시뮬레이터 안내](../../Builds/Beta/0.2-101d2ef/Evidence/Tablet/Simulator-0.2.png)도 별도로 확인했다.
 - 89개 항목의 [발표 ZIP](../../Builds/Beta/0.2-101d2ef/index-presentation.zip)을 새 폴더에 풀었을 때 창 없는 WebKit에서 첫 영상의 정보 읽기가 멈췄다. 화면 유무에 따라 로딩을 대조하고 전용 비활성 창으로 시험해 로컬 영상 6편의 재생·구간 이동과 10곡 재생, 사진 71장을 확인했다. [재현 절차](BUILD_02.md)와 35개 파일의 [SHA-256](RELEASE_02.sha256)을 추가했다. 단위 시험은 복구 검사용 여섯 건을 더해 77건이다.
 - 이 Mac의 0.2 인도본은 주 저장소 `Builds/Beta/0.2-101d2ef`에 있다. 전원 이상 시 먼저 `shasum -a 256 -c docs/beta/RELEASE_02.sha256`와 `bash Tools/play-mac.command --check`로 확인한다. 다음 기기 작업은 사용자가 연결을 재개했을 때만 [기존 서명 준비와 실기 시험](BUILD_02.md#실물-ipad)으로 진행한다.
+
+## 2026-12-17 · ALL42 I0
+기준 972dc76, Mac과 VM main 일치. 0.2-101d2ef의 Assets, Curriculum, Services, Tools/Native와 동일하다. README, 대시보드, 감독 기획서 두 파일은 통합 커밋에서 제외한다. 기존 교재 해시 8705010d…와 42분야, 336장, 1,008문항을 대조했다. QA 77건과 수호령 실험 2건이 통과했다. Mac 기존 실행본과 증거는 보존한다.
+
+Orca run_7ac57b7b0acf, 작업 묶음 inquiry-20261217A. [계약](INQUIRY_CONTRACT.md)과 [상태표](INQUIRY_42.md) 기준으로 T1·W1·B1부터 진행한다. 수차는 중간 점검이다. 신규 실행본의 A/B/C/D/E/F/G/K/L은 재검증 대기다. 실물 기기는 계속 보류한다.
