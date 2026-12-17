@@ -38,9 +38,10 @@ namespace WorldTree
             Exhibit model=Exhibit.Play(Area,dialA,dialB);
             Banner("木霊の体験工房",Course.name+"　　印 "+logbook.AwardCount()+" / 42",x,y);
             ui.Frame(x,y-10,1080,591);
-            ui.Left(model.Name,x-498,y-244,724,62,30,Ink,true);
+            ui.Left(model.Name,x-498,y-244,iqFlags==0?724:571,62,30,Ink,true);
             string status=logbook.badges[Area]>0?"★ 体験の印":"条件を変えてみよう";
-            ui.Label(status,x+360,y-244,264,52,20,logbook.badges[Area]>0?Tea:Muted);
+            ui.Label(status,x+(iqFlags==0?360:205),y-244,iqFlags==0?264:211,52,20,logbook.badges[Area]>0?Tea:Muted);
+            if(iqFlags!=0)ui.Button("inq.open","探究する",x+419,y-245,175,54,20,1);
             ui.Rule(x,y-204,970,Amber);
             Body(model.Brief,x-264,y-107,466,156,21);
             for(int k=0;k<2;k++)

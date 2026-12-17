@@ -58,6 +58,7 @@ namespace WorldTree
         }
         IEnumerator InquiryProof()
         {
+            if(scenario=="inqDevelop"||scenario=="inqVision"||scenario=="inqValley"){yield return EyeProof();yield break;}
             bool live=scenario=="inqDemo";
             yield return Tap("start");
             var witness=CaptureWitness();

@@ -101,6 +101,7 @@ namespace WorldTree
             }
             else if(iqDisplay&&iqStand.gameObject.activeSelf)
             {iqDisplay.gameObject.SetActive(false);iqStand.gameObject.SetActive(false);}
+            PoseForIqTest();
             if(iqPhotograph&&page==Page.Inquiry&&iqPage==InquiryPage.Observe)
             {
                 iqPhotograph=false;
@@ -113,6 +114,7 @@ namespace WorldTree
                 finally{if(rgb!=null)Array.Clear(rgb,0,rgb.Length);}
             }
         }
+        partial void PoseForIqTest();
         byte[] CaptureInquiry()
         {
             var v=EyeViewport();

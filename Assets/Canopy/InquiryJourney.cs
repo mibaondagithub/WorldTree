@@ -213,6 +213,7 @@ namespace WorldTree
         void ReceiveInquiry(InquiryRequest q,InquiryReply r)
         {
             RecordIq(q,r);
+            if(q.step=="specimen")return;
             switch(q.feature){
                 case "04":ObserveResult(q,r);break;
                 case "01":SearchResult(q,r);break;
@@ -340,7 +341,8 @@ namespace WorldTree
                 case "inq.target":PreviewIq(Anchor);return true;
                 case "inq.link":PreviewIq(Reference);return true;
                 case "inq.read":
-                    ExitInquiry();OpenCourses(iqPreview);ReadTopic();return true;
+                    bool atStart=selectingStart;
+                    ExitInquiry();OpenCourses(iqPreview);selectingStart=atStart;ReadTopic();return true;
                 case "inq.topic":
                     var p=iqRegistry.At(iqPreview,canopy);
                     if(p==null){NoticeIq("この分野の探究は準備中です。");return true;}

@@ -93,7 +93,14 @@ class Solver:
         if len(question.encode("utf-16-le"))>148 or not all(q.get(k) for k in ['sessionId','requestId','requestRevision','runId']):raise ValueError('request')
         feature,step=q["feature"],q["step"]
         if feature!='04' and (rgb or q.get('width') or q.get('height')):raise ValueError("unexpected image")
-        if (feature,step)==("04","see"):answer=self.visual(q,p,rgb)
+        if (feature,step)==("04","specimen"):
+            # A separate opt-in synthetic turntable study. Return only a
+            # normalized embedding. The application never stores the pixels.
+            if q.get("frameId")!="development" or not rgb or (q["width"],q["height"])!=(384,384):raise ValueError("reference")
+            self.engine,self.rev=CLIP,CLIP_REV
+            vector=self.enc.clip_image(Image.frombytes("RGB",(384,384),rgb))[0]
+            answer=dict(scores=vector.tolist())
+        elif (feature,step)==("04","see"):answer=self.visual(q,p,rgb)
         elif (feature,step)==("01","lookup"):answer=self.retrieve(question)
         elif (feature,step)==("01","reasons"):answer=self.reasons(q,question)
         elif feature=="18":answer=self.lab(q,p,question)

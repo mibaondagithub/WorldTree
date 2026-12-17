@@ -144,7 +144,7 @@ namespace WorldTree
             ui.Box(x-449,y-220,119,119,Amber,0,1.7f);
             ui.Left(Patrons[Clan]+" の講義　／　第 "+(Elevation+1)+" 章",x-354,y-252,602,41,19,Tea);
             ui.Left(Topic.title,x-354,y-196,650,78,36,Ink,true);
-            bool inq=iqFlags!=0&&!selectingStart;
+            bool inq=iqFlags!=0;
             ui.Button("rdsource","研究の窓",x+407,y-(inq?254:219),184,54,21,2);
             if(inq)ui.Button("inq.open","探究する",x+407,y-187,184,54,21,1);
             ui.Rule(x,y-139,963,Amber);
