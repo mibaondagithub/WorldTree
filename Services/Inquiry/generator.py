@@ -1,5 +1,6 @@
 """Isolated local decoder. Inputs stay in memory, no prompt cache or listening socket."""
 import ctypes as c
+import codecs
 from pathlib import Path
 from time import perf_counter
 import os
@@ -11,6 +12,11 @@ class Generation:
     tokens_in: int
     tokens_out: int
     elapsed: int
+
+def complete_text(output):
+    # A token limit can leave the first bytes of a final Japanese character.
+    # Decode the complete prefix only. Malformed interior bytes still fail.
+    return codecs.getincrementaldecoder("utf-8")(errors="strict").decode(output,final=False).strip()
 
 class Generator:
     name = 'Qwen3-VL-2B-Instruct-Q8_0'
@@ -49,4 +55,4 @@ class Generator:
         status=self.lib.iq_generate(self.engine,system.encode(),question.encode(),prefix.encode(),
             rgb,w,h,letters.encode(),limit,output,len(output),usage,scores)
         if status:raise ValueError('generation_'+str(status))
-        return Generation(output.value.decode().strip(),tuple(scores[:len(letters)]),*usage,round((perf_counter()-t)*1000))
+        return Generation(complete_text(output.value),tuple(scores[:len(letters)]),*usage,round((perf_counter()-t)*1000))
