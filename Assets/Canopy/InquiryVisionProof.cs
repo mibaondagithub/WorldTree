@@ -55,6 +55,7 @@ namespace WorldTree
             {
                 foreach(var p in iqRegistry.profiles)
                 {
+                    if(!calibrate&&!IncludeIq(p.fieldCode))continue;
                     int n=InquiryRegistry.Leaf(canopy,p.anchorLeaf);
                     FreshTopic(p,n);iqFieldCamera=false;ObserveInquiry();
                     if(calibrate){
