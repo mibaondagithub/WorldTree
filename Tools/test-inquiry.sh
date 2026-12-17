@@ -12,4 +12,6 @@ mkdir -p "$out"
   Assets/Core/InquiryContracts.cs Assets/Core/Beta.cs Assets/Canopy/Canopy.cs Assets/Map/Fields.cs \
   Assets/World/Inquiry/*.cs Assets/Battle/Inquiry/*.cs Tests/QA/Inquiry/Domain.cs
 MONO_PATH="$player" "$mono/bin/mono" "$out/test.exe"
-python3 -B -m unittest discover -s Services/Inquiry
+py=Builds/Dev/Inquiry/runtime/bin/python
+if [[ ! -x "$py" ]]; then py=python3; fi
+"$py" -B -m unittest discover -s Services/Inquiry

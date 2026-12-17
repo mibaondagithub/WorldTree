@@ -28,7 +28,7 @@ if [[ "$platform" == Mac ]]; then
     mkdir "$out/Mac"
     swift=(xcrun swiftc -O -swift-version 5 -target arm64-apple-macosx13.0 -parse-as-library)
     "${swift[@]}" Tools/Native/Wisdom.swift Tools/Native/LocalRelay.swift -o "$out/TreeTutor"
-    "${swift[@]}" -emit-library Tools/Native/PipeBridge.swift -o "$out/libTreeWisdom.dylib" -Xlinker -install_name -Xlinker @rpath/libTreeWisdom.dylib
+    "${swift[@]}" -emit-library Tools/Native/PipeBridge.swift Tools/Native/InquiryPipe.swift -o "$out/libTreeWisdom.dylib" -Xlinker -install_name -Xlinker @rpath/libTreeWisdom.dylib
 elif [[ "$platform" == iOS || "$platform" == Simulator ]]; then
     target=iOS
     method=Pad
