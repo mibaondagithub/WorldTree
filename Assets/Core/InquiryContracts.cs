@@ -6,7 +6,7 @@ namespace WorldTree
 {
     // This is a private, session-scoped practice area. It never owns a BranchBook.
     [Flags] internal enum InquiryFeatures { None=0, Eye=1, Search=2, Lab=4, Teach=8, All=15 }
-    internal enum InquiryPage { Hub, Observe, Query, Results, Lab, Teach, Preview }
+    internal enum InquiryPage { Hub, Observe, Query, Results, Lab, Teach, Preview, Detail }
     [Serializable] internal sealed class InquiryRegistry
     {
         public int version;
@@ -68,6 +68,8 @@ namespace WorldTree
         public string sessionId,requestId,profileId,feature,step,frameId,runId,status,source;
         public string tool,callId,variantId,a,b,change,label,next,objectId,attribute,reasonJa;
         public float first,second;
+        public string clipId;
+        public float clipScore,clipNext;
         public int[] leaves;
         public float[] scores;
         public string[] evidenceIds,reasons;

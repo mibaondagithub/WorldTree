@@ -26,7 +26,9 @@ namespace WorldTree
                 Mathf.RoundToInt(t*1000).ToString(),r.tool,r.variantId,r.change,r.label,r.objectId,
                 (r.attribute??"").Length>0?"attribute":"",r.first.ToString("F5",CultureInfo.InvariantCulture),
                 r.second.ToString("F5",CultureInfo.InvariantCulture),string.Join(",",r.leaves??Array.Empty<int>()),
-                string.Join(",",r.evidenceIds??Array.Empty<string>()));
+                string.Join(",",r.evidenceIds??Array.Empty<string>()),r.clipId,
+                r.clipScore.ToString("F5",CultureInfo.InvariantCulture),r.clipNext.ToString("F5",CultureInfo.InvariantCulture),
+                (r.reasonJa??"").Length>0?"selected-evidence":"");
             File.AppendAllText(Path.Combine(proof,"stages.tsv"),safe+"\n");
         }
         IEnumerator IdleIq()

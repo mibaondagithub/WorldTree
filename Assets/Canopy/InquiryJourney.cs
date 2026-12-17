@@ -305,7 +305,7 @@ namespace WorldTree
             {
                 if(editing&&id=="back"){StopTyping();return true;}
                 if(iqPage==InquiryPage.Hub)ExitInquiry();
-                else if(iqPage==InquiryPage.Preview&&id=="back")ViewInquiry(iqReturn);
+                else if((iqPage==InquiryPage.Preview||iqPage==InquiryPage.Detail)&&id=="back")ViewInquiry(iqReturn);
                 else ViewInquiry(InquiryPage.Hub);
                 return true;
             }
@@ -328,7 +328,7 @@ namespace WorldTree
                 case "inq.lab" when Has(InquiryFeatures.Lab):StartLab();return true;
                 case "inq.teach" when Has(InquiryFeatures.Teach):StartTeach();return true;
                 case "inq.example":
-                    inqDraft=iqPage==InquiryPage.Teach?iqProfile.rubric[0]+"。":iqPage==InquiryPage.Lab?iqProfile.experimentJa:iqProfile.promptJa;
+                    inqDraft=iqPage==InquiryPage.Teach?iqProfile.rubric[0].TrimEnd('。')+"。":iqPage==InquiryPage.Lab?iqProfile.experimentJa:iqProfile.promptJa;
                     return true;
                 case "inq.last":AskInquiry(iqLastFind);return true;
                 case "inq.find":case "inq.keyword":FindInquiry(id=="inq.keyword");return true;
@@ -339,6 +339,8 @@ namespace WorldTree
                     }
                     return true;
                 case "inq.target":PreviewIq(Anchor);return true;
+                case "inq.detail":iqReturn=iqPage;ViewInquiry(InquiryPage.Detail);return true;
+                case "inq.resume" when iqPage==InquiryPage.Detail:ViewInquiry(iqReturn);return true;
                 case "inq.link":PreviewIq(Reference);return true;
                 case "inq.read":
                     bool atStart=selectingStart;

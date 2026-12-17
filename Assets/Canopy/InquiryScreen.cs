@@ -24,7 +24,7 @@ namespace WorldTree
             ui.Shade(eye?.07f:.66f);
             string title=iqPage switch{
                 InquiryPage.Query=>"知の共鳴",InquiryPage.Results=>"知の共鳴",InquiryPage.Lab=>"世界樹研究所",
-                InquiryPage.Teach=>"逆授業",InquiryPage.Observe=>"万象の瞳",InquiryPage.Preview=>"枝のしおり",_=>"探究の手帳"};
+                InquiryPage.Teach=>"逆授業",InquiryPage.Observe=>"万象の瞳",InquiryPage.Preview=>"枝のしおり",InquiryPage.Detail=>"展示の資料",_=>"探究の手帳"};
             if(eye)ui.Box(x,y-352,1088,83,A(Night,.88f),20);
             ui.Label(title,x,y-357,516,72,43,Gold,true);
             ui.Rule(x-225,y-357,118,Gold);ui.Rule(x+225,y-357,118,Gold);
@@ -38,6 +38,7 @@ namespace WorldTree
                 case InquiryPage.Query:InquiryQuery(x,y);break;
                 case InquiryPage.Results:InquiryResults(x,y);break;
                 case InquiryPage.Preview:InquiryExcerpt(x,y);break;
+                case InquiryPage.Detail:StudyMaterial(x,y);break;
                 case InquiryPage.Lab:InquiryLab(x,y);break;
                 case InquiryPage.Teach:InquiryTeach(x,y);break;
             }
@@ -130,6 +131,7 @@ namespace WorldTree
                 ui.Label("そこから考えること",r,y+34,237,49,18,Gold);
                 ui.Label(iqMatch=="bridge"?"橋の板はどこで支えるの？":iqProfile.promptJa,r,y+103,220,109,20,Foam,false,TextAnchor.MiddleCenter,true);
                 ui.Label(iqVisionSource,r,y+188,243,46,16,Jade);
+                ui.Button("inq.detail","資料を広げる",r,y+276,233,54,20,2);
             }else{
                 ui.Label(iqRetake?"画像照合・保留":"ゲームの景色だけを使います。写真は保存されません。",r,y-91,210,132,20,Foam,false,TextAnchor.MiddleCenter,true);
                 ui.Label("保存済み観察",r,y+8,212,51,20,Gold);
@@ -235,7 +237,8 @@ namespace WorldTree
         void InquiryLab(float x,float y)
         {
             bool trial=iqPending!=null&&(iqPending.step=="compare"||iqPending.step=="explain");
-            ui.Left(MethodName()+"　・　"+canopy.Lesson(Anchor).title,x-471,y-249,923,65,28,Ink,true);
+            ui.Left(MethodName()+"　・　"+canopy.Lesson(Anchor).title,x-471,y-249,716,65,28,Ink,true);
+            if(!IqBusy)ui.Button("inq.detail","資料を広げる",x+384,y-249,209,53,20,2);
             ui.Rule(x,y-205,936,Amber);
             if(iqMeasured||trial)
             {
@@ -246,7 +249,7 @@ namespace WorldTree
                 DrawReading("inq.inspect",x,y+55,"B",iqStyle,b,high,iqOpened);
                 if(!trial&&iqOpened)
                 {
-                    string who=iqAiLab&&iqExplain!=""?"AI応答　":"保存資料　";
+                    string who=iqAiLab&&iqExplain!=""?"AIの着眼点　":"保存資料　";
                     string note=iqAiLab&&iqExplain!=""?iqExplain:iqMeasuredVariant==1?iqProfile.fallbackJa:iqProfile.sourceJa;
                     ui.Left(iqPair,x-468,y+162,942,70,20,Violet);
                     ui.Left(who+note,x-468,y+232,939,78,21,Ink);

@@ -8,16 +8,35 @@ sys.path.insert(0,str(SRC))
 from corpus import load_corpus,manifest
 from encoders import Encoders
 from library import *
+import semantics
 def build(dest,items,force=False):
     dest.mkdir(parents=True,exist_ok=True)
     book=ROOT/'Assets/Resources/Canopy.json'
     rows=load_corpus(book)
     info=manifest(book,E5,E5_REV,384)
     subset=[{key:p[key] for key in ["profileId","revision","anchorLeaf","propId","captions","variants","labKind","rubric","misconceptionJa","assumptionJa"]} for p in items]
-    d=dict(bookHash=info["sha256"],rows=rows,items=subset)
+    lex={}
+    available={p["profileId"] for p in subset}
+    for file in sorted(SRC.glob("lexicon[1-7].json")):
+        for entry in json.loads(file.read_text()):
+            key="inq."+entry["code"]+".v1"
+            if key in available:
+                assert key not in lex
+                assert set(entry)==set("code reading a b falsehood termsA termsB termsFalse".split())
+                lex[key]=entry
+    if "inq.1.3.v1" in available:
+        w=semantics.wheel()
+        if 'inq.1.3.v1' in lex:w['reading']=lex['inq.1.3.v1']['reading']
+        lex['inq.1.3.v1']=w
+    d=dict(bookHash=info["sha256"],rows=rows,items=subset,lexicon=lex)
     (dest/'library.json').write_text(json.dumps(d,ensure_ascii=False,separators=(',',':')))
     enc=Encoders(HOME/'models')
     lib=Library(dest)
+    try:
+        if force:raise FileNotFoundError
+        semantics.unpack(dest,subset,lex)
+    except (FileNotFoundError,ValueError,KeyError):
+        semantics.pack(dest,subset,lex,enc)
     for name in ['search','vision']:
         try:
             if force:raise FileNotFoundError
@@ -25,8 +44,9 @@ def build(dest,items,force=False):
         except (FileNotFoundError,ValueError,KeyError):
             t=time.perf_counter()
             if name=='search':
-                vectors=enc.e5([document(r) for r in rows],False)
-                save_index(dest,name,info,vectors,rows=digest(rows),prep=digest([document(r) for r in rows]))
+                ds=[document(r,lib.readings) for r in rows]
+                vectors=enc.e5(ds,False)
+                save_index(dest,name,info,vectors,rows=digest(rows),prep=digest(ds))
             else:
                 labels=captions(subset)
                 vectors=enc.clip_text(list(labels.values()))
@@ -43,9 +63,9 @@ def package(dest):
     here=HOME/'index'
     data=json.loads((ROOT/'Assets/Resources/Inquiry.json').read_text())
     build(here,data['profiles'])
-    for name in ['library.json','search.npz','vision.npz']:
+    for name in ['library.json','search.npz','vision.npz','concepts.npz']:
         shutil.copyfile(here/name,dest/name)
-    for name in ['worker','encoders','corpus','library','generator','solver','spellings']:
+    for name in ['worker','encoders','corpus','library','generator','solver','spellings','semantics']:
         shutil.copyfile(SRC/(name+'.py'),dest/(name+'.py'))
     if (here/'studio.npz').is_file():
         with np.load(here/'studio.npz',allow_pickle=False) as z:

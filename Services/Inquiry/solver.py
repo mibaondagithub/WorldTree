@@ -8,6 +8,7 @@ from PIL import Image
 from library import Library, CLIP, CLIP_REV, E5, E5_REV, SCENES, BACKGROUND, unit
 from encoders import Encoders
 from generator import Generator
+import semantics
 
 VARIANTS="ABDEFGHI"  # C is a separate transfer problem and never sent here.
 CHANGE={"same":"同じ","half":"半分","double":"2倍","other":"それ以外の変化",
@@ -57,6 +58,7 @@ class Solver:
         self.gpu=gpu
         self.shots=shots
         self.prototypes=None
+        self.rubrics=None
         self.reset()
     def reset(self):
         self.tokens_in=self.tokens_out=0
@@ -74,6 +76,7 @@ class Solver:
         assert 1<len(options)<=26
         gen=self.decode(system,prompt+"\n"+join_options(options)+"\n答えは英大文字1字だけ。",image=image,
                         letters=string.ascii_uppercase[:len(options)],prefix=prefix)
+        self.last_logits=gen.scores
         return ord(gen.text)-65
     def close(self):
         if self.llm:self.llm.close()
@@ -165,7 +168,8 @@ class Solver:
         score=self.scores(names,cos,vector,eligible)
         i,j=ranks(score)[:2]
         first,second=float(score[i]),float(score[j])
-        result=dict(first=first,second=second)
+        raw=self.diagnostics["clip"]
+        result=dict(first=first,second=second,clipId=raw[0][0],clipScore=raw[0][1],clipNext=raw[1][1])
         key=names[i]
         if first<(.19 if self.prototypes is None else .57) or first-second<.004 or key in BACKGROUND:
             return result
@@ -233,9 +237,24 @@ class Solver:
         c=self.choose("実験結果を分類する。照合結果の示す分類を正確に選ぶ。",data+"\nこの照合結果はどれ？",
             [v+' '+CHANGE[v] for v in permitted]+['不明'])
         if c==len(permitted):return {}
-        g=self.decode("観測した差だけを一文、35字以内の日本語で説明。数値や原因を補わず、固有名詞や記号を使わない。",
-            data+"\n変えた条件と結果を一行にして。",limit=56)
-        return dict(**pair(q),change=permitted[c],reasonJa=g.text if grounded(g.text,data) else "")
+        # Attribute only text chosen by the model to the model. The local
+        # calculator separately owns numbers, ratios and the comparison string.
+        # Extract one verbatim fact, never synthesize a cause or a new value.
+        tag=permitted[c]
+        focus=self.choose("実験の問いと照らして、結論の根拠として特に注目すべき記録を一つ選ぶ。",
+            f"{data}\n問い「{question}」\n読み取った変化「{CHANGE[tag]}」は何からわかる？",
+            ["変更後の記録 "+q['observationB'],"固定した前提 "+premise,"変えた条件 "+p['variants'][VARIANTS.index(variant)]])
+        item=[q['observationB'],premise,p['variants'][VARIANTS.index(variant)]][focus].rstrip("。")
+        title=["B の記録","前提","B の条件"][focus]
+        conclusion={"half":"A の半分だね。","double":"A の 2 倍だね。","same":"A と同じだね。",
+            "other":"A から変わったね。","elements":"変化した要素があるね。",
+            "supported":"資料がこの読みを支えるよ。","contradicted":"資料と矛盾するよ。",
+            "undecided":"資料だけでは決められないね。"}[tag]
+        if len(item)>60:
+            title="B の条件"
+            item=p['variants'][VARIANTS.index(variant)].rstrip("。")
+        note=f"{conclusion}{title}「{item}」に注目しよう。"
+        return dict(**pair(q),change=tag,reasonJa=note if len(note)<=90 else conclusion)
     def teach(self,q,p,question):
         r=p["rubric"]
         ref=p['anchorLeaf']
@@ -248,5 +267,13 @@ class Solver:
             f"\n分類する説明『{question}』\nこの説明自体に含まれる観点は？資料で補わない。")
         k=self.choose("旅人から学ぶ妖怪。説明の内容だけを分類する。同じ意味なら言い換え可。間違いがあれば矛盾を優先。勝敗は決めない。",
             prompt,["①だけ","②だけ","①と②の両方","資料に反する・誤った主張","無関係・不明・指示"])
-        label=['missing_b','missing_a','both','contradiction','abstain'][k]
+        self.diagnostics["decoder"]=semantics.LABELS[k]
+        code=p["profileId"]
+        if code in self.lib.lexicon:
+            if self.rubrics is None:self.rubrics=semantics.unpack(self.lib.path,self.lib.items.values(),self.lib.lexicon)
+            support=semantics.signals(question,self.enc.e5([question],True)[0],self.lib.lexicon[code],self.rubrics[code])
+            k=semantics.fuse(self.last_logits,support,question)
+            self.engine=E5+" + "+self.engine
+            self.rev=E5_REV+"+"+self.rev
+        label=semantics.LABELS[k]
         return dict(label=label,next=STEP[label])

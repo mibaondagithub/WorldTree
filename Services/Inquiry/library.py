@@ -17,9 +17,9 @@ SCENES = {"wheel": "a large wooden watermill wheel with spokes and many paddles 
           "bridge": "a wooden footbridge crossing a river, wood deck and two rows of railings"}
 def digest(obj):
     return sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-def document(row):
+def document(row,readings=None):
     original="　".join(row[k] for k in ("title","idea","example","link"))
-    return READING.get(row['ref'],"")+"　"+original
+    return "　".join(filter(None,((readings or {}).get(row["ref"]),READING.get(row['ref']),original)))
 def search_meta(book_hash):
     return dict(sha256=book_hash,edition=2,model=E5,revision=E5_REV,dimension=384,count=336,preprocessing=2)
 def vision_meta(labels):
@@ -41,6 +41,8 @@ class Library:
         self.rows=data["rows"]
         self.items={p["profileId"]:p for p in data["items"]}
         self.book=data["bookHash"]
+        self.lexicon=data.get("lexicon",{})
+        self.readings={self.items[k]["anchorLeaf"]:v["reading"] for k,v in self.lexicon.items()}
         self.labels=captions(self.items.values())
         self.search=None
         self.vision=None
@@ -50,7 +52,7 @@ class Library:
                 v=z["matrix"]
                 validate_index(self.rows,v.tolist(),json.loads(str(z["meta"])),search_meta(self.book))
                 if digest(self.rows)!=str(z["rows"]):raise ValueError("corpus changed")
-                if digest([document(r) for r in self.rows])!=str(z['prep']):raise ValueError('text changed')
+                if digest([document(r,self.readings) for r in self.rows])!=str(z['prep']):raise ValueError('text changed')
                 self.search=v
         return self.search
     def candidates(self):

@@ -3,6 +3,57 @@
   "bookHash": "8705010d204f3b210a1e9b3b95a2ec0c2f8017d22f1e909d700266ee3a67a8f9",
   "profiles": [
     {
+      "objectJa": "鈴のふた部屋",
+      "detailJa": "隣り合う部屋は偶数と奇数。高い鈴と低い鈴を鳴らし、こまの居場所を追おう。",
+      "captions": [
+        "Two teal rooms side by side with arched doors, a red pawn and gold bells hanging at staggered heights.",
+        "横に並ぶ部屋",
+        "アーチ形の扉",
+        "三角形の扉"
+      ],
+      "linkJa": "ボタンを押すたびに扉が開閉する仕組みも、状態の移り変わりで描こう。",
+      "assumptionJa": "毎回、偶数の部屋から始め、最後に奇数の部屋にいるときだけ扉が開く。",
+      "variants": [
+        "高・低・高",
+        "高・低・高・高"
+      ],
+      "resultSchema": "state,open",
+      "fallbackJa": "高低高では偶数で閉じ、高低高高では奇数で開く。最後の音だけでは開閉は決まらない。",
+      "bossJa": "すずころり",
+      "misconceptionJa": "どっちも最後は高い音だもの。扉は両方とも開くよ！",
+      "rubric": [
+        "高音で偶数と奇数が入れ替わり、低音では変わらない。",
+        "最後の状態が奇数のときだけ扉が開く。"
+      ],
+      "wrong": [
+        "高音で奇数に、低音で偶数に移る。",
+        "途中で一度でも奇数になれば、最後に扉が開く。"
+      ],
+      "transfer": [
+        "偶数から始め、高音で偶奇を切り替え、低音ではそのまま。最後が奇数のときだけ開く扉。低高低の結果は？",
+        "偶数で閉じる",
+        "奇数で開く",
+        "奇数で閉じる"
+      ],
+      "experimentJa": "高低高のあとに高い音をもう一つ足して、扉が開くか試して。",
+      "questionJa": "同じ高音で終わるのに、何が開閉を分けるの？",
+      "readoutJa": "最後の部屋と開閉",
+      "sourceJa": "偶数から出発。高音で偶数と奇数を行き来し、低音では動かない。最後が奇数なら開き、偶数なら閉じる。甲は高低高、乙は高低高高。",
+      "hintJa": "鈴が鳴るたびに、今いる部屋にこまを置いてみよう。",
+      "fieldCode": "1.2",
+      "anchorLeaf": "1.2/3",
+      "linkRef": "2.11/3",
+      "labKind": "GRAPH",
+      "promptJa": "同じ高音で終わっても扉の開き方が違うのは？",
+      "profileId": "inq.1.2.v1",
+      "revision": 1,
+      "propId": "prop.1.2",
+      "evidenceIds": [
+        "1.2/3#idea",
+        "1.2/3#example"
+      ]
+    },
+    {
       "objectJa": "羽根板の水車",
       "detailJa": "輪の外側に並ぶ板を水が押す。真ん中の軸に注目しよう。",
       "captions": [
@@ -108,6 +159,261 @@
       "evidenceIds": [
         "2.1/3#idea",
         "2.1/3#example"
+      ]
+    },
+    {
+      "objectJa": "波に灯る鈴",
+      "detailJa": "鈴の音を余弦波で表した模型だ。波の上の丸い灯りが、波の値を読み取る点だよ。",
+      "captions": [
+        "Two bronze bells above stacked cyan and violet sinusoidal curves dotted with round amber lights on a navy panel.",
+        "上下に並ぶ波形",
+        "丸い灯りの列",
+        "四角い灯りの列"
+      ],
+      "linkJa": "波の山が次に来るまでの時間と、値を読む間隔を比べよう。",
+      "assumptionJa": "同じ振幅の余弦波を山から同時に読み始め、等間隔で1秒間調べる。",
+      "variants": [
+        "毎秒10点で読む",
+        "毎秒20点で読む"
+      ],
+      "resultSchema": "samplesPerSecond,match",
+      "fallbackJa": "毎秒10点では全標本が一致し、毎秒20点では違いが出る。点列の一致だけでは元の波は決まらない。",
+      "bossJa": "なみちりん",
+      "misconceptionJa": "毎秒10点でぴたりと重なったよ。元の音も同じ周波数だね！",
+      "rubric": [
+        "標本の一致が示すのは、読んだ時刻での値の一致だ。",
+        "標本を取る間隔を変えると、波の違いが現れることがある。"
+      ],
+      "wrong": [
+        "すべての標本が一致すれば、点の間でも波は重なる。",
+        "一度重なった点列は、毎秒の標本数を倍にしても重なる。"
+      ],
+      "transfer": [
+        "同じ振幅の2Hzと8Hzの余弦波を山から同時に毎秒5点、等間隔で1秒間読む。値が一致するのは？",
+        "最初の点だけ",
+        "最初と最後の点だけ",
+        "すべての点"
+      ],
+      "experimentJa": "毎秒20点に増やして、二つの波の点列を比べて。",
+      "questionJa": "点が重なったら、点の間の波まで同じかな？",
+      "readoutJa": "点列の一致・不一致",
+      "sourceJa": "同じ振幅の2Hzと8Hzの余弦波を山から同時に1秒間、等間隔で読む。甲は毎秒10点、乙は20点。同じ時刻の値を比べる。",
+      "hintJa": "1点ごとに進むのは何周？　山の左右で同じ高さになるよ。",
+      "fieldCode": "2.2",
+      "anchorLeaf": "2.2/3",
+      "linkRef": "1.3/2",
+      "labKind": "FORM",
+      "promptJa": "違う周波数が同じ点列に見えるのはなぜ？",
+      "profileId": "inq.2.2.v1",
+      "revision": 1,
+      "propId": "prop.2.2",
+      "evidenceIds": [
+        "2.2/3#idea",
+        "2.2/3#example"
+      ]
+    },
+    {
+      "objectJa": "こだまの手紙棚",
+      "detailJa": "目標を達成したかを尋ねた架空の調査だ。八通の返事が並び、空いた二つの枠は返事待ちだよ。",
+      "captions": [
+        "A green mail rack with two rows of five square cubbies, eight cream envelopes with triangular flaps and two empty slots.",
+        "格子状の手紙棚",
+        "三角形の封筒のふた",
+        "円形の封筒のふた"
+      ],
+      "linkJa": "広場の利用率でも、回答者と住民全員のどちらを分母にしたか確かめよう。",
+      "assumptionJa": "回答者の結果は固定し、返事のない人の達成人数だけを仮に変える。",
+      "variants": [
+        "未回答のうち達成は0人",
+        "未回答のうち達成は2人"
+      ],
+      "resultSchema": "achieved,total,percent",
+      "fallbackJa": "未回答の達成を0人とすれば全体の50％、2人なら70％。実際の割合はこの範囲にしか絞れない。",
+      "bossJa": "ふみぽっけ",
+      "misconceptionJa": "空っぽの枠が二つ。返事のない二人は未達成で決まりだよ！",
+      "rubric": [
+        "未回答者の達成人数は、観察で確かめた数ではなく仮定だ。",
+        "全員を分母に、未回答者の達成を0人と2人にして両端を求める。"
+      ],
+      "wrong": [
+        "返事がないことは、未達成を示す記録だ。",
+        "全体の達成率の上限は、回答者だけの達成率に等しい。"
+      ],
+      "transfer": [
+        "架空の調査で12人のうち目標達成が6人、未達成が3人、結果不明が3人。全体の達成率の最小値と最大値は？",
+        "50％と75％",
+        "50％と100％",
+        "25％と50％"
+      ],
+      "experimentJa": "返事のない2人がどちらも達成したと仮定して、全体の達成率を出して。",
+      "questionJa": "返事のない人の分は、どう数えればいいの？",
+      "readoutJa": "全体の達成率",
+      "sourceJa": "架空の10人中、回答した8人のうち5人が目標を達成。未回答2人中の達成を甲は0人、乙は2人と仮定。達成者の合計を10で割る。",
+      "hintJa": "返事のない人が全員達成したら、分子と分母のどちらが変わる？",
+      "fieldCode": "3.2",
+      "anchorLeaf": "3.2/5",
+      "linkRef": "3.3/2",
+      "labKind": "DATA",
+      "promptJa": "返事がない人はどう数える？",
+      "profileId": "inq.3.2.v1",
+      "revision": 1,
+      "propId": "prop.3.2",
+      "evidenceIds": [
+        "3.2/5#idea",
+        "3.2/5#example"
+      ]
+    },
+    {
+      "objectJa": "みつまた水門",
+      "detailJa": "水門から田んぼと森と川へ、水が分かれるよ。田んぼの分を変えて、川に届く水を数えよう。",
+      "captions": [
+        "A wooden sluice with three blue channels fanning out to a square green rice paddy, a pine grove and a winding river.",
+        "扇形に広がる水路",
+        "四角い田んぼ",
+        "丸い田んぼ"
+      ],
+      "linkJa": "水門から流域全体に目を広げて、雨の水の行き先を追おう。",
+      "assumptionJa": "水は全部で12杯。こぼさずに分けて、森にはいつも6杯送るよ。",
+      "variants": [
+        "田んぼに2杯",
+        "田んぼに4杯"
+      ],
+      "resultSchema": "river/cups",
+      "fallbackJa": "田んぼに2杯送ると川に4杯、4杯送ると川に2杯。水が途中で減ると、この通りにはならないよ。",
+      "bossJa": "しずくすくい",
+      "misconceptionJa": "田んぼにもっと送っても、森も川もいっしょに増やせるよ！",
+      "rubric": [
+        "田んぼと森と川の水を合わせると、いつも12杯だよ。",
+        "全部の水から森と田んぼの分を引くと、川の分が出るよ。"
+      ],
+      "wrong": [
+        "田んぼの分を増やしても、森と川の分はそのままにできるよ。",
+        "川に行くのは、全部の水から田んぼの分だけを引いた量だよ。"
+      ],
+      "transfer": [
+        "水を12杯、こぼさずに分けるよ。森に6杯、田んぼに5杯送ると、残りの川の分は何杯かな？",
+        "7杯",
+        "6杯",
+        "1杯"
+      ],
+      "experimentJa": "田んぼに送る水を4杯にして、川に何杯届くか調べて。",
+      "questionJa": "田んぼに多く送ると、川の水はどうなるの？",
+      "readoutJa": "川に届く水の量",
+      "sourceJa": "水12杯を田んぼと森と川にこぼさず分ける。森は6杯。田んぼは甲で2杯、乙で4杯。残りは全部、川に送る。",
+      "hintJa": "森の分を先に取り分けてみよう。あと何杯あるかな？",
+      "fieldCode": "4.1",
+      "anchorLeaf": "4.1/0",
+      "linkRef": "1.5/2",
+      "labKind": "QUANT",
+      "promptJa": "田に多く送ると川にはいくら残る？",
+      "profileId": "inq.4.1.v1",
+      "revision": 1,
+      "propId": "prop.4.1",
+      "evidenceIds": [
+        "4.1/0#idea",
+        "4.1/0#example"
+      ]
+    },
+    {
+      "objectJa": "店番の予定札",
+      "detailJa": "店の当番表に、店番、昼寝、散歩の札がぶらり。どの札も同じ一時間を使い切るよ。",
+      "captions": [
+        "An ochre shop duty board with a rectangular grid and three dangling pennants in red, mint and blue with forked tips.",
+        "格子模様の当番表",
+        "先が割れた札",
+        "先が丸い札"
+      ],
+      "linkJa": "同じ一時間でも、感じる長さと過ごし方の価値はどう変わるかな。",
+      "assumptionJa": "一時間に選べるのは一つ。店番を選び、ほかの予定の価値を点で比べる。",
+      "variants": [
+        "昼寝6点・散歩4点",
+        "昼寝6点・散歩8点"
+      ],
+      "resultSchema": "bestAlternative,points",
+      "fallbackJa": "散歩が4点なら昼寝の6点、8点なら散歩の8点が機会費用だ。同時にできない予定の点は足さない。",
+      "bossJa": "ねぼけそろばん",
+      "misconceptionJa": "昼寝も散歩も逃したんだ。両方の点を足せば機会費用だね！",
+      "rubric": [
+        "店番を選ぶと、同じ時間の昼寝も散歩もできない。",
+        "機会費用は、代わりに選べた中で最も高い価値だ。"
+      ],
+      "wrong": [
+        "昼寝と散歩を続けてするのも、この一時間の選択肢だ。",
+        "機会費用は、あきらめた予定の価値の合計だ。"
+      ],
+      "transfer": [
+        "一時間に店番、昼寝、散歩の一つだけを選べる。昼寝も散歩も価値は各5点。店番を選ぶ機会費用は？",
+        "5点",
+        "10点",
+        "0点"
+      ],
+      "experimentJa": "散歩の価値だけを8点に変えて、店番の機会費用を調べて。",
+      "questionJa": "逃した予定が二つなら、どの価値を使うの？",
+      "readoutJa": "店番の機会費用",
+      "sourceJa": "一時間に店番・昼寝・散歩の一つだけ。店番を選ぶ。昼寝は6点、散歩は甲で4点、乙で8点。代わりに選べた最高点が機会費用。",
+      "hintJa": "店番をやめたら、その一時間に何を選びたいかな？",
+      "fieldCode": "5.2",
+      "anchorLeaf": "5.2/1",
+      "linkRef": "5.1/1",
+      "labKind": "RULE",
+      "promptJa": "店番を選ぶと何をあきらめる？",
+      "profileId": "inq.5.2.v1",
+      "revision": 1,
+      "propId": "prop.5.2",
+      "evidenceIds": [
+        "5.2/1#idea",
+        "5.2/1#example"
+      ]
+    },
+    {
+      "objectJa": "封じ床の年あて箱",
+      "detailJa": "封じた床の断面に、丸い遺物がのぞく。床下の品の製作記録と、完成した床の写真を見比べよう。",
+      "captions": [
+        "A cutaway brown floor with horizontal planks, a round bronze relic embedded in dark soil below and a white framed sepia photo at right.",
+        "横じまの床板",
+        "円盤形の遺物",
+        "星形の遺物"
+      ],
+      "linkJa": "昔話も、語りを記録した年と話が生まれた年を分けて考えよう。",
+      "assumptionJa": "同じ架空の暦で、写真の撮影年と品の製作年は確か。床下は完成時から封じたまま。",
+      "variants": [
+        "製作記録甲・5年",
+        "製作記録乙・7年"
+      ],
+      "resultSchema": "earliest,latest,count",
+      "fallbackJa": "甲は5年から10年の6通り、乙は7年から10年の4通り。どちらも完成年を一つには絞れない。",
+      "bossJa": "ときほりもぐら",
+      "misconceptionJa": "床の下にあったんだもの。品を作った年が床の完成年さ！",
+      "rubric": [
+        "品の製作年が完成年の下限、完成後の撮影年が上限だ。",
+        "完成年の候補には、下限と上限の年も含める。"
+      ],
+      "wrong": [
+        "品の製作年が完成年の上限、完成後の撮影年が下限だ。",
+        "品の製作年と写真の撮影年は、完成年の候補から外す。"
+      ],
+      "transfer": [
+        "同じ暦で完成した床の写真は10年撮影。完成時から封じた床下の品は11年製作とある。どう読める？",
+        "床は10年に完成したと確定する",
+        "記録が矛盾するので出所を確かめる",
+        "床は11年に完成したと確定する"
+      ],
+      "experimentJa": "写真はそのまま、床下の品の製作記録を乙の7年に替えて、完成年の候補を数えて。",
+      "questionJa": "品を作った年と写真の年で、どこまで絞れる？",
+      "readoutJa": "完成年の候補数",
+      "sourceJa": "架空暦。写真丙は10年に完成済みの床を撮影。完成時から封じた床下の品の製作年は甲が5年、乙が7年。製作年から撮影年まで両端を含む。",
+      "hintJa": "品を作った年にも床は張れるね。写真の年はどうかな？",
+      "fieldCode": "6.1",
+      "anchorLeaf": "6.1/4",
+      "linkRef": "6.5/1",
+      "labKind": "SOURCE",
+      "promptJa": "出土品だけで床の完成年は決まる？",
+      "profileId": "inq.6.1.v1",
+      "revision": 1,
+      "propId": "prop.6.1",
+      "evidenceIds": [
+        "6.1/4#idea",
+        "6.1/4#example"
       ]
     }
   ]
