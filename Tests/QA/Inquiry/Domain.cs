@@ -3,6 +3,7 @@ using WorldTree;
 class Domain {
     static void Check(bool ok){if(!ok)throw new Exception("domain invariant");}
     static void Main(){
+        ToolChecks.Run();
         int n=0;
         foreach(double x in new[]{2,4,6})foreach(double h in new[]{1.5,3,4.5})foreach(double e in new[]{0,50,75,100}){
             Check(WheelModel.Try(x,h,e,out double p,out double q,out double r));

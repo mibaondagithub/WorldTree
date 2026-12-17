@@ -39,6 +39,21 @@ namespace WorldTree
         public string[] evidenceIds,captions;
         public string labKind,assumptionJa,resultSchema,fallbackJa,bossJa,misconceptionJa;
         public string[] variants,rubric,transfer,wrong;
+        public string experimentJa,questionJa,readoutJa,sourceJa,hintJa;
+    }
+    [Serializable] internal sealed class InquiryKey
+    {
+        public string profileId;
+        public int[] accepted;
+    }
+    [Serializable] internal sealed class InquiryAnswers
+    {
+        public InquiryKey[] answers;
+        public int[] At(string profileId)
+        {
+            foreach(var key in answers)if(key.profileId==profileId)return key.accepted;
+            return null;
+        }
     }
     [Serializable] internal sealed class InquiryRequest
     {

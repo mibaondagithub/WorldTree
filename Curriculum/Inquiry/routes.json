@@ -1,0 +1,338 @@
+[
+  {
+    "fieldCode": "1.1",
+    "anchorLeaf": "1.1/1",
+    "linkRef": "2.3/1",
+    "labKind": "QUANT",
+    "promptJa": "石の数の差が広がると、比も変わる？",
+    "batch": 2
+  },
+  {
+    "fieldCode": "1.2",
+    "anchorLeaf": "1.2/3",
+    "linkRef": "2.11/3",
+    "labKind": "GRAPH",
+    "promptJa": "同じ高音で終わっても扉の開き方が違うのは？",
+    "batch": 1
+  },
+  {
+    "fieldCode": "1.3",
+    "anchorLeaf": "1.3/3",
+    "linkRef": "2.4/3",
+    "labKind": "QUANT",
+    "promptJa": "落ちる水の力は全部、軸に届く？",
+    "batch": 3
+  },
+  {
+    "fieldCode": "1.4",
+    "anchorLeaf": "1.4/0",
+    "linkRef": "6.4/1",
+    "labKind": "FORM",
+    "promptJa": "黄色いガラスに別の色を重ねると何が通る？",
+    "batch": 4
+  },
+  {
+    "fieldCode": "1.5",
+    "anchorLeaf": "1.5/2",
+    "linkRef": "2.7/2",
+    "labKind": "QUANT",
+    "promptJa": "雨より多く川に流れる月がある？",
+    "batch": 5
+  },
+  {
+    "fieldCode": "1.6",
+    "anchorLeaf": "1.6/3",
+    "linkRef": "6.5/1",
+    "labKind": "DATA",
+    "promptJa": "種数が同じなら顔ぶれも同じ？",
+    "batch": 6
+  },
+  {
+    "fieldCode": "1.7",
+    "anchorLeaf": "1.7/1",
+    "linkRef": "5.7/1",
+    "labKind": "FORM",
+    "promptJa": "星図を回すと別の星座になる？",
+    "batch": 7
+  },
+  {
+    "fieldCode": "2.1",
+    "anchorLeaf": "2.1/3",
+    "linkRef": "2.3/3",
+    "labKind": "QUANT",
+    "promptJa": "荷を右に寄せると左右の支えはどうなる？",
+    "batch": 2
+  },
+  {
+    "fieldCode": "2.2",
+    "anchorLeaf": "2.2/3",
+    "linkRef": "1.3/2",
+    "labKind": "FORM",
+    "promptJa": "違う周波数が同じ点列に見えるのはなぜ？",
+    "batch": 1
+  },
+  {
+    "fieldCode": "2.3",
+    "anchorLeaf": "2.3/1",
+    "linkRef": "1.1/1",
+    "labKind": "QUANT",
+    "promptJa": "大きい歯車ほど速く回る？",
+    "batch": 3
+  },
+  {
+    "fieldCode": "2.4",
+    "anchorLeaf": "2.4/2",
+    "linkRef": "2.8/2",
+    "labKind": "QUANT",
+    "promptJa": "甘さは二つの濃度の平均になる？",
+    "batch": 4
+  },
+  {
+    "fieldCode": "2.5",
+    "anchorLeaf": "2.5/1",
+    "linkRef": "3.1/2",
+    "labKind": "DATA",
+    "promptJa": "同じ長さまで伸ばすと戻り方も同じ？",
+    "batch": 5
+  },
+  {
+    "fieldCode": "2.6",
+    "anchorLeaf": "2.6/3",
+    "linkRef": "1.4/5",
+    "labKind": "DATA",
+    "promptJa": "縦と横の影で中身が一つに決まる？",
+    "batch": 6
+  },
+  {
+    "fieldCode": "2.7",
+    "anchorLeaf": "2.7/1",
+    "linkRef": "1.5/2",
+    "labKind": "QUANT",
+    "promptJa": "水を一時ためると合計も減る？",
+    "batch": 7
+  },
+  {
+    "fieldCode": "2.8",
+    "anchorLeaf": "2.8/2",
+    "linkRef": "2.4/2",
+    "labKind": "QUANT",
+    "promptJa": "薄まると泥そのものも減る？",
+    "batch": 2
+  },
+  {
+    "fieldCode": "2.9",
+    "anchorLeaf": "2.9/2",
+    "linkRef": "4.5/2",
+    "labKind": "QUANT",
+    "promptJa": "植物由来80％はふたを含む？",
+    "batch": 3
+  },
+  {
+    "fieldCode": "2.10",
+    "anchorLeaf": "2.10/2",
+    "linkRef": "2.5/3",
+    "labKind": "QUANT",
+    "promptJa": "体積が同じでも表面積は増える？",
+    "batch": 4
+  },
+  {
+    "fieldCode": "2.11",
+    "anchorLeaf": "2.11/2",
+    "linkRef": "1.2/3",
+    "labKind": "GRAPH",
+    "promptJa": "一つのスイッチで三番目をいつ選ぶ？",
+    "batch": 5
+  },
+  {
+    "fieldCode": "3.1",
+    "anchorLeaf": "3.1/2",
+    "linkRef": "2.3/3",
+    "labKind": "QUANT",
+    "promptJa": "小さい力でも腕をつり合わせられる？",
+    "batch": 6
+  },
+  {
+    "fieldCode": "3.2",
+    "anchorLeaf": "3.2/5",
+    "linkRef": "3.3/2",
+    "labKind": "DATA",
+    "promptJa": "返事がない人はどう数える？",
+    "batch": 1
+  },
+  {
+    "fieldCode": "3.3",
+    "anchorLeaf": "3.3/2",
+    "linkRef": "5.7/2",
+    "labKind": "DATA",
+    "promptJa": "延べ回数が倍なら利用者の割合も倍？",
+    "batch": 7
+  },
+  {
+    "fieldCode": "3.4",
+    "anchorLeaf": "3.4/2",
+    "linkRef": "5.5/2",
+    "labKind": "RULE",
+    "promptJa": "目的が同じなら別の班も使える？",
+    "batch": 2
+  },
+  {
+    "fieldCode": "3.5",
+    "anchorLeaf": "3.5/1",
+    "linkRef": "2.6/1",
+    "labKind": "RULE",
+    "promptJa": "同じ人がなぜ別の会場では参加できる？",
+    "batch": 3
+  },
+  {
+    "fieldCode": "4.1",
+    "anchorLeaf": "4.1/0",
+    "linkRef": "1.5/2",
+    "labKind": "QUANT",
+    "promptJa": "田に多く送ると川にはいくら残る？",
+    "batch": 1
+  },
+  {
+    "fieldCode": "4.2",
+    "anchorLeaf": "4.2/2",
+    "linkRef": "3.3/3",
+    "labKind": "DATA",
+    "promptJa": "牛がいた場所の平均草丈は丘全体と同じ？",
+    "batch": 4
+  },
+  {
+    "fieldCode": "4.3",
+    "anchorLeaf": "4.3/3",
+    "linkRef": "5.3/4",
+    "labKind": "DATA",
+    "promptJa": "二人が一致すれば正しいと言える？",
+    "batch": 5
+  },
+  {
+    "fieldCode": "4.4",
+    "anchorLeaf": "4.4/2",
+    "linkRef": "2.5/1",
+    "labKind": "RULE",
+    "promptJa": "大粒が減ったのは豆が縮んだから？",
+    "batch": 6
+  },
+  {
+    "fieldCode": "4.5",
+    "anchorLeaf": "4.5/2",
+    "linkRef": "5.7/2",
+    "labKind": "QUANT",
+    "promptJa": "同じ道なら輸送量も同じ？",
+    "batch": 7
+  },
+  {
+    "fieldCode": "5.1",
+    "anchorLeaf": "5.1/3",
+    "linkRef": "4.3/3",
+    "labKind": "DATA",
+    "promptJa": "鐘の聞き取りは的中だけで比べられる？",
+    "batch": 2
+  },
+  {
+    "fieldCode": "5.2",
+    "anchorLeaf": "5.2/1",
+    "linkRef": "5.1/1",
+    "labKind": "RULE",
+    "promptJa": "店番を選ぶと何をあきらめる？",
+    "batch": 1
+  },
+  {
+    "fieldCode": "5.3",
+    "anchorLeaf": "5.3/3",
+    "linkRef": "3.2/5",
+    "labKind": "DATA",
+    "promptJa": "4点から7点なら新しく解けたのは必ず3問？",
+    "batch": 3
+  },
+  {
+    "fieldCode": "5.4",
+    "anchorLeaf": "5.4/3",
+    "linkRef": "1.1/4",
+    "labKind": "GRAPH",
+    "promptJa": "線が増えると仲間の密度も上がる？",
+    "batch": 4
+  },
+  {
+    "fieldCode": "5.5",
+    "anchorLeaf": "5.5/2",
+    "linkRef": "6.2/2",
+    "labKind": "RULE",
+    "promptJa": "「かつ」を「または」に変えると通る？",
+    "batch": 5
+  },
+  {
+    "fieldCode": "5.6",
+    "anchorLeaf": "5.6/2",
+    "linkRef": "6.3/7",
+    "labKind": "RULE",
+    "promptJa": "単独首位でも決選投票になる？",
+    "batch": 6
+  },
+  {
+    "fieldCode": "5.7",
+    "anchorLeaf": "5.7/2",
+    "linkRef": "2.11/2",
+    "labKind": "GRAPH",
+    "promptJa": "近い船着き場を通れば必ず早い？",
+    "batch": 7
+  },
+  {
+    "fieldCode": "5.8",
+    "anchorLeaf": "5.8/2",
+    "linkRef": "6.4/3",
+    "labKind": "FORM",
+    "promptJa": "同じ顔でも次のカットで何が変わる？",
+    "batch": 2
+  },
+  {
+    "fieldCode": "5.9",
+    "anchorLeaf": "5.9/6",
+    "linkRef": "6.1/6",
+    "labKind": "SOURCE",
+    "promptJa": "同じ祭りでも語りが違うのはなぜ？",
+    "batch": 3
+  },
+  {
+    "fieldCode": "6.1",
+    "anchorLeaf": "6.1/4",
+    "linkRef": "6.5/1",
+    "labKind": "SOURCE",
+    "promptJa": "出土品だけで床の完成年は決まる？",
+    "batch": 1
+  },
+  {
+    "fieldCode": "6.2",
+    "anchorLeaf": "6.2/1",
+    "linkRef": "6.4/0",
+    "labKind": "FORM",
+    "promptJa": "伸ばす音や「ん」も一拍になる？",
+    "batch": 4
+  },
+  {
+    "fieldCode": "6.3",
+    "anchorLeaf": "6.3/7",
+    "linkRef": "5.6/2",
+    "labKind": "RULE",
+    "promptJa": "どちらの条件も多数なら結論も多数？",
+    "batch": 5
+  },
+  {
+    "fieldCode": "6.4",
+    "anchorLeaf": "6.4/1",
+    "linkRef": "1.4/0",
+    "labKind": "FORM",
+    "promptJa": "白黒にするとどの境目が消える？",
+    "batch": 6
+  },
+  {
+    "fieldCode": "6.5",
+    "anchorLeaf": "6.5/1",
+    "linkRef": "1.6/3",
+    "labKind": "SOURCE",
+    "promptJa": "同じ場面が多いと元の話が分かる？",
+    "batch": 7
+  }
+]
