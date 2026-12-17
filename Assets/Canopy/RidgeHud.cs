@@ -158,6 +158,7 @@ namespace WorldTree
             ui.Icon("arrow",341,63,13,Gold);
             ui.Seal("map","tree","世界樹",61,59,78);ui.Register("map",232,63,268,56);
             ui.Seal("rdlibrary","book","全分野",w-310,51,60);
+            InquiryDoor(w);
             ui.Seal("rdnotes","diamond","復習",w-229,51,60);
             ui.Seal("rdhistory","fox","記録",w-148,51,60);
             ui.Seal("pause","pause","休憩",w-66,51,60);

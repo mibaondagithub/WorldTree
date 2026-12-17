@@ -23,6 +23,7 @@ namespace WorldTree
                 case Page.Title: Cover();break;
                 case Page.Field: if(climbing)RidgeHud();else Hud();break;
                 case Page.Courses: DrawCourses();break;
+                case Page.Inquiry: DrawInquiry();break;
                 case Page.Sky: DrawWind();break;
                 case Page.Map: DrawMap();break;
                 case Page.Pause: PauseSheet();break;
@@ -72,6 +73,7 @@ namespace WorldTree
             ui.Seal("map","tree","世界樹",61,59,78);
             ui.Register("map",193,63,190,54);
             ui.Seal("journal","book","手帳",w-305,52,58);
+            InquiryDoor(w);
             ui.Seal("status","fox","姿",w-225,52,58);
             ui.Seal("ask","orb","精霊",w-145,52,58);
             ui.Seal("pause","pause","休憩",w-65,52,58);
@@ -241,7 +243,7 @@ namespace WorldTree
         {
             Cue("click");
             dirty=true;
-            if(WindAction(id)||ChartAction(id)||RidgeAction(id))return;
+            if(InquiryAction(id)||WindAction(id)||ChartAction(id)||RidgeAction(id))return;
             switch(id)
             {
                 case "start":StartSession(); break;

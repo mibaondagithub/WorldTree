@@ -26,7 +26,7 @@ def build(dest,items,force=False):
             t=time.perf_counter()
             if name=='search':
                 vectors=enc.e5([document(r) for r in rows],False)
-                save_index(dest,name,info,vectors,rows=digest(rows))
+                save_index(dest,name,info,vectors,rows=digest(rows),prep=digest([document(r) for r in rows]))
             else:
                 labels=captions(subset)
                 vectors=enc.clip_text(list(labels.values()))
@@ -45,7 +45,7 @@ def package(dest):
     build(here,data['profiles'])
     for name in ['library.json','search.npz','vision.npz']:
         shutil.copyfile(here/name,dest/name)
-    for name in ['worker','encoders','corpus','library','generator','solver']:
+    for name in ['worker','encoders','corpus','library','generator','solver','spellings']:
         shutil.copyfile(SRC/(name+'.py'),dest/(name+'.py'))
     if (here/'studio.npz').is_file():shutil.copyfile(here/'studio.npz',dest/'studio.npz')
 if __name__=='__main__':

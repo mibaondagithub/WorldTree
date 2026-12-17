@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 import numpy as np
 from corpus import validate_index
+from spellings import READING
 
 E5 = "Xenova/multilingual-e5-small"
 E5_REV = "761b726dd34fb83930e26aab4e9ac3899aa1fa78"
@@ -17,9 +18,10 @@ SCENES = {"wheel": "a large wooden watermill wheel with spokes and many paddles 
 def digest(obj):
     return sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 def document(row):
-    return "　".join(row[k] for k in ("title","idea","example","link"))
+    original="　".join(row[k] for k in ("title","idea","example","link"))
+    return READING.get(row['ref'],"")+"　"+original
 def search_meta(book_hash):
-    return dict(sha256=book_hash,edition=2,model=E5,revision=E5_REV,dimension=384,count=336,preprocessing=1)
+    return dict(sha256=book_hash,edition=2,model=E5,revision=E5_REV,dimension=384,count=336,preprocessing=2)
 def vision_meta(labels):
     return dict(captions=digest(labels),model=CLIP,revision=CLIP_REV,dimension=512,preprocessing=1)
 def captions(items):
@@ -48,6 +50,7 @@ class Library:
                 v=z["matrix"]
                 validate_index(self.rows,v.tolist(),json.loads(str(z["meta"])),search_meta(self.book))
                 if digest(self.rows)!=str(z["rows"]):raise ValueError("corpus changed")
+                if digest([document(r) for r in self.rows])!=str(z['prep']):raise ValueError('text changed')
                 self.search=v
         return self.search
     def candidates(self):

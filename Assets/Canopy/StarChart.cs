@@ -95,6 +95,7 @@ namespace WorldTree
             float w=ui.W,h=ui.H,r=w-202,y=ui.Y,mid=(w-384)*.5f;
             float width=Min(w-419,1034);
             var t=canopy.fields[f];
+            if(iqMap)DrawQueryLights(mid);
             ChartRing(canopy.Bridge(starIndex),Jade,26);
             ChartRing(starIndex,Gold,40);
             ui.Button("treeView","世界樹へ",102,50,157,54,20,4);

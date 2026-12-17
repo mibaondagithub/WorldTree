@@ -30,6 +30,7 @@ fi
 test -s "$WT_PROOF/pass.txt"
 if grep -E 'Exception:|WT test failure|Shader error:|Crash!!!|error CS' "$WT_PROOF/player.log" | head -6 | grep .; then exit 1; fi
 case "$WT_CASE" in
+  inq*) test -s "$WT_PROOF/pass.txt";;
   economics|philosophy|matrix|trek|bridges|landmarks|stories|spirit|index|wind) test -s "$WT_PROOF/01-routes.png";;
   *) test -s "$WT_PROOF/01-meadow.png";;
 esac

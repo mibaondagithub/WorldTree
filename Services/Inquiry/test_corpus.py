@@ -60,7 +60,7 @@ class CorpusTests(unittest.TestCase):
     def test_manifest(self):
         self.assertEqual(self.meta, dict(sha256=hashlib.sha256(self.raw).hexdigest(),
                                         edition=2, model="test", revision="r1",
-                                        dimension=2, count=336, preprocessing=1))
+                                        dimension=2, count=336, preprocessing=2))
         with patch.object(Path, "read_bytes", return_value=self.raw + b" "):
             self.assertNotEqual(self.meta["sha256"], manifest(BOOK, "test", "r1", 2)["sha256"])
         for args in [("", "r1", 2), ("test", None, 2), ("test", "r1", True), ("test", "r1", 0)]:

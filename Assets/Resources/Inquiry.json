@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "bookHash": "8705010d204f3b210a1e9b3b95a2ec0c2f8017d22f1e909d700266ee3a67a8f9",
+  "profiles": [
+    {
+      "objectJa": "羽根板の水車",
+      "detailJa": "輪の外側に並ぶ板を水が押す。真ん中の軸に注目しよう。",
+      "captions": [
+        "a brown wooden water wheel with many radial spokes and rectangular paddles around the rim",
+        "大きな輪に板が並んでいる",
+        "中心から外へ棒が伸びている",
+        "左右に二本の塔が立っている"
+      ],
+      "linkJa": "熱をもらう物と渡す物の収支も調べよう。",
+      "assumptionJa": "流速と圧力は出入口で等しい。重力加速度を 10 m/s² とする。",
+      "variants": [
+        "毎秒 4 kg・落差 3 m・効率 75%",
+        "落差を 1.5 m にする",
+        "落差を 4.5 m にする",
+        "毎秒の水を 2 kg にする",
+        "毎秒の水を 6 kg にする",
+        "効率を 0% にする",
+        "効率を 50% にする",
+        "効率を 100% にする"
+      ],
+      "resultSchema": "input,shaft,other/W",
+      "fallbackJa": "毎秒の水と効率が同じなら、落差を半分にすると軸の出力も半分になる。",
+      "bossJa": "渦の子・クルリ",
+      "misconceptionJa": "軸に届かなかった分は、消えたんだね！",
+      "rubric": [
+        "水の入力から軸の出力を引くと残りが分かる",
+        "残りは熱や水の渦などに形を変える"
+      ],
+      "wrong": [
+        "水の入力と軸の出力を足すと残りが分かる",
+        "残りはどこにも行かずに消えてしまう"
+      ],
+      "transfer": [
+        "毎秒 4 kg、落差 3 m、効率 50%。軸と残りはそれぞれ何 W？",
+        "軸 90 W、残り 30 W",
+        "軸 60 W、残り 60 W",
+        "軸 60 W、残り 0 W"
+      ],
+      "experimentJa": "落差だけを半分にするとどうなる？",
+      "questionJa": "入力と出力の差はどこへ行くの？",
+      "readoutJa": "軸の出力",
+      "sourceJa": "水の入力 ＝ 毎秒の質量 × 10 × 落差。軸の出力はそのうち効率で決まる分だよ。",
+      "hintJa": "入力と軸の出力を比べ、渦や熱も考えてみよう。",
+      "fieldCode": "1.3",
+      "anchorLeaf": "1.3/3",
+      "linkRef": "2.4/3",
+      "labKind": "QUANT",
+      "promptJa": "落ちる水の力は全部、軸に届く？",
+      "profileId": "inq.1.3.v1",
+      "revision": 1,
+      "propId": "prop.1.3",
+      "evidenceIds": [
+        "1.3/3#idea",
+        "1.3/3#example"
+      ]
+    },
+    {
+      "objectJa": "荷車の橋",
+      "detailJa": "両端の支えの間を一台の荷車が渡る。左端からの位置を見よう。",
+      "captions": [
+        "small red cart on a long flat bridge on two supports with evenly spaced tick marks",
+        "長い板の下に支えがある",
+        "板の上に小さな車がある",
+        "丸い輪に羽根板が並んでいる"
+      ],
+      "linkJa": "支点までの距離が回す働きにどう響くか考えよう。",
+      "assumptionJa": "長さ 6 m の水平な橋。橋の重さは無視し、荷重 12 N で静止。",
+      "variants": [
+        "左端から 2 m に荷を置く",
+        "左端から 4 m に荷を移す"
+      ],
+      "resultSchema": "left,right/N",
+      "fallbackJa": "右に荷を寄せると右の支えの力が増す。両方を足すと荷重になる。",
+      "bossJa": "橋守り・ニナイ",
+      "misconceptionJa": "荷がどこにあっても、支えはいつも半分ずつだよ！",
+      "rubric": [
+        "左右の反力を足すと荷重に等しい",
+        "支点のまわりの力のモーメントがつり合う"
+      ],
+      "wrong": [
+        "左の反力だけで荷重をすべて支える",
+        "位置にかかわらず左右の反力は等しい"
+      ],
+      "transfer": [
+        "同じ橋の中央、左端から 3 m に 12 N の荷を置いた。左右の反力は？",
+        "左 4 N、右 8 N",
+        "左 12 N、右 12 N",
+        "左 6 N、右 6 N"
+      ],
+      "experimentJa": "荷を左端から 4 m の所に動かして。",
+      "questionJa": "支えの力の分かれ方はどう決まるの？",
+      "readoutJa": "右の反力",
+      "sourceJa": "左の端を中心に考えよう。右の反力 × 6 m と、荷重 × 左端からの距離が等しくなる。",
+      "hintJa": "力の和と、回そうとする働きの両方がつり合うよ。",
+      "fieldCode": "2.1",
+      "anchorLeaf": "2.1/3",
+      "linkRef": "2.3/3",
+      "labKind": "QUANT",
+      "promptJa": "荷を右に寄せると左右の支えはどうなる？",
+      "profileId": "inq.2.1.v1",
+      "revision": 1,
+      "propId": "prop.2.1",
+      "evidenceIds": [
+        "2.1/3#idea",
+        "2.1/3#example"
+      ]
+    }
+  ]
+}

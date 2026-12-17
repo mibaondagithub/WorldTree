@@ -17,7 +17,12 @@ namespace WorldTree
         Hint response;
         int ticket;
         string requestKey;
-        string draft="",composition="",notice="",promptText="";
+        string tutorDraft="",composition="",notice="",promptText="";
+        string draft
+        {
+            get=>page==Page.Inquiry?inqDraft:tutorDraft;
+            set{if(page==Page.Inquiry)inqDraft=InquiryInput(value);else tutorDraft=value;}
+        }
         bool editing,waiting;
         const float ReplyLimit=32f;
         int lastTick=-1;
@@ -46,7 +51,7 @@ namespace WorldTree
             latency=0;response=null;
             SetPage(Page.Tutor);
         }
-        void OnDestroy(){AudioSettings.OnAudioConfigurationChanged-=ChangedAudio;CloseTutor();}
+        void OnDestroy(){AudioSettings.OnAudioConfigurationChanged-=ChangedAudio;DestroyInquiry();CloseTutor();}
         partial void CloseTutor()
         {
             StopTyping();waiting=false;provider.Cancel();guide?.Cancel();
@@ -76,12 +81,11 @@ namespace WorldTree
         void StartTyping()
         {
             StopTyping();
-            notice="";
-            response=null;
+            if(page!=Page.Inquiry){notice="";response=null;}
             editing=true;
             if(TouchScreenKeyboard.isSupported&&Application.isMobilePlatform)
             {
-                software=TouchScreenKeyboard.Open(draft,TouchScreenKeyboardType.Default,false,false,false,false,LookingUp?"ことばを検索":"精霊への質問",MaxDraft);
+                software=TouchScreenKeyboard.Open(draft,TouchScreenKeyboardType.Default,false,false,false,false,page==Page.Inquiry?"探究のことば":LookingUp?"ことばを検索":"精霊への質問",MaxDraft);
             }
             else
             {

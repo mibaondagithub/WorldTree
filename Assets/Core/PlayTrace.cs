@@ -208,6 +208,7 @@ namespace WorldTree
         }
         IEnumerator Route()
         {
+            if(scenario.StartsWith("inq")){yield return InquiryProof();yield break;}
             yield return Snap("00-title");
             if(scenario=="philosophy"||scenario=="economics"){yield return BranchDemo(scenario=="economics");yield break;}
             if(scenario=="wind"){yield return SkyChallenge();yield break;}

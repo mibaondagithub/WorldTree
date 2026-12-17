@@ -4,7 +4,8 @@ cd -P "$(dirname "$0")/.."
 platform=$1
 version=$(awk '/^m_EditorVersion:/ {print $2}' ProjectSettings/ProjectVersion.txt)
 editor=${UNITY_EDITOR:-"/Applications/Unity/Hub/Editor/$version/Unity.app/Contents/MacOS/Unity"}
-inputs=(Assets ProjectSettings Packages Curriculum Tools/Native Tools/build-game.sh Tools/trails.py Tools/bind_trails.py)
+inputs=(Assets ProjectSettings Packages Curriculum Services/Inquiry Tools/Native Tools/build-game.sh Tools/trails.py Tools/bind_trails.py Tools/inquiry_book.py Tools/inquiry_index.py)
+python3 -B Tools/inquiry_book.py --check --partial
 python3 -B Tools/bind_trails.py
 check_state() {
     if [[ -n $(git status --porcelain --untracked-files=all -- "${inputs[@]}") ]]; then
@@ -54,6 +55,9 @@ if [[ "$platform" == Mac ]]; then
     codesign --force --sign - --timestamp=none "$WT_OUTPUT/Contents/Helpers/TreeTutor"
     codesign --verify --strict "$WT_OUTPUT/Contents/Helpers/TreeTutor"
     cp "$out/libTreeWisdom.dylib" "$WT_OUTPUT/Contents/PlugIns/"
+    if [[ -x Builds/Dev/Inquiry/runtime/bin/python ]]; then
+        Builds/Dev/Inquiry/runtime/bin/python -B Tools/inquiry_index.py --package "$WT_OUTPUT/Contents/Resources/Inquiry"
+    fi
     codesign --force --sign - --timestamp=none "$WT_OUTPUT/Contents/PlugIns/libTreeWisdom.dylib"
     codesign --force --sign - --timestamp=none "$WT_OUTPUT"
     codesign --verify --deep --strict "$WT_OUTPUT"

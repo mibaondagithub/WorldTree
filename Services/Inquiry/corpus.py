@@ -14,7 +14,7 @@ _CODES = tuple(f"{group}.{field}"
 _HEIGHTS = 8
 _COUNT = len(_CODES) * _HEIGHTS
 _TEXT = ("title", "idea", "example", "link")
-_PREPROCESSING = 1
+_PREPROCESSING = 2
 
 
 def _text(value):

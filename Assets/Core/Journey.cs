@@ -13,7 +13,7 @@ namespace WorldTree
         enum Page
         {
             Title, Field, Map, Pause, Confirm, Choice, Battle, Defeat, Victory, Tutor, Notes,
-            Book, Lesson, Status, Quest, Trial, Results, Molt, Stone, Talk, Compare, Help, Gate, Postcard, Courses, Sky, Arrival
+            Book, Lesson, Status, Quest, Trial, Results, Molt, Stone, Talk, Compare, Help, Gate, Postcard, Courses, Sky, Arrival, Inquiry
         }
         Page page=Page.Title;
         Silk ui;
@@ -76,6 +76,7 @@ namespace WorldTree
             atlas.position=Vector3.up*500;
             Fields.Validate();
             BuildCanopy();
+            PrepareInquiry();
             tree=new Atlas();tree.Build(atlas,pal.Paint);
             atlas.gameObject.SetActive(false);
             BuildLandscape();
@@ -94,6 +95,7 @@ namespace WorldTree
         }
         void StartSession()
         {
+            NewInquirySession();
             ResetContacts();
             visitedBridge=false;
             noHud=quarter=unlocked=markedMath=markedPhysics=atWheel=atRidge=returned=false;
@@ -292,6 +294,7 @@ namespace WorldTree
             float dt=Min(.06f,Time.unscaledDeltaTime);
             if(ui.Resize()){ResetContacts();dirty=true;}
             if(page!=Page.Arrival)ReadInput();
+            TickInquiry();
             if(page==Page.Arrival&&!AdvanceArrival())
             {
                 TickSound(dt);
@@ -316,6 +319,7 @@ namespace WorldTree
                 TickLandscape(dt);
             }
             if(InSky)skyPath.View(cam);else CameraPose(dt);
+            InquiryCamera();
             FramePortrait();TickSound(dt);
             if(dirty || page==Page.Map && (mapMoving || stageZoom<1))Draw();
             if(page==Page.Field&&!noHud && pad && thumb)
@@ -327,8 +331,8 @@ namespace WorldTree
             AnimateUI(dt);
             RecordFrame();
         }
-        void OnApplicationPause(bool paused){ if(initialized) {ResetContacts();dirty=true;if(paused&&!simulated){if(page==Page.Field)SetPage(Page.Pause);else FreezeSky();}} }
-        void OnApplicationFocus(bool focused){if(initialized&&!simulated){ResetContacts();dirty=true;if(!focused)FreezeSky();}}
+        void OnApplicationPause(bool paused){ if(initialized) {ResetContacts();dirty=true;if(paused&&!simulated){SuspendInquiry();if(page==Page.Field)SetPage(Page.Pause);else FreezeSky();}} }
+        void OnApplicationFocus(bool focused){if(initialized&&!simulated){ResetContacts();dirty=true;if(!focused){SuspendInquiry();FreezeSky();}}}
         partial void StartProof();
         partial void RecordFrame();
         partial void BuildLandscape();
