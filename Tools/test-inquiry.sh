@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+v=$(awk '/^m_EditorVersion:/ {print $2}' ProjectSettings/ProjectVersion.txt)
+base="/Applications/Unity/Hub/Editor/$v/Unity.app/Contents/Resources/Scripting"
+mono="$base/MonoBleedingEdge"
+player="$PWD/Builds/Beta/0.2-101d2ef/Mac/WorldTree.app/Contents/Resources/Data/Managed"
+out="$PWD/Builds/Dev/Inquiry/baseline"
+mkdir -p "$out"
+"$mono/bin/mono" "$mono/lib/mono/4.5/csc.exe" -nologo -nowarn:0649 -langversion:latest -r:"$mono/lib/mono/4.7.2-api/Facades/netstandard.dll" \
+  -r:"$player/UnityEngine.CoreModule.dll" -r:"$player/UnityEngine.JSONSerializeModule.dll" -r:"$player/UnityEngine.PhysicsModule.dll" -out:"$out/test.exe" \
+  Assets/Core/InquiryContracts.cs Assets/Core/Beta.cs Assets/Canopy/Canopy.cs Assets/Map/Fields.cs \
+  Assets/World/Inquiry/*.cs Assets/Battle/Inquiry/*.cs Tests/QA/Inquiry/Domain.cs
+MONO_PATH="$player" "$mono/bin/mono" "$out/test.exe"
+python3 -B -m unittest discover -s Services/Inquiry
