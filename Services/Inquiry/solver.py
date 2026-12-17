@@ -140,10 +140,10 @@ class Solver:
             # Restrict new text to a grounded topic or question. Never display
             # the generated answer to an exercise or an unsupported inference.
             g=self.decode("資料の言葉をそのまま使い、何に注目すべきか一つ、短い日本語の名詞句で。解答、増減、数値、因果を補わない。",
-                f"章「{p['title']}」\\n{ref} の資料「{excerpt}」\\n資料のどの言葉に注目する？",prefix="注目する語句：",limit=25)
+                f"章「{p['title']}」\n{ref} の資料「{excerpt}」\n資料のどの言葉に注目する？",prefix="注目する語句：",limit=25)
             term=g.text.strip("。『』「」【】、・ *『』")
             if 2<=len(term)<=23 and term in excerpt and not re.search('[0-9]',term):
-                s="「"+term+"」に注目して、"+p["title"]+"を考えよう。"
+                s="「"+term+"」が、この章を読む手掛かりだよ。"
             elif 3<=len(excerpt)<=62:
                 s="手掛かりは「"+excerpt[:-1]+"」という記述だよ。"
             else:s=""

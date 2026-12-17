@@ -90,7 +90,7 @@ namespace WorldTree
                         // Development and held-out radii and elevation samples are disjoint.
                         Vector3 offset=wheel?
                             new Vector3(6*s,calibrate?1:2.1f*(j%3)-1.4f,calibrate?-18f:-15.8f-.64f*j):
-                            new Vector3(s*11,calibrate?5:3.3f+.46f*j,calibrate?-19:-16-.75f*j);
+                            new Vector3(s*5,calibrate?5:3.3f+.46f*j,calibrate?-19:-16-.75f*j);
                         iqEye=center+offset;iqLook=center;
                         float prior=zone;
                         zone=calibrate?.41f:.08f+.087f*j;
@@ -99,12 +99,24 @@ namespace WorldTree
                         else yield return EyeTrial(key+"-"+j,key,j==0||j==9);
                         if(j%2==0)
                         {
-                            iqLook=iqEye+new Vector3(-offset.x,j%4==0?38:6,-offset.z);
+                            iqLook=iqEye+new Vector3(offset.x,j%4==0?38:6,offset.z);
                             yield return null;yield return null;
                             if(calibrate)yield return EyeSpecimen(j%4==0?"sky":"land");
                             else yield return EyeTrial("away-"+key+"-"+j,"none",j==0);
                         }
                         zone=prior;
+                    }
+                }
+                if(!calibrate)
+                {
+                    // Two views originally taken to be positives. The arch
+                    // fills the frame, so the correct action is to abstain.
+                    foreach(int j in new[]{0,8})
+                    {
+                        iqLook=InquiryAnchors.Center("bridge");
+                        iqEye=iqLook+new Vector3((j-4.5f)*.172f*11,3.3f+.46f*j,-16-.75f*j);
+                        yield return null;yield return null;
+                        yield return EyeTrial("occluded-"+j,"none",true);
                     }
                 }
                 iqRig=false;

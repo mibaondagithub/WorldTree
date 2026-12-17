@@ -47,7 +47,10 @@ def package(dest):
         shutil.copyfile(here/name,dest/name)
     for name in ['worker','encoders','corpus','library','generator','solver','spellings']:
         shutil.copyfile(SRC/(name+'.py'),dest/(name+'.py'))
-    if (here/'studio.npz').is_file():shutil.copyfile(here/'studio.npz',dest/'studio.npz')
+    if (here/'studio.npz').is_file():
+        with np.load(here/'studio.npz',allow_pickle=False) as z:
+            if str(z['caption_digest'])==digest(Library(here).labels) and str(z['revision'])==CLIP_REV:
+                shutil.copyfile(here/'studio.npz',dest/'studio.npz')
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('--package',type=Path)

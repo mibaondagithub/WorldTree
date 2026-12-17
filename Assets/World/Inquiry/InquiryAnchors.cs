@@ -20,6 +20,10 @@ namespace WorldTree
                   viewport.xMax <= 1 && viewport.yMax <= 1)) return false;
 
             Vector3 center = Center(objectId);
+            // A distant second landmark must not steal the centre of the shot.
+            Vector3 mid = cam.WorldToViewportPoint(center);
+            if (mid.z <= 0 || Mathf.Abs(mid.x - viewport.center.x) > .315f*viewport.width ||
+                Mathf.Abs(mid.y - viewport.center.y) > .35f*viewport.height) return false;
             float face = cam.transform.position.z < center.z ? -.91f : .91f;
             int count = wheel ? 16 : 15;
             int visible = 0;
@@ -47,7 +51,7 @@ namespace WorldTree
             Vector2 span = max - min;
             return visible * 5 >= count * 2 &&
                    span.x >= .06f * viewport.width && span.y >= .06f * viewport.height &&
-                   (span.x >= .12f * viewport.width || span.y >= .12f * viewport.height);
+                   (span.x >= .30f * viewport.width || span.y >= .30f * viewport.height);
         }
 
         // ValleyWater.Mill rotates around Z, so both continuous rings stay in place.
