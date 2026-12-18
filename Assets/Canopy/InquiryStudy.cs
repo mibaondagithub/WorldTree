@@ -23,7 +23,7 @@ namespace WorldTree
         bool iqLens,iqReplay;
         int iqStep;
         double iqNextStep;
-        int StepCount=>Math.Max(iqLabA.Cells.Length,iqLabB.Cells.Length);
+        int StepCount=>Math.Max(iqLabA.Trace.Length,iqLabB.Trace.Length);
         void RestartTrace()
         {
             iqStep=0;
@@ -35,6 +35,7 @@ namespace WorldTree
             if(!iqLens||!iqReplay||iqPage!=InquiryPage.Lab||page!=Page.Inquiry||now<iqNextStep)return;
             iqNextStep=now+.72;
             if(iqStep<StepCount-1)iqStep++;
+            if(iqProfile.fieldCode=="6.2")Cue("click");
             if(iqStep>=StepCount-1)iqReplay=false;
             dirty=true;
         }

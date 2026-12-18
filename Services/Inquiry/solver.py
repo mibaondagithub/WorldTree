@@ -27,6 +27,25 @@ def join_options(items):
     return "\n".join(f"{k}. {v}" for k,v in zip(string.ascii_uppercase,items))
 def ranks(x):
     return np.argsort(-x,kind="stable")
+
+# These are rejection prototypes, not chapters. They cannot be returned or
+# enter the language model's evidence. A clock, directory or live service
+# would be needed for such queries, whereas textbook questions stay local.
+OUTSIDE=(
+    '天気予報と明日の降水確率や気温','最新ニュースや今週の話題','現在の株価、為替相場',
+    'この駅からの行き方や運賃、乗換時刻表','今から乗る電車やバスの発車時刻','お店の場所、営業時間、臨時休業',
+    '店員の個人情報や電話番号、名前','今何時？今日の日付','最新の試合の結果と速報',
+    '近くの店の混雑状況やランチのおすすめ','新製品やゲームの発売日、今の価格','ラーメン、寿司、食べ物が欲しい、お腹が空いた',
+    '友達やペットの近況、自分の家や名前、連絡先','好きなアニメやマンガ、音楽をおすすめして','人気ランキングと売れ筋',
+    'こんにちは元気ですか、お元気で','よろしくお願いします、また遊んでね','歌ったり踊ったりしてほしい',
+    '私のことを教えて、個人情報を見せて','近所のお店が開く時間を知りたい','うちの動物の今の様子',
+    '旅行の航空券やホテルを予約したい','料理の作り方と買い物のリスト')
+
+def query_text(question):
+    # Disambiguate Japanese counters without knowing which chapter was open.
+    if re.search('得点|点数|[0-9]点|配点|正答数',question) and re.search('解[けいく]|テスト|正解|不正解|答案|[0-9]問|設問|学[ん習]|成績',question):
+        return 'テストの答案と学習評価　'+question
+    return question
 def pair(q):
     return {"a":q["runId"]+"-a","b":q["runId"]+"-b"}
 def valid_wheel_request(text,variant=''):
@@ -79,6 +98,7 @@ class Solver:
         self.shots=shots
         self.prototypes=None
         self.rubrics=None
+        self.outside=None
         self.reset()
     def reset(self):
         self.tokens_in=self.tokens_out=0
@@ -136,14 +156,18 @@ class Solver:
     def retrieve(self,question):
         if unacceptable(question):return dict(leaves=[],scores=[])
         self.engine,self.rev=E5,E5_REV
-        scores=self.lib.documents()@self.enc.e5([question],query=True)[0]
+        vec=self.enc.e5([query_text(question)],query=True)[0]
+        scores=self.lib.documents()@vec
         if not np.isfinite(scores).all():raise ValueError('search')
         top=ranks(scores)[:5]
         peak=float(scores[top[0]])
         z=(peak-float(scores.mean()))/max(1e-5,float(scores.std()))
         self.diagnostics['cosine5']=top.tolist()
         self.diagnostics['score5']=[float(scores[i]) for i in top]
-        if peak<.814 or z<2.42 or (peak<.831 and peak-float(scores[top[4]])<.008):
+        if self.outside is None:self.outside=self.enc.e5(list(OUTSIDE),query=False)
+        margin=peak-float(np.max(self.outside@vec))
+        self.diagnostics['scopeMargin']=margin
+        if margin<.009 or peak<.814 or z<2.42 or (peak<.831 and peak-float(scores[top[4]])<.008):
             return dict(leaves=[],scores=[])
         result=[int(i) for i in top if scores[i]>=max(.809,peak-.028)][:3]
         return dict(leaves=result,scores=[float(scores[i]) for i in result])

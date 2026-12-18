@@ -21,7 +21,7 @@ namespace WorldTree
         Transform BuildModel(string code)
         {
             var m=new Carving();
-            if(!m.Showpiece0(code)&&!m.Showpiece1(code)&&!m.Showpiece2(code)&&!m.Showpiece3(code))return null;
+            if(!m.Showpiece0(code)&&!m.Showpiece1(code)&&!m.Showpiece2(code)&&!m.Showpiece3(code)&&!m.Showpiece4(code))return null;
             return m.Finish(world,pal.Paint(Color.white),"探究 "+code);
         }
         void RemoveDisplay()

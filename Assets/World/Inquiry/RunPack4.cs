@@ -100,7 +100,8 @@ namespace WorldTree
             string facts = $"{first}は{prefix.Count}拍、{second}は{cells.Count}拍で計{total}拍";
             cells.Insert(0, $"{first}{prefix.Count}拍");
             cells.Add($"計{total}拍");
-            return new Reading(facts, total, "拍", cells.ToArray());
+            prefix.AddRange(Morae(second));
+            return new Reading(facts, total, "拍", cells.ToArray(), trace:prefix.ToArray());
         }
     }
 }

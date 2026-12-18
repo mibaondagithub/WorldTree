@@ -8,12 +8,14 @@ namespace WorldTree
     {
         internal readonly string Facts,Unit,Verdict;
         internal readonly double Value,Rest;
-        internal readonly string[] Cells;
-        internal Reading(string facts,double value,string unit,string[] cells,string verdict="",double rest=0)
+        internal readonly string[] Cells,Trace;
+        internal Reading(string facts,double value,string unit,string[] cells,string verdict="",double rest=0,string[] trace=null)
         {
             if(string.IsNullOrWhiteSpace(facts)||facts.Length>119||unit==null||cells==null||cells.Length==0||cells.Length>8||
                 double.IsNaN(value)||double.IsInfinity(value)||double.IsNaN(rest)||double.IsInfinity(rest)||
                 Array.Exists(cells,c=>string.IsNullOrEmpty(c)||c.Length>12))throw new ArgumentException("Inquiry domain");
+            Trace=trace??cells;
+            if(Trace.Length<1||Trace.Length>8||Array.Exists(Trace,string.IsNullOrEmpty))throw new ArgumentException("Trace");
             Facts=facts;Value=value;Unit=unit;Cells=cells;Verdict=verdict;Rest=rest;
         }
         internal static string Number(double d)=>d.ToString("0.###",CultureInfo.InvariantCulture);
@@ -46,7 +48,7 @@ namespace WorldTree
                 return new Reading("左 "+l+" N　右 "+r+" N　合計 "+Reading.Number(left+right)+" N",right," N",
                     new[]{"左 "+l,"距離 "+x+" m","右 "+r});
             }
-            return RunPack1.Run(code,k==1)??RunPack2.Run(code,k==1)??RunPack3.Run(code,k==1);
+            return RunPack1.Run(code,k==1)??RunPack2.Run(code,k==1)??RunPack3.Run(code,k==1)??RunPack4.Run(code,k==1);
         }
         internal static string Compare(InquiryProfile p,Reading a,Reading b,out string comparison)
         {

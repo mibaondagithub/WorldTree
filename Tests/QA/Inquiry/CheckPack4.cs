@@ -13,6 +13,8 @@ internal static class CheckPack4
         Check(RunPack4.Run(null, false) == null && RunPack4.Run("2.1", true) == null, "unsupported");
         foreach (bool b in new[] { false, true })
         {
+            var beat=RunPack4.Run("6.2",b);
+            Check(beat.Trace.Length==beat.Value&&string.Concat(beat.Trace)==(b?"さくらゆうやけ":"さくらとんぼ"),"one cell per beat");
             Read("1.4", b, b ? 2 : 1, "",
                 b ? "黄を通るのは赤と緑。次が青緑なら幕には緑だけ" : "黄を通るのは赤と緑。次が赤なら幕には赤だけ",
                 "光赤と緑と青", "黄の後赤と緑", b ? "次の窓青緑" : "次の窓赤", b ? "幕緑" : "幕赤");

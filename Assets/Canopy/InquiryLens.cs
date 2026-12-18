@@ -13,7 +13,7 @@ namespace WorldTree
             "RULE"=>"条件をたどる","FORM"=>"重ねて見る",_=>"目盛りを比べる"};
         static string VerdictText(string value)=>value switch{
             "supported"=>"支持","contradicted"=>"反証","undecided"=>"保留",_=>""};
-        string CellAt(Reading row)=>iqStep<row.Cells.Length?row.Cells[iqStep]:"—";
+        string CellAt(Reading row)=>iqStep<row.Trace.Length?row.Trace[iqStep]:"—";
         void DrawLens(float x,float y)
         {
             string type=iqProfile.labKind;
@@ -25,8 +25,9 @@ namespace WorldTree
             LensRow(x,y+94,true,type,iqLabB,iqStyle,max);
             ui.Rule(x,y+194,945,Amber);
             string which=CellAt(iqLabA)==CellAt(iqLabB)?"同じ記録":"異なる記録";
-            if(type=="SOURCE")which="資料を確かめる";
-            if(type=="FORM")which=CellAt(iqLabA)==CellAt(iqLabB)?"一致する部分":"違う部分";
+            if(iqProfile.fieldCode=="6.2")which="拍を数えよう";
+            else if(type=="SOURCE")which="資料を確かめる";
+            else if(type=="FORM")which=CellAt(iqLabA)==CellAt(iqLabB)?"一致する部分":"違う部分";
             ui.Left((iqStep+1)+" / "+StepCount+"　"+which,x-471,y+235,304,64,20,Violet,true);
             ui.Label("A　"+CellAt(iqLabA),x+3,y+235,321,70,24,Slate,true,TextAnchor.MiddleCenter,true);
             ui.Label("B　"+CellAt(iqLabB),x+319,y+235,307,70,24,Tea,true,TextAnchor.MiddleCenter,true);
@@ -66,13 +67,13 @@ namespace WorldTree
             float step=840f/StepCount;
             float cy=y+(bars?47:31);
             bool nodes=type=="GRAPH",form=type=="FORM";
-            if(nodes)ui.Line(x-381+step*.5f,cy,x-381+step*(row.Cells.Length-.5f),cy,4,A(ink,.62f));
+            if(nodes)ui.Line(x-381+step*.5f,cy,x-381+step*(row.Trace.Length-.5f),cy,4,A(ink,.62f));
             for(int j=0;j<StepCount;j++)
             {
                 float cx=x-381+step*(j+.5f);
-                bool active=j==iqStep,empty=j>=row.Cells.Length;
-                string value=empty?"—":row.Cells[j];
-                bool same=j<iqLabA.Cells.Length&&j<iqLabB.Cells.Length&&iqLabA.Cells[j]==iqLabB.Cells[j];
+                bool active=j==iqStep,empty=j>=row.Trace.Length;
+                string value=empty?"—":row.Trace[j];
+                bool same=j<iqLabA.Trace.Length&&j<iqLabB.Trace.Length&&iqLabA.Trace[j]==iqLabB.Trace[j];
                 var face=active?ink:empty?A(ink,.08f):Foam;
                 var fg=active?Foam:empty?Muted:Ink;
                 float w=step-(nodes?23:8),h=bars?58:73;
