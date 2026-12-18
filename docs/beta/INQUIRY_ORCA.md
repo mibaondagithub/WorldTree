@@ -1,6 +1,6 @@
 # 탐구 개발 · Orca 회수 기록
 
-run_7ac57b7b0acf · 67건 · 동시 최대 세 작업 · 팀별 독립 작업 트리
+run_7ac57b7b0acf · 70건 · 동시 최대 세 작업 · 팀별 독립 작업 트리
 
 각 작업의 기준과 반환 커밋을 hostinger/base/inquiry-20261217A-* 및 hostinger/task/inquiry-20261217A/작업명과 대조했다. 각 결과는 기준 커밋의 후손이며 통합 이력에서 확인된다. 모든 행에서 완료 메시지와 터미널 반환을 확인하고 변경분에 Git 공백 검사를 실행했다. 플레이 결과는 별도 검증표에서 판정한다.
 
@@ -73,3 +73,6 @@ run_7ac57b7b0acf · 67건 · 동시 최대 세 작업 · 팀별 독립 작업 �
 | tc9 | 독립 연습문 9 | af0dff928a545d791bce9bbe5035da3c8acde2a0 | task_646169ab5587<br>ctx_70afd9463840<br>msg_e8cedd006314 | wt1217-tc9 | be04335e4f68ec8919179bcc7a9aabb33ad2325d | 통합 · 반환 |
 | tc10 | 독립 연습문 10 | af0dff928a545d791bce9bbe5035da3c8acde2a0 | task_407312a5746b<br>ctx_26ba0df9eb06<br>msg_ffed53c4701a | wt1217-tc10 | 2b54274c7cd11b57542894f982be5891742832e7 | 통합 · 반환 |
 | tc11 | 독립 연습문 11 | af0dff928a545d791bce9bbe5035da3c8acde2a0 | task_3b72d0955d55<br>ctx_7e0f9aae7fe8<br>msg_eca9c7d746f6 | wt1217-tc11 | ab9c0de2b717cbb1151184147608b58fc3145f3b | 통합 · 반환 |
+| talk1 | 개념별 요물의 질문 1 | af0dff928a545d791bce9bbe5035da3c8acde2a0 | task_b5088095b4ab<br>ctx_c82ff07797fc<br>msg_356a472f7909 | wt1217-talk1 | 063287dceeea1f1ff4bd994a4b5df223d81bb807 | 통합 · 반환 |
+| talk2 | 개념별 요물의 질문 2 | af0dff928a545d791bce9bbe5035da3c8acde2a0 | task_b47686eacdcc<br>ctx_8a0d6bd30621<br>msg_0b70c1d2a0b3 | wt1217-talk2 | 54615b04a4fed0d6e7edff46ba593039c10eb31a | 통합 · 반환 |
+| talk3 | 개념별 요물의 질문 3 | af0dff928a545d791bce9bbe5035da3c8acde2a0 | task_9e3f7d8b8eba<br>ctx_614b5c90aab2<br>msg_4a8e4da8f099 | wt1217-talk3 | d2a3811bd552298936918026e2d177f78af7da5f | 통합 · 반환 |

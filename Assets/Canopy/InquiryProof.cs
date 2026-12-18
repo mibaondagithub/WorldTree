@@ -57,6 +57,7 @@ namespace WorldTree
         {
             yield return Snap(frame);
             InspectIq();
+            if(film!=null)yield return new WaitForSecondsRealtime(1.75f);
         }
         IEnumerator InquiryProof()
         {
@@ -68,11 +69,13 @@ namespace WorldTree
             if(scenario=="inqLive"||scenario=="inqManual"||scenario=="inqRoutes"){yield return AllInquiries();yield break;}
             if(scenario=="inqDevelop"||scenario=="inqVision"||scenario=="inqValley"){yield return EyeProof();yield break;}
             bool live=scenario=="inqDemo";
+            if(film!=null)yield return new WaitForSecondsRealtime(3.5f);
             yield return Tap("start");
             var witness=CaptureWitness();
             var pos=actor.position;
             var angle=yaw;
             yield return Snap("00-field");
+            if(film!=null)yield return new WaitForSecondsRealtime(1.6f);
             yield return Tap("inq.open");
             yield return ProofSnap("01-hub");
             Expect(live==Live(InquiryFeatures.Eye),"capabilities live="+live);
@@ -95,13 +98,22 @@ namespace WorldTree
             if(live)
             {
                 Expect(Array.IndexOf(iqRanks,19)>=0,"waterwheel in top three");
+                var eye=cam.transform.position;
+                var view=cam.transform.rotation;
+                var sector=region;
+                var progress=progressVersion;
                 yield return Tap("inq.map");
                 yield return new WaitForSecondsRealtime(1.28f);
                 Expect(stars&&iqMap,"projection");
                 yield return Snap("07-map");
+                if(film!=null)yield return new WaitForSecondsRealtime(2.7f);
                 yield return Tap("back");
                 yield return new WaitForSecondsRealtime(1.2f);
                 Expect(!iqMap&&page==Page.Inquiry&&iqPage==InquiryPage.Results,"return from projection");
+                var delta=Vector3.Distance(eye,cam.transform.position);
+                var rotation=Quaternion.Angle(view,cam.transform.rotation);
+                Expect(delta<.1f&&rotation<2&&sector==region&&progress==progressVersion&&
+                    witness.Unchanged(CaptureWitness()),FormattableString.Invariant($"map camera d={delta:F4} angle={rotation:F3}"));
             }
             yield return Tap("inq.lab");
             yield return ProofSnap("08-lab");
@@ -124,13 +136,18 @@ namespace WorldTree
                 yield return Tap("inq.example");yield return ClickIq("inq.submit");
                 yield return ProofSnap("13-advice");Expect(iqAdvice&&!iqDuel.Complete,"teaching proposal only");
                 yield return Tap("inq.cards");
+                if(iqSeal!=0)yield return Tap("inq.a");
             }
             yield return Tap("inq.card"+(1-iqCorrectA));
             Expect(!iqDuel.SealA,"wrong concept retries");
-            yield return Tap("inq.card"+iqCorrectA);yield return Tap("inq.card"+iqCorrectB);
+            if(film!=null)yield return new WaitForSecondsRealtime(1.6f);
+            yield return Tap("inq.card"+iqCorrectA);
+            if(film!=null)yield return new WaitForSecondsRealtime(1.6f);
+            yield return Tap("inq.card"+iqCorrectB);
             yield return ProofSnap("14-transfer");
             yield return Tap("inq.transfer0");
             Expect(!iqDuel.Complete,"transfer retry");
+            if(film!=null)yield return new WaitForSecondsRealtime(1.7f);
             yield return Tap("inq.transfer1");
             Expect(iqDuel.Complete,"both concepts and independent transfer");
             yield return ProofSnap("15-taught");
@@ -138,6 +155,12 @@ namespace WorldTree
             Expect(page==Page.Field&&actor.position==pos&&yaw==angle&&witness.Unchanged(CaptureWitness()),"no progression or movement");
             Expect(live?iqEvents>=6:iqEvents==0,"model stages "+iqEvents);
             yield return Snap("16-return");
+            // Allow both the end of a track and the normal volume ramp.
+            yield return new WaitForSecondsRealtime(1.45f);
+            if(players[1-deck].isPlaying||players[deck].clip.length-players[deck].time<5.0f)
+                yield return new WaitForSecondsRealtime(5.5f);
+            Expect(scoreId>0&&Mathf.Abs(players[deck].volume-musicVolume*.82f)<.02f,"field volume restored");
+            yield return SampleMusic(scoreId);
         }
     }
 }

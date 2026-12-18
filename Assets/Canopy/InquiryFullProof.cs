@@ -163,10 +163,12 @@ namespace WorldTree
                 label=iqAdvice?iqLabel:"unknown";
                 Expect(!iqDuel.SealA&&!iqDuel.SealB&&!iqDuel.Complete,"no auto award");
                 if(iqAdvice)yield return Tap("inq.cards");
+                if(iqSeal!=0)yield return Tap("inq.a");
             }
             yield return Tap("inq.card"+(1-iqCorrectA));
             Expect(!iqDuel.SealA,"practice correction");
             yield return Tap("inq.card"+iqCorrectA);
+            Expect(TeachingVoice()==p.askB,"second concept prompt "+code);
             yield return Tap("inq.card"+iqCorrectB);
             InspectIq();
             int[] keys=iqKeys.At(p.profileId);

@@ -181,7 +181,10 @@ namespace WorldTree
                     SendInquiry(new InquiryRequest{feature="11",step="teach",questionJa=inqDraft,
                         observationB=TeachBase.Facts,confirmed=(iqDuel.SealA?"a":"")+(iqDuel.SealB?"b":"")});
                     return;
-                case "inq.cards":iqAdvice=false;iqLabel="";inqDraft="";return;
+                case "inq.cards":
+                    if(iqLabel=="missing_a"&&!iqDuel.SealA)iqSeal=0;
+                    if(iqLabel=="missing_b"&&!iqDuel.SealB)iqSeal=1;
+                    iqAdvice=false;iqLabel="";inqDraft="";return;
                 case "inq.a":case "inq.b":
                     if(id=="inq.a"&&!iqDuel.SealA)iqSeal=0;
                     if(id=="inq.b"&&!iqDuel.SealB)iqSeal=1;
@@ -193,6 +196,7 @@ namespace WorldTree
             }
             if(id.StartsWith("inq.card")&&!TransferReady)
             {
+                iqAdvice=false;iqLabel="";
                 if(iqDuel.Choose(iqSeal,id[id.Length-1]-'0'))
                 {
                     iqSeal=1-iqSeal;

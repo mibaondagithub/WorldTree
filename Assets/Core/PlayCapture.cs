@@ -26,21 +26,30 @@ namespace WorldTree
         bool recording;
         static double Seconds(long t)=>t/(double)System.Diagnostics.Stopwatch.Frequency;
         static long Clock()=>System.Diagnostics.Stopwatch.GetTimestamp();
-        public void Begin(string path)
+        public bool AudioOnly { get; private set; }
+        public double AudioTime
         {
+            get { lock(mixLock)return channels==0?0:samples/(double)(rate*channels); }
+        }
+        public void Begin(string path,bool audioOnly=false)
+        {
+            AudioOnly=audioOnly;
             folder=Path.Combine(path,"Frames");
             if(Directory.Exists(folder))throw new IOException("Use a fresh film location");
-            Directory.CreateDirectory(folder);
             rate=AudioSettings.outputSampleRate;
-            mix=new float[rate*2*240];
-            frameList=new StreamWriter(Path.Combine(folder,"times.csv"),false);
-            frameList.WriteLine("frame,seconds");
-            screenTexture=new RenderTexture(Screen.width,Screen.height,0,RenderTextureFormat.ARGB32);
-            scratch=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+            mix=new float[rate*2*(audioOnly?130:240)];
+            if(!audioOnly)
+            {
+                Directory.CreateDirectory(folder);
+                frameList=new StreamWriter(Path.Combine(folder,"times.csv"),false);
+                frameList.WriteLine("frame,seconds");
+                screenTexture=new RenderTexture(Screen.width,Screen.height,0,RenderTextureFormat.ARGB32);
+                scratch=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
+            }
             epoch=Clock();
             origin=Time.realtimeSinceStartupAsDouble;
             recording=true;
-            StartCoroutine(Collect());
+            if(!audioOnly)StartCoroutine(Collect());
         }
         void OnAudioFilterRead(float[] data,int lanes)
         {
@@ -86,8 +95,8 @@ namespace WorldTree
         public bool Finish()
         {
             lock(mixLock){recording=false;}
-            if(frameList==null)return false;
-            frameList.Flush();frameList.Dispose();
+            if(!AudioOnly&&frameList==null)return false;
+            frameList?.Flush();frameList?.Dispose();
             var parent=Directory.GetParent(folder).FullName;
             var bytes=new byte[65536];
             using(var audio=new FileStream(Path.Combine(parent,"mix.f32le"),FileMode.CreateNew))
@@ -106,8 +115,11 @@ namespace WorldTree
                 FormattableString.Invariant($"{rate},{channels},{samples},{firstAudio:F5},{Time.realtimeSinceStartupAsDouble-origin:F5},{rms:F6},{peak:F5}\n"));
             Debug.Log($"WT game mix channels={channels} rate={rate} samples={samples} rms={rms:F4} peak={peak:F4}");
             mix=null;
-            screenTexture.Release();
-            Destroy(screenTexture);Destroy(scratch);
+            if(!AudioOnly)
+            {
+                screenTexture.Release();
+                Destroy(screenTexture);Destroy(scratch);
+            }
             return samples>rate&&channels>0&&rms>.0001;
         }
     }
@@ -120,10 +132,11 @@ namespace WorldTree
         int perfFrames;
         partial void BeginRecord()
         {
-            if(Environment.GetEnvironmentVariable("WT_FILM")=="1")
+            bool take=scenario=="inqMusic"&&Environment.GetEnvironmentVariable("WT_MUSIC_TAKE")=="1";
+            if(take||Environment.GetEnvironmentVariable("WT_FILM")=="1")
             {
                 film=cam.gameObject.AddComponent<PlayCapture>();
-                film.Begin(proof);
+                film.Begin(proof,take);
             }
             if(scenario=="endurance"||scenario=="trek"||scenario=="bridges"||scenario=="landmarks"||scenario=="inqCycle"||scenario=="inqMusicFull")
             {

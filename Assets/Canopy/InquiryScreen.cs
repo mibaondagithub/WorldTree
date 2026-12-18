@@ -26,8 +26,11 @@ namespace WorldTree
                 InquiryPage.Query=>"知の共鳴",InquiryPage.Results=>"知の共鳴",InquiryPage.Lab=>"世界樹研究所",
                 InquiryPage.Teach=>"逆授業",InquiryPage.Observe=>"万象の瞳",InquiryPage.Preview=>"枝のしおり",InquiryPage.Detail=>"展示の資料",_=>"探究の手帳"};
             if(eye)ui.Box(x,y-352,1088,83,A(Night,.88f),20);
-            ui.Label(title,x,y-357,516,72,43,Gold,true);
-            ui.Rule(x-225,y-357,118,Gold);ui.Rule(x+225,y-357,118,Gold);
+            if(!IqBusy&&string.IsNullOrEmpty(iqNotice))
+            {
+                ui.Label(title,x,y-357,516,72,43,Gold,true);
+                ui.Rule(x-225,y-357,118,Gold);ui.Rule(x+225,y-357,118,Gold);
+            }
             ui.Button("back",iqPage==InquiryPage.Hub?"閉じる":"〈　戻る",x-452,y-356,162,57,22,4);
             ui.Button("inq.exit","旅に戻る",x+452,y-356,162,57,21,4);
             if(!eye)ui.Frame(x,y-6,paperWidth,600);
@@ -47,14 +50,14 @@ namespace WorldTree
                 string operation=iqPhotograph?"撮影":iqPending.step switch{
                     "lookup"=>"意味検索","reasons"=>"本文の根拠を照合","offer"=>"実験条件を解釈",
                     "compare"=>"測定値を照合","explain"=>"結果を説明","teach"=>"説明を聞いています",_=>"画像を照合"};
-                ui.Box(x,y-273,782,68,Night,22,0,A(Slate,.98f));
-                ui.Label(operation+"　・　端末内で処理中　"+Max(0,(int)(Time.realtimeSinceStartupAsDouble-iqBegan))+" 秒",x-81,y-274,584,52,21,Jade);
-                ui.Button("inq.cancel","中止",x+298,y-273,148,50,20,3);
+                ui.Box(x,y-356,696,69,Night,23,0,A(Slate,.98f));
+                ui.Label(operation+"　・　端末内で処理中　"+Max(0,(int)(Time.realtimeSinceStartupAsDouble-iqBegan))+" 秒",x-74,y-356,507,58,21,Jade);
+                ui.Button("inq.cancel","中止",x+268,y-356,139,52,20,3);
             }
             else if(iqNotice!="")
             {
-                ui.Box(x,y-274,851,62,Night,26);
-                ui.Label(iqNotice,x,y-275,809,53,21,Gold,false,TextAnchor.MiddleCenter,true);
+                ui.Box(x,y-356,696,70,Night,26);
+                ui.Label(iqNotice,x,y-357,658,59,21,Gold,false,TextAnchor.MiddleCenter,true);
             }
         }
         void InquiryHub(float x,float y)
@@ -187,14 +190,43 @@ namespace WorldTree
             ui.Rule(x,y-175,959,Amber);
             for(int i=0;i<iqRanks.Length;i++)
             {
-                int n=iqRanks[i];float h=y-113+i*102;
+                int n=iqRanks[i];
                 bool has=iqReasons!=null&&!string.IsNullOrEmpty(iqReasons[i]);
+                var t=canopy.Lesson(n);
+                string source=iqCites!=null?iqCites[i]??"":"";
+                if(iqRanks.Length==1)
+                {
+                    // Keep the selected paragraph and its source in view while
+                    // the player decides whether to open the original chapter.
+                    bool example=source.EndsWith("#example");
+                    ui.Realm(canopy.fields[n/8].group,x-332,y-24,294,245);
+                    ui.Box(x-332,y-24,294,245,Amber,1,2);
+                    ui.Box(x-332,y-111,292,69,A(Night,.82f));
+                    ui.Label("共鳴  1　"+canopy.fields[n/8].name,x-332,y-111,267,60,22,Foam,true);
+                    ui.Left(IqLesson(n),x-154,y-117,628,69,27,Ink,true);
+                    string citation=example?"本文の例":"考え方";
+                    if(!string.IsNullOrEmpty(source))citation+="　／　"+source;
+                    ui.Left(citation,x-154,y-55,620,44,19,Violet);
+                    ui.Left(example?t.example:t.idea,x-154,y+33,627,137,21,Ink);
+                    ui.Button("inq.preview0","根拠を見る",x-332,y+146,291,59,21,2);
+                    ui.Box(x+161,y+146,634,72,Mist,13);
+                    string guide=has?"AI応答　"+iqReasons[i]:"本文の抜粋　「根拠を見る」で例と見比べよう。";
+                    ui.Left(guide,x-136,y+146,593,66,20,has?Tea:Muted);
+                    continue;
+                }
+                bool two=iqRanks.Length==2;
+                float h=two?y-85+i*166:y-113+i*107;
+                if(two)
+                {
+                    ui.Box(x,h,981,145,i==0?Mist:Sand,14);
+                    ui.Left(string.IsNullOrEmpty(source)?"本文":source,x+327,h-35,167,40,18,Violet);
+                }
                 ui.Circle(x-445,h,55,Violet);
                 ui.Label((i+1).ToString(),x-445,h,53,51,26,Foam,true);
-                ui.Left(IqLesson(n),x-389,h-20,690,46,23,Ink,true);
-                string reason=has?"AI応答　"+iqReasons[i]:"本文　"+FirstLine(canopy.Lesson(n).idea,47);
-                ui.Left(reason,x-389,h+24,724,56,18,has?Tea:Muted);
-                ui.Button("inq.preview"+i,"根拠を見る",x+410,h,175,58,19,2);
+                ui.Left(IqLesson(n),x-389,h-(two?31:22),686,two?58:46,two?25:23,Ink,true);
+                string reason=has?"AI応答　"+iqReasons[i]:"本文　"+FirstLine(t.idea,two?62:47);
+                ui.Left(reason,x-389,h+25,687,two?73:51,two?20:18,has?Tea:Muted);
+                ui.Button("inq.preview"+i,"根拠を見る",x+393,h+(two?17:0),168,58,19,2);
             }
             if(iqRanks.Length==0&&!IqBusy){
                 ui.Label("手掛かりが足りません",x,y-68,935,82,31,Tea,true);
@@ -335,10 +367,27 @@ namespace WorldTree
             ui.Register(id,x,y,964,124);
         }
         string Advice()=>iqLabel switch{
-            "both"=>"二つとも聞き取れたよ。カードで確かめよう。",
-            "missing_a"=>"一つ目の根拠も教えてくれる？","missing_b"=>"二つ目の理由も聞きたいな。",
-            "contradiction"=>"結果と合うかな？　もう一度見せて。",
-            _=>"自分の考えに近いカードを選んでね。"};
+            "both"=>"二つの観点があります。カードで確かめよう。",
+            "missing_a"=>"一つ目の根拠を確認しよう。","missing_b"=>"二つ目の根拠を確認しよう。",
+            "contradiction"=>"記録と違うかも。実験を振り返ろう。",
+            _=>"判定を保留しました。カードで伝えよう。"};
+        string TeachingVoice()
+        {
+            if(iqDuel.Complete)return "わかったよ。教えてくれてありがとう！";
+            if(TransferReady)return iqProfile.again;
+            if(iqAdvice)
+            {
+                if(iqLabel=="contradiction")return iqProfile.challenge;
+                if(iqLabel=="missing_a"&&!iqDuel.SealA)return iqProfile.askA;
+                if(iqLabel=="missing_b"&&!iqDuel.SealB)return iqProfile.askB;
+                if(iqLabel=="both")return "なるほど！ どのカードにその考えが書いてある？";
+                if(iqLabel=="abstain")return "ぼくといっしょに、カードを読んでみようよ。";
+            }
+            if(iqDuel.SealA)return iqProfile.askB;
+            if(iqDuel.SealB)return iqProfile.askA;
+            if(WheelStudy&&TeachBase.Rest==0)return "全部が軸に届くのは、どんなときなの？";
+            return iqProfile.misconceptionJa;
+        }
         void InquiryTeach(float x,float y)
         {
             float l=x-332,r=x+173;
@@ -348,12 +397,13 @@ namespace WorldTree
             InquiryArt.Spirit(ui,new Rect(l-141,y-190,282,208),canopy.fields[Anchor/8].group,
                 (iqDuel.SealA?1:0)+(iqDuel.SealB?2:0),won);
             ui.Box(l,y+79,322,109,Mist,13);
-            ui.Label(won?"わかったよ。教えてくれてありがとう！":TransferReady?"初めての例でも同じように考えられるかな？":iqProfile.misconceptionJa,l,y+78,284,98,20,Ink,false,TextAnchor.MiddleCenter,true);
+            ui.Label(TeachingVoice(),l,y+78,284,98,20,Ink,false,TextAnchor.MiddleCenter,true);
             bool solving=TransferReady&&!won;
             ui.Label(solving?"応用のヒント":iqLabB==null?"教材の例 A":"いまの実験 B",l,y+163,316,44,18,Tea);
             var clue=iqProfile.fieldCode switch{
                 "5.5"=>"告知4日以上・証人2人以上",
-                "6.3"=>"上 ○○×　下 ×○○（○は賛成）",_=>""};
+                "6.3"=>"上 ○○×　下 ×○○（○は賛成）",
+                "1.3" when baseRow.Rest==0=>"基準 A　入力120 W・軸90 W・残り30 W",_=>""};
             bool extra=!solving&&clue.Length!=0;
             ui.Label(solving?"前の記録を閉じたよ。新しい条件を確かめよう。":baseRow.Facts,l,y+(extra?204:217),322,extra?59:80,20,Slate,false,TextAnchor.MiddleCenter,true);
             if(extra)ui.Label(clue,l,y+248,322,34,18,Violet,true);
@@ -400,7 +450,7 @@ namespace WorldTree
                 }
                 if(iqAdvice)
                 {
-                    ui.Label("AI提案　"+Advice(),x+12,y+346,537,80,19,Jade,false,TextAnchor.MiddleCenter,true);
+                    ui.Label("AI判定　"+Advice(),x+12,y+346,537,80,19,Jade,false,TextAnchor.MiddleCenter,true);
                     ui.Button("inq.cards","自分で選ぶ",x+405,y+346,229,60,20,1);
                 }
                 else ui.Label("根拠を一つずつ選ぼう。勝敗はカードと応用で決まります。",x+118,y+347,730,78,20,Foam);

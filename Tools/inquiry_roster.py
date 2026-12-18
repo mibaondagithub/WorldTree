@@ -14,7 +14,7 @@ TEAM = {
     'v0': '수차·다리 입체 전시', 'q4': '물리·토목 응용 검토', 'rt0': '입문 42장 검색용 표기',
     'td5': '수차 연습문 110건', 'qd5': '수차 별도 시험 50건',
 }
-GROUPS = {'p':'일본어 장면과 응용', 'pr':'독립 검토와 평가문', 'd':'실험 계산과 카드',
+GROUPS = {'p':'일본어 장면과 응용', 'pr':'독립 검토와 평가문', 'd':'실험 계산과 카드', 'talk':'개념별 요물의 질문',
           'v':'입체 관찰물', 'ft':'역수업 의미 자료', 'fq':'분야별 교차 검증', 'tc':'독립 연습문'}
 
 
@@ -23,7 +23,7 @@ def git(*args):
 
 
 def audit(revision='HEAD'):
-    expected = set(TEAM) | {t+str(i) for t in GROUPS for i in range(1, 12 if t=='tc' else 8)}
+    expected = set(TEAM) | {t+str(i) for t in GROUPS for i in range(1, {'tc':12,'talk':4}.get(t,8))}
     files = sorted((ROOT/'Builds/Dev/Inquiry/evidence').glob('*.json'))
     rows = [json.loads(p.read_bytes()) for p in files]
     assert expected == {r['name'] for r in rows}, 'Missing or unreviewed receipts'

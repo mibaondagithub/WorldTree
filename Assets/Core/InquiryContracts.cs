@@ -40,6 +40,7 @@ namespace WorldTree
         public string labKind,assumptionJa,resultSchema,fallbackJa,bossJa,misconceptionJa;
         public string[] variants,rubric,transfer,wrong;
         public string experimentJa,questionJa,readoutJa,sourceJa,hintJa;
+        public string askA,askB,challenge,again;
     }
     [Serializable] internal sealed class InquiryKey
     {

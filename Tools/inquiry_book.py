@@ -16,6 +16,18 @@ def build(partial=False):
     book=json.loads(bs)
     routes=read(SRC/'routes.json')
     fields=book['fields']
+    voices={}
+    for page in range(1,4):
+        parts=read(SRC/'Dialogue'/('voices%d.json'%page))
+        assert len(parts)==14
+        for row in parts:
+            code=row['code']
+            assert code not in voices and set(row)=={'code','askA','askB','challenge','again'}
+            lines={key:value for key,value in row.items() if key!='code'}
+            assert len(set(lines.values()))==4
+            assert all(text(line) and 11<=len(line)<=33 for line in lines.values()),code
+            voices[code]=lines
+    assert set(voices)=={t['code'] for t in fields}
     assert len(routes)==len(fields)==42 and book['edition']==2
     assert len({p['fieldCode'] for p in routes})==42
     assert {r["labKind"] for r in routes}==KINDS
@@ -41,7 +53,7 @@ def build(partial=False):
         assert re.fullmatch(r'[\x20-\x7e]+',x['captions'][0])
         anchor=p['anchorLeaf']
         profile="inq."+code+".v1"
-        item=dict(x,**{k:v for k,v in p.items() if k!='batch'},profileId=profile,revision=1,
+        item=dict(x,**voices[code],**{k:v for k,v in p.items() if k!='batch'},profileId=profile,revision=1,
             propId="prop."+code,evidenceIds=[anchor+"#idea",anchor+"#example"])
         key=read(base/'answer.json')
         ok=key['accepted']

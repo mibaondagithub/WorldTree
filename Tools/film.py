@@ -51,6 +51,13 @@ subprocess.run(["xcrun","swift",str(Path(__file__).with_name("Recording.swift"))
 meta=[";FFMETADATA1"]
 markers=[]
 for marker,title in [
+    ("tap inq.open -> Inquiry","探究の手帳"),
+    ("tap inq.observe -> Inquiry","万象の瞳"),
+    ("tap inq.search -> Inquiry","知の共鳴"),
+    ("tap inq.map -> Map","共鳴する星を探す"),
+    ("tap inq.lab -> Inquiry","世界樹研究所"),
+    ("tap inq.teach -> Inquiry","逆授業"),
+    ("tap inq.exit -> Field","旅に戻る"),
     ("tap rdstart -> Courses","学びの枝を選ぶ"),
     ("tap idx -> Courses","ことばで探す"),
     ("tap rdexhibit -> Courses","木霊の体験工房"),

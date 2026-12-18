@@ -324,8 +324,12 @@ namespace WorldTree
                 if(id=="inq.saved"||id=="inq.manual"||id=="inq.keyword"||id=="inq.cards"||id.StartsWith("inq.preview"))CloseRequest();
                 else return true;
             }
-            if(id=="inq.type"){StartTyping();return true;}
-            if(id=="inq.clear"){StopTyping();inqDraft="";StartTyping();return true;}
+            if(id=="inq.type"||id=="inq.clear"||id=="inq.example")
+            {
+                iqAdvice=false;iqLabel="";
+                if(id=="inq.clear"){StopTyping();inqDraft="";}
+                if(id!="inq.example"){StartTyping();return true;}
+            }
             StopTyping();
             switch(id)
             {
