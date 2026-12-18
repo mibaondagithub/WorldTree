@@ -125,7 +125,7 @@ namespace WorldTree
                 film=cam.gameObject.AddComponent<PlayCapture>();
                 film.Begin(proof);
             }
-            if(scenario=="endurance"||scenario=="trek"||scenario=="bridges"||scenario=="landmarks")
+            if(scenario=="endurance"||scenario=="trek"||scenario=="bridges"||scenario=="landmarks"||scenario=="inqCycle"||scenario=="inqMusicFull")
             {
                 perfOrigin=perfNow=Time.realtimeSinceStartupAsDouble;
                 stats=new StreamWriter(Path.Combine(proof,"frames.csv"),false);

@@ -9,6 +9,47 @@ namespace WorldTree
     public sealed partial class Journey
     {
         bool HasButton(string id)=>ui.Hits.Exists(hit=>hit.Key==id);
+        IEnumerator CycleInquiry()
+        {
+            yield return Tap("start");
+            var grade=CaptureWitness();
+            bool enabled=iqFlags!=0;
+            var start=Time.realtimeSinceStartupAsDouble;
+            // Both groups use the same camera and map. The control spends the
+            // remainder looking at the field. Real-time runs include inference.
+            for(int i=0;i<20;i++)
+            {
+                yield return Tap("map");yield return new WaitForSecondsRealtime(1.18f);
+                yield return Drag(new Vector2(ui.X-65,ui.Y+182),new Vector2(165,-51),27);
+                yield return Tap("back");yield return new WaitForSecondsRealtime(1.23f);
+                Expect(page==Page.Field&&HasButton("inq.open")==enabled,"field "+i);
+                int stepStart=iqEvents;
+                if(enabled){
+                    yield return Tap("inq.open");yield return Tap("inq.observe");
+                    if(HasButton("inq.zoom"))yield return Tap("inq.zoom");
+                    yield return ClickIq("inq.capture");
+                    Expect(iqMatch=="prop.1.3"&&iqAttribute!="","repeated image");
+                    yield return Tap("inq.accept");
+                    yield return Tap("inq.search");yield return ClickIq("inq.find");
+                    Expect(iqCites!=null&&Array.IndexOf(iqRanks,19)>=0,"repeated retrieval");
+                    yield return Tap("inq.exit");
+                    Expect(iqSession.discoveries.Count==1&&iqEvents-stepStart==3,"one album entry");
+                }
+                Expect(grade.Unchanged(CaptureWitness())&&page==Page.Field&&!IqBusy&&
+                    !iqSession.Waiting&&!InStudio&&ScorePlaying,"clean return "+i);
+                ProofRow("cycles",(i+1).ToString(),(iqEvents-stepStart).ToString(),
+                    iqSession.discoveries.Count.ToString(),(iqBackend?.BufferedBytes??0).ToString(),
+                    UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong().ToString(),GC.GetTotalMemory(false).ToString());
+                var until=start+30.0*(i+1);
+                while(Time.realtimeSinceStartupAsDouble<until)yield return null;
+            }
+            double elapsed=Time.realtimeSinceStartupAsDouble-start;
+            Expect(elapsed>=600&&grade.Unchanged(CaptureWitness())&&scoreId>0&&ScorePlaying,"ten minutes "+elapsed);
+            iqBackend?.Cancel();
+            yield return null;
+            Expect((iqBackend?.BufferedBytes??0)==0&&iqPending==null&&!iqPhotograph,"no outstanding buffers");
+            yield return Snap("20-return");
+        }
         IEnumerator InquirySwitches()
         {
             yield return Tap("start");

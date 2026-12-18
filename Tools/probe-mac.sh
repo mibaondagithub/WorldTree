@@ -20,7 +20,7 @@ if [[ ${WT_NO_NETWORK:-0} == 1 ]]; then
     run=(/usr/bin/sandbox-exec -p "$profile" "$exe")
     printf '%s\n' "$profile" > "$WT_PROOF/network.sb"
 fi
-if [[ "$WT_CASE" == endurance ]]; then
+if [[ "$WT_CASE" == endurance || "$WT_CASE" == inqCycle ]]; then
     run=(python3 -B Tools/monitor.py "$WT_PROOF" "${run[@]}")
 fi
 "${run[@]}" -screen-fullscreen 0 -screen-width "${4:-1280}" -screen-height "${5:-800}" -logFile "$WT_PROOF/player.log" > "$WT_PROOF/launch.log" 2>&1 || {

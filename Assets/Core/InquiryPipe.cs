@@ -24,6 +24,7 @@ namespace WorldTree
         byte[] buffer;
         int ticket;
         bool warm;
+        internal int BufferedBytes=>buffer?.Length??0;
         public InquiryPipe()
         {
 #if UNITY_STANDALONE_OSX && !UNITY_EDITOR
