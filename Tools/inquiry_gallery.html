@@ -58,6 +58,10 @@ details[open] summary{color:var(--teal)}
 #follow{margin:10px 0;text-align:left;padding:6px 0;color:var(--teal)}
 #proof{margin:0 0 10px}
 #proof a{display:block;margin-top:6px}
+.platform{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0 0 10px;border-bottom:1px solid var(--rule)}
+.platform button{color:#315267;font-size:15px;padding:5px 14px}
+.platform button[aria-pressed=true]{background:#183248;color:#fff}
+.platform small{color:var(--mute);font-size:14px;padding-left:8px}
 table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
 th,td{padding:8px 4px;border-bottom:1px solid var(--rule)}
 td.ok{color:var(--teal)}td.no{color:#a13425}
@@ -79,6 +83,7 @@ article{min-height:345px;padding:clamp(20px,5vw,60px);background:linear-gradient
 article h3{font:600 clamp(22px,2.5vw,32px)/1.6 var(--serif);color:#eed4a3;margin:20px 0}
 article p{max-width:33em;font-size:clamp(16px,1.55vw,21px);line-height:2}
 article small{color:#b4e2d9}
+article .reader{margin:18px 0 0;padding:15px 0 0;border-top:1px solid #688197;color:#e3edf1;line-height:1.7;font-size:15px}
 article ol{padding-left:26px}
 article li{padding-left:7px;margin:8px 0}
 mark{background:#ffe1a4;color:#172e40;border-radius:3px}
@@ -91,7 +96,9 @@ mark{background:#ffe1a4;color:#172e40;border-radius:3px}
 <section id="album">
 <div class="lead"><div><p class="eyebrow" id="position"></p><h1>42개 분야의 탐구</h1></div>
 <div class="controls"><select id="group" aria-label="대분류"></select><button id="prev" aria-label="이전 분야">‹</button><select lang="ja" id="field" aria-label="분야"></select><button id="next" aria-label="다음 분야">›</button></div></div>
-<div class="tabs" aria-label="보기"><button data-step="0">04　정면</button><button data-step="1">측면</button><button data-step="2">01　검색</button><button data-step="8">근거</button><button data-step="3">18　실험 결과</button><button data-step="4">과정</button><button data-step="5">11　역수업</button><button data-step="6">판정</button><button data-step="7">응용</button></div>
+<div class="platform" id="platform" role="group" aria-label="시험 환경" hidden><button id="useMac" aria-pressed="true">Mac</button><button id="usePad" aria-pressed="false">iPad Pro 시뮬레이터</button><small id="modeNote"></small></div>
+<div class="tabs" id="stepsMac" aria-label="Mac 보기"><button data-step="0">04　정면</button><button data-step="1">측면</button><button data-step="2">01　검색</button><button data-step="8">근거</button><button data-step="3">18　실험 결과</button><button data-step="4">과정</button><button data-step="5">11　역수업</button><button data-step="6">판정</button><button data-step="7">응용</button></div>
+<div class="tabs" id="stepsPad" aria-label="시뮬레이터 보기" hidden><button data-touch="0">04　관찰</button><button data-touch="1">01　본문</button><button data-touch="2">18　실험 결과</button><button data-touch="3">11　응용 성공</button></div>
 <div class="layout">
 <figure class="visual"><article id="source" lang="ja" hidden></article><img id="picture" width="1194" height="834" style="height:auto" alt=""><figcaption><span id="caption"></span><a id="original" target="_blank" rel="noopener">원본 열기 ↗</a></figcaption></figure>
 <aside class="info">
@@ -101,7 +108,7 @@ mark{background:#ffe1a4;color:#172e40;border-radius:3px}
 <button id="follow" lang="ja"></button><p class="small" id="why" lang="ja"></p><hr>
 <details id="checks"><summary id="stamp"></summary>
 <table><thead><tr><th>기능</th><th>실시간</th><th>수동</th></tr></thead><tbody id="marks"></tbody></table>
-<p class="small">합성 입력으로 확인한 Mac 빌드 결과. 기능 이름을 누르면 판정 기록이 열린다. 원격 서버 연결을 차단했다.</p>
+<p class="small" id="proofNote"></p>
 <div id="detailsList"></div></details>
 </aside>
 </div></section>
@@ -136,7 +143,15 @@ function link(path,caption){const x=make('a',caption);x.target='_blank';x.rel='n
 $('build').textContent=data.build+'　·　'+data.sha;
 $('group').add(new Option('전체 분야','*'));
 names.forEach((name,i)=>$('group').add(new Option(name,String(i))));
-let code='1.3',step=0;
+let code='1.3',step=0,pad=false;
+const groupOfStep=[0,0,1,2,2,3,3,3,1], macMain=[0,2,3,7];
+const tabletScenes=['저장 관찰 선택','검색으로 찾은 본문','수동 실험','응용 재시도 성공'];
+$('platform').hidden=!fields.every(f=>f.tablet?.length===4);
+$('useMac').onclick=()=>{pad=false;draw()};
+$('usePad').onclick=()=>{pad=true;step=macMain[groupOfStep[step]];draw()};
+document.querySelectorAll('[data-touch]').forEach(tab=>tab.onclick=()=>{
+  step=macMain[Number(tab.dataset.touch)];draw()
+});
 const visible=()=>fields.filter(f=>$('group').value==='*'||String(f.group)===$('group').value);
 function choose(next,keepGroup=true){
   if(!keepGroup)$('group').value='*';
@@ -157,24 +172,35 @@ function draw(){
   $('fieldName').textContent=f.code+'　'+f.name+'　·　'+f.level;
   $('title').textContent=f.title;$('ask').textContent=f.lead;
   document.querySelectorAll('[data-step]').forEach(tab=>button(tab,Number(tab.dataset.step)===step));
-  const isText=step===8;
+  const slot=groupOfStep[step], isText=!pad&&step===8;
+  $('stepsMac').hidden=pad;$('stepsPad').hidden=!pad;
+  button($('useMac'),!pad);button($('usePad'),pad);
+  $('modeNote').textContent=pad?'저장 자료 · 시뮬레이터 터치 시험':'기기 내 모델 · 네트워크 차단';
+  document.querySelectorAll('[data-touch]').forEach(tab=>button(tab,Number(tab.dataset.touch)===slot));
   $('picture').hidden=isText;$('source').hidden=!isText;
   if(isText){
     const ranks=make('ol','');
     f.ranks.forEach(item=>ranks.append(make('li',item)));
-    const p=make('p',''),i=f.excerpt.indexOf(f.quote);
+    const p=make('p',''),i=f.offset;
     p.append(f.excerpt.slice(0,i),make('mark',f.quote),f.excerpt.slice(i+f.quote.length));
+    const passage=s=>s===f.section?p:make('p',f[s]);
     $('source').replaceChildren(make('small','意味検索　・　検索順位'),ranks,make('h3',f.title),
-      p,make('small',f.citation+'　・　'+(f.kind==='focus'?'AI応答':'AI選択')));
+      make('small','考え方'),passage('idea'),make('small','本文の例'),passage('example'),
+      make('small',f.citation+'　・　'+(f.kind==='focus'?'AI応答':'AI選択')));
+    if(f.note){
+      const guide=make('p','함께 읽기　'+f.note,'reader');guide.lang='ko';$('source').append(guide);
+    }
     $('original').href=f.proof['01'];$('original').textContent='검증 기록 ↗';
     $('caption').textContent='게임의 검색 순위와 인용한 원문';
   }else{
-    $('picture').src=f.views[step];$('picture').alt=f.name+'　'+sections[step];
-    $('original').href=f.views[step];$('original').textContent='원본 열기 ↗';
-    $('caption').textContent=sections[step]+'　·　Mac 실행 화면';
+    const file=pad?f.tablet[slot]:f.views[step];
+    const desc=pad?tabletScenes[slot]:sections[step];
+    $('picture').src=file;$('picture').alt=f.name+'　'+desc;
+    $('original').href=file;$('original').textContent='원본 열기 ↗';
+    $('caption').textContent=desc+(pad?'　·　iPad Pro 시뮬레이터':'　·　Mac 실행 화면');
   }
   $('tag').textContent=step===2||isText?'01　知の共鳴':step<2?'04　万象の瞳':step<5?'18　世界樹研究所':'11　逆授業';
-  const content=isText||step===2?[f.citation,f.quote+'。']:step<2?[f.object,f.what]:step<5?[f.plan,f.condition,f.quantity+'　'+f.result.join(' → ')]:[f.boss,f.challenge];
+  const content=slot===1?(pad?['保存資料・ことば検索',f.title]:[f.citation,f.quote+'。']):slot===0?[f.object,f.what]:slot===2?[f.plan,f.condition,f.quantity+'　'+f.result.join(' → ')]:[f.boss,f.challenge];
   $('more').replaceChildren(...content.map(s=>make('p',s)));
   $('follow').textContent='↗　'+f.link+'　'+f.other;
   $('follow').onclick=()=>{step=0;choose(f.link.split('/')[0],false);$('album').scrollIntoView({block:'start'})};
@@ -182,13 +208,14 @@ function draw(){
   $('marks').replaceChildren();
   for(let j=0;j<ids.length;j++){
     const k=ids[j], tr=make('tr',''),title=make('th','');
-    title.append(link(f.proof[k],k+' '+verbs[j]));tr.append(title);
-    for(const state of f.states[k])tr.append(make('td',labels[state],state==='pass'?'ok':'no'));
+    title.append(link(pad?f.touchProof:f.proof[k],k+' '+verbs[j]));tr.append(title);
+    for(const state of (pad?['unsupported','pass']:f.states[k]))tr.append(make('td',labels[state],state==='pass'?'ok':state==='unsupported'?'small':'no'));
     $('marks').append(tr);
   }
   const count=ids.filter(k=>f.states[k].every(t=>t==='pass')).length;
-  $('stamp').textContent='실시간·수동 모두 통과　'+count+' / 4';
-  $('detailsList').replaceChildren(...f.times.map(a=>make('p',steps[a.step]+'　'+a.ms.toLocaleString()+' ms　·　'+a.engine)));
+  $('stamp').textContent=pad?'시뮬레이터 수동 통과　4 / 4':'실시간·수동 모두 통과　'+count+' / 4';
+  $('proofNote').textContent=pad?'시뮬레이터에서 터치로 시험했다. 실제 iPad에서는 아직 확인하지 않았다.':'외부 통신을 차단한 Mac 앱에서 합성 입력으로 확인했다. 기능 이름을 누르면 판정 기록이 열린다.';
+  $('detailsList').replaceChildren(...(pad?[]:f.times.map(a=>make('p',steps[a.step]+'　'+a.ms.toLocaleString()+' ms　·　'+a.engine))));
 }
 const audio=$('sound'),video=$('movieFile');
 document.querySelectorAll('[data-view]').forEach(tab=>tab.onclick=()=>{

@@ -13,6 +13,9 @@ b=book['fields'][a['destination']]['lessons'][7]
 keys=[t['quiz'][k]['key'] for t,k in [(a,0),(b,1),(a,2),(b,0),(a,1)]]
 marker='[/* paired slots */]'
 swift=source.read_text()
+if len(sys.argv)>2 and sys.argv[2].startswith("group"):
+    from fields import source as build_fields
+    swift+='\n'+build_fields(sys.argv[2])
 assert swift.count(marker)==1 and all(k in range(4) for k in keys)
 econ=book['fields'][29]
 assert econ['code']=='5.2' and '機会費用' in econ['lessons'][1]['title']

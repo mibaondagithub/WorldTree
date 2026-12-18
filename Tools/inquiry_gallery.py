@@ -29,7 +29,7 @@ def frame(folder,name):
     return str(path.relative_to(folder.parent.parent))
 
 
-def create(base):
+def create(base,sim=False,preview=None):
     identity_fields=identity(base)
     game=identity_fields['sha']
     def source(file):
@@ -54,7 +54,22 @@ def create(base):
     with (e/'live/passages.tsv').open() as data:
         passages={r[0]:r for r in csv.reader(data,delimiter='\t')}
     assert len(passages)==42
+    notes={}
+    review=ROOT/'docs/beta/INQUIRY_REVIEW.md'
+    if review.is_file():
+        markdown=review.read_text()
+        if game[:7] in markdown and base.name in markdown:
+            for record in markdown.splitlines():
+                if not re.match(r'^\| [1-6]\.\d+ \|',record):continue
+                k,visual,first,second,comment=[s.strip() for s in record.strip('|').split('|')]
+                notes[k]=comment
+            assert set(notes)==set(fields)
     collection=[]
+    if sim:
+        tablet=read(e/'Tablet/ledger.json')
+        assert len(tablet)==336 and all(q['build']==base.name and q['platform']=='iPad Pro Simulator'
+            and q['status']==('unsupported' if q['mode']=='live' else 'pass') for q in tablet)
+        assert len({(q['code'],q['feature'],q['mode']) for q in tablet})==336
     for p in profiles:
         code=p['fieldCode']
         field=fields[code]
@@ -87,7 +102,19 @@ def create(base):
             plan=p['experimentJa'],condition=p['assumptionJa'],quantity=p['readoutJa'],
             result=results[code,'18'][4:6],link=p['linkRef'],other=fields[target]['lessons'][int(tier)]['title'],
             via=p['linkJa'],citation=citation,excerpt=evidence,quote=quote,kind=kind,states=states,times=stages,
-            views=images,proof=references,ranks=ranks))
+            views=images,proof=references,ranks=ranks,section=section,offset=int(offset),
+            idea=lesson['idea'],example=lesson['example'],note=notes.get(code,'')))
+        if sim:
+            info=read(e/'Tablet'/(code+'.json'))
+            assert info['build']==base.name and info['revision']==game and info['source']==p['anchorLeaf']
+            assert not info['deviceInstall'] and info['mode']=='saved'
+            images=[]
+            for key in feature_ids:
+                capture=info['views'][key]
+                rel=frame(e/'Tablet',code+'-'+dict(zip(feature_ids,['exhibit','source','experiment','taught']))[key])
+                assert capture['file']==Path(rel).name and digest(base/rel)==capture['sha256']
+                images.append(rel)
+            collection[-1].update(tablet=images,touchProof='Evidence/Tablet/'+code+'.json')
     audio=read(e/'inqMusic/audio-match.json')
     assert audio['clip']['sha256']==digest(base/'WorldTree-BGM.m4a')
     labels=read(ROOT/'Builds/Dev/Score/tracklist.json')
@@ -100,17 +127,18 @@ def create(base):
     template=Path(__file__).with_name('inquiry_gallery.html').read_text()
     output=template.replace('@@TITLE@@',html.escape(title)).replace('@@DATA@@',
             json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
-    dest=base/'WorldTree-Inquiry.html'
+    dest=(preview or base)/'WorldTree-Inquiry.html'
     if dest.exists():
         assert dest.read_text()==output,'Use an unused release directory'
     else:
         with dest.open('x') as f:f.write(output)
-    print(base.name,len(collection),'fields',sum(len(x['views']) for x in collection),'screens',len(songs),'tracks',digest(dest))
+    print(base.name,len(collection),'fields',sum(len(x['views'])+len(x.get('tablet',[])) for x in collection),'screens',len(songs),'tracks',digest(dest))
 
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('build')
+    ap.add_argument('--tablet',action='store_true')
     args=ap.parse_args()
     assert re.fullmatch('[a-z0-9-]+',args.build)
-    create(ROOT/'Builds/Beta'/args.build)
+    create(ROOT/'Builds/Beta'/args.build,args.tablet)

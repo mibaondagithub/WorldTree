@@ -1,6 +1,6 @@
 """Bind XCUITest attachments to an isolated Simulator run. No device identifiers are copied."""
 from pathlib import Path
-import json, re, shutil, sys
+import json, os, re, shutil, sys
 
 def require(ok, message):
     if not ok:
@@ -23,10 +23,19 @@ def extract(job, sandbox, test):
             require(p.parent==root.resolve() and p.suffix==".png","Unexpected attachment")
             require(p.stat().st_size>30000 and name not in names,"Small or duplicate attachment")
             dest=out/(name+".png")
-            if not dest.exists(): shutil.copyfile(p,dest)
+            if not dest.exists():
+                try: os.link(p,dest)
+                except OSError: shutil.copyfile(p,dest)
             else: require(dest.read_bytes()==p.read_bytes(),"Different run already attached")
             names.add(name)
-    expected={"sky":14,"search":16,"canopy":24,"launch":10,"journey":31,"resume":9,"canal":16,"inquiry":15}[test]
+    if test.startswith("group"):
+        from fields import itinerary
+        expected=4*len(itinerary(test))
+        for jury in range(expected):
+            label=("exhibit","source","experiment","taught")[jury%4]
+            require(("%02d-%s"%(jury+1,label)) in names,"Missing touch evidence "+label)
+    else:
+        expected={"sky":14,"search":16,"canopy":24,"launch":10,"journey":31,"resume":9,"canal":16,"inquiry":15}[test]
     require(sorted(n[:2] for n in names)==["%02d"%n for n in range(1,expected+1)],"Incomplete screenshot set")
     print(len(names),"screens")
     traces=sorted((sandbox/"Documents").glob("ui-*.txt"),key=lambda p:p.stat().st_birthtime)
@@ -63,7 +72,11 @@ def verify(out, test):
     b=read(out/"states2.txt") if (out/"states2.txt").is_file() else []
     print(" -> ".join(pages(a)))
     print(" -> ".join(pages(b)))
-    if test=="inquiry":
+    if test.startswith("group"):
+        from fields import verify_group
+        require(not b,'Single process for each branch')
+        verify_group(a,test,require)
+    elif test=="inquiry":
         require(pages(a)==["Title","Field","Inquiry","Field"] and pages(b)==["Title"],"Enter, return and restart")
         stages=[r for r in a if r["page"]=="Inquiry"]
         steps=[]

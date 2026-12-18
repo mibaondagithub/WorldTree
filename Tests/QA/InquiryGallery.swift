@@ -76,8 +76,25 @@ import WebKit
                             if(!el.offsetWidth||el.naturalWidth!==1194||el.naturalHeight!==834||
                                el.getAttribute('src')!==f.views[i]||get('original').href!==el.src)return 'image '+f.code+'/'+i;
                         }else if(!get('source').offsetWidth||!f.ranks.length||!f.excerpt||
+                            get('source').querySelector('mark').textContent!==f.quote||
+                            !get('source').textContent.includes(f.idea)||!get('source').textContent.includes(f.example)||
+                            (f.note&&!get('source').textContent.includes(f.note))||
                             !get('source').textContent.includes(f.excerpt))return 'text '+f.code;
                         if(document.documentElement.scrollWidth>innerWidth+1)return 'layout '+f.code;
+                    }
+                    if(f.tablet){
+                        get('usePad').click();
+                        if(get('stepsPad').hidden||!get('stepsMac').hidden||
+                           !get('marks').textContent.includes('미지원')||get('detailsList').children.length!==0)return 'platform';
+                        for(let n=0;n<4;n++){
+                            document.querySelector('[data-touch="'+n+'"]').click();
+                            const el=get('picture');
+                            await el.decode();
+                            if(!el.offsetWidth||el.naturalWidth!==1194||el.naturalHeight!==834||
+                               el.getAttribute('src')!==f.tablet[n]||get('original').href!==el.src)return 'touch '+f.code+'/'+n;
+                        }
+                        get('useMac').click();
+                        if(get('stepsMac').hidden||!get('stepsPad').hidden)return 'switch back';
                     }
                     get('follow').click();
                     if(get('field').value!==f.link.split('/')[0])return 'link '+f.code;
@@ -87,7 +104,7 @@ import WebKit
                 await get('picture').decode();return 'ok';
                 """#)
                 try await capture("desk")
-                print("WebKit 42 fields, 336 rendered game images, 42 references and links OK")
+                print("WebKit 42 fields, 336 Mac images, 42 references, links and available simulator images OK")
                 try await run(#"""
                 const get=id=>document.getElementById(id);
                 const tab=id=>document.querySelector('[data-view="'+id+'"]').click();

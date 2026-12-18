@@ -9,6 +9,7 @@ kind=${3:-journey}
 case "$kind" in
     journey) testname=testJourney ;;
     inquiry) testname=testInquiry ;;
+    group[1-6]) testname=testInquiryFields ;;
     canopy) testname=testCanopy ;;
     search) testname=testSearch ;;
     sky) testname=testSky ;;
@@ -35,9 +36,10 @@ import json,sys
 entries=[v for devices in json.load(sys.stdin)["devices"].values() for v in devices if v["udid"]==sys.argv[1]]
 assert len(entries)==1 and entries[0]["name"]=="WorldTree Beta 0.2 QA" and entries[0]["isAvailable"]
 ' "$sim"
-python3 Tests/Tablet/make_project.py "$job"
+python3 -B Tests/Tablet/make_project.py "$job" "$kind"
 xcrun simctl bootstatus "$sim" -b > "$job/boot.log" 2>&1
 xcrun simctl install "$sim" "$app"
+python3 -B Tests/Tablet/bind.py "$build" "$job" "$app" "$(xcrun simctl get_app_container "$sim" "$bundle" app)" "$kind"
 rc=0
 xcodebuild test -project "$job/Tablet.xcodeproj" -scheme Tablet -destination "platform=iOS Simulator,id=$sim" \
     -derivedDataPath "$private/UI" -parallel-testing-enabled NO -jobs 3 \
