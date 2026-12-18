@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import zipfile
 
-from inquiry_receipt import digest, identity
+from inquiry_receipt import digest, identity, proof_files
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCTS = (
@@ -171,9 +171,40 @@ def run(base, record=False):
         assert len(report['legacy'])==14 and len(report['isolated'])==9
         assert len(report['music']['changes'])==6
         assert all(report[k]['seconds']>=600 for k in ('cycleOn','cycleOff'))
-        result['checks']={p:digest(e/p) for p in ('quality.json','verdict/ledger.json','Tablet/checks.json',
+        for trial,run_info in report['music']['sessions']['observed'].items():
+            assert digest(e/trial/'player.log')==run_info['log'],trial
+        result['checks']={p:digest(e/p) for p in ('quality.json','quality.md','verdict/ledger.json','Tablet/checks.json',
             'Tablet/ledger.json','comparison/results.md','comparison/saved-search.md','comparison/confusion.json',
             'comparison/citations.tsv','inqMusic/audio-match.json','scene-audio.json','mix.json','orca.md')}
+        for trial in ('inqMusicFull','inqMusic','inqCycleOff','inqCycleOn','live','manual','routes','demo','vision','valley'):
+            name=trial+'/receipt.json'
+            receipt=read(e/name)
+            assert all(receipt[k]==v for k,v in player.items()), trial
+            assert receipt['files']==proof_files(e/trial),trial
+            result['checks'][name]=digest(e/name)
+        if 'homeLoops' in report['music']:
+            name='idleTitle/receipt.json'
+            receipt=read(e/name)
+            assert all(receipt[k]==v for k,v in player.items()),'idleTitle'
+            assert receipt['intervals']==report['music']['homeLoops']['intervals']
+            assert all(digest(e/'idleTitle'/k)==v for k,v in receipt['files'].items())
+            result['checks'][name]=digest(e/name)
+        for trial in sorted(report['additional']):
+            for item in ('pass.txt','play.log','network.sb'):
+                name=trial+'/'+item
+                result['checks'][name]=digest(e/name)
+        for samples in report['guardian'].get('probes',{}).values():
+            assert digest(e/samples['file'])==samples['sha256']
+            result['checks'][samples['file']]=samples['sha256']
+        if 'trek' in report['music']:
+            walk=report['music']['trek']
+            assert len(walk['pictures'])==42 and report['additional']['trek']['sites']==336
+            captures={pic['file']:pic['sha256'] for pic in walk['pictures'].values()}
+            captures['90-ledger.png']=walk['ledger']
+            for filename,expected in captures.items():
+                path='trek/'+filename
+                assert digest(e/path)==expected,path
+                result['checks'][path]=expected
         recorded(e/'release.json',json.dumps(result,indent=2,ensure_ascii=False)+'\n')
         hashes=result['products']['files'].copy()
         hashes['Evidence/release.json']=digest(e/'release.json')

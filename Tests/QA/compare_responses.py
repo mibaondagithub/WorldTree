@@ -113,7 +113,7 @@ def validate(checker,rows):
     return values
 
 
-def probe(helper,kind,where,checker,items):
+def probe(helper,kind,where,checker,items,summary_only=False):
     assert helper==helper.resolve(strict=True) and helper.name==PRODUCT
     assert where.resolve()==where and not where.exists()
     digest=hashlib.sha256(helper.read_bytes()).hexdigest()
@@ -143,8 +143,21 @@ def probe(helper,kind,where,checker,items):
             else:
                 state="worker-"+str(code)
             row=dict(helper=digest,group=kind,id=qid,seconds=elapsed,check=state,
-                     eligible=elapsed<32 and state=="accepted",model=generated)
-            print(qid,elapsed,state,generated,flush=True)
+                     eligible=elapsed<32 and state=="accepted")
+            if summary_only:
+                # Two known collision patterns in the original guardian check.
+                # These tags explain what was present, not which rule ran first.
+                markers=[]
+                if state=="general-filter":
+                    if re.search("[零一二三四五六七八九十百千万]",generated):
+                        markers.append("kanji-number")
+                    if "移動" in generated:
+                        markers.append("movement-word")
+                row["markers"]=markers
+                print(qid,elapsed,state,markers,flush=True)
+            else:
+                row["model"]=generated
+                print(qid,elapsed,state,generated,flush=True)
             print(json.dumps(row,ensure_ascii=False),file=log,flush=True)
             reports.append(row)
     print("Under 32s with original checks",sum(r["eligible"] for r in reports),"/",len(reports))
@@ -156,6 +169,7 @@ def main():
     p.add_argument("--helper",type=Path)
     p.add_argument("--out",type=Path)
     p.add_argument("--item",type=int,action="append",default=[])
+    p.add_argument("--summary-only",action="store_true",help="Omit model wording from the log and console")
     args=p.parse_args()
     with tempfile.TemporaryDirectory(prefix="wt-synthetic-") as f:
         checker=compile_rules(Path(f))
@@ -173,7 +187,7 @@ def main():
         if args.action=="selftest":
             print("Original C# eligibility checks passed",decisions)
             return
-        probe(args.helper.absolute(),args.action,args.out.absolute(),checker,args.item)
+        probe(args.helper.absolute(),args.action,args.out.absolute(),checker,args.item,args.summary_only)
 
 
 if __name__=="__main__":main()

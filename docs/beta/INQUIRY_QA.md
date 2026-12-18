@@ -53,3 +53,75 @@ B·L에 적용한 음악 기준은 감독이 지정한 여섯 곡의 무작위 �
 - 교재 문장이 중간에 잘리지 않도록 문장 경계와 시작 위치를 검증했다. 5.3 교육과 5.9 기타 사회과학처럼 단독 인용으로 의미가 불충분한 경우 도감의 **근거**에서 앞뒤 개념과 예시를 함께 읽을 수 있다.
 - 손상 색인이 있는 시험용 복사본은 [같은 질문으로 저장 검색](../../Builds/Beta/iq-all42-05-badindex/Evidence/retry/02-keyword.png)으로 넘어갔다. 원본의 색인과 서명은 유지했다. 연속 탭, 사진·실험 지연 응답과 일본어 입력 중 일시정지에서 [중복 적용과 기록 변경을 검사](../../Builds/Beta/iq-all42-05/Evidence/inqInterrupt/play.log)했다.
 - 기존 수호령의 본편 자유 질문 첫 6건 중 4건만 실시간 답변을 채택했다. 철학 6.3과 수학 1.1은 답을 확인하지 못해 각각 [철학](../../Builds/Beta/iq-all42-05/Evidence/spirit/10-saved.png)과 [수학](../../Builds/Beta/iq-all42-05/Evidence/spirit/13-saved.png)에서 저장 표기를 확인했다. 4개 신규 기능의 성공 건수와 따로 관리한다.
+
+## 음악이 이어지는지 확인한 방법
+
+1. [전곡 재생 로그](../../Builds/Beta/iq-all42-05/Evidence/inqMusicFull/play.log)에서 앱에 넣은 여섯 곡을 건너뛰지 않고 672.29초 동안 추적했다. 홈 → 6 → 5 → 3 → 1 → 2 → 4 → 3 → 홈 순이었다. 번호는 [여행곡 목록](INQUIRY_PLAY.md)의 순서다. 각 곡이 끝나기 2.148~2.256초 전에 다음 곡이 시작됐다. 한 바퀴가 끝나고 곡 4 다음에 곡 3이 나왔으며, 탐구와 일시정지 화면을 거쳐 홈의 늴리리야 inst로 돌아왔다. [게임의 40,132프레임](../../Builds/Beta/iq-all42-05/Evidence/inqMusicFull/frames.csv) 중 두 음악 소스가 동시에 멈춘 프레임은 0개였다.
+2. [짧은 출력 녹음](../../Builds/Beta/iq-all42-05/Evidence/inqMusic/audio-match.json)은 곡 끝으로 이동하는 별도 시험에서 뽑았다. 홈을 포함한 9개 재생 표본 모두 지정한 원곡과 가장 가까웠다. [전환 8구간](../../Builds/Beta/iq-all42-05/Evidence/mix.json)을 10ms씩 나눈 1,692개 구간 중 –100dBFS 미만 0개, 가장 작은 값 –86.75dBFS였다. 전곡 세션의 전체 파형을 녹음한 것은 아니다.
+3. [게임에서 쓰는 추첨 코드](../../Assets/Core/ScoreBag.cs)로 12,800바퀴, 76,800회 뽑았다. 한 바퀴에 중복이 없고 바퀴 경계의 연속 중복도 없었다. 720가지 순서를 모두 관측했다. 모든 순서의 확률이 완전히 같다는 주장은 하지 않는다.
+
+## 지도 왕복과 로컬 추론의 성능
+
+[측정치와 단계별 응답 시간](../../Builds/Beta/iq-all42-05/Evidence/quality.md) · [끄기 20회](../../Builds/Beta/iq-all42-05/Evidence/inqCycleOff/cycles.tsv) · [켜기 20회](../../Builds/Beta/iq-all42-05/Evidence/inqCycleOn/cycles.tsv) · [검증 자료](../../Builds/Beta/iq-all42-05/Evidence/quality.json)
+
+같은 Mac에서 외부 통신을 차단한 채 1194×834로 측정했다. 30초마다 지도를 열고 돌리고 닫았다. 두 번째 세션은 필드로 돌아올 때마다 수차를 찍고 도감에 등록한 뒤 관련 장과 근거를 검색했다. 20회 동안 도감의 수차는 한 항목을 유지했다. 두 세션 모두 복귀 시점의 성적과 위치가 유지됐고, 시작 3초 이후 음악 소스의 동시 중단을 관측하지 않았다.
+
+| 조건 | 길이 | 평균 fps | p95 프레임 시간 | 3초 뒤 33.33ms 초과 | 게임 최대 RSS | 게임과 자식의 합산 최대 RSS |
+|---|---:|---:|---:|---:|---:|---:|
+| 탐구 끄기 | 601.72초 | 59.68 | 17.21ms | 지도 1회 | 397.5MiB | 397.5MiB |
+| 탐구 켜기 | 601.70초 | 59.69 | 17.21ms | 필드 2회 | 410.0MiB | 3,849.4MiB |
+
+게임 시작 직후 홈에서 각 1회 100ms를 넘겼다. 끄기 181.97ms, 켜기 164.91ms였다. 3초 이후의 가장 긴 프레임은 각각 43.14ms, 43.42ms였고 탐구 화면 3,326프레임의 최장 시간은 31.87ms였다. 두 조건 모두 평균과 p95가 30fps 목표를 충족했다. 열 상태는 5초 간격으로 각 120번 관측한 범위에서 모두 정상이다. RSS에는 공유 페이지가 중복될 수 있다. 이 두 사례로 다른 기기나 장시간 플레이의 성능을 보장할 수 없다.
+
+[응답을 읽는 코드](../../Assets/Core/InquiryPipe.cs)의 `BufferedBytes`는 배열 용량이다. 측정 코드가 복귀 시 용량도 0으로 가정해 이를 정정했다. 켜기 20회의 복귀 시점에 매번 65,536바이트였고 마지막 취소 뒤 0이었다. 촬영 요청과 대기 중인 응답도 남지 않았다. [동일 소스의 별도 검사](../../Builds/Beta/iq-all42-05/Evidence/pipe.ExD6ASpd/result.txt)는 합성 콜백을 사용해 요청 복사본과 응답의 사용 범위를 확인했다. 정상 처리, 전달 오류와 파싱 예외를 포함한 일곱 차례 모두 비워졌다. 이 검사는 `bash Tools/test-inquiry-bytes.sh iq-all42-05`로 재현한다. 실제 모델을 쓴 횟수에는 넣지 않았다.
+
+수차 시연과 전 분야 여정에서 각 세션의 첫 번째 촬영 결과는 중앙값 1.654초, 이후는 0.465초였다. 역수업 판정은 반복 41건의 중앙값 1.929초, p95는 4.037초였다. 실제 화면에서 기다리는 시간이며 단계별 표본과 제한 시간은 위 상세 표에 있다. 실시간 기능의 취소와 저장 자료 전환을 유지했다.
+
+## 도보로 본 전 분야와 리듬
+
+[42개 분야별 화면과 여행곡](../../Builds/Beta/iq-all42-05/Evidence/quality.md#도보와-여행곡) · [순회 직후의 기록](../../Builds/Beta/iq-all42-05/Evidence/trek/90-ledger.png) · [전이 없는 경로](../../Builds/Beta/iq-all42-05/Evidence/trek/play.log)
+
+검증용 새 세션에서 가상 조이스틱을 누른 채 첫 분야는 맨 위로, 두 번째는 맨 아래로 이동하는 순서를 반복했다. 42개 분야를 거쳐 첫 지점으로 복귀했다. 18분 1.79초가 걸렸다. 336개 지점에 방문했고 푼 문제와 사용한 전이문은 0개였다. 42개 연결을 모두 미리 준비했다. 다리 통과 시점의 앞뒤 약 0.45초에서 구한 최장 프레임 시간은 중앙값 20.796ms, p95 22.239ms, 최대 23.479ms였다.
+
+도보 순회의 64,546프레임에서 음악 소스가 모두 멈춘 경우는 없었다. 42개 다리 모두 경계 직전과 직후의 곡이 같았고, 곡이 바뀐 열 번은 이전 곡이 2.218~2.260초 남았을 때였다. 순서는 1 → 2 → 3 → 5 → 6 → 4 → 3 → 6 → 2 → 4 → 5였다.
+
+같은 Mac 앱에서 시작해 끝낸 46개 시험을 모아 첫 여행곡을 대조했다. 1번부터 6번까지 각각 4·8·8·7·9·10회였다. 여행곡이 시작된 기록은 129건이며 여섯 곡을 모두 뽑은 8묶음과 일부만 재생한 묶음에서 연속 중복 및 묶음 안 중복이 없었다. 곡 끝으로 이동한 짧은 시험도 포함한다.
+
+## 홈 반복과 수호령 추가 확인
+
+- [홈 대기 시험](../../Builds/Beta/iq-all42-05/Evidence/idleTitle/receipt.json)은 학습 기록을 격리하고 외부 통신을 막은 새 창에서 진행했다. 시작 후 조작을 하지 않았다. 113.653초, 113.522초 간격으로 같은 반주가 총 세 번 시작했다. 자동으로 여행곡을 틀지 않았다. 이 값은 0.1초 간격으로 시작 기록을 읽은 시각의 차이다. 두 번째 반복까지 확인하고 시험 창을 정상 종료했다. `python3 -B Tools/inquiry_home.py iq-all42-05 local-home-02`로 되풀이할 수 있다.
+- 본편에서 동일한 6개 합성 질문으로 [첫 번째](../../Builds/Beta/iq-all42-05/Evidence/spirit/play.log)·[두 번째](../../Builds/Beta/iq-all42-05/Evidence/spirit2/play.log)·[세 번째](../../Builds/Beta/iq-all42-05/Evidence/spirit3/play.log) 세션을 열었다. 매번 4건을 실시간으로 채택하고 2건을 저장 힌트로 처리했다. [취소·시간 초과 시험](../../Builds/Beta/iq-all42-05/Evidence/interrupt/play.log)에서는 이전 요청을 취소하고 별도 요청에 시간 초과를 주입했다. 이후 새 요청에서 6,411ms로 답하고, 세션 재시작 뒤 지난 답변이 남지 않았다.
+- 같은 실행본의 수호령에 합성 질문만 별도로 전송했다. [본편과 동일한 여섯 질문](../../Builds/Beta/iq-all42-05/Evidence/guardian-main.jsonl)은 4건 채택됐다. 이때 제외된 철학 응답에서 한자 숫자가, 수학 응답에서 이동 표현이 감지됐다. 모두 일반 검사에서 막힐 수 있는 표현이다. [다른 분야](../../Builds/Beta/iq-all42-05/Evidence/guardian-held.jsonl)는 1/6, [서장](../../Builds/Beta/iq-all42-05/Evidence/guardian-valley.jsonl)은 2/2가 기준을 충족했다. 게임에서 제외된 원문과 동일하다고 가정하지 않았다. 기존 수호령이 자유 질문에 항상 새로운 답을 주지는 못한다. 원래 정답 노출·조작 지시 차단 규칙은 유지했다.
+- 진단 명령은 아래와 같다. `--summary-only`는 판정·시간·필터 유형을 남기며 모델 문장은 기록하지 않는다. 결과 파일은 매번 새 경로에 쓴다.
+
+```sh
+base=Builds/Beta/iq-all42-05
+for part in main held valley; do
+    python3 -B Tests/QA/compare_responses.py "$part" --summary-only \
+        --helper "$base/Mac/WorldTree.app/Contents/Helpers/TreeTutor" \
+        --out "$base/Evidence/repeat-02-$part.jsonl"
+done
+```
+
+## 기록을 확인하거나 별도 세션을 재현하려면
+
+원래 Mac의 저장소 루트에서 실행한다. 실행 중인 게임은 건드리지 않는다. [실행본 목록과 해시](../../Builds/Beta/iq-all42-05/Evidence/release.json), [SHA256SUMS](../../Builds/Beta/iq-all42-05/SHA256SUMS)는 개인 파일과 함께 로컬에 보관한다. 검사 대상은 이 폴더에 고정한 `1412f6b` 실행본이다. 검증 도구와 문서는 이 커밋 이후에도 갱신했다.
+
+```sh
+base=Builds/Beta/iq-all42-05
+"$base/Play-Inquiry.command" --check
+python3 -B Tools/inquiry_release.py iq-all42-05 --record
+(cd "$base" && shasum -a 256 -c SHA256SUMS)
+```
+
+같은 검증 자료로 다시 계산할 때는 `python3 -B Tools/inquiry_quality.py iq-all42-05`로 원본 프레임, 요청 시간, 음원 순서와 복귀 기록을 읽는다. 별도 Mac 사본과 손상 색인 시험용 사본이 원래 경로에 있어야 한다. `python3 -B Tools/inquiry_tablet.py iq-all42-05 --regular`는 기존 시뮬레이터 앱과 저장한 XCUITest 증거를 대조한다. 실물 기기를 조작하지 않는다.
+
+아래는 수차 시연을 새로 두 번 실행하는 예다. 두 명령 모두 게임의 외부 통신을 차단한다. 첫 번째는 로컬 모델이 필요하고, 두 번째는 모델을 쓰지 않는다. 각 실행은 이전에 사용하지 않은 기록 이름이 필요하다. 가상 터치로 장면을 이동하는 동안 다른 게임 창을 열지 않는다.
+
+```sh
+base=Builds/Beta/iq-all42-05
+WT_NO_NETWORK=1 bash Tools/probe-mac.sh "$base" local-demo-02 inqDemo 1194 834
+WT_NO_NETWORK=1 WT_INQUIRY_SAVED=1 bash Tools/probe-mac.sh "$base" local-saved-02 inqSaved 896 630
+```
+
+여섯 곡을 자연 재생할 때는 `WT_NO_NETWORK=1 bash Tools/probe-mac.sh "$base" local-music-02 inqMusicFull 896 630`을 실행한다. 별도의 모델 비교는 `bash Tools/inquiry_experiment.sh iq-all42-05 repeat-01 all`로 실행한다. 가중치, 로컬 추론 환경과 개인 음원은 공개하거나 저장소에 추가하지 않았다. 빌드 폴더를 옮기는 경우 Mac ZIP과 원본 Mac의 실시간 경로에 차이가 있다.
