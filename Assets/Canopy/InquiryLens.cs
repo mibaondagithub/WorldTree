@@ -1,0 +1,93 @@
+using System;
+using UnityEngine;
+using static WorldTree.Silk;
+
+namespace WorldTree
+{
+    // A second, touch-driven look at the two immutable measurements. No
+    // inference, progress changes or scene simulation occur on this page.
+    public sealed partial class Journey
+    {
+        string LensTitle=>iqProfile.labKind switch{
+            "GRAPH"=>"道筋を再生","DATA"=>"集計表を開く","SOURCE"=>"証拠を並べる",
+            "RULE"=>"条件をたどる","FORM"=>"重ねて見る",_=>"目盛りを比べる"};
+        static string VerdictText(string value)=>value switch{
+            "supported"=>"支持","contradicted"=>"反証","undecided"=>"保留",_=>""};
+        string CellAt(Reading row)=>iqStep<row.Cells.Length?row.Cells[iqStep]:"—";
+        void DrawLens(float x,float y)
+        {
+            string type=iqProfile.labKind;
+            ui.Left(MethodName()+"　・　"+iqProfile.readoutJa,x-473,y-245,681,61,28,Ink,true);
+            ui.Button("inq.fold","比較に戻る",x+371,y-245,227,56,21,2);
+            ui.Rule(x,y-204,945,Amber);
+            double max=Math.Max(Math.Abs(iqLabA.Value)+iqLabA.Rest,Math.Abs(iqLabB.Value)+iqLabB.Rest);
+            LensRow(x,y-100,false,type,iqLabA,iqProfile.variants[0],max);
+            LensRow(x,y+94,true,type,iqLabB,iqStyle,max);
+            ui.Rule(x,y+194,945,Amber);
+            string which=CellAt(iqLabA)==CellAt(iqLabB)?"同じ記録":"異なる記録";
+            if(type=="SOURCE")which="資料を確かめる";
+            if(type=="FORM")which=CellAt(iqLabA)==CellAt(iqLabB)?"一致する部分":"違う部分";
+            ui.Left((iqStep+1)+" / "+StepCount+"　"+which,x-471,y+235,304,64,20,Violet,true);
+            ui.Label("A　"+CellAt(iqLabA),x+3,y+235,321,70,24,Slate,true,TextAnchor.MiddleCenter,true);
+            ui.Label("B　"+CellAt(iqLabB),x+319,y+235,307,70,24,Tea,true,TextAnchor.MiddleCenter,true);
+            ui.Button("inq.before","〈　前へ",x-361,y+349,257,61,23,4);
+            ui.Button(iqReplay?"inq.hold":"inq.replay",iqReplay?"ここで止める":"初めから再生",x,y+349,324,65,23,1);
+            ui.Button("inq.after","次へ　〉",x+361,y+349,257,61,23,4);
+        }
+        void LensRow(float x,float y,bool second,string type,Reading row,string label,double max)
+        {
+            var ink=second?Tea:Slate;
+            ui.Box(x,y,963,180,second?Mist:Sand,16);
+            ui.Circle(x-433,y-42,54,ink);
+            ui.Label(second?"B":"A",x-433,y-42,51,52,26,Foam,true);
+            ui.Left(label,x-385,y-59,408,52,20,Ink,true);
+            ui.Left(row.Facts,x+29,y-52,426,66,20,ink);
+            bool bars=type=="QUANT"||type=="DATA";
+            if(bars)
+            {
+                float width=(float)(Math.Abs(row.Value)/Math.Max(.00001,max))*517;
+                if(WheelStudy)
+                    InquiryArt.Power(ui,new Rect(x-382,y-18,517,22),row.Value,row.Rest,max);
+                else
+                {
+                    ui.Box(x-123.5f,y-7,517,19,A(ink,.13f),5);
+                    if(width>.5f)ui.Box(x-382+width/2,y-7,width,19,ink,5);
+                    for(int j=1;j<10;j++)ui.Box(x-382+51.7f*j,y-7,2,16,A(Foam,.66f));
+                }
+                ui.Label(WheelStudy?row.Amount+"　残り "+Reading.Number(row.Rest)+" W":row.Amount,
+                    x+299,y-6,301,40,21,ink,true);
+            }
+            if(type=="SOURCE")
+            {
+                string state=VerdictText(row.Verdict);
+                ui.Box(x-433,y+33,78,44,ink,8);
+                ui.Label(state,x-433,y+33,75,43,20,Foam,true);
+            }
+            float step=840f/StepCount;
+            float cy=y+(bars?47:31);
+            bool nodes=type=="GRAPH",form=type=="FORM";
+            if(nodes)ui.Line(x-381+step*.5f,cy,x-381+step*(row.Cells.Length-.5f),cy,4,A(ink,.62f));
+            for(int j=0;j<StepCount;j++)
+            {
+                float cx=x-381+step*(j+.5f);
+                bool active=j==iqStep,empty=j>=row.Cells.Length;
+                string value=empty?"—":row.Cells[j];
+                bool same=j<iqLabA.Cells.Length&&j<iqLabB.Cells.Length&&iqLabA.Cells[j]==iqLabB.Cells[j];
+                var face=active?ink:empty?A(ink,.08f):Foam;
+                var fg=active?Foam:empty?Muted:Ink;
+                float w=step-(nodes?23:8),h=bars?58:73;
+                if(nodes&&j>0&&!empty)ui.Label("›",cx-step/2,cy,20,36,22,ink,true);
+                if(form&&same&&!active)face=A(Tea,.11f);
+                ui.Box(cx,cy,w,h,face,nodes?24:9);
+                if(active)ui.Star(cx,cy-h/2,14,Amber);
+                if(type=="RULE"&&!empty)
+                {
+                    ui.Label((j+1).ToString(),cx,cy-19,w-7,25,15,active?Gold:Tea,true);
+                    ui.Label(value,cx,cy+10,w-6,47,20,fg,true,TextAnchor.MiddleCenter,true);
+                }
+                else ui.Label(value,cx,cy,w-7,h-7,21,fg,true,TextAnchor.MiddleCenter,true);
+                if(form&&!same&&!empty)ui.Box(cx,cy+h/2-4,w-16,4,Amber,2);
+            }
+        }
+    }
+}

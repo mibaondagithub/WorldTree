@@ -143,6 +143,17 @@ namespace WorldTree
             bool lab=live?modelLab:measured&&!iqAiLab;
             ProofRow("journey",code,"18",Mark(lab),iqChange,iqLabA.Amount,iqLabB.Amount,iqAiLab?"model":"manual");
             if(!lab||Environment.GetEnvironmentVariable("WT_IQ_ART")=="1")yield return Snap(code+"-lab");
+            int beforeLens=iqEvents;
+            yield return Tap("inq.lens");InspectIq();
+            Expect(iqLens&&iqStep==0,"comparison trace begins");
+            if(iqReplay)yield return Tap("inq.hold");
+            yield return Tap("inq.after");InspectIq();
+            Expect(iqStep==1&&StepCount>1,"next measurement");
+            if(Environment.GetEnvironmentVariable("WT_IQ_ART")=="1")yield return ProofSnap(code+"-trace");
+            yield return Tap("inq.before");
+            yield return Tap("inq.fold");
+            Expect(!iqLens&&iqStep==0&&iqMeasured&&iqOpened&&iqEvents==beforeLens,"evidence only");
+            ProofRow("trace",code,p.labKind,StepCount.ToString(),"pass");
             yield return Tap("inq.teach");InspectIq();
             string label="cards";
             if(live)

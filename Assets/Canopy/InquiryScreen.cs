@@ -236,6 +236,7 @@ namespace WorldTree
             "QUANT"=>"量と単位","FORM"=>"形とリズム","SOURCE"=>"史料と解釈",_=>"比較"};
         void InquiryLab(float x,float y)
         {
+            if(iqLens&&iqMeasured){DrawLens(x,y);return;}
             bool trial=iqPending!=null&&(iqPending.step=="compare"||iqPending.step=="explain");
             ui.Left(MethodName()+"　・　"+canopy.Lesson(Anchor).title,x-471,y-249,716,65,28,Ink,true);
             if(!IqBusy)ui.Button("inq.detail","資料を広げる",x+384,y-249,209,53,20,2);
@@ -252,17 +253,18 @@ namespace WorldTree
                     string who=iqAiLab&&iqExplain!=""?"AIの着眼点　":"保存資料　";
                     string note=iqAiLab&&iqExplain!=""?iqExplain:iqMeasuredVariant==1?iqProfile.fallbackJa:iqProfile.sourceJa;
                     ui.Left(iqPair,x-468,y+162,942,70,20,Violet);
-                    ui.Left(who+note,x-468,y+232,939,78,21,Ink);
+                    ui.Label(who,x-392,y+230,172,74,20,Tea,true,TextAnchor.MiddleCenter,true);
+                    ui.Left(note,x-288,y+230,756,90,20,Ink);
                 }
                 else if(!trial)
                 {
-                    string guess=iqGuess==0?"変わる":"変わらない";
-                    ui.Label("予想　「"+iqProfile.readoutJa+"」は"+guess+"。　A と B を見比べよう。",x,y+174,937,67,21,Ink);
+                    ui.Label("予想　・　"+iqProfile.readoutJa+"　「"+PredictionList[iqGuess]+"」　　A と B を見比べよう。",x,y+174,937,67,21,Ink);
                     ui.Label(iqProfile.assumptionJa,x,y+235,948,62,19,Muted);
                 }
-                ui.Button("inq.redo","条件を変える",x-331,y+349,309,61,22,4);
-                if(iqOpened&&Has(InquiryFeatures.Teach))ui.Button("inq.teach","この結果で逆授業へ",x+284,y+349,390,65,23,1);
-                else if(!trial)ui.Button("inq.hub","探究の手帳へ",x+295,y+349,316,59,22,4);
+                ui.Button("inq.redo","条件を変える",x-360,y+349,278,61,22,4);
+                if(iqOpened)ui.Button("inq.lens",LensTitle,x-43,y+349,313,61,21,2);
+                if(iqOpened&&Has(InquiryFeatures.Teach))ui.Button("inq.teach","この結果で逆授業へ",x+328,y+349,348,65,23,1);
+                else if(!trial)ui.Button("inq.hub","探究の手帳へ",x+328,y+349,316,59,22,4);
                 return;
             }
             ui.Left("基準 A　　"+iqProfile.variants[0],x-470,y-162,932,68,23,Tea);
@@ -287,9 +289,11 @@ namespace WorldTree
                 ui.Button("inq.head","落差　"+iqHeadList[iqHead]+" m",x,y-5,290,52,21,iqCustom?1:0);
                 ui.Button("inq.eff","効率　"+iqEffList[iqEff]+" %",x+327,y-5,290,52,21,iqCustom?1:0);
             }
-            else ui.Left(IqLevel<2?iqProfile.detailJa:iqProfile.assumptionJa,x-469,y-5,942,74,20,Slate);
-            ui.Left("予想　「"+iqProfile.readoutJa+"」は？",x-469,y+70,463,69,23,Ink,true);
-            for(int i=0;i<2;i++)ui.Button("inq.guess"+i,i==0?"変わる":"変わらない",x+113+i*242,y+69,222,57,21,iqGuess==i?1:0);
+            else ui.Left(iqProfile.assumptionJa,x-469,y-5,942,74,20,Slate);
+            ui.Left("予想　・　"+iqProfile.readoutJa,x-469,y+70,330,69,22,Ink,true);
+            string[] choices=PredictionList;
+            float pitch=613f/choices.Length;
+            for(int i=0;i<choices.Length;i++)ui.Button("inq.guess"+i,choices[i],x-133+pitch*(i+.5f),y+69,pitch-11,58,20,iqGuess==i?1:0);
             if(live)
             {
                 IqType(x-100,y+191,756,"変えたい条件を入力");

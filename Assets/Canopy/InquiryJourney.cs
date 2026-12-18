@@ -176,6 +176,7 @@ namespace WorldTree
                 }
             }
             double t=Time.realtimeSinceStartupAsDouble;
+            TickTrace(t);
             if(iqPending!=null)
             {
                 if(page!=Page.Inquiry||quiet||iqOffline||iqSession.Expired(t)){FailIq("時間切れ・手元の資料を使えます");return;}
@@ -312,6 +313,7 @@ namespace WorldTree
             if(id=="back"||id=="inq.hub")
             {
                 if(editing&&id=="back"){StopTyping();return true;}
+                if(iqPage==InquiryPage.Lab&&iqLens&&id=="back"){iqLens=iqReplay=false;dirty=true;return true;}
                 if(iqPage==InquiryPage.Hub)ExitInquiry();
                 else if((iqPage==InquiryPage.Preview||iqPage==InquiryPage.Detail)&&id=="back")ViewInquiry(iqReturn);
                 else ViewInquiry(InquiryPage.Hub);
