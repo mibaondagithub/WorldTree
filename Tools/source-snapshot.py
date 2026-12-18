@@ -63,6 +63,8 @@ def source_paths(revision):
                  "Tools/calibrate_inquiry.py","Tools/calibrate_concepts.py","Tools/check_inquiry_search.py",
                  "Tools/probe-mac.sh","Tools/monitor.py","Tools/film.py","Tools/Recording.swift",
                  "Tools/inquiry_runtime.py","Tools/check_inquiry_controls.py","Tools/inquiry_music_proof.py",
+                 "Tools/check_inquiry_dialogue.py","Tools/inquiry_separation.py","Tools/inquiry_gallery.py",
+                 "Tools/inquiry_gallery.html","Tests/QA/InquiryGallery.swift",
                  "Tools/inquiry_quality.py","Tools/play-inquiry.command","Tests/QA/proof.py","Tests/QA/edges.py",
                  "Tests/QA/scope.py","Tools/performance.py",
                  "Tools/probe-inquiry-index.sh","Tools/probe-simulator.sh","Tests/Tablet/WorldTreeUITests.swift",

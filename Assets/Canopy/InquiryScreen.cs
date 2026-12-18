@@ -395,10 +395,11 @@ namespace WorldTree
             bool won=iqDuel.Complete;
             var baseRow=TeachBase;
             ui.Label(iqProfile.bossJa,l,y-231,341,69,27,Ink,true);
-            InquiryArt.Spirit(ui,new Rect(l-141,y-190,282,208),canopy.fields[Anchor/8].group,
+            InquiryArt.Spirit(ui,new Rect(l-137,y-201,274,198),canopy.fields[Anchor/8].group,
                 (iqDuel.SealA?1:0)+(iqDuel.SealB?2:0),won);
-            ui.Box(l,y+79,322,109,Mist,13);
-            ui.Label(TeachingVoice(),l,y+78,284,98,20,Ink,false,TextAnchor.MiddleCenter,true);
+            ui.Shape(Form.Diamond,l,y+5,20,21,Mist);
+            ui.Box(l,y+71,336,132,Mist,15);
+            ui.Label(TeachingVoice(),l,y+71,312,121,22,Ink,false,TextAnchor.MiddleCenter,true);
             bool solving=TransferReady&&!won;
             ui.Label(solving?"応用のヒント":iqLabB==null?"教材の例 A":"いまの実験 B",l,y+163,316,44,18,Tea);
             var clue=iqProfile.fieldCode switch{
@@ -451,6 +452,7 @@ namespace WorldTree
                 }
                 if(iqAdvice)
                 {
+                    ui.Box(x+10,y+346,544,69,A(Night,.92f),18);
                     ui.Label("AI判定　"+Advice(),x+12,y+346,537,80,19,Jade,false,TextAnchor.MiddleCenter,true);
                     ui.Button("inq.cards","自分で選ぶ",x+405,y+346,229,60,20,1);
                 }

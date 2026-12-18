@@ -42,6 +42,15 @@ hints={s.split("mode=")[1].split()[0] for s in eventlog if (" WT hint " in s or 
 if any(" WT tap saved -> Tutor" in s for s in eventlog):
     hints.add("saved")
 legend=({"saved"}==hints and "保存済みヒント" or {"live"}==hints and "端末内で生成した応答" or "ゲーム内の表示を参照")
+if header[3]=="inqDemo":
+    with (d/"stages.tsv").open() as trace:
+        runs=list(csv.reader(trace,delimiter="\t"))
+    assert [a[2] for a in runs]=="see lookup reasons offer compare explain teach".split()
+    assert all(a[4] and a[5] and int(a[9])>0 for a in runs)
+    legend="端末内 AI　・　実測 7 回"
+elif header[3]=="inqSaved":
+    assert not (d/"stages.tsv").exists()
+    legend="手動操作　・　保存済み資料"
 strip=out.with_suffix(".label.png")
 chapters=out.with_suffix(".chapters")
 if chapters.exists() or strip.exists():

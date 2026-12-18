@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>@@TITLE@@ · 42개 분야 탐구 도감</title>
+<style>
+:root{--navy:#12283e;--sky:#213e57;--paper:#faf7ee;--rule:#d4cbaf;--gold:#ead09b;--teal:#006c65;--ink:#183248;--mute:#506579;--serif:"Hiragino Mincho ProN","Yu Mincho","AppleMyungjo",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);word-break:keep-all;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Apple SD Gothic Neo",sans-serif}
+:lang(ja){word-break:normal;line-break:strict}
+button,input,select{font:inherit;color:inherit}
+button,select{min-height:44px;cursor:pointer}
+button{background:none;border:0;padding:6px 12px;font-weight:550;border-radius:6px}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #db8743;outline-offset:3px}
+h1,h2,h3,p,ul,figure{margin:0}
+a{color:var(--teal)}
+header{background:var(--navy);color:#fff4dc;border-bottom:3px double #b3955e}
+.bar{width:min(1390px,95%);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:12px}
+.wordmark{font:600 clamp(14px,1.8vw,21px)/1.55 var(--serif);letter-spacing:.015em}
+.wordmark sup{font:14px -apple-system,sans-serif;color:var(--gold)}
+nav{display:flex;gap:4px}
+nav button{color:#c8d7e7;border:1px solid transparent}
+nav button[aria-pressed=true]{color:var(--gold);border-color:#9b8462;border-radius:25px;background:#223e54}
+main{width:min(1350px,94%);margin:auto;padding:28px 0}
+.lead,.controls,.tabs,.bottom{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.11em;color:var(--teal)}
+h1{font-size:clamp(24px,2.5vw,34px);letter-spacing:-.035em}
+.lead{margin-bottom:21px}
+.controls{justify-content:flex-start}
+.controls>*{border:1px solid #bfb8a5;background:#fffdf7;border-radius:8px;padding:8px 12px;min-height:46px}
+select{max-width:100%}
+#field{max-width:22em}
+.controls button{width:47px;font-size:22px;line-height:1}
+.tabs{justify-content:flex-start;gap:3px;padding:7px 0 12px}
+.tabs button{color:#415b71;border-radius:30px}
+.tabs button[aria-pressed=true],.solid{background:var(--teal);color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1.79fr) minmax(320px,1fr);gap:32px;align-items:start}
+.visual,.theatre{background:#13293e;color:var(--paper);border-radius:10px;box-shadow:0 8px 18px #19354614;overflow:hidden;position:relative}
+.visual img,video{width:100%;display:block;aspect-ratio:1194/834;object-fit:contain}
+figcaption{background:var(--navy);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:14px}
+figcaption a{color:var(--gold);white-space:nowrap;min-height:36px;display:flex;align-items:center}
+.info{padding-top:2px}
+.info h2{font:650 clamp(23px,2.4vw,32px)/1.45 var(--serif);margin:7px 0 9px;color:#142c42}
+#ask{font:600 19px/1.6 var(--serif);color:var(--teal)}
+.info hr{border:0;border-top:1px solid var(--rule);margin:17px 0}
+#more{margin-top:5px}
+#more p{margin:8px 0}
+.tag{color:var(--teal);font-weight:600;font-size:14px}
+.small,details{font-size:14px;color:var(--mute)}
+#caption,#more,.small{overflow-wrap:anywhere}
+summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
+details[open] summary{color:var(--teal)}
+#detailsList p{margin-bottom:8px}
+#follow{margin:10px 0;text-align:left;padding:6px 0;color:var(--teal)}
+#proof{margin:0 0 10px}
+#proof a{display:block;margin-top:6px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th,td{padding:8px 4px;border-bottom:1px solid var(--rule)}
+td.ok{color:var(--teal)}td.no{color:#a13425}
+.bottom{border-top:1px solid var(--rule);margin-top:26px;padding:17px 0;color:var(--mute);font-size:13px}
+video{height:auto;aspect-ratio:auto;max-height:73vh}
+.media h2{font:600 27px/1.4 var(--serif);margin:4px 0 15px}
+.media li{margin-bottom:12px}
+.media ol{padding-left:24px}
+audio{display:block;width:100%;margin:18px 0;min-height:44px}
+#playlist{border-top:1px solid var(--rule)}
+#playlist button{display:flex;width:100%;gap:19px;align-items:center;text-align:left;min-height:65px;border-radius:0;border-bottom:1px solid var(--rule)}
+#playlist button[aria-pressed=true]{background:#dfece1;color:#075b55}
+#playlist span{min-width:53px;color:#476378;font-variant-numeric:tabular-nums;font-weight:400}
+#playlist button[aria-pressed=true] span{color:#075b55}
+.record{border-left:3px solid #b69355;background:#efe9d8;color:#363c44;margin-top:17px;padding:14px 19px}
+@media(max-width:960px){.bar{flex-direction:column;align-items:flex-start}.layout{grid-template-columns:1fr;gap:22px}.wordmark{font-size:17px}.lead{gap:16px}main{padding:21px 0}figure{max-width:100%}}
+@media(max-width:680px){.controls{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) 48px}#group{grid-column:1/-1}#field{width:100%}.tabs{gap:4px}.tabs button,nav button{font-size:14px;padding:5px 9px}.bar{gap:7px}main{width:92%}.lead{margin-bottom:11px}.wordmark{font-size:clamp(12px,3.9vw,16px)}.bottom{font-size:12px}figcaption{font-size:13px;padding:10px 12px}#playlist button{padding:7px 3px;font-size:14px;gap:8px}.info h2{font-size:24px}.info p{font-size:16px}}
+article{min-height:345px;padding:clamp(20px,5vw,60px);background:linear-gradient(140deg,#1f4659,#132d42)}
+article h3{font:600 clamp(22px,2.5vw,32px)/1.6 var(--serif);color:#eed4a3;margin:20px 0}
+article p{max-width:33em;font-size:clamp(16px,1.55vw,21px);line-height:2}
+article small{color:#b4e2d9}
+article ol{padding-left:26px}
+article li{padding-left:7px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="wordmark" lang="ja"><sup>✦</sup>　@@TITLE@@</div>
+<nav aria-label="자료"><button data-view="album" aria-pressed="true">탐구 도감</button><button data-view="movie" aria-pressed="false">플레이 영상</button><button data-view="music" aria-pressed="false">음악</button></nav></div></header>
+<main>
+<section id="album">
+<div class="lead"><div><p class="eyebrow" id="position"></p><h1>42개 분야의 탐구</h1></div>
+<div class="controls"><select id="group" aria-label="대분류"></select><button id="prev" aria-label="이전 분야">‹</button><select lang="ja" id="field" aria-label="분야"></select><button id="next" aria-label="다음 분야">›</button></div></div>
+<div class="tabs" aria-label="보기"><button data-step="0">04　정면</button><button data-step="1">측면</button><button data-step="5">01　검색 근거</button><button data-step="2">18　실험 결과</button><button data-step="3">과정</button><button data-step="4">11　역수업</button></div>
+<div class="layout">
+<figure class="visual"><article id="source" lang="ja" hidden></article><img id="picture" width="1194" height="834" style="height:auto" alt=""><figcaption><span id="caption"></span><a id="original" target="_blank" rel="noopener">원본 열기 ↗</a></figcaption></figure>
+<aside class="info">
+<div class="eyebrow" id="fieldName" lang="ja" aria-live="polite"></div>
+<h2 id="title" lang="ja"></h2><p id="ask" lang="ja"></p><hr>
+<h3 class="tag" id="tag"></h3><div id="more" lang="ja"></div>
+<button id="follow" lang="ja"></button><p class="small" id="why" lang="ja"></p><hr>
+<details id="checks"><summary id="stamp"></summary>
+<table><thead><tr><th>기능</th><th>실시간</th><th>수동</th></tr></thead><tbody id="marks"></tbody></table>
+<p class="small">합성 입력으로 확인한 Mac 빌드 결과. 기능 이름을 누르면 판정 기록이 열린다. 원격 서버 연결을 차단했다.</p>
+<div id="detailsList"></div></details>
+</aside>
+</div></section>
+<section id="movie" hidden class="media"><div class="lead"><div><p class="eyebrow">MAC　·　실제 플레이 녹화</p><h1>물레방아에서 시작하기</h1></div></div>
+<div class="layout"><div class="theatre"><video id="movieFile" controls playsinline preload="none" src="WorldTree-Inquiry.mp4" aria-label="게임 시연"></video></div><div>
+<h2 lang="ja">水車のエネルギー収支</h2>
+<ol><li><b lang="ja">万象の瞳</b>에서 수차를 찍고 보이는 특징을 도감에 등록한다.</li><li><b lang="ja">知の共鳴</b>에서 질문과 가까운 장을 찾고 근거와 지도를 확인한다.</li><li><b lang="ja">世界樹研究所</b>에서 예상한 뒤 낙차를 반으로 줄인다. 축의 출력을 비교한다.</li><li><b lang="ja">逆授業</b>에서 두 개념을 가르치고 새 조건의 문제에 답한다.</li></ol>
+<p class="small">홈의 <span lang="ja">風の谷ではじめる</span>를 누른 뒤 오른쪽 위 <span lang="ja">探究</span>를 열면 영상과 같은 여정을 시작할 수 있다.</p></div></div></section>
+<section id="music" hidden class="media"><div class="lead"><div><p class="eyebrow">GAME AUDIO　·　42 SEC</p><h1>홈과 여행의 음악</h1></div></div>
+<div class="layout"><div><p>Mac 실행본에서 들린 순서로 6초씩 담았다. 노래를 누르면 해당 구간부터 들을 수 있다.</p><audio id="sound" preload="none" controls src="WorldTree-BGM.m4a"></audio><div id="playlist"></div></div>
+<div><h2>홈에서는 늴리리야 inst</h2><p>여행을 시작하면 여섯 곡을 무작위로 섞어 한 번씩 재생한다. 다음 바퀴에 같은 곡이 곧바로 이어지지 않는다.</p>
+<p class="record">미리듣기에는 같은 크기로 음량을 올리고 구간 경계에 짧은 페이드를 넣었다. 실제 게임에서는 곡이 끝날 때 다음 곡과 자연스럽게 겹쳐진다.</p></div></div></section>
+<footer class="bottom"><span>실행은 같은 폴더의 Play-Inquiry.command 또는 Mac/WorldTree.app</span><span id="build"></span></footer>
+</main>
+<script type="application/json" id="payload">@@DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('payload').textContent);
+const fields=data.fields;
+const names=['자연과학','공학·기술','의학·보건','농학·수의학','사회과학','인문학·예술'];
+const ids=['04','01','18','11'];
+const verbs=['관찰','검색','실험','역수업'];
+const steps={see:'관찰',lookup:'의미 검색',reasons:'근거 선택',offer:'조건 제안',compare:'비교 요청',explain:'실험 해석',teach:'설명 판정'};
+const sections=['모형 정면','모형 측면','두 조건의 결과','실험 과정','요물의 질문','근거 문단'];
+const labels={pass:'통과',fail:'실패',untested:'미검증',unsupported:'미지원'};
+const button=(btn,key)=>btn.setAttribute('aria-pressed',String(key));
+function make(t,v,cls=''){
+  const x=document.createElement(t);x.textContent=v;x.className=cls;return x;
+}
+function link(path,caption){const x=make('a',caption);x.target='_blank';x.rel='noopener';x.href=path;return x}
+$('build').textContent=data.build+'　·　'+data.sha;
+$('group').add(new Option('전체 분야','*'));
+names.forEach((name,i)=>$('group').add(new Option(name,String(i))));
+let code='1.3',step=0;
+const visible=()=>fields.filter(f=>$('group').value==='*'||String(f.group)===$('group').value);
+function choose(next,keepGroup=true){
+  if(!keepGroup)$('group').value='*';
+  const list=visible();
+  code=list.some(f=>f.code===next)?next:list[0].code;
+  $('field').replaceChildren(...list.map(f=>new Option(f.code+'　'+f.name,f.code,false,f.code===code)));
+  draw();
+}
+function move(k){const rows=visible();choose(rows[(rows.findIndex(t=>t.code===code)+k+rows.length)%rows.length].code)}
+$('prev').onclick=()=>move(-1);
+$('next').onclick=()=>move(1);
+$('group').onchange=()=>choose(code);
+$('field').onchange=()=>choose($('field').value);
+document.querySelectorAll('[data-step]').forEach(tab=>tab.onclick=()=>{step=Number(tab.dataset.step);draw()});
+function draw(){
+  const f=fields.find(x=>x.code===code);
+  $('position').textContent=names[f.group]+'　·　'+String(fields.indexOf(f)+1).padStart(2,'0')+' / 42';
+  $('fieldName').textContent=f.code+'　'+f.name+'　·　'+f.level;
+  $('title').textContent=f.title;$('ask').textContent=f.lead;
+  document.querySelectorAll('[data-step]').forEach(tab=>button(tab,Number(tab.dataset.step)===step));
+  const isText=step===5;
+  $('picture').hidden=isText;$('source').hidden=!isText;
+  if(isText){
+    const ranks=make('ol','');
+    f.ranks.forEach(item=>ranks.append(make('li',item)));
+    $('source').replaceChildren(make('small','意味検索　・　検索順位'),ranks,make('h3',f.title),
+      make('p',f.excerpt||'この章の根拠は未確認です。'),make('small',f.citation));
+    $('original').href=f.proof['01'];$('original').textContent='검증 기록 ↗';
+    $('caption').textContent='게임의 검색 순위와 인용한 원문';
+  }else{
+    $('picture').src=f.views[step];$('picture').alt=f.name+'　'+sections[step];
+    $('original').href=f.views[step];$('original').textContent='원본 열기 ↗';
+    $('caption').textContent=sections[step]+'　·　Mac 실행 화면';
+  }
+  $('tag').textContent=isText?'01　知の共鳴':step<2?'04　万象の瞳':step<4?'18　世界樹研究所':'11　逆授業';
+  const content=isText?[f.object,f.what]:step<2?[f.object,f.what]:step<4?[f.plan,f.condition,f.quantity+'　'+f.result.join(' → ')]:[f.boss,f.challenge];
+  $('more').replaceChildren(...content.map(s=>make('p',s)));
+  $('follow').textContent='↗　'+f.link+'　'+f.other;
+  $('follow').onclick=()=>{step=0;choose(f.link.split('/')[0],false);$('album').scrollIntoView({block:'start'})};
+  $('why').textContent=f.via;
+  $('marks').replaceChildren();
+  for(let j=0;j<ids.length;j++){
+    const k=ids[j], tr=make('tr',''),title=make('th','');
+    title.append(link(f.proof[k],k+' '+verbs[j]));tr.append(title);
+    for(const state of f.states[k])tr.append(make('td',labels[state],state==='pass'?'ok':'no'));
+    $('marks').append(tr);
+  }
+  const count=ids.filter(k=>f.states[k].every(t=>t==='pass')).length;
+  $('stamp').textContent='실시간·수동 모두 통과　'+count+' / 4';
+  $('detailsList').replaceChildren(...f.times.map(a=>make('p',steps[a.step]+'　'+a.ms.toLocaleString()+' ms　·　'+a.engine)));
+}
+const audio=$('sound'),video=$('movieFile');
+document.querySelectorAll('[data-view]').forEach(tab=>tab.onclick=()=>{
+  audio.pause();video.pause();
+  document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==tab.dataset.view);
+  document.querySelectorAll('[data-view]').forEach(b=>button(b,b===tab));
+});
+data.songs.forEach((title,i)=>{
+  const row=make('button','');row.type='button';
+  row.append(make('span',i===0?'홈':'여행 '+i),make('b',title));
+  row.onclick=()=>{
+    const jump=()=>{audio.currentTime=6*i};
+    audio.onloadedmetadata=null;
+    if(audio.readyState>0)jump();
+    else audio.onloadedmetadata=jump;
+    audio.play().catch(()=>{audio.controls=true});
+  };$('playlist').append(row);
+});
+function track(){Array.from($('playlist').children).forEach((el,i)=>button(el,i===Math.min(6,Math.floor(audio.currentTime/6))))}
+audio.ontimeupdate=track;audio.onseeked=track;track();
+choose(code);
+</script>
+</body>
+</html>

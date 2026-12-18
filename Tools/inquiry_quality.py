@@ -91,10 +91,11 @@ def picture_trials(folder, valley=False):
         row=bins[category]
         row['n']+=1
         assert stage[2]=='see' and raw==stage[20] and int(stage[9])<19000
-        assert (stage[14] or 'none')==chosen
+        assert stage[14]==hint
         raw_result=raw if raw not in ('sky','land','water','empty') else 'none'
         row['clipTop1']+=int(raw_result==expected)
-        row['candidate']+=int(chosen==expected)
+        row['candidate']+=int((hint or 'none')==expected)
+        row['confirmedObject']+=int(chosen==expected)
         row['accepted']+=int(status=='pass')
         row['visualTokens']+=int(stage[7])
         row['withVLM']+=int('Qwen' in stage[4])
@@ -170,8 +171,12 @@ def analyze(build):
     mix=confirm(e,p,'inqMusic','inqMusic')
     audio=json.loads((mix/'audio-match.json').read_bytes())
     assert audio['listenerSha256']==digest(mix/'mix.f32le') and audio['clip']['sha256']==digest(d/'WorldTree-BGM.m4a')
-    assert len(audio['takes'])==9 and all(r['match']>.84 and r['match']-r['runnerUp']>.32 for r in audio['takes'])
+    assert len(audio['takes'])==9 and all(r['match']>.97 and r['match']>r['runnerUp'] and r['bandMatch']>.90 and r['bandMatch']-r['bandRunnerUp']>.32 for r in audio['takes'])
     data['music']['correlation']=series(r['match'] for r in audio['takes'])
+    midpoint=audio['inputMidpoints']
+    assert len(midpoint)==7 and all(s['match']>.995 and s['match']-s['runnerUp']>.32 for s in midpoint)
+    data['music']['inputCenters']=series(s['match'] for s in midpoint)
+    data['music']['bands']=series(s['bandMatch'] for s in audio['takes'])
     data['isolated']=[]
     ids=('04','01','18','11')
     for k,flags in [('none','all')]+[('except'+i,i) for i in ids]+[

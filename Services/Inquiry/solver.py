@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from library import Library, CLIP, CLIP_REV, E5, E5_REV, SCENES, BACKGROUND, unit, document, numerals
+from spellings import READING
 from encoders import Encoders
 from generator import Generator
 import semantics, water, interpret
@@ -52,9 +53,28 @@ OUTSIDE=(
     '自分に似合うファッション、どの服を着ていこうかな','私の年齢や背の高さを当てて','僕の忘れ物を探して',
     '感想文の内容を訂正・修正してほしい','電話をかける、メールを送る、撮影や録音をする')
 
+def tale_comparison(q):
+    # Distinguish the transmission of a tale from translation, manuscript
+    # collation, sequence alignment or modern film dialogue.
+    if re.search('翻訳|写本|費用|音量|手話|電話|映画|漫画|アニメ|ドラマ|ゲーム|テレビ|台詞|せりふ|字幕|確率|割合|欠測|目録|校訂|校異|翻刻|生物|遺伝',q):
+        return False
+    if '聞き手' in q and '話し手' in q and re.search('記録|採集|伝え|語り',q):
+        return True
+    tale=re.search('昔話|民話|物語|異伝|伝説|伝承|口承|説話|言い伝え|語り手|モチーフ|筋書',q)
+    text=tale or re.search('おはなし|語り|話(?!し[たまて])|エピソード',q)
+    spread=re.search('伝[わえ播]|広[まが]|受け継|語り継|起源|由来|元の|もと[はの]|本家|どちら|どっち|先[にかだ]|発祥|真似|まね|元祖|最初|出どころ|出発点',q)
+    alike=re.search('似|共通|重な|一致|同じ|おなじ|比[べ較]|両方|異な|ちがう|違[うい]|照[合ら]',q)
+    place=re.search('地域|土地|村|むら|集落|口承|語り手|聞き手',q)
+    scene=re.search('場面|シーン|筋書|逸話|エピソード|モチーフ|出来事|登場人物|言い回し|話し手|聞き手',q)
+    return bool((tale and (alike or scene or place or spread)) or
+                (text and alike and (spread or place or scene)) or
+                (scene and spread and (place or alike)))
+
 def query_text(question):
     # Expand ambiguous Japanese relationships without consulting the open page,
     # route, expected chapter ID, or the list of edited links.
+    if re.search('機会費用|機会コスト|きかいひよう',question):
+        return '店番と選択　代わりにできた最善のことの価値、機会費用　'+question
     if re.search('選|代わり|別の|選択肢|他の|店番|片方|ほかの|一つしか',question) and re.search('あきらめ|諦め|断念|犠牲|手放|失う|見送|できな|失った|得られな|価値|できたはず|取りやめ|逃した',question):
         return '選択と機会費用、得られなかった価値　'+question
     if re.search('荷|重り|おもり|重さ',question) and re.search('支え|支点|両端|支持|橋脚',question):
@@ -67,8 +87,8 @@ def query_text(question):
         return '研究記録の利用と参加者の同意　'+question
     if re.search('得点|点数|[0-9]点|配点|正答数',question) and re.search('解[けいく]|テスト|正解|不正解|答案|[0-9]問|設問|学[ん習]|成績',question):
         return 'テストの答案と学習評価　'+question
-    if re.search('伝承|昔話|民話|語り|伝説|言い伝え|物語|お話|説話',question) and re.search('伝わ|広が|似[てた]|出どころ|共通|起源|よく似|同じ|村|地域|比[べ較]',question):
-        return '民俗学　昔話の共通の場面と伝播の経路　'+question
+    if tale_comparison(question):
+        return '説話に共通する場面とモチーフ　村で伝わる昔話の異伝　'+question
     if re.search('せりふ|台詞|字幕|セリフ|映像|影絵|音声',question) and re.search('消[しす]|聞こえ|聞か|文字|物音|声|誰|だれ|話[しす]|分かる',question):
         return '字幕に残す話し手の声と音の手がかり　'+question
     if re.search('砂|層|地面|土|泥|遺跡|堆積|積も[るっ]|地中',question) and re.search('順|積み|重な|古|新し|年代|先[にの]|前後',question):
@@ -175,6 +195,14 @@ class Solver:
     def __init__(self,home,index,*,shots=1,gpu=True):
         self.home=Path(home)
         self.lib=Library(index)
+        # Exact title lookups share the catalogue's kanji glosses even if
+        # the player entered a short kana title. No row ID reaches ranking.
+        self.headings={}
+        for row in self.lib.rows:
+            ref=row['ref']
+            title=normalize(row['title']).replace(' ','')
+            self.headings[title]='　'.join(filter(None,
+                (row['title'],self.lib.readings.get(ref),READING.get(ref))))
         self.enc=Encoders(self.home/'models')
         self.llm=None
         self.gpu=gpu
@@ -241,7 +269,8 @@ class Solver:
     def retrieve(self,question):
         if unacceptable(question):return dict(leaves=[],scores=[])
         self.engine,self.rev=E5,E5_REV
-        vec=self.enc.e5([query_text(question)],query=True)[0]
+        query=self.headings.get(normalize(question).replace(' ','')) or query_text(question)
+        vec=self.enc.e5([query],query=True)[0]
         scores=self.lib.documents()@vec
         if not np.isfinite(scores).all():raise ValueError('search')
         top=ranks(scores)[:5]
@@ -257,8 +286,8 @@ class Solver:
         result=[int(i) for i in top if scores[i]>=max(.809,peak-.028)][:3]
         if peak<.87 and peak-float(scores[top[4]])<.026:
             support=[document(self.lib.rows[i],self.lib.readings) for i in result]
-            if not any(local_support(query_text(question),s) for s in support):return dict(leaves=[],scores=[])
-            topics=topic_words(query_text(question))
+            if not any(local_support(query,s) for s in support):return dict(leaves=[],scores=[])
+            topics=topic_words(query)
             if len(topics)>=4 and len(topics&topic_words(' '.join(support)))<2:return dict(leaves=[],scores=[])
         return dict(leaves=result,scores=[float(scores[i]) for i in result])
     def reasons(self,q,question):
