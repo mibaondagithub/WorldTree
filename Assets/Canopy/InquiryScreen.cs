@@ -106,6 +106,7 @@ namespace WorldTree
             ui.Label(InStudio?"立体展示":"風の谷",l,y-205,232,51,26,Gold,true);
             ui.Rule(l,y-169,209,Gold);
             string intro=InStudio?"角度を変えて、形の手掛かりを一つ見つけよう。":"中央の枠に水車か橋を入れて、形を調べよう。";
+            if(InStudio&&iqProfile.fieldCode=="1.7")intro="ここでは台ごと回すよ。研究所では星図だけを回して比べよう。";
             ui.Left(intro,l-101,y-91,206,136,20,Foam);
             if(InStudio)
             {

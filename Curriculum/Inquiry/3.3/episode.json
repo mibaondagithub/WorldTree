@@ -1,6 +1,6 @@
 {
   "objectJa": "運動広場の判子板",
-  "detailJa": "運動広場の入口に立つ板の模型。住民ごとに横一列を使い、来るたびに丸い印を押す。",
+  "detailJa": "運動広場の入口に立つ板の模型。横の一行が住民一人を表し、来るたびに丸い印を押す。",
   "captions": [
     "An upright rectangular wooden stamp board with horizontal rows of round red stamps and a blue frame.",
     "横に並んだ丸い印",
@@ -21,7 +21,7 @@
   "bossJa": "ぺた判小僧",
   "misconceptionJa": "印が8個になったから、来た人も8人だ！",
   "questionJa": "何度も来た人がいるとき、利用率はどう出すの？",
-  "hintJa": "印のある列を数えよう。空の列は分母に入るかな？",
+  "hintJa": "赤い印が一つでもある横の行を数えよう。印のない行も分母に入るかな？",
   "rubric": [
     "同じ人が何回来ても利用者としては1人だ。",
     "利用率の分母は広場に来なかった人も含む住民数だ。"

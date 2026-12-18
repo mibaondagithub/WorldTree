@@ -66,6 +66,9 @@ namespace WorldTree
                     comparison="A "+a.Cells[4]+" / "+a.Cells[5]+"　→　B "+b.Cells[4]+" / "+b.Cells[5];
                 if(p.fieldCode=="3.1")
                     comparison="左 "+a.Amount+" → "+b.Amount+"　右 "+Reading.Number(a.Rest)+a.Unit+" → "+Reading.Number(b.Rest)+b.Unit;
+                if(p.fieldCode=="2.7")
+                    comparison="前半 "+a.Amount+" → "+b.Amount+"　後半 "+Reading.Number(a.Rest)+a.Unit+" → "+Reading.Number(b.Rest)+b.Unit+
+                        "　合計 "+Reading.Number(a.Value+a.Rest)+a.Unit+" → "+Reading.Number(b.Value+b.Rest)+b.Unit;
             }
             else
             {

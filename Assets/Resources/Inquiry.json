@@ -316,7 +316,7 @@
     },
     {
       "objectJa": "山影の星図盤",
-      "detailJa": "山の稜線を刻んだ台に、星を結んだ透明な円盤を重ねた模型。円盤だけが回る。",
+      "detailJa": "稜線の上に星図を重ねた模型。横の線を基準にしよう。研究所の計算例では辺の長さを3・4・5目盛りとするよ。",
       "captions": [
         "A round indigo star disk with gold dots joined in a triangle above a jagged green mountain ridge.",
         "丸い星図盤",
@@ -1030,7 +1030,7 @@
     },
     {
       "objectJa": "運動広場の判子板",
-      "detailJa": "運動広場の入口に立つ板の模型。住民ごとに横一列を使い、来るたびに丸い印を押す。",
+      "detailJa": "運動広場の入口に立つ板の模型。横の一行が住民一人を表し、来るたびに丸い印を押す。",
       "captions": [
         "An upright rectangular wooden stamp board with horizontal rows of round red stamps and a blue frame.",
         "横に並んだ丸い印",
@@ -1051,7 +1051,7 @@
       "bossJa": "ぺた判小僧",
       "misconceptionJa": "印が8個になったから、来た人も8人だ！",
       "questionJa": "何度も来た人がいるとき、利用率はどう出すの？",
-      "hintJa": "印のある列を数えよう。空の列は分母に入るかな？",
+      "hintJa": "赤い印が一つでもある横の行を数えよう。印のない行も分母に入るかな？",
       "rubric": [
         "同じ人が何回来ても利用者としては1人だ。",
         "利用率の分母は広場に来なかった人も含む住民数だ。"
@@ -2108,7 +2108,7 @@
         "横に連なるひし形",
         "横に連なる円形の模様"
       ],
-      "linkJa": "島の生き物も、共通の種類を両島全体の種類で割ると似かより方を比べられる。",
+      "linkJa": "島の生き物でも、共通する種の数を、どちらか一方でも見つかった種の数で割ると、似かより方を比べられるよ。",
       "sourceJa": "架空の西1（ABCD）と、甲では東1（ABE）、乙では東2（ABCE）を照合。共通の場面は甲2種、乙3種。伝播の方向は不明。",
       "assumptionJa": "各文字は別の場面。村名以外に語り手や語った場所、伝わった経緯の記録はない。",
       "variants": [

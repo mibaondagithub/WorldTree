@@ -65,7 +65,8 @@ internal static class CheckPack7
     static void Context(string code, string kind, string change, int answer)
     {
         var profile = new InquiryProfile { fieldCode = code, profileId = "inq." + code + ".v1", labKind = kind };
-        Require(CaseStudy.Compare(profile, RunPack7.Run(code, false), RunPack7.Run(code, true), out _) == change, code + " compare");
+        Require(CaseStudy.Compare(profile, RunPack7.Run(code, false), RunPack7.Run(code, true), out var text) == change, code + " compare");
+        if(code=="2.7")Require(text.Contains("前半 8杯 → 5杯")&&text.Contains("後半 2杯 → 5杯")&&text.Contains("合計 10杯 → 10杯"),"runoff balance");
         for (int a = 0; a < 2; a++)
         for (int b = 0; b < 2; b++)
         {

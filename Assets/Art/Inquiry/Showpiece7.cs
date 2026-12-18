@@ -33,7 +33,11 @@ namespace WorldTree
                 Rod(hub+u*.88f-Z*.09f,hub+u*.81f-Z*.09f,.012f,0xA1CEE7);
             }
             Ring(hub-Z*.12f,.77f,.014f,0x9DDCE5,false,.18f,.24f);
-            V[] stars={new V(-.57f,1.28f,-.02f),new V(.09f,1.99f,-.02f),new V(.61f,1.46f,-.02f)};
+            // AB is the horizontal reference for the fixed ridge. One chart
+            // unit is .21 scene units. The arms are exactly 3 and 4 units.
+            V a0=new V(-.315f,1.19f,-.02f);
+            V[] stars={a0,a0+new V(.63f,0,0),a0+new V(0,.84f,0)};
+            Rod(a0-X*.34f,a0+X*.984f,.012f,0x9DDCE5);
             for(int i=0;i<3;i++)
             {
                 V s=stars[i];

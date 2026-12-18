@@ -43,7 +43,21 @@ namespace WorldTree
             ui.Box(x,y,963,180,second?Mist:Sand,16);
             ui.Circle(x-433,y-42,54,ink);
             ui.Label(second?"B":"A",x-433,y-42,51,52,26,Foam,true);
-            ui.Left(label,x-385,y-59,408,52,20,Ink,true);
+            bool chart=iqProfile.fieldCode=="1.7",runoff=iqProfile.fieldCode=="2.7";
+            ui.Left(label,x-385,y-59,chart?258:408,52,20,Ink,true);
+            if(chart)
+            {
+                // Positive clockwise angle in the y-down screen coordinates.
+                float a=(float)row.Value*Mathf.Deg2Rad;
+                var start=new Vector2(x-90,y-30);
+                var b=start+33*new Vector2(Mathf.Cos(a),Mathf.Sin(a));
+                var c=start+44*new Vector2(Mathf.Sin(a),-Mathf.Cos(a));
+                ui.Line(x-112,start.y,x-14,start.y,2,Muted);
+                ui.Line(start.x,start.y,b.x,b.y,3,ink);
+                ui.Line(start.x,start.y,c.x,c.y,3,ink);
+                ui.Line(b.x,b.y,c.x,c.y,3,ink);
+                ui.Star(start.x,start.y,15,Amber);ui.Star(b.x,b.y,15,Amber);ui.Star(c.x,c.y,15,Amber);
+            }
             ui.Left(row.Facts,x+29,y-52,426,66,20,ink);
             bool tones=iqProfile.fieldCode=="6.4",twoArms=iqProfile.fieldCode=="3.1";
             bool bars=type=="QUANT"||type=="DATA"||tones;
@@ -66,7 +80,7 @@ namespace WorldTree
                     ui.Box(x-125+right/2,y-7,right,20,Amber);
                     ui.Box(x-125,y-7,3,32,Ink);
                 }
-                else if(WheelStudy||cord)
+                else if(WheelStudy||cord||runoff)
                     InquiryArt.Power(ui,new Rect(x-382,y-18,517,22),row.Value,row.Rest,max);
                 else
                 {
@@ -78,7 +92,8 @@ namespace WorldTree
                     for(int j=1;j<10;j++)ui.Box(x-382+51.7f*j,y-7,2,16,A(Foam,.66f));
                     if(signed)ui.Box(zero,y-7,3,29,Ink);
                 }
-                ui.Label(tones?"白黒　・　明度差 "+row.Amount:twoArms?"左 "+row.Amount+"　右 "+Reading.Number(row.Rest)+row.Unit:
+                ui.Label(runoff?"前半 "+row.Amount+"　後半 "+Reading.Number(row.Rest)+row.Unit:
+                    tones?"白黒　・　明度差 "+row.Amount:twoArms?"左 "+row.Amount+"　右 "+Reading.Number(row.Rest)+row.Unit:
                     iqProfile.fieldCode=="2.6"?"総数 "+row.Amount:cord?"戻り "+row.Amount+"　残り "+Reading.Number(row.Rest)+"cm":
                     WheelStudy?row.Amount+"　残り "+Reading.Number(row.Rest)+" W":row.Amount,
                     x+299,y-6,301,40,21,ink,true);
