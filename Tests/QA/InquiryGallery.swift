@@ -68,9 +68,9 @@ import WebKit
                     if(get('field').value!==f.code||get('title').textContent!==f.title||
                        get('marks').rows.length!==4||get('detailsList').children.length!==7)return 'table '+f.code;
                     if(document.querySelectorAll('#marks a').length!==4)return 'receipts';
-                    for(let i=0;i<6;i++){
+                    for(let i=0;i<9;i++){
                         document.querySelector('[data-step="'+i+'"]').click();
-                        if(i<5){
+                        if(i<8){
                             const el=get('picture');
                             await el.decode();
                             if(!el.offsetWidth||el.naturalWidth!==1194||el.naturalHeight!==834||
@@ -87,7 +87,7 @@ import WebKit
                 await get('picture').decode();return 'ok';
                 """#)
                 try await capture("desk")
-                print("WebKit 42 fields, 210 rendered game images, 42 references and links OK")
+                print("WebKit 42 fields, 336 rendered game images, 42 references and links OK")
                 try await run(#"""
                 const get=id=>document.getElementById(id);
                 const tab=id=>document.querySelector('[data-view="'+id+'"]').click();

@@ -17,6 +17,19 @@ class Domain {
             }
         }
         Console.WriteLine("shuffle bags 12800, 76800 transitions OK");
+        const string paragraph="水が落ちると位置エネルギーが減る。残りは熱などに回る。";
+        const string quote="『水が落ちると位置エネルギーが減る』";
+        const string focus=quote+"の「位置エネルギー」に注目しよう。";
+        Check(InquiryCitation.Matches(paragraph,quote)&&!InquiryCitation.Generated(quote));
+        Check(InquiryCitation.Matches(paragraph,focus)&&InquiryCitation.Generated(focus));
+        Check(!InquiryCitation.Matches(null,focus));
+        Check(!InquiryCitation.Matches("別の章を開こう。",focus));
+        foreach(var bad in new[]{"",null,quote+"の","水が落ちると位置エネルギーが減る。",
+            "『水が落ちると位置エネルギー』","『落ちると位置エネルギーが減る』",
+            "『水が落ちると位置エネルギーが増える』",quote+"の「熱量」に注目しよう。",
+            quote+"の「99」に注目しよう。",focus+"答えは2。",quote+"の『位置』"})
+            Check(!InquiryCitation.Matches(paragraph,bad));
+        Console.WriteLine("selected and generated citations checked against original paragraph");
         ToolChecks.Run();
         CheckPack1.Run();
         CheckPack2.Run();

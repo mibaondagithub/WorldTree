@@ -97,11 +97,23 @@ class Trial:
                 cites.append(key)
                 # The generative and the extractive paths must both be verbatim
                 # substrings of the named paragraph. Keep offsets for review.
-                m=re.search('「(.+)」',s)
-                word=m[1] if m else ""
-                start=actual[atom].find(word) if word else -1
-                checks.append(dict(offset=start,length=len(word),sourceOk=start>=0,style=(
-                    'generated-focus' if s.startswith('「') else 'selected-span' if s else 'original')))
+                m=re.fullmatch(r'『([^。『』]+)』(?:の「([^「」]+)」に注目しよう。)?',s)
+                if m:
+                    word,focus=m.groups()
+                    start=('。'+actual[atom]).find('。'+word+'。')
+                    applied=self.cs("citation",str(n),atom,s)
+                    ok_focus=not focus or focus in word
+                    checks.append(dict(offset=start,length=len(word),focusOffset=word.find(focus) if focus else None,
+                        focusLength=len(focus) if focus else 0,verifiedByGame=applied,
+                        sourceOk=start>=0 and ok_focus and applied,style='generated-focus' if focus else 'selected-span'))
+                else:
+                    # Read earlier builds with their original term-only format.
+                    if hasattr(sys.modules['solver'],'reading_atoms'):raise AssertionError("missing quote")
+                    m=re.search('「(.+)」',s)
+                    word=m[1] if m else ""
+                    start=actual[atom].find(word) if word else -1
+                    checks.append(dict(offset=start,length=len(word),sourceOk=start>=0,style=(
+                        'generated-focus' if s.startswith('「') else 'selected-span' if s else 'original')))
         supported=(not expected or (expected in refs and len(checks)==len(ids) and
             checks[refs.index(expected)]['sourceOk'] and all(c['sourceOk'] or c['style']=='original' for c in checks)))
         self.end(ok and (not generate or supported) and r['status']=="ok",kind=kind,target=expected,

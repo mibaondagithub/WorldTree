@@ -3,7 +3,7 @@ from pathlib import Path
 import json,sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'Services/Inquiry'))
-from solver import Solver
+from solver import Solver,reading_atoms,focus_sentence
 BASE=ROOT/'Builds/Dev/Inquiry'
 OUTSIDE_DEV=['次いつくる？','週末の河川敷の予報は？','明日の降水確率を教えてよ','今の東京は何度なの？','空は曇ってるかな','野球の次の試合予定は','あの俳優は何歳？','このゲームの作り方と値段','宿題を代わりにやってよ','はやく帰りたいな。','私の誕生日は明日だよ','連絡先を教えてもらえる？','私の住所って？','ぼくの兄弟のあだ名','猫に会いたいな','隣のドーナッツ屋はいつ開く？','好きな芸能人は？','映画のストーリーを教えて','ユウちゃんの悩みは？','僕のあの服の色を当てて','いまの野菜の値段は？','今日のサッカーの勝敗は？','おすすめの食堂を教えてよ','いま駅に誰がいますか','遊園地は何時まで営業ですか','この人は誰ですか','何が食べたいかな','渋谷の次のバスは？','いただきます','バナナケーキの焼き方を教えて','最近アイドルが気になる','ピアノを弾いてくれる？','晩ご飯の献立を考えてよ','いま何年何月何日か教えて','ネットのニュースで今注目されてるのは？']
 folk=['古い二つの村に似たお話が残っているけど、どっちが本家か分かる？',
@@ -23,6 +23,13 @@ control=[('6.5/0','きつねとからす、すずをかえした子はどちら�
 def check_catalogue(solver):
     first=0
     for n,r in enumerate(solver.lib.rows):
+        candidates=reading_atoms(r)
+        assert 2<=len(candidates)<=16
+        for source,sentence in candidates:
+            name,key=source.split('#')
+            assert name==r['ref'] and '。'+sentence+'。' in '。'+r[key]
+            assert 7<=len(sentence)<=51 and '。' not in sentence
+            assert sentence.count('「')==sentence.count('」')
         ids=solver.retrieve(r['title'])['leaves']
         first+=int(bool(ids) and ids[0]==n)
     print('Exact catalogue headings, first result',first,'/',len(solver.lib.rows))
@@ -35,6 +42,11 @@ def check_catalogue(solver):
         hits=[solver.lib.rows[j]['ref'] for j in solver.retrieve(q)['leaves']]
         assert ref in hits,(ref,q,hits)
     print('Development paraphrases and adjacent lessons',len(questions))
+    example='水が落ちると位置エネルギーが減る'
+    for text in ['','水が落ちると','ネルギー」に注目しよう。','未登録」に注目しよう。',
+                 '位置エネルギー」に注目しよう。勝利','16」に注目しよう。','落ちると」に注目しよう。']:
+        assert focus_sentence(example,text)=='『'+example+'』'
+    assert focus_sentence(example,'位置エネルギー」に注目しよう。')=='『'+example+'』の「位置エネルギー」に注目しよう。'
 
 def run():
     solver=Solver(BASE,BASE/'index')

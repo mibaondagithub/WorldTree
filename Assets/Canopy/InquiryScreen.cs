@@ -210,7 +210,7 @@ namespace WorldTree
                     ui.Left(example?t.example:t.idea,x-154,y+33,627,137,21,Ink);
                     ui.Button("inq.preview0","根拠を見る",x-332,y+146,291,59,21,2);
                     ui.Box(x+161,y+146,634,72,Mist,13);
-                    string guide=has?"AI応答　"+iqReasons[i]:"本文の抜粋　「根拠を見る」で例と見比べよう。";
+                    string guide=has?InquiryCitation.Label(iqReasons[i])+iqReasons[i]:"本文の抜粋　「根拠を見る」で例と見比べよう。";
                     ui.Left(guide,x-136,y+146,593,66,20,has?Tea:Muted);
                     continue;
                 }
@@ -224,7 +224,7 @@ namespace WorldTree
                 ui.Circle(x-445,h,55,Violet);
                 ui.Label((i+1).ToString(),x-445,h,53,51,26,Foam,true);
                 ui.Left(IqLesson(n),x-389,h-(two?31:22),686,two?58:46,two?25:23,Ink,true);
-                string reason=has?"AI応答　"+iqReasons[i]:"本文　"+FirstLine(t.idea,two?62:47);
+                string reason=has?InquiryCitation.Label(iqReasons[i])+iqReasons[i]:"本文　"+FirstLine(t.idea,two?62:47);
                 ui.Left(reason,x-389,h+25,687,two?73:51,two?20:18,has?Tea:Muted);
                 ui.Button("inq.preview"+i,"根拠を見る",x+393,h+(two?17:0),168,58,19,2);
             }
@@ -249,7 +249,7 @@ namespace WorldTree
             string refId=canopy.fields[n/8].code+"/"+n%8;
             string source=link?"別の枝から　・　編集部のおすすめ":"対象の章　・　本文";
             int i=System.Array.IndexOf(iqRanks,n);
-            if(!link&&i>=0&&iqCites!=null&&iqCites[i]!="")source=(iqReasons[i]!=""?"AI応答　":"原文　")+iqCites[i];
+            if(!link&&i>=0&&iqCites!=null&&iqCites[i]!="")source=InquiryCitation.Label(iqReasons[i])+iqCites[i];
             ui.Left(source,x-473,y-257,960,56,20,Tea);
             ui.Left(IqLesson(n),x-473,y-199,962,55,28,Ink,true);
             ui.Rule(x,y-157,941,Amber);

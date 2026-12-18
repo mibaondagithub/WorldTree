@@ -78,6 +78,9 @@ def main():
     catalog=read(src/'Inquiry.json')
     book=read(src/'Canopy.json')
     assert digest(src/'Canopy.json')==catalog['bookHash']
+    check_passages=b'ProofRow("passages"' in subprocess.check_output(
+        ['git','show',player['sha']+':Assets/Canopy/InquiryFullProof.cs'],cwd=ROOT)
+    passages=keyed(lines(ev/'live/passages.tsv'),lambda r:r[0]) if check_passages else {}
     solutions={r['profileId']:r['accepted'] for r in read(src/'InquiryAnswers.json')['answers']}
     fields=[f['code'] for f in book['fields']]
     assert fields==[r['fieldCode'] for r in catalog['profiles']]
@@ -149,11 +152,23 @@ def main():
                     checks['linkIndependent']=destination!=code and row[5]==profile['linkRef']
                     if local:
                         checks['citation']=int(row[3]) in (1,2,3) and row[4] in profile['evidenceIds']
+                        if check_passages:
+                            excerpt=passages.get(code)
+                            checks['passage']=False
+                            if excerpt and checks['citation'] and excerpt[1]==row[4]:
+                                start,length=map(int,excerpt[2:4])
+                                text=book['fields'][idx]['lessons'][anchor%8][row[4].split('#')[1]]
+                                checks['passage']=(0<=start and 7<=length<=51 and start+length<len(text)
+                                    and (start==0 or text[start-1]=='。') and text[start+length]=='。'
+                                    and '。' not in text[start:start+length] and excerpt[4] in ('quote','focus'))
                         for form in ['prompt','paraphrase']:
                             name=code+'.'+form
                             t=trials['E01',name];claims.append(name)
                             checks[form]=(state_match(t) and t['grounded'] and t['target']==profile['anchorLeaf']
                               and t['semanticHit'] and all(i.split('#')[0]==j for i,j in zip(t['ids'],t['semantic'])))
+                            if check_passages:
+                                checks[form+'GameProof']=(len(t['semantic'])==len(t['ids'])==len(t['extracts'])
+                                    and all(e.get('verifiedByGame') and e['sourceOk'] for e in t['extracts']))
                     else:checks['savedSource']=row[4]=='-'
                 elif feature=='18':
                     checks['trace']=trace[code][1]==profile['labKind'] and int(trace[code][2])>1 and trace[code][3]=='pass'

@@ -278,7 +278,10 @@ namespace WorldTree
                 if(iqRanks[i]!=r.leaves[i])throw new ArgumentException();
                 int n=r.leaves[i];
                 var stem=canopy.fields[n/8].code+"/"+(n%8)+"#";
-                if((r.evidenceIds[i]!=stem+"idea"&&r.evidenceIds[i]!=stem+"example")||r.reasons[i]==null||r.reasons[i].Length>97)
+                var lesson=canopy.Lesson(n);
+                var paragraph=r.evidenceIds[i]==stem+"idea"?lesson.idea:
+                    r.evidenceIds[i]==stem+"example"?lesson.example:null;
+                if(!InquiryCitation.Matches(paragraph,r.reasons[i]))
                     r.reasons[i]=r.evidenceIds[i]="";
             }
             iqCites=r.evidenceIds;iqReasons=r.reasons;

@@ -102,6 +102,18 @@ namespace WorldTree
             int rank=Array.IndexOf(iqRanks,Anchor);
             bool citation=rank>=0&&iqCites!=null&&iqCites[rank]!=""&&iqReasons[rank]!="";
             bool search=live?citation:iqSearchSource=="保存資料・ことば検索";
+            if(citation)
+            {
+                // Only synthetic journeys write offsets. No generated prose in logs.
+                var lesson=canopy.Lesson(Anchor);
+                string paragraph=iqCites[rank].EndsWith("#idea",StringComparison.Ordinal)?lesson.idea:lesson.example;
+                string s=iqReasons[rank];
+                string quote=s.Substring(1,s.IndexOf('』')-1);
+                int offset=("。"+paragraph).IndexOf("。"+quote+"。",StringComparison.Ordinal);
+                bool focus=InquiryCitation.Generated(s);
+                ProofRow("passages",code,iqCites[rank],offset.ToString(),quote.Length.ToString(),focus?"focus":"quote");
+            }
+            if(live&&Environment.GetEnvironmentVariable("WT_IQ_ART")=="1")yield return ProofSnap(code+"-search");
             // A miss must remain a miss, including when the player can continue
             // by using the explicit chapter shortcut below.
             if(rank>=0)yield return Tap("inq.preview"+rank);
@@ -161,6 +173,7 @@ namespace WorldTree
             {
                 yield return Tap("inq.example");yield return ClickIq("inq.submit");InspectIq();
                 label=iqAdvice?iqLabel:"unknown";
+                if(Environment.GetEnvironmentVariable("WT_IQ_ART")=="1")yield return ProofSnap(code+"-advice");
                 Expect(!iqDuel.SealA&&!iqDuel.SealB&&!iqDuel.Complete,"no auto award");
                 if(iqAdvice)yield return Tap("inq.cards");
                 if(iqSeal!=0)yield return Tap("inq.a");
@@ -171,6 +184,7 @@ namespace WorldTree
             Expect(TeachingVoice()==p.askB,"second concept prompt "+code);
             yield return Tap("inq.card"+iqCorrectB);
             InspectIq();
+            if(live&&Environment.GetEnvironmentVariable("WT_IQ_ART")=="1")yield return ProofSnap(code+"-transfer");
             int[] keys=iqKeys.At(p.profileId);
             int wrong=Array.FindIndex(new[]{0,1,2},i=>Array.IndexOf(keys,i)<0);
             if(wrong>=0)

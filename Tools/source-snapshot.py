@@ -37,7 +37,10 @@ def git(*args):
 def source_paths(revision):
     # Pre-index builds retain their original, verifiable archive layout.
     marker="Services/Inquiry/concept-calibration.json"
-    sources=git("ls-tree","--name-only",revision,"--","Tools/bilingual_book.py",marker).splitlines()
+    optional=("Tools/check_inquiry_dialogue.py","Tools/inquiry_separation.py","Tools/inquiry_gallery.py",
+              "Tools/inquiry_gallery.html","Tests/QA/InquiryGallery.swift","Tools/compile-exports.py",
+              "Tools/ipad.py","Tools/test-inquiry.sh")
+    sources=git("ls-tree","--name-only",revision,"--","Tools/bilingual_book.py",marker,*optional).splitlines()
     if b"Tools/bilingual_book.py" not in sources:
         return PATHS
     # A later guide introduced two dependencies. Consult the archived
@@ -63,13 +66,13 @@ def source_paths(revision):
                  "Tools/calibrate_inquiry.py","Tools/calibrate_concepts.py","Tools/check_inquiry_search.py",
                  "Tools/probe-mac.sh","Tools/monitor.py","Tools/film.py","Tools/Recording.swift",
                  "Tools/inquiry_runtime.py","Tools/check_inquiry_controls.py","Tools/inquiry_music_proof.py",
-                 "Tools/check_inquiry_dialogue.py","Tools/inquiry_separation.py","Tools/inquiry_gallery.py",
-                 "Tools/inquiry_gallery.html","Tests/QA/InquiryGallery.swift",
                  "Tools/inquiry_quality.py","Tools/play-inquiry.command","Tests/QA/proof.py","Tests/QA/edges.py",
                  "Tests/QA/scope.py","Tools/performance.py",
                  "Tools/probe-inquiry-index.sh","Tools/probe-simulator.sh","Tests/Tablet/WorldTreeUITests.swift",
                  "Tests/Tablet/make_project.py","Tests/Tablet/ConfirmedEntry.swift","Tests/Tablet/PortraitPixels.swift",
                  "docs/beta/INQUIRY_CONTRACT.md","docs/beta/INQUIRY_PLAY.md","docs/beta/INQUIRY_MODEL.md")
+        if b"Tools/inquiry_gallery.py" in sources:
+            fields+=tuple(f for f in optional if f.encode() in sources)
     return fields
 
 

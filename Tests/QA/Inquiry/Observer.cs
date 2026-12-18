@@ -41,6 +41,10 @@ class Observer
                 case "rank":
                     Call(index,"Find",t[1],-1,0,blank,hits);
                     result=hits.GetRange(0,Math.Min(3,hits.Count));break;
+                case "citation":
+                    var lesson=Call(book,"Lesson",int.Parse(t[1]));
+                    if(t[2]!="idea"&&t[2]!="example")throw new ArgumentException();
+                    result=Call(T("InquiryCitation"),"Matches",Get(lesson,t[2]),t[3]);break;
                 case "run":
                     string code=t[1]; var p=map[code];
                     var a=Call(T("CaseStudy"),"Run",code,"A");

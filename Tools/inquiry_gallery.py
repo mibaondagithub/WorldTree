@@ -51,6 +51,9 @@ def create(base):
         results={(r[0],r[1]):r for r in csv.reader(data,delimiter='\t')}
     with (e/'live/stages.tsv').open() as data:
         calls=list(csv.reader(data,delimiter='\t'))
+    with (e/'live/passages.tsv').open() as data:
+        passages={r[0]:r for r in csv.reader(data,delimiter='\t')}
+    assert len(passages)==42
     collection=[]
     for p in profiles:
         code=p['fieldCode']
@@ -64,6 +67,10 @@ def create(base):
         citation=results[code,'01'][4]
         anchor,_,section=citation.partition('#')
         evidence=(lesson[section] if section in ('idea','example') and anchor==p['anchorLeaf'] else '')
+        _,proof_id,offset,length,kind=passages[code]
+        assert proof_id==citation and kind in ('focus','quote')
+        quote=evidence[int(offset):int(offset)+int(length)]
+        assert len(quote)==int(length) and '。'+quote+'。' in '。'+evidence
         ids=next((r[18] for r in calls if r[0]==p['profileId'] and r[2]=='lookup'),'')
         ranks=[]
         for raw in filter(None,ids.split(',')):
@@ -72,13 +79,14 @@ def create(base):
             ranks.append(row['code']+'/'+str(h)+'　'+row['lessons'][h]['title'])
         stages=[dict(step=r[2],engine=r[4],ms=int(r[9])) for r in calls if r[0]==p['profileId']]
         images=[frame(e/k,code+'-'+view) for k,view in (
-            ('vision','front'),('vision','side'),('live','lab'),('live','trace'),('live','teach'))]
+            ('vision','front'),('vision','side'),('live','search'),('live','lab'),('live','trace'),
+            ('live','teach'),('live','advice'),('live','transfer'))]
         collection.append(dict(code=code,name=field['name'],group=field['group'],title=lesson['title'],
             level=book['heights'][height],lead=p['promptJa'],object=p['objectJa'],what=p['detailJa'],
             boss=p['bossJa'],challenge=p['questionJa'],profession=p['labKind'],
             plan=p['experimentJa'],condition=p['assumptionJa'],quantity=p['readoutJa'],
             result=results[code,'18'][4:6],link=p['linkRef'],other=fields[target]['lessons'][int(tier)]['title'],
-            via=p['linkJa'],citation=citation,excerpt=evidence,states=states,times=stages,
+            via=p['linkJa'],citation=citation,excerpt=evidence,quote=quote,kind=kind,states=states,times=stages,
             views=images,proof=references,ranks=ranks))
     audio=read(e/'inqMusic/audio-match.json')
     assert audio['clip']['sha256']==digest(base/'WorldTree-BGM.m4a')
