@@ -200,7 +200,9 @@ namespace WorldTree
         }
         void FailIq(string message)
         {
+            bool lookup=iqPending!=null&&iqPending.step=="lookup";
             CloseRequest(true);
+            if(lookup)iqSearchSource="意味検索に失敗";
             iqTools?.Cancel();
             NoticeIq(message);
         }
@@ -239,6 +241,7 @@ namespace WorldTree
         {
             if(string.IsNullOrWhiteSpace(inqDraft)){NoticeIq("調べたいことばを入力しよう。");return;}
             StopTyping();
+            bool afterFailure=iqLastFind==inqDraft&&iqSearchSource=="意味検索に失敗";
             iqRank=0;iqLastFind=inqDraft;
             iqRanks=Array.Empty<int>();iqCites=iqReasons=null;
             ViewInquiry(InquiryPage.Results);
@@ -248,7 +251,7 @@ namespace WorldTree
                 SendInquiry(new InquiryRequest{feature="01",step="lookup",questionJa=iqLastFind});
                 return;
             }
-            iqSearchSource="保存資料・ことば検索";
+            iqSearchSource=afterFailure?"意味検索に失敗 → ことば検索":"保存資料・ことば検索";
             var list=new System.Collections.Generic.List<int>();
             var finder=new WordIndex(canopy);
             finder.Find(inqDraft,-1,0,logbook,list);

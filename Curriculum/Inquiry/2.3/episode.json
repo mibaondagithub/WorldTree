@@ -1,6 +1,6 @@
 {
   "objectJa": "月舞台の歯車",
-  "detailJa": "三日月を飾った台で、横に並ぶ歯車の外側の歯がかみ合う。輪の印を追うと回った向きと回数が分かる。",
+  "detailJa": "三日月の飾り台に、歯が10枚と30枚の歯車がかみ合う。これは条件Aの静止模型。回転は研究所で比べよう。",
   "captions": [
     "A brass pinion meshes with a large indigo cog on a horizontal teal stage with a gold crescent above and white dots on the rims.",
     "縁がぎざぎざの輪",
@@ -33,7 +33,7 @@
   ],
   "experimentJa": "相手を歯が60枚の歯車に替えて、回してみて。",
   "questionJa": "月を回す歯車が大きくなると、向きも回数も変わるかな？",
-  "readoutJa": "相手の回転方向と回転数",
+  "readoutJa": "左回りの相手の回転数",
   "sourceJa": "同じ側から見て歯が10枚の歯車を右に3回転。外側でかみ合う相手は30枚か60枚。向きは逆で通過枚数は同じ。回転数は通過枚数÷歯数。",
   "hintJa": "小さい歯車がひと回りする間に、相手の歯は何枚通る？"
 }

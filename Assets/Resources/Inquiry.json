@@ -265,7 +265,7 @@
     },
     {
       "objectJa": "月舞台の歯車",
-      "detailJa": "三日月を飾った台で、横に並ぶ歯車の外側の歯がかみ合う。輪の印を追うと回った向きと回数が分かる。",
+      "detailJa": "三日月の飾り台に、歯が10枚と30枚の歯車がかみ合う。これは条件Aの静止模型。回転は研究所で比べよう。",
       "captions": [
         "A brass pinion meshes with a large indigo cog on a horizontal teal stage with a gold crescent above and white dots on the rims.",
         "縁がぎざぎざの輪",
@@ -298,7 +298,7 @@
       ],
       "experimentJa": "相手を歯が60枚の歯車に替えて、回してみて。",
       "questionJa": "月を回す歯車が大きくなると、向きも回数も変わるかな？",
-      "readoutJa": "相手の回転方向と回転数",
+      "readoutJa": "左回りの相手の回転数",
       "sourceJa": "同じ側から見て歯が10枚の歯車を右に3回転。外側でかみ合う相手は30枚か60枚。向きは逆で通過枚数は同じ。回転数は通過枚数÷歯数。",
       "hintJa": "小さい歯車がひと回りする間に、相手の歯は何枚通る？",
       "fieldCode": "2.3",
@@ -378,7 +378,7 @@
       "assumptionJa": "包装は本体とふただけ。中身は量らず、質量で割合を求める。",
       "variants": [
         "本体のみ（ふた0g）",
-        "本体とふた10g"
+        "本体10g＋ふた10g"
       ],
       "resultSchema": "plantMassFraction/%",
       "fallbackJa": "本体だけなら80％、ふたを含めると40％。植物由来の量はどちらも8gで、中身の割合は分からない。",
@@ -528,7 +528,7 @@
         "縦長の長方形の幕"
       ],
       "linkJa": "朗読で鈴が鳴る場面を、音を消しても伝わる字幕にしてみよう。",
-      "assumptionJa": "架空の観客は同じ顔ぶれで、字幕は全員の席から読める。",
+      "assumptionJa": "同じ架空の観客2人。文字でのみ情報を得る。両席から字幕が読める。",
       "variants": [
         "音声だけの朗読",
         "音声と字幕のある朗読"
@@ -724,7 +724,7 @@
     },
     {
       "objectJa": "重ねて見る答案板",
-      "detailJa": "丸い印が正解を示す透明な答案板。角をそろえて重ねると、印の重なりと片方だけの印を見分けられる。",
+      "detailJa": "丸が正解を示す透明な答案板。展示は条件Aの例。両方に丸がある場所を数え、研究所で条件Bと比べよう。",
       "captions": [
         "Two offset transparent square answer panels with rounded corners, one amber and one cyan, with circular marks in a grid on a dark easel.",
         "角の丸い正方形の板",

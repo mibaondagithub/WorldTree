@@ -20,6 +20,13 @@ namespace WorldTree
         string Variant=>CaseStudy.Codes[iqVariant].ToString();
         string IqCondition=>iqCustom?CustomCondition:iqProfile.variants[iqVariant];
         string CustomCondition=>Reading.Number(iqFlowList[iqFlow])+" kg/s・"+Reading.Number(iqHeadList[iqHead])+" m・"+Reading.Number(iqEffList[iqEff])+"%";
+        void SyncWheelControls()
+        {
+            if(!WheelStudy)return;
+            iqFlow=Variant=="E"?0:Variant=="F"?2:1;
+            iqHead=Variant=="B"?0:Variant=="D"?2:1;
+            iqEff=Variant=="G"?0:Variant=="H"?1:Variant=="I"?3:2;
+        }
         void StartLab()
         {
             ViewInquiry(InquiryPage.Lab);
@@ -27,7 +34,7 @@ namespace WorldTree
             iqProposal=iqMeasured=iqOpened=false;
             iqIntention=inqDraft=iqProfile.experimentJa;
             iqTools?.Cancel();iqTools=null;
-            iqFlow=1;iqHead=0;iqEff=2;
+            SyncWheelControls();
         }
         void OfferLab()
         {
@@ -77,6 +84,7 @@ namespace WorldTree
                 case "offer":
                     if(!iqTools.Offer(r))break;
                     iqVariant=CaseStudy.Codes.IndexOf(r.variantId,StringComparison.Ordinal);
+                    SyncWheelControls();
                     iqProposal=true;
                     return;
                 case "compare":
@@ -100,6 +108,7 @@ namespace WorldTree
                 case "inq.manual":ExecuteLab(false);break;
                 case "inq.next":
                     iqVariant=iqVariant%(iqProfile.variants.Length-1)+1;iqCustom=false;
+                    SyncWheelControls();
                     iqProposal=false;iqTools?.Cancel();break;
                 case "inq.flow":case "inq.head":case "inq.eff":
                     if(!WheelStudy)break;

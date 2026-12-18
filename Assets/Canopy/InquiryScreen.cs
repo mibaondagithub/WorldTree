@@ -344,8 +344,9 @@ namespace WorldTree
                 (iqDuel.SealA?1:0)+(iqDuel.SealB?2:0),won);
             ui.Box(l,y+79,322,109,Mist,13);
             ui.Label(won?"わかったよ。教えてくれてありがとう！":TransferReady?"初めての例でも同じように考えられるかな？":iqProfile.misconceptionJa,l,y+78,284,98,20,Ink,false,TextAnchor.MiddleCenter,true);
-            ui.Label(iqLabB==null?"教材の例 A":"いまの実験 B",l,y+163,316,44,18,Tea);
-            ui.Label(baseRow.Facts,l,y+217,322,80,20,Slate,false,TextAnchor.MiddleCenter,true);
+            bool solving=TransferReady&&!won;
+            ui.Label(solving?"応用のヒント":iqLabB==null?"教材の例 A":"いまの実験 B",l,y+163,316,44,18,Tea);
+            ui.Label(solving?"前の記録を閉じたよ。新しい条件を確かめよう。":baseRow.Facts,l,y+217,322,80,20,Slate,false,TextAnchor.MiddleCenter,true);
             ui.Line(x-144,y-252,x-144,y+245,1.4f,A(Amber,.45f));
             if(won)
             {
