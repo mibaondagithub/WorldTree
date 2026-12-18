@@ -1,6 +1,6 @@
 # 전 분야 탐구판 플레이 안내
 
-[42개 분야 화면을 비교하는 도감](../../Builds/Beta/iq-all42-05/WorldTree-Inquiry.html) · [오답에서 재도전까지 서장 영상](../../Builds/Beta/iq-all42-05/WorldTree-Adventure.mp4)
+[42개 분야 화면을 비교하는 도감](../../Builds/Beta/iq-all42-05/WorldTree-Inquiry.html) · [오답에서 재도전까지 서장 영상](../../Builds/Beta/iq-all42-05/WorldTree-Adventure.mp4) · [발표 기준과 검증 결과](INQUIRY_QA.md)
 
 [Mac에서 게임 시작](../../Builds/Beta/iq-all42-05/Play-Inquiry.command) · [앱 열기](../../Builds/Beta/iq-all42-05/Mac/WorldTree.app) · [물레방아 시연](../../Builds/Beta/iq-all42-05/WorldTree-Inquiry.mp4) · [음악 7곡 미리듣기](../../Builds/Beta/iq-all42-05/WorldTree-BGM.m4a)
 
