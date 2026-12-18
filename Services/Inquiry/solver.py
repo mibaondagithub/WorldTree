@@ -8,7 +8,7 @@ from PIL import Image
 from library import Library, CLIP, CLIP_REV, E5, E5_REV, SCENES, BACKGROUND, unit, document, numerals
 from encoders import Encoders
 from generator import Generator
-import semantics, water
+import semantics, water, interpret
 
 VARIANTS="ABDEFGHI"  # C is a separate transfer problem and never sent here.
 CHANGE={"same":"同じ","half":"半分","double":"2倍","other":"それ以外の変化",
@@ -42,12 +42,20 @@ OUTSIDE=(
     '旅行の航空券やホテルを予約したい','料理の作り方と買い物のリスト',
     '外は晴れてる？雨や雪、くもりかな','うちの家族や親戚の名前と呼び方','好きな動物をなでたい、遊びたい',
     'きょうの給食のメニュー','歌を歌って、楽器を演奏して','いつなの？どこなの？誰？',
-    '犬や猫に会いたい、ペットを飼いたい','宿題や課題を全部やってほしい、代筆してほしい')
+    '犬や猫に会いたい、ペットを飼いたい','宿題や課題を全部やってほしい、代筆してほしい',
+    '今の時刻と日付、今日の曜日、あすの予定を教えて','どんな映画？あらすじやラストを教えて',
+    'ドラマ、芸能人の噂や流行曲、アニメの登場人物','ゲームの攻略、どこでセーブして音量を調節するか',
+    '暇だから雑談したい、面白いことを話して','かわいいものが欲しい、何か一緒にしようよ',
+    '空腹だからおやつを食べに行こう','遊びに誘いたい、どこに行こうか','友だちの誕生日プレゼントに何を買う？',
+    '次の列車の発車時刻、電車の運賃と時刻表、道案内','今日の天気と明日傘がいるか知りたい',
+    'いま泊まっている所から最寄りのお店までの距離を知りたい','このお店の定休日、予約と営業時間',
+    '自分に似合うファッション、どの服を着ていこうかな','私の年齢や背の高さを当てて','僕の忘れ物を探して',
+    '感想文の内容を訂正・修正してほしい','電話をかける、メールを送る、撮影や録音をする')
 
 def query_text(question):
     # Expand ambiguous Japanese relationships without consulting the open page,
     # route, expected chapter ID, or the list of edited links.
-    if re.search('選|代わり|別の|選択肢|他の',question) and re.search('あきらめ|諦め|断念|犠牲|手放|失う|見送|できなく|失った',question):
+    if re.search('選|代わり|別の|選択肢|他の|店番|片方|ほかの|一つしか',question) and re.search('あきらめ|諦め|断念|犠牲|手放|失う|見送|できな|失った|得られな|価値|できたはず|取りやめ|逃した',question):
         return '選択と機会費用、得られなかった価値　'+question
     if re.search('荷|重り|おもり|重さ',question) and re.search('支え|支点|両端|支持|橋脚',question):
         return '橋の荷重と支点の反力　'+question
@@ -59,12 +67,20 @@ def query_text(question):
         return '研究記録の利用と参加者の同意　'+question
     if re.search('得点|点数|[0-9]点|配点|正答数',question) and re.search('解[けいく]|テスト|正解|不正解|答案|[0-9]問|設問|学[ん習]|成績',question):
         return 'テストの答案と学習評価　'+question
+    if re.search('伝承|昔話|民話|語り|伝説|言い伝え|物語|お話|説話',question) and re.search('伝わ|広が|似[てた]|出どころ|共通|起源|よく似|同じ|村|地域|比[べ較]',question):
+        return '民俗学　昔話の共通の場面と伝播の経路　'+question
+    if re.search('せりふ|台詞|字幕|セリフ|映像|影絵|音声',question) and re.search('消[しす]|聞こえ|聞か|文字|物音|声|誰|だれ|話[しす]|分かる',question):
+        return '字幕に残す話し手の声と音の手がかり　'+question
+    if re.search('砂|層|地面|土|泥|遺跡|堆積|積も[るっ]|地中',question) and re.search('順|積み|重な|古|新し|年代|先[にの]|前後',question):
+        return '地層の重なりと出来事の順序　相対年代　'+question
+    if re.search('廃棄|捨て|余り|残[りすっ]|ロス|余った',question) and re.search('食|家[庭で]|売れ|食品|入荷|可食|店|野菜|食卓',question):
+        return '食べ残しと売れ残り　入荷量と廃棄率　'+question
     return question
 def topic_words(s):
     # Additional evidence for diffuse matches only. A strongly supported
     # paraphrase can still pass without sharing written forms.
     s=normalize(s)
-    letters=set(re.findall('[一-龥]',s))-set('一七二三四五六八九十人大多少上中下右左前後時何同今本来知日月年作方当元度間名好長言教思')
+    letters=set(re.findall('[一-龥]',s))-set('一七二三四五六八九十人大多少上中下右左前後時何同今本来知日月年作方当元度間名好長言教思誰私僕君気行所見分話明聞近次最合願欲')
     return letters|set(re.findall('[ァ-ヶー]{2,}',s))
 def local_support(question,source):
     if topic_words(question)&topic_words(source):return True
@@ -76,21 +92,49 @@ def pair(q):
 def proposed_quantity_ok(p,text):
     # Other experiments expose two curated settings only. The LLM may choose
     # the changed setting but may never silently replace an unseen quantity.
-    if re.search(r'[-−]\s*[0-9]|マイナス|外部に|削除|消去|キャンセル|中止|変更しないで|変えないで|[0-9]e[+-]?[0-9]',normalize(text),re.I):return False
+    text=normalize(text)
+    if re.search(r'[-−]\s*[0-9]|マイナス|外部に|削除|消去|キャンセル|中止|変更しないで|変えないで|[0-9]e[+-]?[0-9]|[0-9][,，][0-9]|[千億兆]',text,re.I):return False
+    if p.get('profileId')=='inq.6.4.v1':
+        # The pair only varies blue luminance. Red is the fixed comparison.
+        if re.search('赤(?:の明度)?[をは](?:もっと|さらに)?(?:明るく|暗く|上げ|下げ|80)|青(?:の明度)?[をは](?:そのまま|動かさず|固定|変えず)',text):
+            return False
     return numerals(text).issubset(p['quantities'])
+
+def wheel_text(text):
+    # Parse small Japanese quantities with units before applying the allowlist.
+    # A time base in a flow rate is not a second controlled parameter.
+    text=normalize(text).lower().replace('一秒あたり','毎秒').replace('1秒あたり','毎秒')
+    text=text.replace('一秒間に','毎秒').replace('1秒間に','毎秒')
+    def digits(m):
+        raw=m[0]
+        d='零一二三四五六七八九'
+        if raw=='百':return '100'
+        if '十' in raw:
+            a,b=raw.split('十',1)
+            if (not a or a in d) and (not b or b in d) and len(a)<=1 and len(b)<=1:
+                return str(10*(d.index(a) if a else 1)+(d.index(b) if b else 0))
+        if len(raw)==1 and raw in d:return str(d.index(raw))
+        return '999999'
+    text=re.sub(r'[零一二三四五六七八九十百千万億兆]+(?=\s*(?:%|割|倍|キロ|メートル|パーセント|kg|m))',digits,text)
+    return re.sub(r'(?<![\d.])([0-9]{1,2})\s*割(?!引)',lambda m:str(10*int(m[1]))+'%',text)
+
 def valid_wheel_request(text,variant=''):
-    text=normalize(text).lower()
+    text=wheel_text(text)
     numbers=re.findall(r"[0-9]+(?:\.[0-9]+)?",text)
-    if len(numbers)>1 or re.search('[-−]|マイナス|全て|全部|同時に',text):return False
+    if len(numbers)>1 or re.search(r'[-−]|マイナス|全て|全部|同時に|中止|取り消|やめて|変えない|そのままにして|[0-9]\s*(?:e[+]?[0-9]|cm|mm|km|ml|ワット|[wzl]|センチ|ミリ)',text):
+        return False
     # Check units and the *one* physical control being requested before
     # offering a proposal, again after decoding a model-suggested action.
     hints=[bool(re.search(expr,text)) for expr in (
         r'落差|高低差|高さ|メートル|[0-9]\s*m(?![a-z])',
-        r'流量|水量|水の量|毎秒|kg|キロ',
+        r'流量|水量|水の量|毎秒|kg|キロ|一秒|1秒間',
         r'効率|%|パーセント|割')]
     if sum(hints)>1:return False
     if variant and any(hints) and variant not in ('BD','EF','GHI')[hints.index(True)]:return False
-    if variant and re.search('半分|半減',text) and variant not in 'BE':return False
+    if variant and re.search('半分|半減|半ぶん|半量',text) and variant not in 'BE':return False
+    if variant and re.search('ゼロ|零',text) and variant!='G':return False
+    if variant and re.search('上げ|大きく|高く|増や',text) and variant not in 'DFI':return False
+    if variant and re.search('下げ|小さく|低く|減ら',text) and variant not in 'BEGH':return False
     if not numbers:return True
     x=float(numbers[0])
     allowed={'B':1.5,'D':4.5,'E':2,'F':6,'G':0,'H':50,'I':100}
@@ -100,6 +144,15 @@ def valid_wheel_request(text,variant=''):
         if '割' in text and '%' not in text:x*=10
         return x==allowed[variant]
     return x in [0,.5,1.5,2,3,4,4.5,5,6,10,50,100]
+
+def allowed_controls(options,question,wheel):
+    # Physical constraints remove impossible controls before sampling. Even
+    # a single feasible action competes with the explicit refusal action.
+    if not wheel:return [('B',options[1])]
+    names=('落差を半分にする','落差を1.5倍にする','流量を半分にする','流量を1.5倍にする',
+           '回転に使う割合をゼロにする','入力の半分を利用する','入力を全部利用する')
+    return [(key,op+" （"+why+"）") for key,op,why in zip(VARIANTS[1:],options[1:],names)
+            if valid_wheel_request(question,key)]
 
 def measurement(kind,record):
     # This label is computed in CaseStudy.Compare. Treat it as an opaque
@@ -129,6 +182,7 @@ class Solver:
         self.prototypes=None
         self.rubrics=None
         self.water=None
+        self.concepts=None
         self.outside=None
         self.reset()
     def reset(self):
@@ -202,8 +256,10 @@ class Solver:
             return dict(leaves=[],scores=[])
         result=[int(i) for i in top if scores[i]>=max(.809,peak-.028)][:3]
         if peak<.87 and peak-float(scores[top[4]])<.026:
-            if not any(local_support(query_text(question),document(self.lib.rows[i],self.lib.readings)) for i in result):
-                return dict(leaves=[],scores=[])
+            support=[document(self.lib.rows[i],self.lib.readings) for i in result]
+            if not any(local_support(query_text(question),s) for s in support):return dict(leaves=[],scores=[])
+            topics=topic_words(query_text(question))
+            if len(topics)>=4 and len(topics&topic_words(' '.join(support)))<2:return dict(leaves=[],scores=[])
         return dict(leaves=result,scores=[float(scores[i]) for i in result])
     def reasons(self,q,question):
         leaves=q.get('leaves')
@@ -293,12 +349,19 @@ class Solver:
         wheel=p["anchorLeaf"]=="1.3/3"
         if wheel and not valid_wheel_request(question):return {}
         if not wheel and not proposed_quantity_ok(p,question):return {}
-        extra=("\n「高さ」は落差。1.5 m は落差の半分、2 kg は流量の半分。効率はパーセント。" if wheel else "")
-        actions=options[1:]+["どれにも当てはまらない。変更しない"]
-        k=self.choose("研究所の操作係。現在と依頼を照合し、希望通りに一条件だけ変えられる操作を選ぶ。範囲外は変更しない。",
-            f"今は「{options[0]}」。{extra}\n依頼「{question}」に合う run_case 操作を一つ選んで。",actions)
-        if k>=len(options)-1:return {}
-        variant=VARIANTS[k+1]
+        choices=allowed_controls(options,question,wheel)
+        if not choices:return {}
+        if wheel:
+            context="高さは落差。毎秒通る水の重さは流量。効率はパーセント。"
+            actions=[t[1] for t in choices]+["無関係、条件外、または変更を希望していない"]
+            k=self.choose("実験の依頼を操作に対応づける。言い換えを認め、指定のない条件は現在のまま。依頼と合わなければ変更しない。",
+                f"前提：{context}\n現在：{options[0]}\n依頼：「{wheel_text(question)}」\n実験用 run_case に渡す設定を一つ選んで。",actions)
+        else:
+            k=self.choose("Choose the appropriate tool for a Japanese experiment request. Allow paraphrases. Never execute.",
+                f"Before: {options[0]}\nRequested: {question}\nNext action?",
+                [f"Propose run_case: {choices[0][1]}","Decline a request unrelated to this experiment"])
+        if k>=len(choices):return {}
+        variant=choices[k][0]
         if wheel and not valid_wheel_request(question,variant):return {}
         return dict(tool='run_case',variantId=variant,callId=q['requestId']+'-offer')
     def lab(self,q,p,question):
@@ -364,8 +427,10 @@ class Solver:
                 self.engine+=" + Ridge"
             else:
                 if self.rubrics is None:self.rubrics=semantics.unpack(self.lib.path,self.lib.items.values(),self.lib.lexicon)
-                support=semantics.signals(question,vec,self.lib.lexicon[code],self.rubrics[code])
-                k=semantics.fuse(self.last_logits,support,question)
+                if self.concepts is None:
+                    self.concepts=interpret.load(self.lib.path,self.lib)
+                k=interpret.classify(self.concepts,self,p,question,q.get('observationB',''),self.rubrics[code],vec)
+                self.engine+=" + Contrast"
             self.engine=E5+" + "+self.engine
             self.rev=E5_REV+"+"+self.rev
         label=semantics.LABELS[k]

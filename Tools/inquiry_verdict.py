@@ -17,6 +17,23 @@ def rel(path):return str(path.relative_to(ROOT))
 def write(path,items):
     path.write_text(json.dumps(items,ensure_ascii=False,indent=2)+'\n')
 def path_for(code):return 'inq.'+code+'.v1'
+def numerical_match(lab,independent):
+    """Read the units declared by the independent author before comparing.
+
+    A reviewer may record ratios as decimals and also print both percentages,
+    e.g. 0.5（50％）. The other reviews with percentages already use 0–100.
+    Never infer the scale from a failed comparison or a value below one.
+    """
+    pair=independent['measure']
+    if len(pair)!=2 or 'valueA' not in lab or 'valueB' not in lab:return False
+    equivalents=re.findall(r'(\d+\.\d+)（(\d+(?:\.\d+)?)％）',independent['abJa'])
+    if equivalents and lab.get('unit','').strip() in ('%','％'):
+        if len(equivalents)!=2:return False
+        if not all(math.isclose(float(frac),v) and math.isclose(float(percent),v*100)
+                   for (frac,percent),v in zip(equivalents,pair)):return False
+        pair=[v*100 for v in pair]
+    return all(math.isclose(lab[k],v,abs_tol=.001,rel_tol=0)
+               for k,v in zip(('valueA','valueB'),pair))
 def keyed(rows,func):
     result={func(x):x for x in rows}
     assert len(result)==len(rows),'duplicate evidence'
@@ -148,7 +165,7 @@ def main():
                         checks['unregistered']=reject['status']=='pass' and reject['steps'][0]['status']=='invalid'
                         claims+=[lab['id'],reject['id']]
                         if blind['measure'] is not None:
-                            checks['numerical']=all(math.isclose(lab.get(k,math.inf),v,abs_tol=.001) for k,v in zip(('valueA','valueB'),blind['measure']))
+                            checks['numerical']=numerical_match(lab,blind)
                     checks['independentReview']=bool(blind['abJa'] and independent['a'] and independent['b'])
                 else:
                     checks['transfer']=int(row[4]) in accepted and row[3]==('contradiction' if local else 'cards')

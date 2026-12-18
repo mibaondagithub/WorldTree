@@ -22,11 +22,20 @@ private struct InquiryPaths {
               fm.isReadableFile(atPath:home.appendingPathComponent("libInquiryModel.dylib").path),
               fm.isReadableFile(atPath:home.appendingPathComponent("models/gguf/Qwen3-VL-2B-Instruct-Q8_0.gguf").path)
         else { return 0 }
-        var flags:Int32 = 12
-        if fm.isReadableFile(atPath:data.appendingPathComponent("vision.npz").path),
-           fm.isReadableFile(atPath:home.appendingPathComponent("models/clip/onnx/vision_model_quantized.onnx").path) { flags |= 1 }
-        if fm.isReadableFile(atPath:data.appendingPathComponent("search.npz").path),
-           fm.isReadableFile(atPath:home.appendingPathComponent("models/e5/onnx/model_quantized.onnx").path) { flags |= 2 }
+        func present(_ base: URL, _ paths: [String]) -> Bool {
+            paths.allSatisfy { fm.isReadableFile(atPath:base.appendingPathComponent($0).path) }
+        }
+        // Losing one encoder must not advertise a live mode for an affected
+        // activity or disable the other independent operations.
+        var flags: Int32 = 4  // text-only experiment proposals
+        if present(data, ["vision.npz"]),
+           present(home, ["models/clip/onnx/vision_model_quantized.onnx",
+                          "models/gguf/mmproj-Qwen3-VL-2B-Instruct-Q8_0.gguf"]) { flags |= 1 }
+        if present(home, ["models/e5/onnx/model_quantized.onnx", "models/e5/tokenizer.json"]) {
+            if present(data, ["search.npz"]) { flags |= 2 }
+            if present(data, ["concepts.npz","examples.npz","wheel-calibration.json",
+                              "concept-calibration.json"]) { flags |= 8 }
+        }
         return flags
     }
 }

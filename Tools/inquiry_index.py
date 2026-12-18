@@ -8,7 +8,9 @@ sys.path.insert(0,str(SRC))
 from corpus import load_corpus,manifest
 from encoders import Encoders
 from library import *
-import semantics, water
+import semantics, water, interpret
+import calibrate_concepts
+import inquiry_runtime
 from hashlib import sha256
 def build(dest,items,force=False):
     dest.mkdir(parents=True,exist_ok=True)
@@ -41,6 +43,17 @@ def build(dest,items,force=False):
     (dest/'library.json').write_text(json.dumps(d,ensure_ascii=False,separators=(',',':')))
     enc=Encoders(HOME/'models')
     lib=Library(dest)
+    if len(subset)==42:
+        source=SRC/'concept-calibration.json'
+        weights=json.loads(source.read_bytes())
+        calibrate_concepts.verify(lib,weights)
+        shutil.copyfile(source,dest/source.name)
+        try:
+            if force:raise FileNotFoundError
+            interpret.load(dest,lib)
+        except (ValueError,KeyError,FileNotFoundError):
+            calibrate_concepts.pack(enc,dest,weights)
+            interpret.load(dest,lib)
     try:
         if force:raise FileNotFoundError
         semantics.unpack(dest,subset,lex)
@@ -68,13 +81,16 @@ def build(dest,items,force=False):
 def package(dest):
     # Reuse the verified, content-bound embeddings. A moved app remains playable
     # without weights or Python. Asset data and helper source travel with the app.
+    receipt=inquiry_runtime.verify()
+    print("Pinned offline model files",receipt['modelFiles'],"bytes",receipt['modelBytes'])
     dest.mkdir(exist_ok=False,parents=True)
     here=HOME/'index'
     data=json.loads((ROOT/'Assets/Resources/Inquiry.json').read_text())
     build(here,data['profiles'])
-    for name in ['library.json','search.npz','vision.npz','concepts.npz','wheel-calibration.json']:
+    for name in ['library.json','search.npz','vision.npz','concepts.npz','wheel-calibration.json',
+                 'concept-calibration.json','examples.npz']:
         shutil.copyfile(here/name,dest/name)
-    for name in ['worker','encoders','corpus','library','generator','solver','spellings','semantics','water']:
+    for name in ['worker','encoders','corpus','library','generator','solver','spellings','semantics','water','interpret']:
         shutil.copyfile(SRC/(name+'.py'),dest/(name+'.py'))
     if (here/'studio.npz').is_file():
         with np.load(here/'studio.npz',allow_pickle=False) as z:

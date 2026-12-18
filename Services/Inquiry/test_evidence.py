@@ -17,6 +17,20 @@ class Evidence(unittest.TestCase):
             self.assertTrue(valid_wheel_request(experiment,variant))
         for experiment,variant in [('流量を1.5 mに','B'),('効率をマイナス10%に','G'),('高さと水量を半分に','E'),('流量を100に','I'),('効率999%','H')]:
             self.assertFalse(valid_wheel_request(experiment,variant))
+
+    def test_single_named_setting(self):
+        for words,key in [('効率五割','H'),('三メートルの落差を半分にする','B'),
+                          ('流量を１秒あたり二キロに','E'),('効率を百パーセントまで上げて','I')]:
+            self.assertTrue(valid_wheel_request(words,key))
+            self.assertEqual([k for k in 'BDEFGHI' if valid_wheel_request(words,k)], [key])
+        for words in ('高さ６cmに', '効率を千パーセント','水量と落差を半減','効率を８０％に'):
+            self.assertFalse(any(valid_wheel_request(words,k) for k in 'BDEFGHI'))
+
+    def test_fixed_comparison(self):
+        p=dict(profileId='inq.6.4.v1',quantities=['50','80'])
+        self.assertTrue(proposed_quantity_ok(p,'赤は明度50のまま、青の明度を80に変える'))
+        self.assertFalse(proposed_quantity_ok(p,'赤の明度を80に変える'))
+        self.assertFalse(proposed_quantity_ok(p,'青の明度は固定、赤の明度のほうを上げる'))
     def test_observation_is_typed(self):
         self.assertEqual(measurement('QUANT','Aの1.5倍　（それ以外の変化）')[0],'other')
         self.assertEqual(measurement('RULE','変化　（規則の適用結果が変化）')[0],'elements')
