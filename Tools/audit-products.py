@@ -30,6 +30,11 @@ def check(tag):
     need(re.fullmatch(r"[0-9a-f]{40}",revision),"Invalid source revision.")
     subprocess.run(["git","merge-base","--is-ancestor",revision,"HEAD"],check=True)
     paths=["Assets","Curriculum","Tools/bind_trails.py","Tools/trails.py","ProjectSettings","Packages","Tools/Native","Tools/build-game.sh","Tools/build-beta-mac.sh","Tools/export-beta-ipad.sh","Tools/build-simulator.sh"]
+    if git("ls-tree","--name-only",revision,"--","Services/Inquiry/concept-calibration.json").strip():
+        paths+=["Services/Inquiry","Tools/inquiry_book.py","Tools/inquiry_index.py",
+                "Tools/inquiry_music.py","Tools/calibrate_concepts.py","Tools/inquiry_runtime.py"]
+        subprocess.run([sys.executable,"-B","Tools/inquiry_music.py","--check"],check=True)
+        subprocess.run([sys.executable,"-B","Tools/inquiry_book.py","--check"],check=True)
     need(not git("status","--porcelain","--untracked-files=all","--",*paths),"Uncommitted game inputs")
     need(not git("diff","--name-only",revision,"HEAD","--",*paths),"Build and checkout use different game inputs")
     files=set(git("ls-files","Assets").splitlines())

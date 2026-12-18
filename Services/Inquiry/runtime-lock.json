@@ -1,0 +1,61 @@
+{
+  "python": "3.12.14",
+  "dependency": {
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.22.2",
+    "Pillow": "13.0.0"
+  },
+  "llama": "b13409",
+  "models": [
+    {
+      "local": "clip/onnx/text_model_quantized.onnx",
+      "model": "Xenova/clip-vit-base-patch32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "bytes": 64504507,
+      "sha256": "73baab855d406190da9faa498cfedf65f15cf309f4cc7385b7b032e6d08e5c3a"
+    },
+    {
+      "local": "clip/onnx/vision_model_quantized.onnx",
+      "model": "Xenova/clip-vit-base-patch32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "bytes": 89117001,
+      "sha256": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
+    },
+    {
+      "local": "clip/tokenizer.json",
+      "model": "Xenova/clip-vit-base-patch32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "bytes": 2224119,
+      "sha256": "f7f3b7af117d467b58374797691a6438d3e6b9e9cef800dfd5dced7f697a90cd"
+    },
+    {
+      "local": "e5/onnx/model_quantized.onnx",
+      "model": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "bytes": 118308185,
+      "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+    },
+    {
+      "local": "e5/tokenizer.json",
+      "model": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "bytes": 17082730,
+      "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    },
+    {
+      "local": "gguf/Qwen3-VL-2B-Instruct-Q8_0.gguf",
+      "model": "ggml-org/Qwen3-VL-2B-Instruct-GGUF",
+      "revision": "ea6a11058182570be6436b9a2e4ee7f7b49f908d",
+      "bytes": 1834427296,
+      "sha256": "b7802e29f71a9e5b5e3f83f613df898a2204342dcea71a231ea501d481813c39"
+    },
+    {
+      "local": "gguf/mmproj-Qwen3-VL-2B-Instruct-Q8_0.gguf",
+      "model": "ggml-org/Qwen3-VL-2B-Instruct-GGUF",
+      "revision": "ea6a11058182570be6436b9a2e4ee7f7b49f908d",
+      "bytes": 445053056,
+      "sha256": "69066c8f279ec85ff48ab4059f6ebba0d2932ca57667f2bbdac7d9805bca9e7b"
+    }
+  ]
+}

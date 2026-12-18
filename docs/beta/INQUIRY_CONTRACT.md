@@ -12,7 +12,7 @@ InquiryRequest and InquiryReply are flat transport envelopes. The game owns all 
 
 ## Delivery
 
-- I0 base 972dc76. Existing local README, dashboard and proposal files remain with the supervisor. A/B/C/D/E/F/G/K/L checked on prior release, new release pending. No physical iPad access.
+- I0 base 972dc76. Existing local README, dashboard and proposal files remain with the supervisor. Each release has its own A/B/C/D/E/F/G/K/L results. No physical iPad access.
 - T1 / W1 / B1 → I1. M2 / A2 / T2 → I2. T3 / G3 / Q3 → I3. Q4 → I4.
 - Seven batches of six with author and blind review, implementation, record isolation and QA. A failed or missing live stage must remain visible even if its manual fallback passes. The supervisor may consolidate independent deliverables into one role when needed. No more than three simultaneous Codex workers. Preserve explicit base and return refs, task IDs, results and hashes.
 - Status matrix is generated with Tools/inquiry_matrix.py. Production excludes proposal files. Per-profile Japanese material lives under Curriculum/Inquiry/<code>. Unity loads a generated profile table. A fresh reviewer solves the new transfer question before seeing its key.

@@ -229,8 +229,9 @@ namespace WorldTree
                 ui.Button("inq.preview"+i,"根拠を見る",x+393,h+(two?17:0),168,58,19,2);
             }
             if(iqRanks.Length==0&&!IqBusy){
-                ui.Label("手掛かりが足りません",x,y-68,935,82,31,Tea,true);
-                ui.Label("ことばを変えるか、対象の章から始めよう。",x,y+2,903,61,21,Slate);
+                bool failed=iqSearchSource=="意味検索に失敗";
+                ui.Label(failed?"今は意味検索を使えません":"手掛かりが足りません",x,y-68,935,82,31,Tea,true);
+                ui.Label(failed?"下の「ことば検索」で同じ問いを資料から探せます。":"ことばを変えるか、対象の章から始めよう。",x,y+2,903,61,21,Slate);
                 ui.Button("inq.target","対象の章を見る",x,y+87,353,58,22,1);
             }
             if(iqRanks.Length>0&&IqField)ui.Button("inq.map","星図で探す",x+388,y+231,206,60,22,1);

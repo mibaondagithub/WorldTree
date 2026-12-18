@@ -12,12 +12,12 @@ def identity(d):
     index=app/'Resources/Inquiry'
     files=([app/'MacOS/WorldTree',app/'Resources/Data/Managed/Assembly-CSharp.dll',
             app/'PlugIns/libTreeWisdom.dylib',app/'Helpers/TreeTutor',app/'_CodeSignature/CodeResources']
-           +sorted(p for p in index.iterdir() if p.is_file()))
+           +sorted(p for p in index.glob('*') if p.is_file()))
     return dict(build=d.name,sha=(d/'revision').read_text().strip(),
                 player={str(p.relative_to(app)):digest(p)for p in files})
 def proof_files(folder):
     return {p.name:digest(p) for p in sorted(folder.iterdir()) if p.is_file() and (
-            p.suffix in {'.tsv','.csv','.png','.sb'} or p.name in {'pass.txt','play.log'})}
+            p.suffix in {'.tsv','.csv','.png','.sb'} or p.name in {'pass.txt','play.log','mix.f32le'})}
 def record(d,folder,scenario):
     assert folder.parent==d/'Evidence' and (folder/'pass.txt').read_text().strip().endswith(scenario)
     details=identity(d)

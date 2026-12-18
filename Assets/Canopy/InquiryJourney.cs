@@ -185,7 +185,7 @@ namespace WorldTree
                     {
                         var q=iqPending;
                         if(!iqSession.Consume(r,t)||r.source!="local_model"||r.status!="ok"||string.IsNullOrEmpty(r.model))
-                            FailIq("確認できませんでした。条件やことばを変えてみよう。");
+                            FailIq(q.step=="lookup"?"検索を中断しました。問いは残っています。":"確認できませんでした。条件やことばを変えてみよう。");
                         else
                         {
                             iqPending=null;

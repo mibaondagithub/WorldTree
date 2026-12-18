@@ -38,3 +38,16 @@ class StudyInputs(unittest.TestCase):
         call.assert_called_with("show","with-packed:Tools/atlas_proof.py")
         self.assertEqual(chosen.count("Tools/payload_check.py"),1)
         self.assertTrue((ROOT/"Tools/payload_check.py").is_file())
+
+    def test_inquiry_sources_include_the_build_dependencies_without_private_media(self):
+        album=(ROOT/"Tools/atlas_album.py").read_bytes()
+        proof=(ROOT/"Tools/atlas_proof.py").read_bytes()
+        files=b"Services/Inquiry/concept-calibration.json\nTools/bilingual_book.py\n"
+        with patch.object(source,"git",side_effect=[files,album,proof]):
+            chosen=source.source_paths("with-inquiry")
+        for needed in ("Services/Inquiry","Tools/inquiry_runtime.py","Tools/inquiry_index.py",
+                       "Tools/calibrate_concepts.py","Tools/inquiry_music.py","Tests/QA/Inquiry"):
+            self.assertIn(needed,chosen)
+        self.assertFalse(any(path.startswith("Builds/") or "PrivateScore" in path for path in chosen))
+        self.assertEqual(len(chosen),len(set(chosen)))
+        self.assertTrue(all((ROOT/path).exists() for path in chosen))

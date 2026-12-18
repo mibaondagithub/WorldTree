@@ -36,8 +36,9 @@ def git(*args):
 
 def source_paths(revision):
     # Pre-index builds retain their original, verifiable archive layout.
-    sources=git("ls-tree","--name-only",revision,"--","Tools/bilingual_book.py")
-    if not sources.strip():
+    marker="Services/Inquiry/concept-calibration.json"
+    sources=git("ls-tree","--name-only",revision,"--","Tools/bilingual_book.py",marker).splitlines()
+    if b"Tools/bilingual_book.py" not in sources:
         return PATHS
     # A later guide introduced two dependencies. Consult the archived
     # implementation so checking an earlier build never needs today's files.
@@ -54,6 +55,19 @@ def source_paths(revision):
                  "docs/beta/touch_02.txt","Tests/Tablet/evidence.py")
     if b"from payload_check import" in git("show",revision+":Tools/atlas_proof.py"):
         fields+=("Tools/payload_check.py",)
+    if marker.encode() in sources:
+        fields+=("Services/Inquiry","Tests/QA/Inquiry","Tools/inquiry_book.py","Tools/inquiry_music.py",
+                 "Tools/inquiry_index.py","Tools/inquiry_experiment.py","Tools/inquiry_experiment.sh",
+                 "Tools/inquiry_observer.sh","Tools/inquiry_studio.py","Tools/inquiry_receipt.py",
+                 "Tools/inquiry_verdict.py","Tools/inquiry_matrix.py","Tools/compile-inquiry.sh",
+                 "Tools/calibrate_inquiry.py","Tools/calibrate_concepts.py","Tools/check_inquiry_search.py",
+                 "Tools/probe-mac.sh","Tools/monitor.py","Tools/film.py","Tools/Recording.swift",
+                 "Tools/inquiry_runtime.py","Tools/check_inquiry_controls.py","Tools/inquiry_music_proof.py",
+                 "Tools/inquiry_quality.py","Tools/play-inquiry.command","Tests/QA/proof.py","Tests/QA/edges.py",
+                 "Tests/QA/scope.py","Tools/performance.py",
+                 "Tools/probe-inquiry-index.sh","Tools/probe-simulator.sh","Tests/Tablet/WorldTreeUITests.swift",
+                 "Tests/Tablet/make_project.py","Tests/Tablet/ConfirmedEntry.swift","Tests/Tablet/PortraitPixels.swift",
+                 "docs/beta/INQUIRY_CONTRACT.md","docs/beta/INQUIRY_PLAY.md","docs/beta/INQUIRY_MODEL.md")
     return fields
 
 
@@ -76,6 +90,22 @@ def manifest(revision):
 
 
 def instructions(sha):
+    if "Services/Inquiry" in source_paths(sha):
+        return f"""# 전 분야 탐구판 Unity 소스
+
+게임 입력 커밋 {sha}에서 만들었다. [시작 안내](docs/beta/INQUIRY_PLAY.md)와 [연결 규약](docs/beta/INQUIRY_CONTRACT.md)을 참고한다. 본편은 Assets/Resources/Canopy.json, 분야별 실험·역수업은 Curriculum/Inquiry와 Assets/World/Inquiry 안에 있다.
+
+압축을 새 경로에 풀고 Unity 6000.7.0f1에서 WorldTree 폴더를 연 뒤 Assets/Scenes/FirstWalk.unity를 재생한다. 원본이 들어 있는 Mac 저장소와 기존 0.2 인도 폴더는 그대로 둔다.
+
+맥에서 별도 소스 빌드를 만들 때는 압축을 푼 새 폴더에서 Unity를 열기 전에 전체 소스를 로컬 Git에 한 번 커밋한다. 이후 다음 명령을 실행한다.
+
+    python3 -B Tools/bind_trails.py
+    python3 -B Tools/inquiry_book.py --check
+    WT_SOURCE_ONLY=1 bash Tools/build-game.sh Mac local-inquiry
+    WT_SOURCE_ONLY=1 bash Tools/build-game.sh iOS local-inquiry
+
+개인 음원과 로컬 모델 가중치, 런타임은 소스 압축에서 제외했다. 별도 설치 없는 사본은 내장 음악과 저장 자료를 사용한다. 지정 음원과 실시간 탐구를 함께 쓰려면 원래 Mac의 Builds/Beta 폴더에 보존한 앱을 그 자리에서 실행한다. 일곱 원본과 작업용 복사본은 Mac에만 남는다. 기기용 Xcode 프로젝트에는 서명·기기 설치 단계가 포함되지 않는다.
+""".encode("utf-8")
     extra=("" if source_paths(sha)==PATHS else
            "\n한국어 찾아보기가 붙은 학습서의 원본은 [단원 대조표](docs/beta/titles_02.json)와 "
            "[색인 제작기](Tools/bilingual_book.py)다. [42개 토론 질문](docs/beta/RESEARCH_02.md)과 "
@@ -163,11 +193,14 @@ def prove_extracted(file):
         for directory in (ROOT,Path.home()/".codex/worktrees"):
             profile+="(deny file-read* (subpath "+json.dumps(str(directory),ensure_ascii=False)+")) "
         env={"PATH":"/usr/bin:/bin","HOME":str(folder),"TMPDIR":str(folder),"LANG":"en_US.UTF-8"}
-        for args in (("Tools/bind_trails.py",),("Tools/quiz_audit.py","summary")):
+        commands=[("Tools/bind_trails.py",),("Tools/quiz_audit.py","summary")]
+        if (app/"Tools/inquiry_book.py").exists():
+            commands.append(("Tools/inquiry_book.py","--check"))
+        for args in commands:
             cmd=["/usr/bin/sandbox-exec","-p",profile,sys.executable,"-E","-s","-B",*args]
             task=subprocess.run(cmd,env=env,cwd=app,capture_output=True,text=True,timeout=90)
             need(task.returncode==0,"Extracted check failed: "+task.stderr[-600:])
-            if len(args)>1:
+            if args[0]=="Tools/quiz_audit.py":
                 need("questions 1008 mismatches 0 " in task.stdout,"Inspect the lesson comparison: "+task.stdout[-180:])
             print(task.stdout.strip(),flush=True)
         print("Source-only check passed without the repository, worktrees or network")

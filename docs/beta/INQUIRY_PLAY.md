@@ -1,6 +1,6 @@
 # 전 분야 탐구판 플레이 안내
 
-Mac에서는 인도 폴더의 **Play-Inquiry.command** 또는 그 안의 **Mac/WorldTree.app**을 연다. 직접 손으로 조작할 때는 새로 실행한 게임 창에서 시작한다. 일본어 메뉴를 클릭하거나 터치하면 된다.
+Mac에서는 빌드 폴더에 있는 **Play-Inquiry.command** 또는 **Mac/WorldTree.app**을 연다. 일본어 메뉴를 클릭하거나 터치하면 된다.
 
 ## 물레방아를 따라가는 첫 탐구
 

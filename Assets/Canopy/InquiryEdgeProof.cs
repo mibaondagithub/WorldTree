@@ -138,6 +138,26 @@ namespace WorldTree
             profileId=q.profileId,profileRevision=q.profileRevision,runId=q.runId,
             feature=q.feature,step=q.step,frameId=q.frameId,status="ok",source="local_model"
         };
+        // Run only in a separate QA app whose index edition has been changed.
+        IEnumerator InquiryIndexMismatch()
+        {
+            yield return Tap("start");
+            var before=CaptureWitness();
+            yield return Tap("inq.open");yield return Tap("inq.search");
+            yield return Tap("inq.clear");
+            foreach(char c in "水車")CommitChar(c);
+            yield return ClickIq("inq.find");
+            Expect(iqSearchSource=="意味検索に失敗"&&iqRanks.Length==0&&iqCites==null&&
+                iqEvents==0&&!iqSession.Waiting,"rejected damaged index without attribution");
+            yield return ProofSnap("01-index");
+            yield return Tap("inq.keyword");
+            Expect(iqLastFind=="水車"&&iqSearchSource=="意味検索に失敗 → ことば検索"&&
+                iqRanks.Length>0&&iqReasons==null&&iqCites==null,"keyword retry from same query");
+            yield return ProofSnap("02-keyword");
+            yield return Tap("inq.preview0");InspectIq();
+            yield return Tap("inq.exit");
+            Expect(before.Unchanged(CaptureWitness())&&page==Page.Field,"return without grading");
+        }
         IEnumerator InquiryInterruptions()
         {
             yield return Tap("start");

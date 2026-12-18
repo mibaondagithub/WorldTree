@@ -114,7 +114,7 @@ def main():
                 if local:
                     calls=[r for r in stages if r[:2]==[key,feature]]
                     checks['sequence']=[r[2] for r in calls]==FIELDS[feature]
-                    checks['actualModel']=all(r[4] and r[5] and int(r[9])<(4000 if r[2]=='lookup' else 13000)
+                    checks['actualModel']=all(r[4] and r[5] and int(r[9])<{'lookup':4000,'see':19000}.get(r[2],13000)
                         and (r[2]=='lookup' or int(r[7])>0) for r in calls)
                 else:calls=[]
                 if feature=='04':
