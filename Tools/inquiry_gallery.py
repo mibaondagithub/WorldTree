@@ -29,6 +29,39 @@ def frame(folder,name):
     return str(path.relative_to(folder.parent.parent))
 
 
+def recordings(base,player):
+    """Use the chapter boundaries from the final encodes, in seconds."""
+    films=[]
+    for key,slot,case,poster in [('Inquiry','demoMovie','inqDemo','01-hub'),
+                                 ('Adventure','off','offline','04-mill')]:
+        src=base/('WorldTree-'+key+'.mp4')
+        if key=='Adventure' and not src.exists():continue
+        capture=audited(base/'Evidence',slot,case,player)
+        assert (poster+'.png') in capture['files'] and src.stat().st_size>500000
+        meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries',
+            'chapter=start_time,end_time:chapter_tags=title:stream=codec_type,width,height:format=duration',
+            '-of','json',src]))
+        v,=[s for s in meta['streams'] if s['codec_type']=='video']
+        assert sum(s['codec_type']=='audio' for s in meta['streams'])==1
+        width,height=map(int,capture['resolution'])
+        assert (width,height+52)==(v['width'],v['height'])
+        chapters=[]
+        end=0.
+        for c in meta['chapters']:
+            t=float(c['start_time'])
+            assert abs(t-end)<.001
+            end=float(c['end_time'])
+            assert t<end
+            chapters.append(dict(sec=t,name=c['tags']['title']))
+        assert abs(end-float(meta['format']['duration']))<.2
+        required=({'万象の瞳','知の共鳴','世界樹研究所','逆授業'} if case=='inqDemo'
+                  else {'物理の水路','まちがいノート','初めての脱皮','転移門'})
+        assert required.issubset({c['name'] for c in chapters})
+        films.append(dict(file=src.name,poster=f'Evidence/{slot}/{poster}.png',
+                          duration=end,chapters=chapters))
+    return films
+
+
 def create(base,sim=False,preview=None):
     identity_fields=identity(base)
     game=identity_fields['sha']
@@ -76,6 +109,7 @@ def create(base,sim=False,preview=None):
         height=int(p['anchorLeaf'].split('/')[1])
         lesson=field['lessons'][height]
         target,tier=p['linkRef'].split('/')
+        neighbor=fields[target]['lessons'][int(tier)]
         feature_ids=('04','01','18','11')
         states={k:[status[code,k,m] for m in ['live','fallback']] for k in feature_ids}
         references={k:'Evidence/verdict/'+code+'-'+k+'-live.json' for k in feature_ids}
@@ -100,7 +134,9 @@ def create(base,sim=False,preview=None):
             level=book['heights'][height],lead=p['promptJa'],object=p['objectJa'],what=p['detailJa'],
             boss=p['bossJa'],challenge=p['questionJa'],profession=p['labKind'],
             plan=p['experimentJa'],condition=p['assumptionJa'],quantity=p['readoutJa'],
-            result=results[code,'18'][4:6],link=p['linkRef'],other=fields[target]['lessons'][int(tier)]['title'],
+            result=results[code,'18'][4:6],link=p['linkRef'],other=neighbor['title'],
+            otherField=fields[target]['name'],otherLevel=book['heights'][int(tier)],
+            otherIdea=neighbor['idea'],otherExample=neighbor['example'],
             via=p['linkJa'],citation=citation,excerpt=evidence,quote=quote,kind=kind,states=states,times=stages,
             views=images,proof=references,ranks=ranks,section=section,offset=int(offset),
             idea=lesson['idea'],example=lesson['example'],note=notes.get(code,'')))
@@ -118,12 +154,11 @@ def create(base,sim=False,preview=None):
     audio=read(e/'inqMusic/audio-match.json')
     assert audio['clip']['sha256']==digest(base/'WorldTree-BGM.m4a')
     labels=read(ROOT/'Builds/Dev/Score/tracklist.json')
-    songs=[labels[int(track[4:]) if track!='Title' else 0] for track in audio['clip']['order']]
-    movie=base/'WorldTree-Inquiry.mp4'
-    assert movie.stat().st_size>500000
-    opening=frame(e/'demo','01-hub')
+    songs=['늴리리야 inst' if track=='Title' else labels[int(track[4:])].split(' - ',1)[-1]
+           for track in audio['clip']['order']]
+    movies=recordings(base,identity_fields)
     assert len(collection)==42
-    payload=dict(fields=collection,sha=game[:9],build=base.name,songs=songs,opening=opening)
+    payload=dict(fields=collection,sha=game[:9],build=base.name,songs=songs,movies=movies)
     template=Path(__file__).with_name('inquiry_gallery.html').read_text()
     output=template.replace('@@TITLE@@',html.escape(title)).replace('@@DATA@@',
             json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))

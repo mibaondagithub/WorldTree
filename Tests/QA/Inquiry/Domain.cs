@@ -4,20 +4,31 @@ class Domain {
     static void Check(bool ok){if(!ok)throw new Exception("domain invariant");}
     static void Main(){
         Words.Run();
+        var permutations=new System.Collections.Generic.HashSet<int>();
+        int[] starts=new int[7];
         for(int seed=0;seed<128;seed++)
         {
             var playlist=new ScoreBag(seed);
-            int prev=0,views=0;
+            int prev=0,views=0,order=0;
             for(int i=0;i<600;i++)
             {
                 int song=playlist.Draw();
                 Check(song>=1&&song<=6&&prev!=song);
                 prev=song;
                 views|=1<<song;
-                if(i%6==5){Check(views==126);views=0;}
+                order=order*10+song;
+                if(i%6==0)starts[song]++;
+                if(i%6==5){
+                    Check(views==126);
+                    permutations.Add(order);
+                    views=order=0;
+                }
             }
         }
-        Console.WriteLine("shuffle bags 12800, 76800 transitions OK");
+        Check(permutations.Count==720);
+        for(int i=1;i<=6;i++)Check(starts[i]>0);
+        Console.WriteLine("shuffle bags 12800, 76800 draws, 720 orders, starts "+
+                          string.Join(",",Array.ConvertAll(starts,x=>x.ToString()),1,6));
         const string paragraph="水が落ちると位置エネルギーが減る。残りは熱などに回る。";
         const string quote="『水が落ちると位置エネルギーが減る』";
         const string focus=quote+"の「位置エネルギー」に注目しよう。";

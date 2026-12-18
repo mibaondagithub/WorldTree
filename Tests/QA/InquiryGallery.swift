@@ -96,8 +96,12 @@ import WebKit
                         get('useMac').click();
                         if(get('stepsMac').hidden||!get('stepsPad').hidden)return 'switch back';
                     }
+                    get('related').open=true;
+                    if(!get('neighbor').textContent.includes(f.other)||!get('reading').textContent.includes(f.otherIdea)||
+                       !get('reading').textContent.includes(f.otherExample)||!get('follow').textContent.includes(f.otherField))
+                       return 'adjacent lesson '+f.code;
                     get('follow').click();
-                    if(get('field').value!==f.link.split('/')[0])return 'link '+f.code;
+                    if(get('field').value!==f.link.split('/')[0]||get('related').open)return 'link '+f.code;
                 }
                 get('checks').open=false;
                 chooseOne('1.3');window.scrollTo(0,0);
@@ -126,15 +130,34 @@ import WebKit
                 if(Math.abs(a.duration-42)>.15)return 'audio length';
                 tab('movie');
                 if(!a.paused||get('movie').hidden)return 'switch';
-                const v=get('movieFile');v.muted=true;
-                await v.play();v.currentTime=v.duration*.57;
-                for(let k=0;k<100 && (v.seeking||v.readyState<2);k++)await wait(50);
-                if(!v.videoWidth||v.seeking||v.paused||v.currentTime<5||v.readyState<2)return 'video';
+                const v=get('movieFile'),films=JSON.parse(get('payload').textContent).movies;
+                v.muted=true;
+                if(!films.length||films.length!==get('editions').children.length)return 'movie count';
+                for(let i=0;i<films.length;i++){
+                    get('editions').children[i].click();
+                    if(!v.paused||!v.src.endsWith('/'+films[i].file))return 'movie switch';
+                    const shots=get('chapters').children;
+                    if(shots.length<9||shots.length!==films[i].chapters.length)return 'chapters';
+                    const poster=new Image();poster.src=v.poster;await poster.decode();
+                    for(let j=shots.length-1;j>=0;j--){
+                        const at=films[i].chapters[j].sec;
+                        shots[j].click();
+                        let ok=false;
+                        for(let k=0;k<95;k++){
+                            await wait(45);
+                            if(!v.paused&&!v.seeking&&v.videoWidth&&v.readyState>=2&&
+                               Math.abs(v.currentTime-at)<1&&shots[j].ariaPressed==='true'){
+                               ok=true;break;
+                            }
+                        }
+                        if(!ok)return 'movie '+i+' chapter '+j+' '+v.currentTime+' '+v.readyState;
+                    }
+                }
                 tab('album');
                 if(!v.paused)return 'pause';
                 return 'ok';
                 """#)
-                print("Local file playback, 7 audio chapters and movie seek OK")
+                print("Local file playback, 7 audio excerpts, movie switches, posters and all chapters OK")
                 for width in [896,390] {
                     panel.setContentSize(.init(width:CGFloat(width),height:790))
                     try await run("""

@@ -32,6 +32,11 @@ if grep -E 'Exception:|WT test failure|Shader error:|Crash!!!|error CS' "$WT_PRO
 case "$WT_CASE" in
   inq*) python3 -B Tools/inquiry_receipt.py "$d" "$dir" "$WT_CASE" "${4:-1280}" "${5:-800}";;
   economics|philosophy|matrix|trek|bridges|landmarks|stories|spirit|index|wind) test -s "$WT_PROOF/01-routes.png";;
+  offline)
+    test -s "$WT_PROOF/01-meadow.png"
+    if [[ -s "$d/revision" && -f "$d/Mac/WorldTree.app/Contents/Resources/Inquiry/library.json" ]]; then
+        python3 -B Tools/inquiry_receipt.py "$d" "$dir" "$WT_CASE" "${4:-1280}" "${5:-800}"
+    fi;;
   *) test -s "$WT_PROOF/01-meadow.png";;
 esac
 tail -5 "$WT_PROOF/play.log"

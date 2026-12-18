@@ -55,9 +55,12 @@ figcaption a{color:var(--gold);white-space:nowrap;min-height:36px;display:flex;a
 summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}
 details[open] summary{color:var(--teal)}
 #detailsList p{margin-bottom:8px}
-#follow{margin:10px 0;text-align:left;padding:6px 0;color:var(--teal)}
-#proof{margin:0 0 10px}
-#proof a{display:block;margin-top:6px}
+#follow{margin:5px 0 0;text-align:left;padding:6px 0;color:var(--teal)}
+#related{margin-top:17px;border-top:1px solid var(--rule);padding-top:11px}
+#related summary{color:var(--teal);line-height:1.7}
+#reading{font-size:16px;line-height:1.85;padding:2px 0}
+#reading p{margin-top:9px}
+#why{margin-top:5px}
 .platform{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0 0 10px;border-bottom:1px solid var(--rule)}
 .platform button{color:#315267;font-size:15px;padding:5px 14px}
 .platform button[aria-pressed=true]{background:#183248;color:#fff}
@@ -70,6 +73,14 @@ video{height:auto;aspect-ratio:auto;max-height:73vh}
 .media h2{font:600 27px/1.4 var(--serif);margin:4px 0 15px}
 .media li{margin-bottom:12px}
 .media ol{padding-left:24px}
+.filmPane{min-width:0}
+#editions{margin:0 0 14px}
+#chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));align-items:start;gap:5px;margin:14px 0}
+#chapters button{display:flex;gap:10px;align-items:center;min-height:44px;border-radius:5px;padding:8px 10px;text-align:left;font-size:15px}
+#chapters button[aria-pressed=true]{background:#dfece1;color:#075b55}
+#chapters small{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+#movieLink{display:inline-block;margin:7px 0 13px}
+#filmNotes p{margin-bottom:18px}
 audio{display:block;width:100%;margin:18px 0;min-height:44px}
 #playlist{border-top:1px solid var(--rule)}
 #playlist button{display:flex;width:100%;gap:19px;align-items:center;text-align:left;min-height:65px;border-radius:0;border-bottom:1px solid var(--rule)}
@@ -105,18 +116,35 @@ mark{background:#ffe1a4;color:#172e40;border-radius:3px}
 <div class="eyebrow" id="fieldName" lang="ja" aria-live="polite"></div>
 <h2 id="title" lang="ja"></h2><p id="ask" lang="ja"></p><hr>
 <h3 class="tag" id="tag"></h3><div id="more" lang="ja"></div>
-<button id="follow" lang="ja"></button><p class="small" id="why" lang="ja"></p><hr>
+<details id="related"><summary id="neighbor" lang="ja"></summary>
+<div id="reading" lang="ja"></div><button id="follow" lang="ja"></button></details>
+<p class="small" id="why" lang="ja"></p><hr>
 <details id="checks"><summary id="stamp"></summary>
 <table><thead><tr><th>기능</th><th>실시간</th><th>수동</th></tr></thead><tbody id="marks"></tbody></table>
 <p class="small" id="proofNote"></p>
 <div id="detailsList"></div></details>
 </aside>
 </div></section>
-<section id="movie" hidden class="media"><div class="lead"><div><p class="eyebrow">MAC　·　실제 플레이 녹화</p><h1>물레방아에서 시작하기</h1></div></div>
-<div class="layout"><div class="theatre"><video id="movieFile" controls playsinline preload="none" src="WorldTree-Inquiry.mp4" aria-label="게임 시연"></video></div><div>
+<section id="movie" hidden class="media"><div class="lead"><div><p class="eyebrow">MAC　·　실제 플레이 녹화</p><h1 id="filmTitle">물레방아에서 시작하기</h1></div></div>
+<div class="platform" id="editions" role="group" aria-label="플레이 영상 선택"></div>
+<div class="layout"><div class="filmPane">
+<div class="theatre"><video id="movieFile" controls playsinline preload="none" aria-label="게임 시연"></video></div>
+<div id="chapters" role="group" aria-label="장면부터 재생"></div>
+</div><div id="filmNotes">
+<div id="researchNotes">
 <h2 lang="ja">水車のエネルギー収支</h2>
 <ol><li><b lang="ja">万象の瞳</b>에서 수차를 찍고 보이는 특징을 도감에 등록한다.</li><li><b lang="ja">知の共鳴</b>에서 질문과 가까운 장을 찾고 근거와 지도를 확인한다.</li><li><b lang="ja">世界樹研究所</b>에서 예상한 뒤 낙차를 반으로 줄인다. 축의 출력을 비교한다.</li><li><b lang="ja">逆授業</b>에서 두 개념을 가르치고 새 조건의 문제에 답한다.</li></ol>
-<p class="small">홈의 <span lang="ja">風の谷ではじめる</span>를 누른 뒤 오른쪽 위 <span lang="ja">探究</span>를 열면 영상과 같은 여정을 시작할 수 있다.</p></div></div></section>
+<p class="small">홈의 <span lang="ja">風の谷ではじめる</span>를 누른 뒤 오른쪽 위 <span lang="ja">探究</span>를 열면 영상과 같은 여정을 시작할 수 있다.</p>
+</div>
+<div id="walkNotes" hidden>
+<h2 lang="ja">風の谷の旅</h2>
+<p>수학의 초원에서 물리의 수로까지 걷고, 세계수를 펼쳐 본다. 첫 전투에서 진 뒤 오답노트를 열어 수호령의 저장 힌트를 읽고 다시 도전한다.</p>
+<p>승리한 뒤에는 전이문을 이용하거나 걸어서 돌아올 수 있다. 탈피하면서 남긴 문양은 같은 단계의 다른 성장 이력과 비교할 수 있다.</p>
+<p class="small">외부 통신을 차단하고 새 세션으로 진행했다. 힌트는 <span lang="ja">保存済みヒント</span>로 표시된다.</p>
+</div>
+<a id="movieLink" target="_blank" rel="noopener">영상 파일 열기 ↗</a>
+<p class="small">재생창 아래의 시간을 누르면 그 장면으로 이동한다.</p>
+</div></div></section>
 <section id="music" hidden class="media"><div class="lead"><div><p class="eyebrow">GAME AUDIO　·　42 SEC</p><h1>홈과 여행의 음악</h1></div></div>
 <div class="layout"><div><p>Mac 실행본에서 들린 순서로 6초씩 담았다. 노래를 누르면 해당 구간부터 들을 수 있다.</p><audio id="sound" preload="none" controls src="WorldTree-BGM.m4a"></audio><div id="playlist"></div></div>
 <div><h2>홈에서는 늴리리야 inst</h2><p>여행을 시작하면 여섯 곡을 무작위로 섞어 한 번씩 재생한다. 다음 바퀴에 같은 곡이 곧바로 이어지지 않는다.</p>
@@ -143,7 +171,8 @@ function link(path,caption){const x=make('a',caption);x.target='_blank';x.rel='n
 $('build').textContent=data.build+'　·　'+data.sha;
 $('group').add(new Option('전체 분야','*'));
 names.forEach((name,i)=>$('group').add(new Option(name,String(i))));
-let code='1.3',step=0,pad=false;
+const startField=location.hash.slice(1);
+let code=fields.some(f=>f.code===startField)?startField:'1.3',step=0,pad=false;
 const groupOfStep=[0,0,1,2,2,3,3,3,1], macMain=[0,2,3,7];
 const tabletScenes=['저장 관찰 선택','검색으로 찾은 본문','수동 실험','응용 재시도 성공'];
 $('platform').hidden=!fields.every(f=>f.tablet?.length===4);
@@ -157,6 +186,7 @@ function choose(next,keepGroup=true){
   if(!keepGroup)$('group').value='*';
   const list=visible();
   code=list.some(f=>f.code===next)?next:list[0].code;
+  $('related').open=false;
   $('field').replaceChildren(...list.map(f=>new Option(f.code+'　'+f.name,f.code,false,f.code===code)));
   draw();
 }
@@ -165,6 +195,13 @@ $('prev').onclick=()=>move(-1);
 $('next').onclick=()=>move(1);
 $('group').onchange=()=>choose(code);
 $('field').onchange=()=>choose($('field').value);
+window.addEventListener('hashchange',()=>{
+  const target=location.hash.slice(1);
+  if(fields.some(f=>f.code===target)){
+    document.querySelector('[data-view="album"]').click();
+    step=0;choose(target,false);window.scrollTo(0,0);
+  }
+});
 document.querySelectorAll('[data-step]').forEach(tab=>tab.onclick=()=>{step=Number(tab.dataset.step);draw()});
 function draw(){
   const f=fields.find(x=>x.code===code);
@@ -202,7 +239,10 @@ function draw(){
   $('tag').textContent=step===2||isText?'01　知の共鳴':step<2?'04　万象の瞳':step<5?'18　世界樹研究所':'11　逆授業';
   const content=slot===1?(pad?['保存資料・ことば検索',f.title]:[f.citation,f.quote+'。']):slot===0?[f.object,f.what]:slot===2?[f.plan,f.condition,f.quantity+'　'+f.result.join(' → ')]:[f.boss,f.challenge];
   $('more').replaceChildren(...content.map(s=>make('p',s)));
-  $('follow').textContent='↗　'+f.link+'　'+f.other;
+  $('neighbor').textContent='別の枝から　'+f.other;
+  $('reading').replaceChildren(make('small',f.otherField+'　·　'+f.otherLevel),
+    make('p',f.otherIdea),make('p',f.otherExample));
+  $('follow').textContent='↗　'+f.otherField+'の探究へ';
   $('follow').onclick=()=>{step=0;choose(f.link.split('/')[0],false);$('album').scrollIntoView({block:'start'})};
   $('why').textContent=f.via;
   $('marks').replaceChildren();
@@ -218,6 +258,47 @@ function draw(){
   $('detailsList').replaceChildren(...(pad?[]:f.times.map(a=>make('p',steps[a.step]+'　'+a.ms.toLocaleString()+' ms　·　'+a.engine))));
 }
 const audio=$('sound'),video=$('movieFile');
+let edition=0;
+function duration(t){
+  const n=Math.floor(t);
+  return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+}
+function playFrom(media,time){
+  const seek=()=>{media.currentTime=time};
+  media.onloadedmetadata=null;
+  if(media.readyState>0)seek();
+  else media.onloadedmetadata=seek;
+  media.play().catch(()=>{media.controls=true});
+}
+function markScene(){
+  const rows=data.movies[edition].chapters;
+  Array.from($('chapters').children).forEach((b,i)=>button(b,video.currentTime>=rows[i].sec&&
+    (i===rows.length-1||video.currentTime<rows[i+1].sec)));
+}
+function selectFilm(i){
+  video.pause();
+  video.onloadedmetadata=null;
+  edition=i;
+  const film=data.movies[i];
+  $('researchNotes').hidden=!!i;$('walkNotes').hidden=!i;
+  $('filmTitle').textContent=i?'바람의 골짜기를 걷다':'물레방아에서 시작하기';
+  video.poster=film.poster;video.src=film.file;video.load();
+  $('movieLink').href=film.file;
+  Array.from($('editions').children).forEach((b,j)=>button(b,i===j));
+  $('chapters').replaceChildren(...film.chapters.map(c=>{
+    const row=make('button',''),label=make('span',c.name);
+    label.lang='ja';
+    row.append(make('small',duration(c.sec)),label);
+    row.onclick=()=>playFrom(video,c.sec);
+    return row;
+  }));
+  markScene();
+}
+data.movies.forEach((film,i)=>{
+  const pick=make('button',(i?'서장 · 저장 힌트':'수차 · 실시간 탐구')+'　'+duration(film.duration));
+  pick.onclick=()=>selectFilm(i);$('editions').append(pick);
+});
+video.ontimeupdate=markScene;video.onseeked=markScene;selectFilm(0);
 document.querySelectorAll('[data-view]').forEach(tab=>tab.onclick=()=>{
   audio.pause();video.pause();
   document.querySelectorAll('main>section').forEach(el=>el.hidden=el.id!==tab.dataset.view);
@@ -226,13 +307,7 @@ document.querySelectorAll('[data-view]').forEach(tab=>tab.onclick=()=>{
 data.songs.forEach((title,i)=>{
   const row=make('button','');row.type='button';
   row.append(make('span',i===0?'홈':'여행 '+i),make('b',title));
-  row.onclick=()=>{
-    const jump=()=>{audio.currentTime=6*i};
-    audio.onloadedmetadata=null;
-    if(audio.readyState>0)jump();
-    else audio.onloadedmetadata=jump;
-    audio.play().catch(()=>{audio.controls=true});
-  };$('playlist').append(row);
+  row.onclick=()=>playFrom(audio,6*i);$('playlist').append(row);
 });
 function track(){Array.from($('playlist').children).forEach((el,i)=>button(el,i===Math.min(6,Math.floor(audio.currentTime/6))))}
 audio.ontimeupdate=track;audio.onseeked=track;track();

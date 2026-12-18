@@ -85,7 +85,8 @@ for marker,title in [
     ("tap rdhistory -> Courses","枝の記録"),
     ("tap rdresume -> Field","しおりから再開"),
     ("tap start -> Field","数学の草原"),
-    ("music Canal ","物理の水路"),
+    ("snapshot 04-mill " if any(" WT snapshot 04-mill " in s for s in eventlog)
+                          else "music Canal ","物理の水路"),
     ("tap map -> Map","世界樹"),
     ("tap fight -> Battle","木の葉フクロウ"),
     ("tap notes -> Notes","まちがいノート"),
