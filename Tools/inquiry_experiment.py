@@ -14,6 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 HOME=ROOT/'Builds/Dev/Inquiry'
 QA=ROOT/'Tests/QA/Inquiry'
 LABELS=('both','missing_a','missing_b','contradiction','abstain')
+QD5='d6e31007c86d5aa8f8e2c4c7b3e6a14a31387cba2e2046e9cbcfe5f1c63ca6da'
 def load(path):
     return json.loads(path.read_bytes())
 def sha(path):
@@ -156,6 +157,15 @@ class Trial:
                 self.teach('1.3','B11-'+str(z),v['id'],v['q'],v['expected'],z,a)
         for v in e['L18']:
             self.lab("1.3","L18",v['id'],v['q'],v['expected'])
+    def second(self):
+        path=QA/'second_wheel.json'
+        assert sha(path)==QD5
+        bank=load(path)
+        assert set(bank)==set(LABELS) and all(len(bank[k])==10 for k in LABELS)
+        a=self.cs("run","1.3","B")["observationA"]
+        for label in LABELS:
+            for i,text in enumerate(bank[label]):
+                self.teach("1.3","B11-held","qd5-"+label+"-"+str(i),text,label,1,a)
     def fields(self,i):
         cases=load(QA/f'frozen{i}.json')
         assert len(cases)==6 and len({t['code'] for t in cases})==6
@@ -193,15 +203,15 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('id')
     ap.add_argument('tag')
-    ap.add_argument('parts',help="core,1,...,7 or all")
+    ap.add_argument('parts',help="core,second,1,...,7 or all")
     args=ap.parse_args()
     assert re.fullmatch('[a-z0-9-]+',args.id) and re.fullmatch('[a-z0-9-]+',args.tag)
     folder=ROOT/'Builds/Beta'/args.id
     index=folder/'Mac/WorldTree.app/Contents/Resources/Inquiry'
     sys.path.insert(0,str(index))
     from solver import Solver
-    parts=['core','1','2','3','4','5','6','7'] if args.parts=="all" else args.parts.split(',')
-    assert len(set(parts))==len(parts) and all(p in ['core',*list('1234567')] for p in parts)
+    parts=['core','second','1','2','3','4','5','6','7'] if args.parts=="all" else args.parts.split(',')
+    assert len(set(parts))==len(parts) and all(p in ['core','second',*list('1234567')] for p in parts)
     evidence=folder/'Evidence'/args.tag
     evidence.mkdir(exist_ok=False)
     revision=(folder/'revision').read_text().strip()
@@ -209,7 +219,7 @@ def main():
         source='Assets/Resources/'+path+'.json'
         original=subprocess.check_output(['git','show',revision+':'+source],cwd=ROOT)
         assert original==(ROOT/source).read_bytes(),"Run in the matching checkout"
-    files=[QA/('exam.json' if p=='core' else 'frozen'+p+'.json') for p in parts]
+    files=[QA/({'core':'exam.json','second':'second_wheel.json'}.get(p,'frozen'+p+'.json')) for p in parts]
     meta=dict(build=args.id,sha=revision,platform=platform.platform(),method="Apple Metal, fixed local resources",
         selection="greedy, logits for closed choices",inputs="synthetic",networkPolicy=os.environ.get("WT_INQUIRY_PROFILE",'unknown'),
         package={p.name:sha(p) for p in sorted(index.iterdir()) if p.is_file()},
@@ -222,6 +232,7 @@ def main():
     try:
         for p in parts:
             if p=='core':t.core()
+            elif p=='second':t.second()
             else:t.fields(int(p))
         t.report()
         (evidence/'complete.txt').write_text(f'{args.id} {revision} {len(t.records)} synthetic trials\n')
