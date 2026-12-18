@@ -50,7 +50,10 @@ internal static class CheckPack6
     static void Context(string code, string kind, string change, int answer)
     {
         var p = new InquiryProfile { fieldCode = code, profileId = "inq." + code + ".v1", labKind = kind };
-        Check(CaseStudy.Compare(p, RunPack6.Run(code, false), RunPack6.Run(code, true), out _) == change, code + " compare");
+        Check(CaseStudy.Compare(p, RunPack6.Run(code, false), RunPack6.Run(code, true), out var text) == change, code + " compare");
+        if(code=="2.6")Check(text.Contains("A 行和7・3 / 列和5・5")&&text.Contains("B 行和7・3 / 列和5・5"),"both projections");
+        if(code=="3.1")Check(text.Contains("左 4N・cm → 6N・cm")&&text.Contains("右 6N・cm → 6N・cm"),"two moments");
+        if(code=="6.4")Check(RunPack6.BlueLight(false)==RunPack6.RedLight&&RunPack6.BlueLight(true)-RunPack6.RedLight==30,"grey boundary");
         for (int a = 0; a < 2; a++)
         for (int b = 0; b < 2; b++)
         {

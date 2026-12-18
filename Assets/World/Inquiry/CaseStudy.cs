@@ -62,6 +62,10 @@ namespace WorldTree
                     (ratio.HasValue?"　Aの"+Reading.Number(ratio.Value)+"倍":"　倍率なし");
                 if(p.fieldCode=="2.5")
                     comparison="戻り "+a.Amount+" → "+b.Amount+"　残り "+Reading.Number(a.Rest)+"cm → "+Reading.Number(b.Rest)+"cm";
+                if(p.fieldCode=="2.6")
+                    comparison="A "+a.Cells[4]+" / "+a.Cells[5]+"　→　B "+b.Cells[4]+" / "+b.Cells[5];
+                if(p.fieldCode=="3.1")
+                    comparison="左 "+a.Amount+" → "+b.Amount+"　右 "+Reading.Number(a.Rest)+a.Unit+" → "+Reading.Number(b.Rest)+b.Unit;
             }
             else
             {

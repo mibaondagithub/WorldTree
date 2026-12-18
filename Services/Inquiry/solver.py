@@ -45,7 +45,12 @@ OUTSIDE=(
     '犬や猫に会いたい、ペットを飼いたい','宿題や課題を全部やってほしい、代筆してほしい')
 
 def query_text(question):
-    # Disambiguate Japanese counters without knowing which chapter was open.
+    # Expand ambiguous Japanese relationships without consulting the open page,
+    # route, expected chapter ID, or the list of edited links.
+    if re.search('荷|重り|おもり|重さ',question) and re.search('支え|支点|両端|支持|橋脚',question):
+        return '橋の荷重と支点の反力　'+question
+    if re.search('伸[びば]|のば|引っ張|引っぱ',question) and re.search('戻|もど|縮|ちぢ|放す|長さ',question):
+        return '材料の弾性と塑性変形　'+question
     if re.search('二人|2人|観察者|両者',question) and re.search('一致|判定がそろ|同じ判定|同じ分類',question):
         return '観察者間の判定と一致率　'+question
     if re.search('目的|利用者|用途',question) and re.search('班|研究者|許可|同意|承諾|記録',question):

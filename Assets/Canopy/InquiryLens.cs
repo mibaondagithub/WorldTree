@@ -21,6 +21,7 @@ namespace WorldTree
             ui.Button("inq.fold","比較に戻る",x+371,y-245,227,56,21,2);
             ui.Rule(x,y-204,945,Amber);
             double max=Math.Max(Math.Abs(iqLabA.Value)+iqLabA.Rest,Math.Abs(iqLabB.Value)+iqLabB.Rest);
+            if(iqProfile.fieldCode=="3.1")max=Math.Max(Math.Max(iqLabA.Value,iqLabA.Rest),Math.Max(iqLabB.Value,iqLabB.Rest));
             LensRow(x,y-100,false,type,iqLabA,iqProfile.variants[0],max);
             LensRow(x,y+94,true,type,iqLabB,iqStyle,max);
             ui.Rule(x,y+194,945,Amber);
@@ -44,12 +45,28 @@ namespace WorldTree
             ui.Label(second?"B":"A",x-433,y-42,51,52,26,Foam,true);
             ui.Left(label,x-385,y-59,408,52,20,Ink,true);
             ui.Left(row.Facts,x+29,y-52,426,66,20,ink);
-            bool bars=type=="QUANT"||type=="DATA";
+            bool tones=iqProfile.fieldCode=="6.4",twoArms=iqProfile.fieldCode=="3.1";
+            bool bars=type=="QUANT"||type=="DATA"||tones;
             if(bars)
             {
                 float width=(float)(Math.Abs(row.Value)/Math.Max(.00001,max))*517;
                 bool cord=iqProfile.fieldCode=="2.5";
-                if(WheelStudy||cord)
+                if(tones)
+                {
+                    // Paint the two grey areas edge-to-edge; no outlines or gap.
+                    float r=RunPack6.RedLight*.01f,b=RunPack6.BlueLight(second)*.01f;
+                    ui.Box(x-125,y-7,514,32,new Color(r,r,r));
+                    ui.Box(x+3.5f,y-7,257,32,new Color(b,b,b));
+                }
+                else if(twoArms)
+                {
+                    float left=250f*(float)(row.Value/max),right=250f*(float)(row.Rest/max);
+                    ui.Box(x-125,y-7,508,22,A(ink,.14f),5);
+                    ui.Box(x-125-left/2,y-7,left,20,ink);
+                    ui.Box(x-125+right/2,y-7,right,20,Amber);
+                    ui.Box(x-125,y-7,3,32,Ink);
+                }
+                else if(WheelStudy||cord)
                     InquiryArt.Power(ui,new Rect(x-382,y-18,517,22),row.Value,row.Rest,max);
                 else
                 {
@@ -61,7 +78,8 @@ namespace WorldTree
                     for(int j=1;j<10;j++)ui.Box(x-382+51.7f*j,y-7,2,16,A(Foam,.66f));
                     if(signed)ui.Box(zero,y-7,3,29,Ink);
                 }
-                ui.Label(cord?"戻り "+row.Amount+"　残り "+Reading.Number(row.Rest)+"cm":
+                ui.Label(tones?"白黒　・　明度差 "+row.Amount:twoArms?"左 "+row.Amount+"　右 "+Reading.Number(row.Rest)+row.Unit:
+                    iqProfile.fieldCode=="2.6"?"総数 "+row.Amount:cord?"戻り "+row.Amount+"　残り "+Reading.Number(row.Rest)+"cm":
                     WheelStudy?row.Amount+"　残り "+Reading.Number(row.Rest)+" W":row.Amount,
                     x+299,y-6,301,40,21,ink,true);
             }

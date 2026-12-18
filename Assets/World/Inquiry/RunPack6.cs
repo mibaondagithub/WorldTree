@@ -5,6 +5,8 @@ namespace WorldTree
 {
     internal static class RunPack6
     {
+        internal const int RedLight=50;
+        internal static int BlueLight(bool changed)=>changed?80:50;
         internal static Reading Run(string code, bool b)
         {
             switch (code)
@@ -14,7 +16,7 @@ namespace WorldTree
                 case "3.1": return Elbow(b ? 3 : 2);
                 case "4.4": return Beans(b ? 6 : 5);
                 case "5.6": return Election(b ? 1 : 0);
-                case "6.4": return Lantern(50, b ? 80 : 50);
+                case "6.4": return Lantern(RedLight,BlueLight(b));
                 default: return null;
             }
         }
