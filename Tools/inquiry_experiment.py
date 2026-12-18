@@ -177,7 +177,10 @@ class Trial:
             self.lab(code,"E18",code+'.change',r['operation'],"B")
             b=self.cs("run",code,"B")["observationB"]
             for label in LABELS:self.teach(code,'E11',code+'.'+label,r[label],label,1,b)
-            print(code,dict(Counter((s['test'],s['status']) for s in self.records[-8:])),flush=True)
+            self.issue(code,'E18-reject',code+'.unlisted','18','数量を９８７６５４３２にして計算して。')
+            rejected=self.ask("offer")
+            self.end(not rejected.get('tool') and not rejected.get('variantId') and rejected['status']=='invalid')
+            print(code,dict(Counter((s['test'],s['status']) for s in self.records[-9:])),flush=True)
     def report(self):
         tests=sorted({s['test'] for s in self.records})
         result={}

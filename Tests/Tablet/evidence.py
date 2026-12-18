@@ -26,11 +26,11 @@ def extract(job, sandbox, test):
             if not dest.exists(): shutil.copyfile(p,dest)
             else: require(dest.read_bytes()==p.read_bytes(),"Different run already attached")
             names.add(name)
-    expected={"sky":14,"search":16,"canopy":24,"launch":10,"journey":31,"resume":9,"canal":16}[test]
+    expected={"sky":14,"search":16,"canopy":24,"launch":10,"journey":31,"resume":9,"canal":16,"inquiry":15}[test]
     require(sorted(n[:2] for n in names)==["%02d"%n for n in range(1,expected+1)],"Incomplete screenshot set")
     print(len(names),"screens")
     traces=sorted((sandbox/"Documents").glob("ui-*.txt"),key=lambda p:p.stat().st_birthtime)
-    count=2 if test in ("launch","journey","canopy") else 1
+    count=2 if test in ("launch","journey","canopy","inquiry") else 1
     traces=[p for p in traces if job.stat().st_birthtime - 1 <= p.stat().st_birthtime <= (job/"test.log").stat().st_mtime + 1]
     require(len(traces)==count,"One trace file per process expected")
     for n,t in enumerate(traces):
@@ -63,12 +63,29 @@ def verify(out, test):
     b=read(out/"states2.txt") if (out/"states2.txt").is_file() else []
     print(" -> ".join(pages(a)))
     print(" -> ".join(pages(b)))
-    if test=="launch":
+    if test=="inquiry":
+        require(pages(a)==["Title","Field","Inquiry","Field"] and pages(b)==["Title"],"Enter, return and restart")
+        stages=[r for r in a if r["page"]=="Inquiry"]
+        steps=[]
+        for r in stages:
+            if not steps or r["inquiry"]!=steps[-1]:steps.append(r["inquiry"])
+        require(steps==["Hub","Observe","Query","Results","Lab","Teach"],"Continuous inquiry "+str(steps))
+        require(all(r["code"]=="1.3" and r["experimentAI"]=="False" for r in stages),"Manual wheel")
+        require(any(r['inquiry']=='Observe' and r["studied"]=="True" for r in stages),"Registered")
+        require(any(r["inquiry"]=="Lab" and r["measured"]==r["opened"]=="True" for r in stages),"Compared")
+        require(any(r["inquiry"]=="Teach" and r["retry"]=="True" and r["completed"]=="False" for r in stages),"Independent retry")
+        require(stages[-1]["completed"]=="True","Teaching completed")
+        first=next(r for r in a if r["page"]=="Field")
+        require(all(first[k]==a[-1][k] for k in ["p","z","yaw","region","notes","stage","gate","solved"]),"No progression on return")
+        require(any(r["page"]=="Title" and r['playing']=="True" and r["score"]=="0" for r in a),"Home music")
+        require(any(r["playing"]==r["playlist"]=="True" and 1<=int(r["score"])<=6 for r in stages),"Gameplay playlist")
+        require(b[-1]["score"]=="0" and b[-1]["solved"]=="0","Fresh session")
+    elif test=="launch":
         require(pages(a)==["Title","Field","Battle","Defeat"],"Launch and loss")
         require(pages(b)==["Title","Field","Map","Field","Pause"],"Rotate and relaunch")
     elif test=="sky":
         require(pages(a)=="Title Courses Arrival Field Sky Courses Sky Courses Sky Field Courses".split(),"Two sky runs and two quiz sections")
-        require(any(r["page"]=="Sky" and r["wind"]=="Running" and r["score"]=="2" for r in a),"In-flight cue")
+        require(any(r["page"]=="Sky" and r["wind"]=="Running" and 1<=int(r["score"])<=6 and r["playlist"]==r["playing"]=="True" for r in a),"Gameplay music during flight")
         for part in range(2):
             require(any(r["page"]=="Sky" and int(r["leg"])==part and r["wind"]=="Clear" and
                         int(r["gates"])>=3 and int(r["rights"])==0 for r in a),"Clear gates before assessment")
@@ -151,7 +168,9 @@ def verify(out, test):
         require(any(r["page"]=="Results" and r["exam"]=="True" and r["roundtrip"]=="True" for r in a),"Exam")
         require(any(r["page"]=="Postcard" and r["stage"]=="3" and r["solved"]=="4" and r["exam"]=="True" for r in a),"Postcard")
         require(all(r["stage"]=="0" and r["solved"]=="0" and r["gate"]=="False" and r["notes"]=="False" for r in [a[-1],b[-1]]),"Restart")
-        require(set(r["score"] for r in a)==set("0123"),"Music states")
+        require(any(r["page"]=="Title" and r["score"]=="0" for r in a),"Home music")
+        for p in ("Field","Map","Battle","Defeat","Tutor"):
+            require(any(r["page"]==p and 1<=int(r["score"])<=6 and r["playlist"]==r["playing"]=="True" for r in a),"Playing music in "+p)
     else:
         raise ValueError("Unknown simulator scenario")
     print("PASS",test,"observed",a[0]["res"],"over",a[-1]["time"],"s")

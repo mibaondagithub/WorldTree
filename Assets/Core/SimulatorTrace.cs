@@ -23,6 +23,9 @@ namespace WorldTree
             bool touch=Touchscreen.current!=null&&Touchscreen.current.primaryTouch.press.isPressed;
             string key=page+"/"+near+"/"+progressVersion+"/"+touch;
             var chapter=$"desk={desk} leaf={standing} high={climbing} pick={chosen} lamps={stars} hint={aid} leafMode={replyType} wind={flying} leg={wind.part} gates={wind.stars} bells={logbook.Bells} rights={logbook.correct} pending={logbook.pending} crest={logbook.awakened} cross={logbook.crossings} pass={logbook.mastered} saved={stored!=null} mapYaw={mapYaw:F1}";
+            chapter+=" playlist="+PrivateMusic+" playing="+ScorePlaying;
+            if(page==Page.Inquiry)
+                chapter+=$" inquiry={iqPage} code={iqProfile?.fieldCode} studied={iqConfirmed} measured={iqMeasured} experimentAI={iqAiLab} opened={iqOpened} teaching={iqSeal} completed={iqDuel?.Complete==true} retry={iqTransferRetry}";
             var state=key+" "+chapter;
             if(lastView==state && recordAfter>Time.unscaledTime)return;
             lastView=state;recordAfter=Time.unscaledTime+.5f;

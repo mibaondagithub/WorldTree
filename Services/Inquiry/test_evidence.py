@@ -1,10 +1,17 @@
 """The language decoder can propose a reading but cannot change an observation."""
 import unittest
-from solver import valid_wheel_request, measurement
+from solver import valid_wheel_request, measurement, proposed_quantity_ok
+from library import numerals
 from semantics import plain
 from water import meter, evidence
 
 class Evidence(unittest.TestCase):
+    def test_restricted_settings(self):
+        p=dict(quantities=sorted(numerals('A １枚、B ２枚。幅0.25cm。')))
+        for phrase in ['２枚で試す','幅０．２５のときの記録に替えて','次の設定を試して']:
+            self.assertTrue(proposed_quantity_ok(p,phrase))
+        for phrase in ['３枚にして','-2枚','1枚に変更しないで','操作を中止','１e２枚','５００枚','記録を消去']:
+            self.assertFalse(proposed_quantity_ok(p,phrase))
     def test_one_control(self):
         for experiment,variant in [('流量を毎秒２kgにする','E'),('効率を５割に','H'),('落差を半分に','B'),('水量を1.5倍に','F')]:
             self.assertTrue(valid_wheel_request(experiment,variant))

@@ -23,6 +23,8 @@ def build(dest,items,force=False):
     info=manifest(book,E5,E5_REV,384)
     subset=[{key:p[key] for key in ["profileId","revision","anchorLeaf","propId","captions","variants","labKind","rubric","misconceptionJa","assumptionJa"]} for p in items]
     lex={}
+    for item,entry in zip(items,subset):
+        entry["quantities"]=sorted(numerals(" ".join([*item["variants"],item["assumptionJa"],item["sourceJa"],item["experimentJa"]])))
     available={p["profileId"] for p in subset}
     for file in sorted(SRC.glob("lexicon[1-7].json")):
         for entry in json.loads(file.read_text()):

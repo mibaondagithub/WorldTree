@@ -5,7 +5,7 @@ from time import perf_counter
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from library import Library, CLIP, CLIP_REV, E5, E5_REV, SCENES, BACKGROUND, unit, document
+from library import Library, CLIP, CLIP_REV, E5, E5_REV, SCENES, BACKGROUND, unit, document, numerals
 from encoders import Encoders
 from generator import Generator
 import semantics, water
@@ -73,6 +73,11 @@ def local_support(question,source):
     return len(text)>=2 and text in compact(source)
 def pair(q):
     return {"a":q["runId"]+"-a","b":q["runId"]+"-b"}
+def proposed_quantity_ok(p,text):
+    # Other experiments expose two curated settings only. The LLM may choose
+    # the changed setting but may never silently replace an unseen quantity.
+    if re.search(r'[-−]\s*[0-9]|マイナス|外部に|削除|消去|キャンセル|中止|変更しないで|変えないで|[0-9]e[+-]?[0-9]',normalize(text),re.I):return False
+    return numerals(text).issubset(p['quantities'])
 def valid_wheel_request(text,variant=''):
     text=normalize(text).lower()
     numbers=re.findall(r"[0-9]+(?:\.[0-9]+)?",text)
@@ -287,6 +292,7 @@ class Solver:
         if unacceptable(question):return {}
         wheel=p["anchorLeaf"]=="1.3/3"
         if wheel and not valid_wheel_request(question):return {}
+        if not wheel and not proposed_quantity_ok(p,question):return {}
         extra=("\n「高さ」は落差。1.5 m は落差の半分、2 kg は流量の半分。効率はパーセント。" if wheel else "")
         actions=options[1:]+["どれにも当てはまらない。変更しない"]
         k=self.choose("研究所の操作係。現在と依頼を照合し、希望通りに一条件だけ変えられる操作を選ぶ。範囲外は変更しない。",

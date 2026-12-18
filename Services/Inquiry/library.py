@@ -2,6 +2,7 @@
 from pathlib import Path
 from hashlib import sha256
 import json
+import re, unicodedata
 import numpy as np
 from corpus import validate_index
 from spellings import READING
@@ -17,6 +18,9 @@ SCENES = {"wheel": "a large wooden watermill wheel with spokes and many paddles 
           "bridge": "a wooden footbridge crossing a river, wood deck and two rows of railings"}
 def digest(obj):
     return sha256(json.dumps(obj,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+def numerals(s):
+    """Typed quantities explicitly printed in the exhibit's A/B controls and legend."""
+    return set(re.findall(r'[0-9]+(?:\.[0-9]+)?',unicodedata.normalize('NFKC',s)))
 def document(row,readings=None):
     original="　".join(row[k] for k in ("title","idea","example","link"))
     return "　".join(filter(None,((readings or {}).get(row["ref"]),READING.get(row['ref']),original)))

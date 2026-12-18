@@ -8,6 +8,7 @@ kind=${3:-journey}
 [[ $tag =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ && $run =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || exit 2
 case "$kind" in
     journey) testname=testJourney ;;
+    inquiry) testname=testInquiry ;;
     canopy) testname=testCanopy ;;
     search) testname=testSearch ;;
     sky) testname=testSky ;;
