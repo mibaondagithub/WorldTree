@@ -9,7 +9,7 @@ namespace WorldTree
     public sealed partial class Journey
     {
         string LensTitle=>iqProfile.labKind switch{
-            "GRAPH"=>"道筋を再生","DATA"=>"集計表を開く","SOURCE"=>"証拠を並べる",
+            "GRAPH"=>iqProfile.fieldCode=="5.4"?"数え方をたどる":"道筋を再生","DATA"=>"集計表を開く","SOURCE"=>"証拠を並べる",
             "RULE"=>"条件をたどる","FORM"=>"重ねて見る",_=>"目盛りを比べる"};
         static string VerdictText(string value)=>value switch{
             "supported"=>"支持","contradicted"=>"反証","undecided"=>"保留",_=>""};

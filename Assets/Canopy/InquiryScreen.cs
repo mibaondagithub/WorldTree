@@ -261,7 +261,7 @@ namespace WorldTree
                     ui.Label("予想　・　"+iqProfile.readoutJa+"　「"+PredictionList[iqGuess]+"」　　A と B を見比べよう。",x,y+174,937,67,21,Ink);
                     ui.Label(iqProfile.assumptionJa,x,y+235,948,62,19,Muted);
                 }
-                ui.Button("inq.redo","条件を変える",x-360,y+349,278,61,22,4);
+                if(!trial)ui.Button("inq.redo","条件を変える",x-360,y+349,278,61,22,4);
                 if(iqOpened)ui.Button("inq.lens",LensTitle,x-43,y+349,313,61,21,2);
                 if(iqOpened&&Has(InquiryFeatures.Teach))ui.Button("inq.teach","この結果で逆授業へ",x+328,y+349,348,65,23,1);
                 else if(!trial)ui.Button("inq.hub","探究の手帳へ",x+328,y+349,316,59,22,4);

@@ -60,6 +60,9 @@ namespace WorldTree
         }
         IEnumerator InquiryProof()
         {
+            if(scenario=="inqSwitch"){yield return InquirySwitches();yield break;}
+            if(scenario=="inqDials"){yield return InquiryDials();yield break;}
+            if(scenario=="inqInterrupt"){yield return InquiryInterruptions();yield break;}
             if(scenario=="inqBridge"){yield return BridgeSwitch();yield break;}
             if(scenario=="inqLive"||scenario=="inqManual"||scenario=="inqRoutes"){yield return AllInquiries();yield break;}
             if(scenario=="inqDevelop"||scenario=="inqVision"||scenario=="inqValley"){yield return EyeProof();yield break;}

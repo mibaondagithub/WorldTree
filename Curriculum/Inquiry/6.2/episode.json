@@ -1,6 +1,6 @@
 {
   "objectJa": "拍の太鼓札",
-  "detailJa": "丸いかな札を太鼓のように打つよ。音を伸ばすところには長い帯を渡してあるよ。",
+  "detailJa": "条件Bの丸い札を左から一拍ずつ打とう。帯がつなぐ4枚目と5枚目は「ゆうやけ」の「ゆ」と「う」だよ。",
   "captions": [
     "Round vermilion kana drum tiles in a horizontal row with a long sky blue ribbon curling above them.",
     "横一列の丸い札",
@@ -35,5 +35,5 @@
   "questionJa": "「ん」と、音を伸ばすところはどう打つの？",
   "readoutJa": "二つの言葉の拍の合計",
   "sourceJa": "「さくら」にAは「とんぼ」、Bは「ゆうやけ」を続ける。普通のかなも「ん」も伸ばす部分も一拍ずつ。一拍に一マス使う。",
-  "hintJa": "「ゆう」と声を伸ばしながら、同じ速さで手を打とう。"
+  "hintJa": "最初の一打に注目。小さい「ゃ」は前のかなと一緒に打ってみよう。"
 }
