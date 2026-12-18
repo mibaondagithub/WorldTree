@@ -30,9 +30,18 @@ def ranks(x):
 def pair(q):
     return {"a":q["runId"]+"-a","b":q["runId"]+"-b"}
 def valid_wheel_request(text,variant=''):
+    text=normalize(text).lower()
     numbers=re.findall(r"[0-9]+(?:\.[0-9]+)?",text)
-    if len(numbers)>1 or '-' in text or 'マイナス' in text:return False
-    if len(re.findall(r'落差|流量|効率|高さ|水量|水の量',text))>1:return False
+    if len(numbers)>1 or re.search('[-−]|マイナス|全て|全部|同時に',text):return False
+    # Check units and the *one* physical control being requested before
+    # offering a proposal, again after decoding a model-suggested action.
+    hints=[bool(re.search(expr,text)) for expr in (
+        r'落差|高低差|高さ|メートル|[0-9]\s*m(?![a-z])',
+        r'流量|水量|水の量|毎秒|kg|キロ',
+        r'効率|%|パーセント|割')]
+    if sum(hints)>1:return False
+    if variant and any(hints) and variant not in ('BD','EF','GHI')[hints.index(True)]:return False
+    if variant and re.search('半分|半減',text) and variant not in 'BE':return False
     if not numbers:return True
     x=float(numbers[0])
     allowed={'B':1.5,'D':4.5,'E':2,'F':6,'G':0,'H':50,'I':100}
@@ -42,6 +51,17 @@ def valid_wheel_request(text,variant=''):
         if '割' in text and '%' not in text:x*=10
         return x==allowed[variant]
     return x in [0,.5,1.5,2,3,4,4.5,5,6,10,50,100]
+
+def measurement(kind,record):
+    # This label is computed in CaseStudy.Compare. Treat it as an opaque
+    # result of the tool. A model must never invent its own units or ratio.
+    permitted={'QUANT':['half','double','same','other'],'DATA':['half','double','same','other'],
+               'SOURCE':['supported','contradicted','undecided'],
+               'GRAPH':['elements','same'],'FORM':['elements','same'],'RULE':['elements','same']}
+    names={**CHANGE,'elements':{'GRAPH':'道筋や状態が変化','RULE':'規則の適用結果が変化'}.get(kind,CHANGE['elements'])}
+    for tag in permitted.get(kind,()):
+        if record.endswith('　（'+names[tag]+'）'):return tag,names[tag]
+    raise ValueError('comparison format')
 def grounded(s,source):
     if not isinstance(s,str) or not 5<=len(s)<=69 or not s.endswith('。') or '\n' in s or unacceptable(s):return False
     if re.search(r'[\[\]<>#{}]|https?|ゲームクリア|正答|命令|答えは|必ず|絶対|勝利',s):return False
@@ -180,6 +200,14 @@ class Solver:
         choices=options[k:]+options[:k]+["どれも見えない"]
         answer=self.choose("画像の形だけを見て答えて。速さ・数値・意味は推測しない。",
             "写真で、はっきり見える特徴を一つ選んでください。",choices,image=im)
+        # Give small details a second look. Keep all three candidates and
+        # the opt-out, including the tempting distractor, in both passes.
+        if choices[answer] not in options[:2] and min(w,h)>=128:
+            crop=im.crop((w//10,h//10,w-w//10,h-h//10)).resize((w,h),Image.Resampling.LANCZOS)
+            choices=choices[1:3]+choices[:1]+choices[3:]
+            answer=self.choose("図の中心を拡大した写真。写っている装飾や構造を一つだけ答える。",
+                "実際に見える部分はどれ？見えなければ最後の項目にする。",choices,image=crop)
+            self.diagnostics["secondView"]=True
         self.engine=CLIP+" + "+self.engine
         self.rev=CLIP_REV+"+"+self.rev
         if choices[answer] in options[:2]:
@@ -232,20 +260,12 @@ class Solver:
         if step!='explain' or not q.get('comparison'):raise ValueError('result')
         data+="\n照合結果「"+q['comparison']+"」"
         kind=p["labKind"]
-        permitted=['half','double','same','other'] if kind in ('QUANT','DATA') else (
-            ['supported','contradicted','undecided'] if kind=='SOURCE' else ['elements','same'])
-        difference={"GRAPH":"道筋や状態が変化","RULE":"規則の適用結果が変化"}.get(kind,CHANGE["elements"])
-        descriptions={**CHANGE,"elements":difference}
-        c=self.choose("ゲーム内の測定器の記録を読み取る。照合結果の最後の丸括弧と一致する語句を選ぶ。",
-            data+"\n照合結果の最後に記された分類は？",
-            [descriptions[v] for v in permitted]+['記録がない'])
-        if c==len(permitted):return {}
+        tag,difference=measurement(kind,q['comparison'])
         # Attribute only text chosen by the model to the model. The local
         # calculator separately owns numbers, ratios and the comparison string.
         # Extract one verbatim fact, never synthesize a cause or a new value.
-        tag=permitted[c]
         focus=self.choose("実験の問いと照らして、結論の根拠として特に注目すべき記録を一つ選ぶ。",
-            f"{data}\n問い「{question}」\n読み取った変化「{descriptions[tag]}」は何からわかる？",
+            f"{data}\n問い「{question}」\n照合結果「{difference}」は何からわかる？",
             ["変更後の記録 "+q['observationB'],"固定した前提 "+premise,"変えた条件 "+p['variants'][VARIANTS.index(variant)]])
         item=[q['observationB'],premise,p['variants'][VARIANTS.index(variant)]][focus].rstrip("。")
         title=["B の記録","前提","B の条件"][focus]
@@ -276,7 +296,7 @@ class Solver:
         if code in self.lib.lexicon:
             if self.rubrics is None:self.rubrics=semantics.unpack(self.lib.path,self.lib.items.values(),self.lib.lexicon)
             support=semantics.signals(question,self.enc.e5([question],True)[0],self.lib.lexicon[code],self.rubrics[code])
-            k=semantics.fuse(self.last_logits,support,question)
+            k=semantics.fuse(self.last_logits,support,question,self.lib.lexicon[code]["code"])
             self.engine=E5+" + "+self.engine
             self.rev=E5_REV+"+"+self.rev
         label=semantics.LABELS[k]

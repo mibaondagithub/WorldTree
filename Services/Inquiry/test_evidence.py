@@ -1,0 +1,20 @@
+"""The language decoder can propose a reading but cannot change an observation."""
+import unittest
+from solver import valid_wheel_request, measurement
+from semantics import wheel_signals, plain
+
+class Evidence(unittest.TestCase):
+    def test_one_control(self):
+        for experiment,variant in [('流量を毎秒２kgにする','E'),('効率を５割に','H'),('落差を半分に','B'),('水量を1.5倍に','F')]:
+            self.assertTrue(valid_wheel_request(experiment,variant))
+        for experiment,variant in [('流量を1.5 mに','B'),('効率をマイナス10%に','G'),('高さと水量を半分に','E'),('流量を100に','I'),('効率999%','H')]:
+            self.assertFalse(valid_wheel_request(experiment,variant))
+    def test_observation_is_typed(self):
+        self.assertEqual(measurement('QUANT','Aの1.5倍　（それ以外の変化）')[0],'other')
+        self.assertEqual(measurement('RULE','変化　（規則の適用結果が変化）')[0],'elements')
+        self.assertEqual(measurement('SOURCE','記録　（資料だけでは決まらない）')[0],'undecided')
+        for k,s in [('OTHER','　（半分）'),('SOURCE','　（半分）'),('GRAPH','　（道筋や状態が変化）違う')]:
+            with self.assertRaises(ValueError):measurement(k,s)
+    def test_wheel_arithmetic(self):
+        for s,bad in [('80 W−35 W＝45 W',0),('80 W−35 W＝48 W',1),('８０から35を引くと0',1)]:
+            self.assertEqual(wheel_signals(plain(s),[0,0,0])[2],bad)

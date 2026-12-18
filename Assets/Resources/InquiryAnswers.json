@@ -31,7 +31,19 @@
       ]
     },
     {
+      "profileId": "inq.2.3.v1",
+      "accepted": [
+        1
+      ]
+    },
+    {
       "profileId": "inq.2.8.v1",
+      "accepted": [
+        2
+      ]
+    },
+    {
+      "profileId": "inq.2.9.v1",
       "accepted": [
         2
       ]
@@ -44,6 +56,12 @@
     },
     {
       "profileId": "inq.3.4.v1",
+      "accepted": [
+        0
+      ]
+    },
+    {
+      "profileId": "inq.3.5.v1",
       "accepted": [
         0
       ]
@@ -67,7 +85,19 @@
       ]
     },
     {
+      "profileId": "inq.5.3.v1",
+      "accepted": [
+        2
+      ]
+    },
+    {
       "profileId": "inq.5.8.v1",
+      "accepted": [
+        1
+      ]
+    },
+    {
+      "profileId": "inq.5.9.v1",
       "accepted": [
         1
       ]
