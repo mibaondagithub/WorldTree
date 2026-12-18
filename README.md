@@ -3,6 +3,14 @@
 
 세계의 높이로 지식의 깊이를 느끼고, 직접 풀어낸 한 문제로 멀리 보였던 다른 학문까지 길을 연다.
 
+## 새 탐구판에서 시작하기
+
+[Mac에서 게임 열기](Builds/Beta/iq-all42-05/Play-Inquiry.command) · [42분야 화면과 플레이 영상, BGM 듣기](Builds/Beta/iq-all42-05/WorldTree-Inquiry.html) · [조작 안내](docs/beta/INQUIRY_PLAY.md) · [Mac 검증표](docs/beta/INQUIRY_42.md) · [시뮬레이터 검증표](docs/beta/INQUIRY_42_SIM.md)
+
+**風の谷ではじめる → 探究**로 들어가서 수차를 관찰하고, 지식 검색과 실험을 거쳐 요물에게 설명한다. **学びの枝を選ぶ → この章を読む → 探究する**로 들어가면 42개 세부 분야에서 같은 네 기능을 써 볼 수 있다. 홈에서는 ‘늴리리야 inst’가, 여행 중에는 지정한 여섯 곡이 무작위 순서로 나온다.
+
+위 실행 링크는 이 Mac의 `iq-all42-05`를 연다. 실시간 탐구에는 원래 설치한 로컬 모델과 실행 환경이 필요하다. 시뮬레이터에서는 저장 자료와 수동 조작을 쓴다. 아래 링크는 각각 이전 버전을 열기 때문에 새 기능을 보려면 위 링크를 선택한다.
+
 ## 전 분야판 0.2 바로 시작
 
 [0.2 새 창 열기](Tools/play-mac.command) · [한 파일로 1,020문항 풀기](Builds/Beta/0.2-101d2ef/WorldTree-0.2-Workbook.html) · [Mac 앱 열기](Builds/Beta/0.2-101d2ef/Mac/WorldTree.app) · [한일 90초 영상](Builds/Beta/0.2-101d2ef/Introduction.mp4) · [조작 안내](docs/beta/PLAY_02_JA.md) · [오늘 걸을 두 학문 고르기](docs/beta/TOURS_02.md) · [영상·학습서·음악](Builds/Beta/0.2-101d2ef/Evidence/index.html)
