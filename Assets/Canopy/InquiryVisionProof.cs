@@ -41,9 +41,12 @@ namespace WorldTree
             bool ok=seen&&answer==expected&&(expected=="none"||inView&&iqAttribute!=""&&iqSample.tokensOut>0);
             string row=string.Join("\t",id,expected,inView.ToString(),answer,iqAttribute!=""?"attribute":"-",
                 ok?"pass":"fail",iqSample?.objectId??"",iqSample?.first.ToString("F6",CultureInfo.InvariantCulture)??"",
-                iqSample?.second.ToString("F6",CultureInfo.InvariantCulture)??"");
+                iqSample?.second.ToString("F6",CultureInfo.InvariantCulture)??"",
+                iqSample?.clipId??"",iqAttribute==""?"-":iqMatch=="bridge"?
+                    (iqAttribute.StartsWith("板")?"1":"2"):iqMatch=="wheel"?
+                    (iqAttribute.StartsWith("大きな")?"1":"2"):Array.IndexOf(iqProfile.captions,iqAttribute).ToString());
             File.AppendAllText(Path.Combine(proof,"vision.tsv"),row+"\n");
-            if(capture||!ok)yield return Snap(id);
+            if(capture||!ok||Environment.GetEnvironmentVariable("WT_IQ_ART")=="1")yield return Snap(id);
             if(iqMatch!="")yield return Tap("inq.again");
         }
         IEnumerator EyeProof()

@@ -52,8 +52,12 @@ namespace WorldTree
                 else
                 {
                     ui.Box(x-123.5f,y-7,517,19,A(ink,.13f),5);
-                    if(width>.5f)ui.Box(x-382+width/2,y-7,width,19,ink,5);
+                    bool signed=iqLabA.Value<0||iqLabB.Value<0;
+                    if(signed)width*=.5f;
+                    float zero=signed?x-123.5f:x-382;
+                    if(width>.5f)ui.Box(zero+Mathf.Sign((float)row.Value)*width/2,y-7,width,19,row.Value<0?Violet:ink,5);
                     for(int j=1;j<10;j++)ui.Box(x-382+51.7f*j,y-7,2,16,A(Foam,.66f));
+                    if(signed)ui.Box(zero,y-7,3,29,Ink);
                 }
                 ui.Label(WheelStudy?row.Amount+"　残り "+Reading.Number(row.Rest)+" W":row.Amount,
                     x+299,y-6,301,40,21,ink,true);
