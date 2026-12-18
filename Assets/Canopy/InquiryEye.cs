@@ -152,6 +152,19 @@ namespace WorldTree
                 EyeViewport().Contains((Vector2)cam.WorldToViewportPoint(iqDisplay.position+Vector3.up));
         }
         string ObservedName=>iqMatch=="bridge"?"木の橋":iqMatch=="wheel"?"水車":iqProfile.objectJa;
+        // A preview must not switch subjects, unlock a discovery or reuse an
+        // earlier result. A confirmed valley target changes subjects atomically.
+        InquiryProfile ObservedProfile=>iqMatch=="bridge"?iqRegistry.At(59,canopy):
+            iqMatch=="wheel"?iqRegistry.At(19,canopy):iqProfile;
+        void ConfirmObservedSubject(InquiryProfile target)
+        {
+            if(target==iqProfile)return;
+            string key=iqMatch,attribute=iqAttribute,source=iqVisionSource;
+            iqPrevious=iqLabB==null?"":iqProfile.fieldCode+" の実験　"+iqLabB.Facts;
+            FreshTopic(target,InquiryRegistry.Leaf(canopy,target.anchorLeaf));
+            iqMatch=key;iqAttribute=attribute;iqVisionSource=source;
+            ViewInquiry(InquiryPage.Observe);
+        }
         void ObserveResult(InquiryRequest q,InquiryReply r)
         {
             if(iqPage!=InquiryPage.Observe||r.frameId!="f"+iqFrame||!VisibleIq(r.objectId)||
@@ -191,9 +204,8 @@ namespace WorldTree
                     if(string.IsNullOrEmpty(iqMatch)||iqConfirmed)return;
                     if(iqMatch=="bridge"||iqMatch=="wheel")
                     {
-                        int n=iqMatch=="bridge"?59:19;
-                        if(iqRegistry.At(n,canopy)==null){NoticeIq("この対象は準備中です。");return;}
-                        iqProfile=iqRegistry.At(n,canopy);iqLeaf=n;
+                        if(ObservedProfile==null){NoticeIq("この対象は準備中です。");return;}
+                        ConfirmObservedSubject(ObservedProfile);
                     }
                     iqConfirmed=true;
                     bool first=iqSession.discoveries.Add(iqProfile.profileId+"|"+iqMatch);

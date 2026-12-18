@@ -8,6 +8,26 @@ namespace WorldTree
 {
     public sealed partial class Journey
     {
+        IEnumerator BridgeSwitch()
+        {
+            yield return Tap("start");
+            var before=CaptureWitness();
+            yield return Tap("inq.open");
+            yield return Tap("inq.lab");yield return Tap("inq.guess0");yield return Tap("inq.manual");
+            Expect(iqLabB.Value==45,"valley experiment");
+            yield return Tap("inq.hub");yield return Tap("inq.observe");yield return Tap("inq.bridge");
+            yield return Tap("inq.detail");
+            Expect(StudyProfile.fieldCode=="2.1"&&Anchor==19&&!iqConfirmed,"bridge preview isolated");
+            yield return Tap("inq.resume");yield return Tap("inq.accept");
+            Expect(Anchor==59&&iqPrevious.StartsWith("1.3 ")&&iqOriginLeaf==19&&iqTrialA==null&&
+                   iqLabB==null&&TeachBase.Unit==" N"&&TeachBase.Value==4,"bridge has own observation");
+            yield return Tap("inq.search");
+            Expect(inqDraft==iqProfile.promptJa,"bridge query");
+            yield return Tap("back");yield return Tap("inq.teach");
+            Expect(TeachBase.Value==4&&iqDuel.Turns==0,"no old teaching case");
+            yield return Snap("bridge-teach");
+            yield return Tap("inq.exit");Expect(before.Unchanged(CaptureWitness()),"valley unchanged");
+        }
         bool IncludeIq(string code)
         {
             string selected=Environment.GetEnvironmentVariable("WT_IQ_FIELDS");
@@ -39,7 +59,7 @@ namespace WorldTree
                     var before=CaptureWitness();
                     var position=actor.position;
                     yield return Tap("inq.open");
-                    Expect(page==Page.Inquiry&&iqLeaf==n&&Anchor==anchor&&iqProfile==p&&!IqField,"origin "+n);
+                    Expect(page==Page.Inquiry&&iqOriginLeaf==n&&iqLeaf==n&&Anchor==anchor&&iqProfile==p&&!IqField,"origin "+n);
                     InspectIq();
                     string[] entries={"inq.observe","inq.search","inq.lab","inq.teach"};
                     foreach(string entry in entries)Expect(ui.Hit(ui.Center(entry))==entry,"reachable "+entry);

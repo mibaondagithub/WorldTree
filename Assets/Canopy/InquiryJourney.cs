@@ -17,7 +17,7 @@ namespace WorldTree
         InquiryPage iqPage;
         InquiryPage iqReturn;
         Page iqOrigin;
-        int iqLeaf,iqPreview,iqRank,iqSerial,iqNoticeUntil;
+        int iqLeaf,iqOriginLeaf,iqPreview,iqRank,iqSerial,iqNoticeUntil;
         string iqRun,iqNotice="",inqDraft="",iqPrevious="",iqLastFind="";
         bool iqMap,iqMapFocus,iqMapRead,iqOffline;
         int[] iqRanks=Array.Empty<int>();
@@ -120,7 +120,10 @@ namespace WorldTree
             iqProfile=p;iqLeaf=n;
             iqRun="r"+(++iqSerial);
             iqRanks=Array.Empty<int>();iqCites=iqReasons=null;
-            iqLabA=iqLabB=null;iqAiLab=false;iqExplain=iqPair="";
+            iqLabA=iqLabB=iqTrialA=iqTrialB=null;iqAiLab=false;iqExplain=iqPair="";
+            iqMeasured=iqProposal=iqOpened=iqCustom=iqAdvice=iqTransferRetry=false;
+            iqTrialCompare=iqIntention=iqStyle=iqLabel=iqChange=iqSearchSource="";
+            iqGuess=-1;iqVariant=1;iqMeasuredVariant=0;
             iqConfirmed=false;iqMatch=iqAttribute=iqVisionSource="";
             iqDuel=null;iqTools=null;iqAngle=0;
             iqFieldCamera=IqField&&!climbing;
@@ -140,6 +143,7 @@ namespace WorldTree
             if(iqFlags==0||stageZoom>.001f||page!=Page.Field&&page!=Page.Courses)return;
             iqOrigin=page;
             int n=page==Page.Courses?chosen:climbing?standing:19;
+            iqOriginLeaf=n;
             var p=iqRegistry?.At(n,canopy);
             if(p==null){Say("この分野の探究は準備中です。");Debug.LogWarning("Inquiry missing n="+n);return;}
             if(iqBackend==null&&!quiet)iqBackend=new InquiryPipe();
@@ -229,7 +233,7 @@ namespace WorldTree
         void AskInquiry(string suggestion=null)
         {
             ViewInquiry(InquiryPage.Query);
-            inqDraft=suggestion??(iqMatch=="bridge"?"橋の板はどこで支えるの？":iqProfile.promptJa);
+            inqDraft=suggestion??iqProfile.promptJa;
         }
         void FindInquiry(bool manual)
         {

@@ -129,7 +129,7 @@ namespace WorldTree
                 ui.Label(ObservedName,r,y-128,235,74,24,Foam,true,TextAnchor.MiddleCenter,true);
                 ui.Label(iqAttribute==""?"形は確認できませんでした":iqAttribute,r,y-47,214,100,19,Jade,false,TextAnchor.MiddleCenter,true);
                 ui.Label("そこから考えること",r,y+34,237,49,18,Gold);
-                ui.Label(iqMatch=="bridge"?"橋の板はどこで支えるの？":iqProfile.promptJa,r,y+103,220,109,20,Foam,false,TextAnchor.MiddleCenter,true);
+                ui.Label(ObservedProfile.promptJa,r,y+103,220,109,20,Foam,false,TextAnchor.MiddleCenter,true);
                 ui.Label(iqVisionSource,r,y+188,243,46,16,Jade);
                 ui.Button("inq.detail","資料を広げる",r,y+276,233,54,20,2);
             }else{
@@ -231,7 +231,7 @@ namespace WorldTree
             ui.Button("inq.hub","探究の手帳へ",x-248,y+348,345,60,21,4);
             if(Has(InquiryFeatures.Lab))ui.Button("inq.lab","研究所へ",x+248,y+348,345,60,22,1);
         }
-        string MethodName()=>iqProfile.labKind switch{
+        string MethodName()=>StudyProfile.labKind switch{
             "GRAPH"=>"道筋と状態","DATA"=>"資料と集計","RULE"=>"規則の照合",
             "QUANT"=>"量と単位","FORM"=>"形とリズム","SOURCE"=>"史料と解釈",_=>"比較"};
         void InquiryLab(float x,float y)

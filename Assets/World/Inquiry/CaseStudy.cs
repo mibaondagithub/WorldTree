@@ -56,8 +56,8 @@ namespace WorldTree
                 double? ratio=a.Value==0?(double?)null:b.Value/a.Value;
                 tag=a.Value==b.Value?"same":ratio==.5?"half":ratio==2?"double":"other";
                 string differenceUnit=b.Unit=="％"||b.Unit=="%"?"ポイント":b.Unit;
-                comparison=p.readoutJa+"　"+a.Amount+" → "+b.Amount+"　差 "+Reading.Number(b.Value-a.Value)+differenceUnit+
-                    (ratio.HasValue?"　比 "+Reading.Number(ratio.Value):"　比なし");
+                comparison=p.readoutJa+"　"+a.Amount+" → "+b.Amount+"　増減 "+(b.Value>a.Value?"+":"")+Reading.Number(b.Value-a.Value)+differenceUnit+
+                    (ratio.HasValue?"　Aの"+Reading.Number(ratio.Value)+"倍":"　倍率なし");
             }
             else
             {
