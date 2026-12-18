@@ -350,7 +350,12 @@ namespace WorldTree
             ui.Label(won?"わかったよ。教えてくれてありがとう！":TransferReady?"初めての例でも同じように考えられるかな？":iqProfile.misconceptionJa,l,y+78,284,98,20,Ink,false,TextAnchor.MiddleCenter,true);
             bool solving=TransferReady&&!won;
             ui.Label(solving?"応用のヒント":iqLabB==null?"教材の例 A":"いまの実験 B",l,y+163,316,44,18,Tea);
-            ui.Label(solving?"前の記録を閉じたよ。新しい条件を確かめよう。":baseRow.Facts,l,y+217,322,80,20,Slate,false,TextAnchor.MiddleCenter,true);
+            var clue=iqProfile.fieldCode switch{
+                "5.5"=>"告知4日以上・証人2人以上",
+                "6.3"=>"上 ○○×　下 ×○○（○は賛成）",_=>""};
+            bool extra=!solving&&clue.Length!=0;
+            ui.Label(solving?"前の記録を閉じたよ。新しい条件を確かめよう。":baseRow.Facts,l,y+(extra?204:217),322,extra?59:80,20,Slate,false,TextAnchor.MiddleCenter,true);
+            if(extra)ui.Label(clue,l,y+248,322,34,18,Violet,true);
             ui.Line(x-144,y-252,x-144,y+245,1.4f,A(Amber,.45f));
             if(won)
             {

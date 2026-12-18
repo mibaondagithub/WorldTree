@@ -214,7 +214,7 @@
     },
     {
       "objectJa": "雪谷の貯水計",
-      "detailJa": "雪をかぶった山に囲まれた谷を川が蛇行する。縦の目盛りで流域全体の水の蓄えを読む。",
+      "detailJa": "雪山に囲まれた谷を川が蛇行する。縦の目盛りは模式図。雨と流出などの記録から、流域の水の増減を考えよう。",
       "captions": [
         "A snowy basin with white triangular peaks, a winding blue river on a green valley floor and a vertical brass gauge with black ticks.",
         "三角の峰が並ぶ",
@@ -469,7 +469,7 @@
     },
     {
       "objectJa": "ひもの戻り尺",
-      "detailJa": "赤いひもの端がどこまで動いたかを、初め、最も伸びた時、手を放して落ち着いた時の三つの目盛りで示す。",
+      "detailJa": "記録Bの模型。赤いひもの端を、初め、最も伸びた時、放して落ち着いた時の三つの目盛りで示す。",
       "captions": [
         "A straight red cord with looped ends above three parallel ivory rulers with black ticks on a long teal wooden base.",
         "ひもの両端が輪になっている",
@@ -673,7 +673,7 @@
     },
     {
       "objectJa": "人形芝居の選択灯",
-      "detailJa": "舞台の四つの窓が順に光る。丸いスイッチを押すと、その時に光っている窓の人形を選べる。",
+      "detailJa": "四つの窓が順に光る舞台の模型。三番目が光った瞬間を表している。丸いボタンは人形を選ぶスイッチの見本だよ。",
       "captions": [
         "A purple puppet stage with four square windows in a horizontal row, amber light in one window and a single round red button below.",
         "角ばった窓が横に並ぶ",
@@ -979,7 +979,7 @@
     },
     {
       "objectJa": "けもの絵の観察板",
-      "detailJa": "八枚の動物画に、観察者ごとの記録板が二枚。絵ごとに「休息」か「その他」かを丸い札で記録する。",
+      "detailJa": "記録B。動物画も二人の記録板も、左上から一段ずつ右へ読む。丸い札が枠の左なら休息、右ならその他だよ。",
       "captions": [
         "Eight square animal pictures in a two-row grid above two tall green observation boards side by side with round gold tokens.",
         "動物の絵が格子状に並ぶ",

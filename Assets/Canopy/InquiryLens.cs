@@ -26,6 +26,7 @@ namespace WorldTree
             ui.Rule(x,y+194,945,Amber);
             string which=CellAt(iqLabA)==CellAt(iqLabB)?"同じ記録":"異なる記録";
             if(iqProfile.fieldCode=="6.2")which="拍を数えよう";
+            else if(iqProfile.fieldCode=="2.11")which="一枠ずつ比較";
             else if(type=="SOURCE")which="資料を確かめる";
             else if(type=="FORM")which=CellAt(iqLabA)==CellAt(iqLabB)?"一致する部分":"違う部分";
             ui.Left((iqStep+1)+" / "+StepCount+"　"+which,x-471,y+235,304,64,20,Violet,true);
@@ -47,7 +48,8 @@ namespace WorldTree
             if(bars)
             {
                 float width=(float)(Math.Abs(row.Value)/Math.Max(.00001,max))*517;
-                if(WheelStudy)
+                bool cord=iqProfile.fieldCode=="2.5";
+                if(WheelStudy||cord)
                     InquiryArt.Power(ui,new Rect(x-382,y-18,517,22),row.Value,row.Rest,max);
                 else
                 {
@@ -59,7 +61,8 @@ namespace WorldTree
                     for(int j=1;j<10;j++)ui.Box(x-382+51.7f*j,y-7,2,16,A(Foam,.66f));
                     if(signed)ui.Box(zero,y-7,3,29,Ink);
                 }
-                ui.Label(WheelStudy?row.Amount+"　残り "+Reading.Number(row.Rest)+" W":row.Amount,
+                ui.Label(cord?"戻り "+row.Amount+"　残り "+Reading.Number(row.Rest)+"cm":
+                    WheelStudy?row.Amount+"　残り "+Reading.Number(row.Rest)+" W":row.Amount,
                     x+299,y-6,301,40,21,ink,true);
             }
             if(type=="SOURCE")

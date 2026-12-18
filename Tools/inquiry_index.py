@@ -8,9 +8,16 @@ sys.path.insert(0,str(SRC))
 from corpus import load_corpus,manifest
 from encoders import Encoders
 from library import *
-import semantics
+import semantics, water
+from hashlib import sha256
 def build(dest,items,force=False):
     dest.mkdir(parents=True,exist_ok=True)
+    frozen=SRC/'wheel-calibration.json'
+    meta=json.loads(frozen.read_text())
+    for key,file in [('featureSha',SRC/'water.py'),('source',ROOT/'Curriculum/Inquiry/Practice/wheel_utterances.json')]:
+        if sha256(file.read_bytes()).hexdigest()!=meta[key]:raise ValueError("recalibrate the wheel model: "+key)
+    water.load(SRC)
+    shutil.copyfile(frozen,dest/frozen.name)
     book=ROOT/'Assets/Resources/Canopy.json'
     rows=load_corpus(book)
     info=manifest(book,E5,E5_REV,384)
@@ -63,9 +70,9 @@ def package(dest):
     here=HOME/'index'
     data=json.loads((ROOT/'Assets/Resources/Inquiry.json').read_text())
     build(here,data['profiles'])
-    for name in ['library.json','search.npz','vision.npz','concepts.npz']:
+    for name in ['library.json','search.npz','vision.npz','concepts.npz','wheel-calibration.json']:
         shutil.copyfile(here/name,dest/name)
-    for name in ['worker','encoders','corpus','library','generator','solver','spellings','semantics']:
+    for name in ['worker','encoders','corpus','library','generator','solver','spellings','semantics','water']:
         shutil.copyfile(SRC/(name+'.py'),dest/(name+'.py'))
     if (here/'studio.npz').is_file():
         with np.load(here/'studio.npz',allow_pickle=False) as z:

@@ -60,6 +60,8 @@ namespace WorldTree
                 string differenceUnit=b.Unit=="％"||b.Unit=="%"?"ポイント":b.Unit;
                 comparison=p.readoutJa+"　"+a.Amount+" → "+b.Amount+"　増減 "+(b.Value>a.Value?"+":"")+Reading.Number(b.Value-a.Value)+differenceUnit+
                     (ratio.HasValue?"　Aの"+Reading.Number(ratio.Value)+"倍":"　倍率なし");
+                if(p.fieldCode=="2.5")
+                    comparison="戻り "+a.Amount+" → "+b.Amount+"　残り "+Reading.Number(a.Rest)+"cm → "+Reading.Number(b.Rest)+"cm";
             }
             else
             {

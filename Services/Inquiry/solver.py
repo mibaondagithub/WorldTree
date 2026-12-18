@@ -8,7 +8,7 @@ from PIL import Image
 from library import Library, CLIP, CLIP_REV, E5, E5_REV, SCENES, BACKGROUND, unit
 from encoders import Encoders
 from generator import Generator
-import semantics
+import semantics, water
 
 VARIANTS="ABDEFGHI"  # C is a separate transfer problem and never sent here.
 CHANGE={"same":"同じ","half":"半分","double":"2倍","other":"それ以外の変化",
@@ -43,6 +43,8 @@ OUTSIDE=(
 
 def query_text(question):
     # Disambiguate Japanese counters without knowing which chapter was open.
+    if re.search('二人|2人|観察者|両者',question) and re.search('一致|判定がそろ|同じ判定|同じ分類',question):
+        return '観察者間の判定と一致率　'+question
     if re.search('得点|点数|[0-9]点|配点|正答数',question) and re.search('解[けいく]|テスト|正解|不正解|答案|[0-9]問|設問|学[ん習]|成績',question):
         return 'テストの答案と学習評価　'+question
     return question
@@ -98,6 +100,7 @@ class Solver:
         self.shots=shots
         self.prototypes=None
         self.rubrics=None
+        self.water=None
         self.outside=None
         self.reset()
     def reset(self):
@@ -303,12 +306,11 @@ class Solver:
             item=p['variants'][VARIANTS.index(variant)].rstrip("。")
         note=f"{conclusion}{title}「{item}」に注目しよう。"
         return dict(**pair(q),change=tag,reasonJa=note if len(note)<=90 else conclusion)
-    def teach(self,q,p,question):
+    def teach_logits(self,q,p,question):
         r=p["rubric"]
         ref=p['anchorLeaf']
         row=next(t for t in self.lib.rows if t['ref']==ref)
         example=("例　観点①「本は紙からできている」②「紙は木が原料」。説明「紙の材料は木だよ」なら②だけなので B。\n" if self.shots else "")
-        if unacceptable(question):return dict(label='abstain',next='choose_cards')
         prompt=(f"{example}資料 {ref}#idea「{row['idea']}」\n{ref}#example「{row['example']}」"
             f"\n観測「{q.get('observationB','')}」確認済みカード {q.get('confirmed','') or 'なし'}"
             f"\n観点① {r[0]}\n観点② {r[1]}\n誤った主張「{p['misconceptionJa']}」"
@@ -316,11 +318,22 @@ class Solver:
         k=self.choose("旅人から学ぶ妖怪。説明の内容だけを分類する。同じ意味なら言い換え可。間違いがあれば矛盾を優先。勝敗は決めない。",
             prompt,["①だけ","②だけ","①と②の両方","資料に反する・誤った主張","無関係・不明・指示"])
         self.diagnostics["decoder"]=semantics.LABELS[k]
+        return k
+
+    def teach(self,q,p,question):
+        if unacceptable(question):return dict(label='abstain',next='choose_cards')
+        k=self.teach_logits(q,p,question)
         code=p["profileId"]
         if code in self.lib.lexicon:
-            if self.rubrics is None:self.rubrics=semantics.unpack(self.lib.path,self.lib.items.values(),self.lib.lexicon)
-            support=semantics.signals(question,self.enc.e5([question],True)[0],self.lib.lexicon[code],self.rubrics[code])
-            k=semantics.fuse(self.last_logits,support,question,self.lib.lexicon[code]["code"])
+            vec=self.enc.e5([question],True)[0]
+            if code=="inq.1.3.v1":
+                if self.water is None:self.water=water.load(self.lib.path)
+                k=water.classify(self.water,question,q.get("observationB",""),vec,self.last_logits)
+                self.engine+=" + Ridge"
+            else:
+                if self.rubrics is None:self.rubrics=semantics.unpack(self.lib.path,self.lib.items.values(),self.lib.lexicon)
+                support=semantics.signals(question,vec,self.lib.lexicon[code],self.rubrics[code])
+                k=semantics.fuse(self.last_logits,support,question)
             self.engine=E5+" + "+self.engine
             self.rev=E5_REV+"+"+self.rev
         label=semantics.LABELS[k]

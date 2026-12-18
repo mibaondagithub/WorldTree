@@ -1,7 +1,8 @@
 """The language decoder can propose a reading but cannot change an observation."""
 import unittest
 from solver import valid_wheel_request, measurement
-from semantics import wheel_signals, plain
+from semantics import plain
+from water import meter, evidence
 
 class Evidence(unittest.TestCase):
     def test_one_control(self):
@@ -17,4 +18,11 @@ class Evidence(unittest.TestCase):
             with self.assertRaises(ValueError):measurement(k,s)
     def test_wheel_arithmetic(self):
         for s,bad in [('80 W−35 W＝45 W',0),('80 W−35 W＝48 W',1),('８０から35を引くと0',1)]:
-            self.assertEqual(wheel_signals(plain(s),[0,0,0])[2],bad)
+            self.assertEqual(meter(plain(s),"")[1],bad)
+
+    def test_meter_depends_on_current_observation(self):
+        x='入力 120 W　軸 90 W　残り 30 W'
+        y='入力 120 W　軸 60 W　残り 60 W'
+        self.assertEqual(evidence('残りは30Wで、水の渦や熱になる。',x)[2],0)
+        self.assertEqual(evidence('残りは30Wで、水の渦や熱になる。',y)[2],1)
+        self.assertEqual(evidence('入力から軸出力を引く。消えずに熱になる。',x),(1,1,0))
