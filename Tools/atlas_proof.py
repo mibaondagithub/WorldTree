@@ -70,7 +70,10 @@ def walking(path,music_required=range(4,10)):
             if row["page"]=="Field":regions.add(row["region"])
             if row["playing"]=="1":music.add(int(row["score"]))
     timing.sort()
-    need(set(music_required).issubset(music),"Regional arrangements")
+    if "WT playlist six private=True" in (path/"play.log").read_text():
+        need(music<=set(range(7)) and bool(music-{0}),"Director's playlist")
+    else:
+        need(set(music_required).issubset(music),"Regional arrangements")
     return dict(frames=len(timing),seconds=round(previous,2),meanFps=round(len(timing)/previous,2),
                 p50ms=round(statistics.median(timing),2),p95ms=round(timing[math.ceil(.95*len(timing))-1],2),
                 p99ms=round(timing[math.ceil(.99*len(timing))-1],2),worstMs=round(worst,2),
@@ -227,7 +230,10 @@ def check(path,mode,edition):
     elif mode=="landmarks":
         info["performance"]=walking(path)
         need(all("arrival-"+str(i) in captures for i in range(6)),"All regional arrival paintings")
-        need(set(NAMES)<=set(info["score"]) and rows.count("WT checked regional score ")==14,"Six audible regional themes")
+        if "WT playlist six private=True" in rows:
+            need(rows.count("WT checked playlist in region ")==14,"Audible music across regions")
+        else:
+            need(set(NAMES)<=set(info["score"]) and rows.count("WT checked regional score ")==14,"Six audible regional themes")
         ordered(rows,["mountain form "+str(i) for i in range(6)]+["accumulate all six history marks",
                       "six equipped marks share the portrait mask","preserve independent valley form",
                       "tree resolves 2.10 separately from 2.1"])

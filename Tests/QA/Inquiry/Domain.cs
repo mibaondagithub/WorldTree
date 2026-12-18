@@ -3,8 +3,23 @@ using WorldTree;
 class Domain {
     static void Check(bool ok){if(!ok)throw new Exception("domain invariant");}
     static void Main(){
+        for(int seed=0;seed<128;seed++)
+        {
+            var playlist=new ScoreBag(seed);
+            int prev=0,views=0;
+            for(int i=0;i<600;i++)
+            {
+                int song=playlist.Draw();
+                Check(song>=1&&song<=6&&prev!=song);
+                prev=song;
+                views|=1<<song;
+                if(i%6==5){Check(views==126);views=0;}
+            }
+        }
+        Console.WriteLine("shuffle bags 12800, 76800 transitions OK");
         ToolChecks.Run();
         CheckPack1.Run();
+        CheckPack2.Run();
         int n=0;
         foreach(double x in new[]{2,4,6})foreach(double h in new[]{1.5,3,4.5})foreach(double e in new[]{0,50,75,100}){
             Check(WheelModel.Try(x,h,e,out double p,out double q,out double r));

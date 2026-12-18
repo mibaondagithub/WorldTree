@@ -21,3 +21,6 @@
 /MemoryCaptures/
 node_modules/
 __pycache__/
+# Local soundtrack. The private masters and their imports stay on the director's Mac.
+/Assets/Resources/PrivateScore/
+/Assets/Resources/PrivateScore.meta

@@ -259,7 +259,7 @@ namespace WorldTree
                 yield return Tap("rdlibrary");yield return Tap("rdtravel");yield return Tap("rdground");
                 yield return Tap("hide");yield return Snap(k+"-plain");yield return Tap("reveal");
                 yield return Tap("quarter");yield return Snap(k+"-view");yield return Tap("quarter");
-                Expect(scoreId==4+g&&orchestra[scoreId].isPlaying,"regional score "+g);
+                Expect(PrivateMusic&&scoreId>=1&&scoreId<=ScoreBag.Count&&ScorePlaying,"playlist in region "+g);
             }
             yield return Tap("rdhistory");yield return Snap("90-ledger");
             for(int i=0;i<6;i++)

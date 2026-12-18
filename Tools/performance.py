@@ -65,7 +65,11 @@ def analyze(root):
         t, ms = row[:2]
         need(t > prev and abs((t-prev)*1000-ms) < .025, 'frame order or timing')
         prev = t
-    need(set(r[5] for r in frames) == {0, 1, 2, 3}, 'missing score')
+    if 'WT playlist six private=True' in text:
+        played=[r[5] for r in frames if r[5]>0 and r[4]]
+        need(set(played)<=set(range(1,7)) and len(set(played))>=3,'missing playlist rotation')
+    else:
+        need(set(r[5] for r in frames) == {0, 1, 2, 3}, 'missing score')
     need(set(r[3] for r in frames) == {'math', 'physics'}, 'missing region')
     with (root/'host.csv').open() as f:
         host = list(csv.DictReader(f))

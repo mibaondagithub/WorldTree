@@ -7,61 +7,65 @@ namespace WorldTree
     public sealed partial class Journey
     {
         readonly Dictionary<string,AudioClip> sounds=new Dictionary<string,AudioClip>();
-        readonly AudioSource[] orchestra=new AudioSource[10];
-        readonly string[] arrangements={"Meadow","Canal","Duel","Canopy",
-            "CanopyRain","Clockwork","GlassSky","GoldField","NightFair","MoonPoem"};
+        readonly AudioClip[] songs=new AudioClip[ScoreBag.Count+1];
+        readonly AudioSource[] players=new AudioSource[2];
+        readonly ScoreBag playlist=new ScoreBag(System.Guid.NewGuid().GetHashCode());
         AudioSource fx;
-        int scoreId=-1;
-        float stride;
-        double resyncAt;
-        int lastSample;
+        int scoreId=-1,deck,lastSample;
+        float stride,scoreLevel,releaseLevel;
+        double transition,began,restore;
         bool reschedule;
+        bool InTitle=>page==Page.Title||page==Page.Help&&helpReturn==Page.Title;
+        bool ScorePlaying=>players[deck].isPlaying||players[1-deck].isPlaying;
+        bool PrivateMusic=true;
         void ChangedAudio(bool changed)
         {
             reschedule=true;
-            resyncAt=Time.realtimeSinceStartupAsDouble+.42;
+            restore=Time.realtimeSinceStartupAsDouble+.42;
         }
-        void KeepTime()
+        void BeginSong(int song,float fade,int resume=0)
         {
-            if(Time.realtimeSinceStartupAsDouble<resyncAt||AudioListener.pause)return;
-            int unavailable=0;
-            foreach(var t in orchestra)
-            {
-                if(!t.isPlaying)unavailable++;
-                else lastSample=t.timeSamples;
-            }
-            if(!reschedule&&unavailable==0)return;
-            if(unavailable>0)
-            {
-                var when=AudioSettings.dspTime+.18;
-                foreach(var t in orchestra)
-                {
-                    t.Stop();
-                    t.clip.LoadAudioData();
-                    t.timeSamples=lastSample%Max(1,t.clip.samples);
-                    t.PlayScheduled(when);
-                }
-                Debug.Log("WT music resumed after audio change from sample "+lastSample);
-            }
-            reschedule=false;
-            resyncAt=Time.realtimeSinceStartupAsDouble+2;
+            var old=players[deck];
+            releaseLevel=old.volume;
+            deck=1-deck;
+            var source=players[deck];
+            source.Stop();
+            source.volume=0;
+            source.clip=songs[song];
+            source.timeSamples=Clamp(resume,0,source.clip.samples-1);
+            source.Play();
+            lastSample=source.timeSamples;
+            scoreId=song;
+            transition=fade;
+            began=AudioSettings.dspTime;
+            Debug.Log("WT music "+source.clip.name+" playing="+source.isPlaying+" samples="+lastSample);
         }
         partial void BeginSound()
         {
             foreach(var cue in new[]{"Win","Loss","Warp","Molt","Click","Step"})
                 sounds[cue.ToLowerInvariant()]=Resources.Load<AudioClip>("Music/"+cue);
             fx=gameObject.AddComponent<AudioSource>();fx.playOnAwake=false;
-            for(int i=0;i<orchestra.Length;i++)
+            for(int i=0;i<players.Length;i++)
             {
-                var a=orchestra[i]=gameObject.AddComponent<AudioSource>();
-                a.playOnAwake=false;a.loop=true;a.spatialBlend=0;
-                a.clip=Resources.Load<AudioClip>("Music/"+arrangements[i]);a.volume=0;
-                if(!a.clip||i>0&&a.clip.samples!=orchestra[0].clip.samples)throw new System.InvalidOperationException(arrangements[i]);
-                a.clip.LoadAudioData();
+                var a=players[i]=gameObject.AddComponent<AudioSource>();
+                a.playOnAwake=false;a.loop=false;a.spatialBlend=0;a.volume=0;
             }
-            double start=AudioSettings.dspTime+.22;
-            foreach(var track in orchestra)track.PlayScheduled(start);
-            resyncAt=Time.realtimeSinceStartupAsDouble+.8;
+            for(int i=0;i<songs.Length;i++)
+            {
+                songs[i]=Resources.Load<AudioClip>("PrivateScore/"+(i==0?"Title":"Trip"+i));
+                if(!songs[i])PrivateMusic=false;
+            }
+            if(!PrivateMusic)
+            {
+                // A clean source-only checkout may have no private media.
+                string[] local={"Canopy","CanopyRain","Clockwork","GlassSky","GoldField","NightFair","MoonPoem"};
+                for(int i=0;i<songs.Length;i++)songs[i]=Resources.Load<AudioClip>("Music/"+local[i]);
+                Debug.LogWarning("Local soundtrack unavailable. Using the original score.");
+            }
+            foreach(var t in songs)if(!t||!t.LoadAudioData())throw new System.InvalidOperationException("Music import");
+            Debug.Log("WT playlist six private="+PrivateMusic);
+            scoreLevel=musicVolume*.82f;
+            BeginSong(0,.32f);
             AudioSettings.OnAudioConfigurationChanged+=ChangedAudio;
         }
         partial void Cue(string name)
@@ -69,25 +73,51 @@ namespace WorldTree
             if(!fx||!sounds.TryGetValue(name,out var clip)||!clip)return;
             fx.PlayOneShot(clip,musicVolume*(name=="click"?.175f:name=="step"?.061f:.54f));
         }
+        void Music(float dt)
+        {
+            if(AudioListener.pause)return;
+            bool course=page==Page.Courses||page==Page.Inquiry&&iqOrigin==Page.Courses;
+            float duck=course&&desk!=Desk.Duel?.47f:page==Page.Tutor||page==Page.Lesson||page==Page.Stone?.26f:
+                page==Page.Pause||page==Page.Confirm?.38f:1f;
+            scoreLevel=musicVolume<.001f?0:Lerp(scoreLevel,musicVolume*duck*.82f,1-Exp(-dt*4.2f));
+            var current=players[deck];
+            bool title=InTitle;
+            if(reschedule)
+            {
+                if(Time.realtimeSinceStartupAsDouble<restore)return;
+                reschedule=false;
+                if(!current.isPlaying&&current.clip.samples-lastSample>current.clip.frequency)
+                {
+                    current.clip.LoadAudioData();
+                    BeginSong(scoreId,.24f,lastSample);
+                    return;
+                }
+            }
+            if(title!=(scoreId==0))BeginSong(title?0:playlist.Draw(),.78f);
+            else
+            {
+                if(current.isPlaying)lastSample=current.timeSamples;
+                double remaining=(current.clip.samples-lastSample)/(double)current.clip.frequency;
+                double elapsed=AudioSettings.dspTime-began;
+                if(elapsed>=transition&&(remaining<=2.25||!current.isPlaying))
+                    BeginSong(title?0:playlist.Draw(),current.isPlaying?1.96f:.22f);
+            }
+            double phase=(AudioSettings.dspTime-began)/transition;
+            float mix=Clamp01((float)phase);
+            players[deck].volume=scoreLevel*Sin(mix*PI*.5f);
+            var previous=players[1-deck];
+            if(previous.clip!=null)
+            {
+                previous.volume=Min(releaseLevel,scoreLevel)*Cos(mix*PI*.5f);
+                if(mix>=1)
+                {
+                    previous.Stop();previous.clip=null;previous.volume=0;
+                }
+            }
+        }
         partial void TickSound(float dt)
         {
-            KeepTime();
-            bool course=page==Page.Courses||page==Page.Inquiry&&iqOrigin==Page.Courses;
-            int state=page==Page.Title||page==Page.Map||page==Page.Molt||page==Page.Compare||page==Page.Postcard?3:
-                OnWind||page==Page.Battle||course&&desk==Desk.Duel?2:
-                course?4+Clan:climbing?4+canopy.fields[standing/8].group:region==Beta.Math?0:1;
-            if(state!=scoreId)
-            {
-                scoreId=state;
-                Debug.Log("WT music "+arrangements[state]+" playing="+orchestra[state].isPlaying+" samples="+orchestra[state].timeSamples);
-            }
-            float duck=course&&desk!=Desk.Duel?.47f:page==Page.Tutor||page==Page.Lesson||page==Page.Stone?.26f:page==Page.Pause||page==Page.Confirm?.38f:1f;
-            for(int i=0;i<orchestra.Length;i++)
-            {
-                float target=i==state?musicVolume*duck*.82f:0;
-                var a=orchestra[i];
-                a.volume=musicVolume<.001f?0:Lerp(a.volume,target,1-Exp(-dt*(state==2?5.3f:2.8f)));
-            }
+            Music(dt);
             if(speed>.08f)
             {
                 stride+=dt*speed;

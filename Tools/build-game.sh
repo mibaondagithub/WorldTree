@@ -4,7 +4,8 @@ cd -P "$(dirname "$0")/.."
 platform=$1
 version=$(awk '/^m_EditorVersion:/ {print $2}' ProjectSettings/ProjectVersion.txt)
 editor=${UNITY_EDITOR:-"/Applications/Unity/Hub/Editor/$version/Unity.app/Contents/MacOS/Unity"}
-inputs=(Assets ProjectSettings Packages Curriculum Services/Inquiry Tools/Native Tools/build-game.sh Tools/trails.py Tools/bind_trails.py Tools/inquiry_book.py Tools/inquiry_index.py)
+inputs=(Assets ProjectSettings Packages Curriculum Services/Inquiry Tools/Native Tools/build-game.sh Tools/trails.py Tools/bind_trails.py Tools/inquiry_book.py Tools/inquiry_index.py Tools/inquiry_music.py)
+python3 -B Tools/inquiry_music.py --check
 python3 -B Tools/inquiry_book.py --check --partial
 python3 -B Tools/bind_trails.py
 check_state() {

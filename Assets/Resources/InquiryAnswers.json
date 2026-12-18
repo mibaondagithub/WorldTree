@@ -1,6 +1,12 @@
 {
   "answers": [
     {
+      "profileId": "inq.1.1.v1",
+      "accepted": [
+        1
+      ]
+    },
+    {
       "profileId": "inq.1.2.v1",
       "accepted": [
         1
@@ -25,7 +31,19 @@
       ]
     },
     {
+      "profileId": "inq.2.8.v1",
+      "accepted": [
+        2
+      ]
+    },
+    {
       "profileId": "inq.3.2.v1",
+      "accepted": [
+        0
+      ]
+    },
+    {
+      "profileId": "inq.3.4.v1",
       "accepted": [
         0
       ]
@@ -37,9 +55,21 @@
       ]
     },
     {
+      "profileId": "inq.5.1.v1",
+      "accepted": [
+        2
+      ]
+    },
+    {
       "profileId": "inq.5.2.v1",
       "accepted": [
         0
+      ]
+    },
+    {
+      "profileId": "inq.5.8.v1",
+      "accepted": [
+        1
       ]
     },
     {

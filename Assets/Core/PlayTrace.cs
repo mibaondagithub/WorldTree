@@ -208,6 +208,8 @@ namespace WorldTree
         }
         IEnumerator Route()
         {
+            Debug.Log("WT playlist six private="+PrivateMusic);
+            if(scenario=="inqMusic"){yield return MusicProof();yield break;}
             if(scenario.StartsWith("inq")){yield return InquiryProof();yield break;}
             yield return Snap("00-title");
             if(scenario=="philosophy"||scenario=="economics"){yield return BranchDemo(scenario=="economics");yield break;}
