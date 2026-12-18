@@ -5,7 +5,7 @@ from time import perf_counter
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from library import Library, CLIP, CLIP_REV, E5, E5_REV, SCENES, BACKGROUND, unit
+from library import Library, CLIP, CLIP_REV, E5, E5_REV, SCENES, BACKGROUND, unit, document
 from encoders import Encoders
 from generator import Generator
 import semantics, water
@@ -47,6 +47,8 @@ OUTSIDE=(
 def query_text(question):
     # Expand ambiguous Japanese relationships without consulting the open page,
     # route, expected chapter ID, or the list of edited links.
+    if re.search('選|代わり|別の|選択肢|他の',question) and re.search('あきらめ|諦め|断念|犠牲|手放|失う|見送|できなく|失った',question):
+        return '選択と機会費用、得られなかった価値　'+question
     if re.search('荷|重り|おもり|重さ',question) and re.search('支え|支点|両端|支持|橋脚',question):
         return '橋の荷重と支点の反力　'+question
     if re.search('伸[びば]|のば|引っ張|引っぱ',question) and re.search('戻|もど|縮|ちぢ|放す|長さ',question):
@@ -58,6 +60,17 @@ def query_text(question):
     if re.search('得点|点数|[0-9]点|配点|正答数',question) and re.search('解[けいく]|テスト|正解|不正解|答案|[0-9]問|設問|学[ん習]|成績',question):
         return 'テストの答案と学習評価　'+question
     return question
+def topic_words(s):
+    # Additional evidence for diffuse matches only. A strongly supported
+    # paraphrase can still pass without sharing written forms.
+    s=normalize(s)
+    letters=set(re.findall('[一-龥]',s))-set('一七二三四五六八九十人大多少上中下右左前後時何同今本来知日月年作方当元度間名好長言教思')
+    return letters|set(re.findall('[ァ-ヶー]{2,}',s))
+def local_support(question,source):
+    if topic_words(question)&topic_words(source):return True
+    compact=lambda x:re.sub(r'[\s?？、。「」]','',normalize(x))
+    text=compact(question)
+    return len(text)>=2 and text in compact(source)
 def pair(q):
     return {"a":q["runId"]+"-a","b":q["runId"]+"-b"}
 def valid_wheel_request(text,variant=''):
@@ -183,6 +196,9 @@ class Solver:
         if margin<.016 or peak<.814 or z<2.42 or (peak<.831 and peak-float(scores[top[4]])<.008):
             return dict(leaves=[],scores=[])
         result=[int(i) for i in top if scores[i]>=max(.809,peak-.028)][:3]
+        if peak<.87 and peak-float(scores[top[4]])<.026:
+            if not any(local_support(query_text(question),document(self.lib.rows[i],self.lib.readings)) for i in result):
+                return dict(leaves=[],scores=[])
         return dict(leaves=result,scores=[float(scores[i]) for i in result])
     def reasons(self,q,question):
         leaves=q.get('leaves')

@@ -10,6 +10,10 @@ def run():
     solver=Solver(BASE,BASE/'index')
     try:
         n=reject=missed=0
+        for expected,query in [(19,'落ちる水から軸の仕事を取り出すには？'),(233,'別のことを選んで手放した価値は？')]:
+            answer=solver.retrieve(query)
+            print('Named example',expected,answer['leaves'])
+            assert expected in answer['leaves']
         for row in json.loads((ROOT/'Curriculum/Inquiry/routes.json').read_bytes()):
             if 'inq.'+row['fieldCode']+'.v1' not in solver.lib.items:continue
             n+=1

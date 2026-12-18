@@ -7,11 +7,17 @@ from solver import Solver,FIELDS
 
 def read_exact(src,n):
     b=bytearray()
-    while len(b)<n:
-        part=src.read(n-len(b))
-        if not part:raise EOFError()
-        b.extend(part)
+    try:
+        while len(b)<n:
+            part=src.read(n-len(b))
+            if not part:raise EOFError()
+            b.extend(part)
+    except (EOFError,OSError):
+        b[:]=b'\0'*len(b)
+        raise
     return b
+def reject_number(_):
+    raise ValueError("non-finite JSON")
 def unique_pairs(entries):
     d=dict(entries)
     if len(d)!=len(entries):raise ValueError('duplicate')
@@ -20,10 +26,14 @@ def transaction(src,dst,solver):
     n,=struct.unpack('<I',read_exact(src,4))
     if not 0<n<65536:raise ValueError('length')
     data=read_exact(src,n)
-    q=json.loads(data,object_pairs_hook=unique_pairs)
-    data[:]=b'\0'*n
+    try:
+        q=json.loads(data,object_pairs_hook=unique_pairs,parse_constant=reject_number)
+        if not isinstance(q,dict):raise ValueError("request object")
+    finally:
+        data[:]=b'\0'*n
     w,h=q.get("width",0),q.get("height",0)
-    if type(w)!=int or type(h)!=int or not 0<=min(w,h)<=max(w,h)<=512:raise ValueError("shape")
+    expected=384 if q.get('feature')=="04" and q.get('step') in ('specimen','see') else 0
+    if type(w)!=int or type(h)!=int or (w,h)!=(expected,expected):raise ValueError("shape")
     raw=read_exact(src,w*h*3)
     try:
         result=solver.handle(q,raw)
