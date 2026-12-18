@@ -27,7 +27,7 @@ class Domain {
         foreach(var bad in new[]{"",null,quote+"の","水が落ちると位置エネルギーが減る。",
             "『水が落ちると位置エネルギー』","『落ちると位置エネルギーが減る』",
             "『水が落ちると位置エネルギーが増える』",quote+"の「熱量」に注目しよう。",
-            quote+"の「99」に注目しよう。",focus+"答えは2。",quote+"の『位置』"})
+            quote+"の「99」に注目しよう。",quote+"の「ネルギー」に注目しよう。",focus+"答えは2。",quote+"の『位置』"})
             Check(!InquiryCitation.Matches(paragraph,bad));
         Console.WriteLine("selected and generated citations checked against original paragraph");
         ToolChecks.Run();
