@@ -3,6 +3,7 @@ using WorldTree;
 class Domain {
     static void Check(bool ok){if(!ok)throw new Exception("domain invariant");}
     static void Main(){
+        Words.Run();
         for(int seed=0;seed<128;seed++)
         {
             var playlist=new ScoreBag(seed);

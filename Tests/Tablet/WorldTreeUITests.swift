@@ -520,7 +520,7 @@ final class WorldTreeUITests: XCTestCase {
         screen("02-philosophy")
         tap(x+113,y+337)
         screen("03-chapter")
-        tap(x+407,y-219)
+        tap(x+407,y-254)
         screen("04-research")
         tap(x+161,y+269)
         tap(x+418,y+342)

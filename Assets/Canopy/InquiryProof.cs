@@ -96,6 +96,7 @@ namespace WorldTree
             yield return ProofSnap("05-query");
             yield return ClickIq(live?"inq.find":"inq.keyword");
             yield return ProofSnap("06-results");
+            if(!live)Expect(Array.IndexOf(iqRanks,19)>=0&&iqCites==null&&iqReasons==null,"saved waterwheel keyword result");
             if(live)
             {
                 Expect(Array.IndexOf(iqRanks,19)>=0,"waterwheel in top three");

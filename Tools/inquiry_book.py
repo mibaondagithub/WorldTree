@@ -1,6 +1,6 @@
-"""Rebuild the two trusted Unity text assets. Checks explicit addresses, never floats."""
+"""Rebuild the trusted Unity text assets. Checks explicit addresses, never floats."""
 from pathlib import Path
-import json, hashlib, argparse, re, uuid
+import json, hashlib, argparse, re, uuid, runpy
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'Curriculum/Inquiry'
 OUT=ROOT/'Assets/Resources'
@@ -63,9 +63,37 @@ def build(partial=False):
         profiles.append(item)
     assert len(profiles)==42 or partial
     return {'version':1,'bookHash':hashlib.sha256(bs).hexdigest(),'profiles':profiles},{'answers':keys}
+def word_list(doc):
+    """Index public spelling variants and subject headings, never quiz or model labels."""
+    service=ROOT/'Services/Inquiry'
+    kanji=runpy.run_path(str(service/'spellings.py'))['READING']
+    readings={}
+    for file in sorted(service.glob('lexicon[1-7].json')):
+        for term in read(file):
+            assert term['code'] not in readings and text(term['reading'])
+            readings[term['code']]=term['reading']
+    entries=read(SRC/'headwords.json')
+    routes=read(SRC/'routes.json')
+    addresses={p['anchorLeaf'] for p in routes}
+    assert set(entries)==addresses and len(entries)==42
+    assert set(readings)=={r['fieldCode'] for r in routes}
+    assert set(kanji)=={k+'/0' for k in readings}
+    glossary=[]
+    index=[]
+    for field in read(OUT/'Canopy.json')['fields']:
+        code=field['code']
+        for level in range(8):
+            ref=code+'/'+str(level)
+            heading=entries.get(ref,[])
+            assert not heading or (len(set(heading))==len(heading)==4 and
+                all(text(t) and len(t)<=10 and '・' not in t for t in heading))
+            glossary.append('・'.join(heading))
+            index.append(' '.join(filter(None,(kanji.get(ref),readings[code] if heading else ''))))
+    return dict(bookHash=doc['bookHash'],headwords=glossary,readings=index)
+
 def bake(check,partial):
     doc,key=build(partial)
-    for k,x in [('Inquiry',doc),('InquiryAnswers',key)]:
+    for k,x in [('Inquiry',doc),('InquiryAnswers',key),('InquiryWords',word_list(doc))]:
         p=OUT/(k+'.json')
         raw=json.dumps(x,ensure_ascii=False,indent=2)+'\n'
         if check: assert p.read_text()==raw,p

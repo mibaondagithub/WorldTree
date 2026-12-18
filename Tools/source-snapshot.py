@@ -39,7 +39,7 @@ def source_paths(revision):
     marker="Services/Inquiry/concept-calibration.json"
     optional=("Tools/check_inquiry_dialogue.py","Tools/inquiry_separation.py","Tools/inquiry_gallery.py",
               "Tools/inquiry_gallery.html","Tests/QA/InquiryGallery.swift","Tools/compile-exports.py",
-              "Tools/ipad.py","Tools/test-inquiry.sh")
+              "Tools/ipad.py","Tools/test-inquiry.sh","Tools/inquiry_findings.py")
     sources=git("ls-tree","--name-only",revision,"--","Tools/bilingual_book.py",marker,*optional).splitlines()
     if b"Tools/bilingual_book.py" not in sources:
         return PATHS

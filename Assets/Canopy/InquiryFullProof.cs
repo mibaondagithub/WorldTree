@@ -101,7 +101,7 @@ namespace WorldTree
             InspectIq();
             int rank=Array.IndexOf(iqRanks,Anchor);
             bool citation=rank>=0&&iqCites!=null&&iqCites[rank]!=""&&iqReasons[rank]!="";
-            bool search=live?citation:iqSearchSource=="保存資料・ことば検索";
+            bool search=live?citation:iqSearchSource=="保存資料・ことば検索"&&rank>=0&&iqCites==null&&iqReasons==null;
             if(citation)
             {
                 // Only synthetic journeys write offsets. No generated prose in logs.

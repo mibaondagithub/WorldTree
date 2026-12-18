@@ -169,7 +169,9 @@ def main():
                             if check_passages:
                                 checks[form+'GameProof']=(len(t['semantic'])==len(t['ids'])==len(t['extracts'])
                                     and all(e.get('verifiedByGame') and e['sourceOk'] for e in t['extracts']))
-                    else:checks['savedSource']=row[4]=='-'
+                    else:
+                        checks['savedSource']=row[4]=='-'
+                        checks['keywordRetrieved']=int(row[3]) in (1,2,3)
                 elif feature=='18':
                     checks['trace']=trace[code][1]==profile['labKind'] and int(trace[code][2])>1 and trace[code][3]=='pass'
                     checks['origin']=row[-1]==('model' if local else 'manual')

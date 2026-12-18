@@ -11,6 +11,7 @@ namespace WorldTree
     {
         InquiryFeatures iqFlags;
         InquiryRegistry iqRegistry;
+        InquiryWords iqWords;
         InquiryAnswers iqKeys;
         InquirySession iqSession;
         InquiryProfile iqProfile;
@@ -72,6 +73,15 @@ namespace WorldTree
                         throw new ArgumentException();
                 }
             }catch(Exception){iqRegistry=null;Debug.LogWarning("Inquiry data unavailable");}
+            if(iqRegistry!=null) {
+                try {
+                    var raw=Resources.Load<TextAsset>("InquiryWords");
+                    if(raw!=null)iqWords=JsonUtility.FromJson<InquiryWords>(raw.text);
+                    if(iqWords!=null&&!iqWords.Valid(iqRegistry.bookHash))iqWords=null;
+                } catch(Exception){iqWords=null;}
+                if(iqWords==null)Debug.LogWarning("Word list unavailable. Searching the textbook alone.");
+                iqWords=iqWords??new InquiryWords();
+            }
             NewInquirySession();
         }
         void NewInquirySession()
@@ -253,10 +263,7 @@ namespace WorldTree
                 return;
             }
             iqSearchSource=afterFailure?"意味検索に失敗 → ことば検索":"保存資料・ことば検索";
-            var list=new System.Collections.Generic.List<int>();
-            var finder=new WordIndex(canopy);
-            finder.Find(inqDraft,-1,0,logbook,list);
-            iqRanks=list.GetRange(0,Min(3,list.Count)).ToArray();
+            iqRanks=iqWords.Search(canopy,iqLastFind);
         }
         void SearchResult(InquiryRequest q,InquiryReply r)
         {

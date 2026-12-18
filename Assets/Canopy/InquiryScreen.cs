@@ -179,7 +179,9 @@ namespace WorldTree
             ui.Label("あと "+Max(0,MaxDraft-inqDraft.Length)+" 字",x+375,y+32,197,46,19,Tea);
             ui.Rule(x,y+93,948,Amber);
             ui.Label("対象の章　　"+IqLesson(Anchor),x,y+144,965,54,23,Ink,true);
-            ui.Label(Live(InquiryFeatures.Search)?"端末のモデルが意味を比べ、上位の章から根拠を探します。":"保存資料の検索では、短いことばに区切ると探しやすくなります。",x,y+214,982,66,21,Muted);
+            ui.Label(Live(InquiryFeatures.Search)?"端末のモデルが意味を比べ、上位の章から根拠を探します。":"ことば検索では、問いと共通する見出し語や本文を探します。",x,y+206,982,55,21,Muted);
+            string words=iqWords.Heading(Anchor);
+            if(words.Length>0)ui.Label("見出し語　　"+words,x,y+266,958,53,21,Tea);
             ui.Button("inq.target","対象の章の資料",x-341,y+350,282,60,21,4);
             ui.Button("inq.keyword","ことば検索",x-25,y+350,267,60,21,4);
             if(Live(InquiryFeatures.Search))ui.Button("inq.find","共鳴を探す",x+323,y+350,333,65,24,1);
