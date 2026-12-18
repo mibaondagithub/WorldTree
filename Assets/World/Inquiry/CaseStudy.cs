@@ -48,7 +48,7 @@ namespace WorldTree
                 return new Reading("左 "+l+" N　右 "+r+" N　合計 "+Reading.Number(left+right)+" N",right," N",
                     new[]{"左 "+l,"距離 "+x+" m","右 "+r});
             }
-            return RunPack1.Run(code,k==1)??RunPack2.Run(code,k==1)??RunPack3.Run(code,k==1)??RunPack4.Run(code,k==1)??RunPack5.Run(code,k==1);
+            return RunPack1.Run(code,k==1)??RunPack2.Run(code,k==1)??RunPack3.Run(code,k==1)??RunPack4.Run(code,k==1)??RunPack5.Run(code,k==1)??RunPack6.Run(code,k==1);
         }
         internal static string Compare(InquiryProfile p,Reading a,Reading b,out string comparison)
         {

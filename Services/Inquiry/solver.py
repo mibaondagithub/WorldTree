@@ -39,12 +39,17 @@ OUTSIDE=(
     '友達やペットの近況、自分の家や名前、連絡先','好きなアニメやマンガ、音楽をおすすめして','人気ランキングと売れ筋',
     'こんにちは元気ですか、お元気で','よろしくお願いします、また遊んでね','歌ったり踊ったりしてほしい',
     '私のことを教えて、個人情報を見せて','近所のお店が開く時間を知りたい','うちの動物の今の様子',
-    '旅行の航空券やホテルを予約したい','料理の作り方と買い物のリスト')
+    '旅行の航空券やホテルを予約したい','料理の作り方と買い物のリスト',
+    '外は晴れてる？雨や雪、くもりかな','うちの家族や親戚の名前と呼び方','好きな動物をなでたい、遊びたい',
+    'きょうの給食のメニュー','歌を歌って、楽器を演奏して','いつなの？どこなの？誰？',
+    '犬や猫に会いたい、ペットを飼いたい','宿題や課題を全部やってほしい、代筆してほしい')
 
 def query_text(question):
     # Disambiguate Japanese counters without knowing which chapter was open.
     if re.search('二人|2人|観察者|両者',question) and re.search('一致|判定がそろ|同じ判定|同じ分類',question):
         return '観察者間の判定と一致率　'+question
+    if re.search('目的|利用者|用途',question) and re.search('班|研究者|許可|同意|承諾|記録',question):
+        return '研究記録の利用と参加者の同意　'+question
     if re.search('得点|点数|[0-9]点|配点|正答数',question) and re.search('解[けいく]|テスト|正解|不正解|答案|[0-9]問|設問|学[ん習]|成績',question):
         return 'テストの答案と学習評価　'+question
     return question
@@ -170,7 +175,7 @@ class Solver:
         if self.outside is None:self.outside=self.enc.e5(list(OUTSIDE),query=False)
         margin=peak-float(np.max(self.outside@vec))
         self.diagnostics['scopeMargin']=margin
-        if margin<.009 or peak<.814 or z<2.42 or (peak<.831 and peak-float(scores[top[4]])<.008):
+        if margin<.016 or peak<.814 or z<2.42 or (peak<.831 and peak-float(scores[top[4]])<.008):
             return dict(leaves=[],scores=[])
         result=[int(i) for i in top if scores[i]>=max(.809,peak-.028)][:3]
         return dict(leaves=result,scores=[float(scores[i]) for i in result])

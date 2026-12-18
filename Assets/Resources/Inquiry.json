@@ -264,6 +264,57 @@
       ]
     },
     {
+      "objectJa": "鳥のピンと島の地図",
+      "detailJa": "海に浮かぶ島に鳥の絵のピンが刺さっている。絵柄ごとに鳥の種が違うよ。",
+      "captions": [
+        "Two oval green islands side by side in a blue sea with white round map pins bearing black bird silhouettes",
+        "だ円形の島が横に並ぶ",
+        "丸いピンに鳥の絵がある",
+        "島は星形をしている"
+      ],
+      "linkJa": "昔話の異伝でも、場面を一覧にして共通のものを数えてみよう。",
+      "assumptionJa": "島ごとに全種を記録し、個体数は問わない。東島はいつもABCの３種。",
+      "variants": [
+        "西島の鳥はABD",
+        "西島の鳥はABC"
+      ],
+      "resultSchema": "shared,distinct,jaccard",
+      "fallbackJa": "西島のDをCに替えると指数は2/4から3/3へ。種数だけでは顔ぶれは分からない。",
+      "bossJa": "羽しるべ",
+      "misconceptionJa": "どっちの島も３種だもの。いる鳥も同じさ！",
+      "rubric": [
+        "指数の分子は両方の島で見つかる種の数だ。",
+        "分母は両島の記録をまとめて重複を除いた種数だ。"
+      ],
+      "wrong": [
+        "指数の分子は片方の島だけにいる種の数だ。",
+        "分母は各島の種数をそのまま足した数だ。"
+      ],
+      "transfer": [
+        "鳥の全種が北島はABC、南島はAEF。共通種数を重複を除いた全種数で割ると？",
+        "1/6",
+        "1/5",
+        "1/3"
+      ],
+      "experimentJa": "西島の鳥をABCに替えて、ジャカード指数を調べて。",
+      "questionJa": "同じ種数でも、顔ぶれの重なりはどう測るの？",
+      "readoutJa": "ジャカード指数",
+      "sourceJa": "鳥の全種は東島ABC、西島は記録ＡでABD、記録ＢでABC。ジャカード指数＝共通種数÷重複を除いた全種数。",
+      "hintJa": "両島にある印を囲んでから、全種類の印を一つずつ並べよう。",
+      "fieldCode": "1.6",
+      "anchorLeaf": "1.6/3",
+      "linkRef": "6.5/1",
+      "labKind": "DATA",
+      "promptJa": "種数が同じなら顔ぶれも同じ？",
+      "profileId": "inq.1.6.v1",
+      "revision": 1,
+      "propId": "prop.1.6",
+      "evidenceIds": [
+        "1.6/3#idea",
+        "1.6/3#example"
+      ]
+    },
+    {
       "objectJa": "荷車の橋",
       "detailJa": "両端の支えの間を一台の荷車が渡る。左の支点からの位置を見よう。",
       "captions": [
@@ -519,6 +570,57 @@
       ]
     },
     {
+      "objectJa": "玉箱と投影板",
+      "detailJa": "正方形の箱を十字に仕切ったよ。横と上の板には、見る向きごとの玉の合計が映る。",
+      "captions": [
+        "Square gold tray with a cross divider and blue marbles, long purple projection panels along the top and right edges",
+        "正方形の箱に十字の仕切りがある",
+        "細長い板が直角に並ぶ",
+        "箱の仕切りは同心円だ"
+      ],
+      "linkJa": "二色の吸光度から色素の量を絞るにも、どんな手がかりが要るかな。",
+      "assumptionJa": "２行２列の箱で、空のマスも使える。横と上から見た合計は変えない。",
+      "variants": [
+        "左上に玉を３個置く",
+        "左上に玉を４個置く"
+      ],
+      "resultSchema": "cells,rowSums,colSums",
+      "fallbackJa": "［3,4／2,1］と［4,3／1,2］は行と列の和が同じ。影だけでは配置を一つに絞れない。",
+      "bossJa": "影ころり",
+      "misconceptionJa": "縦も横も影が同じなら、玉の並びも同じだよ！",
+      "rubric": [
+        "各行と各列の和をそれぞれの影と照合する。",
+        "この影から配置を一つに絞るには追加の条件が要る。"
+      ],
+      "wrong": [
+        "玉の総数さえ合えば各行と各列の影も合う。",
+        "この箱では縦横の影だけで全マスの数が決まる。"
+      ],
+      "transfer": [
+        "２行２列の玉箱で行の和は上から７、３、列の和は左から５、５。左上が２個なら上段と下段の並びは？",
+        "上段２、５　下段２、１",
+        "上段２、３　下段３、２",
+        "上段２、５　下段３、０"
+      ],
+      "experimentJa": "左上を４個にして、同じ影になるように残りの玉を並べて。",
+      "questionJa": "影が同じでも中身が違うって、どう確かめるの？",
+      "readoutJa": "各行と各列の和",
+      "sourceJa": "２×２の玉箱。横からの影は行の和で上から７、３。上からの影は列の和で左から５、５。左上は記録Ａで３個、Ｂで４個。",
+      "hintJa": "左上の数を上の行の和と左の列の和からそれぞれ引こう。",
+      "fieldCode": "2.6",
+      "anchorLeaf": "2.6/3",
+      "linkRef": "1.4/5",
+      "labKind": "DATA",
+      "promptJa": "縦と横の影で中身が一つに決まる？",
+      "profileId": "inq.2.6.v1",
+      "revision": 1,
+      "propId": "prop.2.6",
+      "evidenceIds": [
+        "2.6/3#idea",
+        "2.6/3#example"
+      ]
+    },
+    {
       "objectJa": "目盛り付きの水桶",
       "detailJa": "点の散らばりで泥の濃さを表す模型。目盛りに単位はないよ。体積は資料の記録を使おう。",
       "captions": [
@@ -720,6 +822,57 @@
       "evidenceIds": [
         "2.11/2#idea",
         "2.11/2#example"
+      ]
+    },
+    {
+      "objectJa": "ひじ軸の関節人形",
+      "detailJa": "人形のひじに丸い軸を通したよ。水平な棒の左右におもりをつるして腕の回り方を調べよう。",
+      "captions": [
+        "Wooden jointed puppet with a circular brass elbow pivot, a horizontal red bar and hanging blue rectangular weights",
+        "ひじに丸い金具がある",
+        "水平な棒に四角いおもりが下がる",
+        "ひじの金具は三角形だ"
+      ],
+      "linkJa": "ひじのてこと回り舞台で、回転軸から力の作用線までの距離を比べよう。",
+      "assumptionJa": "腕と棒の重さは無視する。ひじの軸の左右で、水平な棒を真下に引く。",
+      "variants": [
+        "軸の左２cmを引く",
+        "軸の左３cmを引く"
+      ],
+      "resultSchema": "left,right/N.cm",
+      "fallbackJa": "左は４から６N・cmに増え、右の６N・cmとつり合う。力の大きさだけでは回る向きは決まらない。",
+      "bossJa": "てこ丸",
+      "misconceptionJa": "右の力のほうが大きいから、いつも右が下がるよ！",
+      "rubric": [
+        "力の腕は軸から力の作用線までの垂直距離だ。",
+        "逆向きのモーメントの大きさが等しいとつり合う。"
+      ],
+      "wrong": [
+        "力の腕は左右のおもりの間の距離だ。",
+        "逆向きに回す力では、力が大きい側が必ず下がる。"
+      ],
+      "transfer": [
+        "自重を無視した水平棒を軸の左４cmで２N、右２cmで３N、真下に引く。左右のモーメントと傾きは？",
+        "左８、右６N・cmで左が下がる",
+        "左８、右６N・cmで右が下がる",
+        "左右とも６N・cmでつり合う"
+      ],
+      "experimentJa": "左の２Nの力を軸から３cmの所に移して。",
+      "questionJa": "弱い力でつり合わせるには、どこを引くの？",
+      "readoutJa": "左右のモーメント",
+      "sourceJa": "自重を無視し左右を下に引く。力×軸からの垂直距離は右３N×２cm、左２N×（記録Ａは２cm、Ｂは３cm）。同じ値でつり合う。",
+      "hintJa": "軸から力の矢印まで直角に測り、力を掛けて左右を比べよう。",
+      "fieldCode": "3.1",
+      "anchorLeaf": "3.1/2",
+      "linkRef": "2.3/3",
+      "labKind": "QUANT",
+      "promptJa": "小さい力でも腕をつり合わせられる？",
+      "profileId": "inq.3.1.v1",
+      "revision": 1,
+      "propId": "prop.3.1",
+      "evidenceIds": [
+        "3.1/2#idea",
+        "3.1/2#example"
       ]
     },
     {
@@ -1029,6 +1182,57 @@
       ]
     },
     {
+      "objectJa": "豆の絵と幅の定規",
+      "detailJa": "くぼみのある豆の絵を小さい順に並べたよ。定規を横に当てて、いちばん広い所を測ろう。",
+      "captions": [
+        "Cream card with a row of kidney-shaped brown beans increasing in size and a horizontal yellow ruler with black ticks",
+        "くぼみのある豆の絵が横に並ぶ",
+        "細長い定規に目盛りが並ぶ",
+        "豆の絵は円を描いて並ぶ"
+      ],
+      "linkJa": "材料の変形を調べるときも、前後の長さを同じ基準で測ろう。",
+      "assumptionJa": "同じ豆の絵を使い、幅の測定値と単位を保ったまま大粒の基準だけを変える。",
+      "variants": [
+        "幅５mm以上を大粒にする",
+        "幅６mm以上を大粒にする"
+      ],
+      "resultSchema": "large/count",
+      "fallbackJa": "大粒は２個から１個に減った。幅の記録は変わらず、個数の差から豆が縮んだとは言えない。",
+      "bossJa": "豆はかりん",
+      "misconceptionJa": "大粒が一つ減ったよ。豆が縮んだんだね！",
+      "rubric": [
+        "分類を変えても元の幅と単位はそのまま残る。",
+        "「以上」なら境目と同じ幅の豆も大粒に入る。"
+      ],
+      "wrong": [
+        "大粒の基準を上げると元の幅の値も小さくなる。",
+        "「以上」なら境目と同じ幅の豆は大粒から外れる。"
+      ],
+      "transfer": [
+        "幅４mm、５mm、６mmの豆が１個ずつある。幅が５mmを超える豆だけを大粒とすると、どれが大粒？",
+        "５mmと６mmの２個",
+        "６mmの１個だけ",
+        "５mmの１個だけ"
+      ],
+      "experimentJa": "大粒の基準を幅６mm以上に変えて、数え直して。",
+      "questionJa": "大粒の数が変わったら、何を見比べればいいの？",
+      "readoutJa": "大粒の個数",
+      "sourceJa": "豆の絵の幅は４、５、６mmが１個ずつ。記録Ａは５mm以上、記録Ｂは６mm以上を大粒とし、境目の値も含める。",
+      "hintJa": "境目とぴったり同じ幅の豆が大粒に入るか確かめよう。",
+      "fieldCode": "4.4",
+      "anchorLeaf": "4.4/2",
+      "linkRef": "2.5/1",
+      "labKind": "RULE",
+      "promptJa": "大粒が減ったのは豆が縮んだから？",
+      "profileId": "inq.4.4.v1",
+      "revision": 1,
+      "propId": "prop.4.4",
+      "evidenceIds": [
+        "4.4/2#idea",
+        "4.4/2#example"
+      ]
+    },
+    {
       "objectJa": "鐘の聞き取り板",
       "detailJa": "上段は鐘あり、下段は鐘なし。丸は「鳴った」、三角は「鳴らない」という答えだ。",
       "captions": [
@@ -1284,6 +1488,57 @@
       ]
     },
     {
+      "objectJa": "三色の投票箱",
+      "detailJa": "森の祭りの代表を選ぶ架空の投票だよ。赤、青、黄の箱に、それぞれの候補の票が入る。",
+      "captions": [
+        "Red, blue and yellow cube ballot boxes in a straight row, each with a narrow slot on top and a white paper ballot",
+        "立方体の箱が横一列に並ぶ",
+        "ふたに細長い穴がある",
+        "箱はどれも球形だ"
+      ],
+      "linkJa": "条件ごとに多数決を取る場合と、結論を先に出して投票する場合を比べよう。",
+      "assumptionJa": "架空の選挙で有効票は11票。過半数の候補がいなければ上位２人で決選投票。",
+      "variants": [
+        "赤５票、青４票、黄２票",
+        "赤６票、青４票、黄１票"
+      ],
+      "resultSchema": "leaderVotes,runoff",
+      "fallbackJa": "赤は５票で単独首位でも決選投票へ。黄から１票移って６票になると、赤の当選がその場で決まる。",
+      "bossJa": "票ひょい",
+      "misconceptionJa": "赤はずっと一番だよ。どっちも過半数だね！",
+      "rubric": [
+        "最多得票でも全票の半分を超えるとは限らない。",
+        "有効票が11票なら過半数に届く最少得票は６票だ。"
+      ],
+      "wrong": [
+        "単独で最多票を得た候補は必ず過半数を取っている。",
+        "有効票が11票なら５票で過半数に届く。"
+      ],
+      "transfer": [
+        "森の選挙で過半数なら当選、なければ上位２人で決選投票。全11票が５票、３票、３票に分かれたら？",
+        "５票で過半数に届き、首位が当選",
+        "過半数はなく、３人全員で決選投票",
+        "過半数はなく、同率２位を分ける規則が要る"
+      ],
+      "experimentJa": "黄の１票を赤に移して、決選投票が要るか調べて。",
+      "questionJa": "一番票を集めても、どうして決選投票になるの？",
+      "readoutJa": "首位の得票数",
+      "sourceJa": "森の選挙は全11票。赤・青・黄の順に記録Ａは５・４・２票、Ｂは６・４・１票。半数超で当選、なければ上位２人で決選投票。",
+      "hintJa": "首位の票と、残る候補の票を全部合わせた数を比べよう。",
+      "fieldCode": "5.6",
+      "anchorLeaf": "5.6/2",
+      "linkRef": "6.3/7",
+      "labKind": "RULE",
+      "promptJa": "単独首位でも決選投票になる？",
+      "profileId": "inq.5.6.v1",
+      "revision": 1,
+      "propId": "prop.5.6",
+      "evidenceIds": [
+        "5.6/2#idea",
+        "5.6/2#example"
+      ]
+    },
+    {
       "objectJa": "港のフィルム片",
       "detailJa": "横顔、灯台、帆船を別々に描いたフィルム片。横顔の後ろに置く一枚を選んでつなぐ。",
       "captions": [
@@ -1536,6 +1791,57 @@
       "evidenceIds": [
         "6.3/7#idea",
         "6.3/7#example"
+      ]
+    },
+    {
+      "objectJa": "紙ちょうちんと色見本",
+      "detailJa": "丸い紙ちょうちんに、赤と青の色紙を対にして上下に貼ったよ。白黒にして色の境目を見よう。",
+      "captions": [
+        "Round ivory paper lantern with horizontal ribs and two stacked pairs of touching red and blue rectangular paper swatches",
+        "丸いちょうちんに横筋がある",
+        "長方形の色紙が上下に並ぶ",
+        "ちょうちんの外形は三角形だ"
+      ],
+      "linkJa": "窓を通る光の色と、照らされた紙の明るさを分けて考えよう。",
+      "assumptionJa": "赤と青の面に縁取りはない。指定した明度だけを灰色の濃淡に置き換える。",
+      "variants": [
+        "赤も青も明度50",
+        "赤は明度50、青は明度80"
+      ],
+      "resultSchema": "lightnessGap",
+      "fallbackJa": "明度差は０から30になり、白黒でも境目が見えるようになる。差の大きさで美しさは決まらない。",
+      "bossJa": "灯りぽん",
+      "misconceptionJa": "赤と青なら、白黒にしても必ず区別できるよ！",
+      "rubric": [
+        "色相は色の種類を、明度は明るさを表す。",
+        "明度差は測れるが、美しさの感じ方は人による。"
+      ],
+      "wrong": [
+        "色相が違う面は明度も必ず違う。",
+        "明度差が大きいほど誰もが美しいと感じる。"
+      ],
+      "transfer": [
+        "同じ色相で明度30と70の面を隙間なく並べ、明度だけを灰色の濃淡で表す。境目と美しさはどうなる？",
+        "境目は残り、美しさの感じ方は人による",
+        "境目は消え、美しさの感じ方は人による",
+        "境目は残り、誰もが美しいと感じる"
+      ],
+      "experimentJa": "赤は明度50のまま、青を明度80にして白黒で見せて。",
+      "questionJa": "白黒で境目が残るか、何を比べれば分かるの？",
+      "readoutJa": "明度差",
+      "sourceJa": "隣り合う赤と青の面に縁取りはない。明度は赤・青の順に記録Ａが50・50、Ｂが50・80。白黒では明度の差だけが残る。",
+      "hintJa": "色の名前を隠して、明度の大きい方から小さい方を引こう。",
+      "fieldCode": "6.4",
+      "anchorLeaf": "6.4/1",
+      "linkRef": "1.4/0",
+      "labKind": "FORM",
+      "promptJa": "白黒にするとどの境目が消える？",
+      "profileId": "inq.6.4.v1",
+      "revision": 1,
+      "propId": "prop.6.4",
+      "evidenceIds": [
+        "6.4/1#idea",
+        "6.4/1#example"
       ]
     }
   ]

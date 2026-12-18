@@ -155,6 +155,7 @@ namespace WorldTree
             Expect(!iqLens&&iqStep==0&&iqMeasured&&iqOpened&&iqEvents==beforeLens,"evidence only");
             ProofRow("trace",code,p.labKind,StepCount.ToString(),"pass");
             yield return Tap("inq.teach");InspectIq();
+            if(Environment.GetEnvironmentVariable("WT_IQ_ART")=="1")yield return ProofSnap(code+"-teach");
             string label="cards";
             if(live)
             {
