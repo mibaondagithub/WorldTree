@@ -5,7 +5,7 @@
 
 ![첫 필드에서 바라본 수차와 탐구 메뉴](docs/verification/iq-nomusic-01/00-field.png)
 
-[복구 파일](https://github.com/mibaondagithub/WorldTree/releases/tag/recovery-iq-nomusic-01) · [일본어 메뉴와 조작법](docs/beta/INQUIRY_PLAY.md) · [개발 연혁과 원본 대조](docs/lineage/README.md) · [AI 모델과 판정 방식](docs/beta/INQUIRY_MODEL.md) · [실행 검증](docs/verification/iq-nomusic-01/)
+[복구 파일](https://github.com/mibaondagithub/WorldTree/releases/tag/recovery-iq-nomusic-01) · [일본어 메뉴와 조작법](docs/beta/INQUIRY_PLAY.md) · [개발 연혁과 원본 대조](docs/lineage/README.md) · [AI 모델과 판정 방식](docs/beta/INQUIRY_MODEL.md) · [복원 검증 결과](docs/verification/iq-nomusic-01/RESTORE.md)
 
 ## Mac에서 다시 시작하기
 

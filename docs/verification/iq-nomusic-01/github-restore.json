@@ -1,0 +1,67 @@
+{
+  "remote-auto-saved": {
+    "case": "6000.7.0f1 0.2 inqSaved",
+    "network": "denied",
+    "result": "PASS",
+    "model_stages": []
+  },
+  "github-offline-live": {
+    "case": "6000.7.0f1 0.2 inqDemo",
+    "network": "denied",
+    "result": "PASS",
+    "model_stages": [
+      {
+        "feature": "04",
+        "step": "see",
+        "model": "Xenova/clip-vit-base-patch32 + Qwen3-VL-2B-Instruct-Q8_0",
+        "model_ms": 11179
+      },
+      {
+        "feature": "01",
+        "step": "lookup",
+        "model": "Xenova/multilingual-e5-small",
+        "model_ms": 608
+      },
+      {
+        "feature": "01",
+        "step": "reasons",
+        "model": "Qwen3-VL-2B-Instruct-Q8_0",
+        "model_ms": 505
+      },
+      {
+        "feature": "18",
+        "step": "offer",
+        "model": "Qwen3-VL-2B-Instruct-Q8_0",
+        "model_ms": 186
+      },
+      {
+        "feature": "18",
+        "step": "compare",
+        "model": "Qwen3-VL-2B-Instruct-Q8_0",
+        "model_ms": 211
+      },
+      {
+        "feature": "18",
+        "step": "explain",
+        "model": "Qwen3-VL-2B-Instruct-Q8_0",
+        "model_ms": 277
+      },
+      {
+        "feature": "11",
+        "step": "teach",
+        "model": "Xenova/multilingual-e5-small + Qwen3-VL-2B-Instruct-Q8_0 + Ridge",
+        "model_ms": 469
+      }
+    ]
+  },
+  "source": "21d3d536e60ad2361d35620ed6768eaed323b944",
+  "product": "1485688e2d7752198de2cfe684f35d74daa74f52",
+  "release": "recovery-iq-nomusic-01",
+  "checksums": "1579da7168811e39c18d2779ea3d0dd2a82ff1638465f5ca54c1a25febecb6b7",
+  "targets": [
+    "Unity-iPhone",
+    "Unity-iPhone Tests",
+    "UnityFramework",
+    "GameAssembly"
+  ]
+}
