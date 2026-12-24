@@ -1,4 +1,4 @@
-"""Restore private release files in place, using only the standard library."""
+"""Restore public release files in place. No GitHub sign-in is needed."""
 import argparse, hashlib, json, os, re, shutil, subprocess, sys, tarfile, tempfile, time
 from pathlib import Path
 
@@ -61,14 +61,21 @@ class Volumes:
             path=(self.folder or self.tmp)/name
             print('Checking',name,flush=True)
             if self.folder is None:
+                url=f"https://github.com/{PROJECT}/releases/download/{VERSION}/{name}"
                 for attempt in range(4):
                     try:
-                        subprocess.run(['gh','release','download',VERSION,'--repo',PROJECT,'--pattern',name,'--dir',str(self.tmp)],check=True)
+                        # macOS ships curl. Resume interrupted transfers inside this run.
+                        subprocess.run(['/usr/bin/curl','-q','--fail','--location',
+                            '--proto','=https','--connect-timeout','30','--speed-time','90',
+                            '--speed-limit','1','--silent','--show-error','--continue-at','-',
+                            '--output',str(path),url],check=True)
                         require(path.is_file() and path.stat().st_size==size and digest(path)==sha,'Incomplete part '+name)
                         break
-                    except (subprocess.CalledProcessError,RuntimeError):
+                    except (subprocess.CalledProcessError,RuntimeError) as failure:
                         if attempt==3:raise
-                        if path.is_file():path.unlink()
+                        if path.exists() and (path.stat().st_size>=size or isinstance(failure,RuntimeError)
+                                             or getattr(failure,'returncode',0) in (22,33,36)):
+                            path.unlink()
                         time.sleep(3*(attempt+1))
             require(path.is_file() and path.stat().st_size==size and digest(path)==sha,'Corrupt part '+name)
             self.f=path.open('rb')
@@ -126,8 +133,6 @@ def main():
     args=ap.parse_args()
     if not args.from_dir and (ROOT/'RecoveryParts').is_dir():
         args.from_dir=ROOT/'RecoveryParts'
-    if not args.verify and not args.from_dir and not shutil.which("gh"):
-        print("GitHub CLI가 없으면 비공개 릴리스에서 파일을 내려받아 RecoveryParts 폴더에 넣으세요.")
     os.umask(0o022)
     for name in args.groups:
         a=json.loads((HERE/(name+'.json')).read_text(encoding='utf8'))

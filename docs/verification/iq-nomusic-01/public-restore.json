@@ -1,0 +1,74 @@
+{
+  "product": "1485688e2d7752198de2cfe684f35d74daa74f52",
+  "parts": 21,
+  "bytes": 3094739562,
+  "manifest_sha256": "88362cfa772804236c60b0687581b2560925f75af9503f78dc69f594c710f4b5",
+  "verified": {
+    "core": 3709,
+    "extra": 10,
+    "ios": 3876,
+    "models": 7
+  },
+  "automated_tests": [
+    {
+      "case": "6000.7.0f1 0.2 inqSaved",
+      "network": "denied",
+      "result": "PASS",
+      "scenario": "waterwheel",
+      "returned_to_field": true,
+      "steps": []
+    },
+    {
+      "case": "6000.7.0f1 0.2 inqDemo",
+      "network": "denied",
+      "result": "PASS",
+      "scenario": "waterwheel",
+      "returned_to_field": true,
+      "steps": [
+        {
+          "feature": "04",
+          "step": "see",
+          "model": "Xenova/clip-vit-base-patch32 + Qwen3-VL-2B-Instruct-Q8_0",
+          "model_ms": 4094
+        },
+        {
+          "feature": "01",
+          "step": "lookup",
+          "model": "Xenova/multilingual-e5-small",
+          "model_ms": 860
+        },
+        {
+          "feature": "01",
+          "step": "reasons",
+          "model": "Qwen3-VL-2B-Instruct-Q8_0",
+          "model_ms": 565
+        },
+        {
+          "feature": "18",
+          "step": "offer",
+          "model": "Qwen3-VL-2B-Instruct-Q8_0",
+          "model_ms": 186
+        },
+        {
+          "feature": "18",
+          "step": "compare",
+          "model": "Qwen3-VL-2B-Instruct-Q8_0",
+          "model_ms": 207
+        },
+        {
+          "feature": "18",
+          "step": "explain",
+          "model": "Qwen3-VL-2B-Instruct-Q8_0",
+          "model_ms": 282
+        },
+        {
+          "feature": "11",
+          "step": "teach",
+          "model": "Xenova/multilingual-e5-small + Qwen3-VL-2B-Instruct-Q8_0 + Ridge",
+          "model_ms": 468
+        }
+      ]
+    }
+  ],
+  "physical_ipad": "not tested"
+}

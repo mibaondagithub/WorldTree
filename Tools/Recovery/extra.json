@@ -2,8 +2,8 @@
  "parts": [
   [
    "WorldTree-extra.part001",
-   166575511,
-   "6ac8730b326973908af9b4014dfe6a3019b7c08f336bf4a4a7dc7c9541d05d34"
+   165119018,
+   "2b1b11af63f75911f5fcb7e11de28ccfbf5bacc2e520b5af73ae13a73ef0dd3f"
   ]
  ],
  "files": {
@@ -52,7 +52,7 @@
   "References/WorldTree_AI_QA_KO.pdf": [
    "file",
    526355,
-   "f780b32a0ccd2c30ba3b0e01cc07a4ffd1649c0b8c8b346b22299145bca41c86",
+   "cd360bc6da48306e6a5a2ba05615f1ba89fb5a604eee6b52658e42a6ddcfada1",
    0
   ],
   "References/WorldTree_Whitepaper_KO_JA.pdf": [
