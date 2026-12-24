@@ -48,7 +48,7 @@ namespace WorldTree
         bool millVista;
         float vista;
         int progressVersion;
-        float musicVolume=.66f;
+        float effectVolume=.66f;
         string RegionJa => region==Beta.Math?"数学の草原":"物理の水路";
         static Transform Node(string name,Transform owner)
         {

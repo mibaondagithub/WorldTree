@@ -123,7 +123,7 @@ namespace WorldTree
             if(climbing||logbook.visits+logbook.read+logbook.fallen+logbook.correct+logbook.AwardCount()>0)
                 ui.Button("rdquicksave","枝のしおりを保存　・　風の谷は対象外",x,y-155,471,52,20,4);
             else ui.Label("風の谷の記録は、今回の旅の間だけです。",x,y-155,550,48,21,Vermilion);
-            ui.Label("音量　"+RoundToInt(musicVolume*100)+"％",x,y-86,250,50,24,Ink);
+            ui.Label("効果音　"+RoundToInt(effectVolume*100)+"％",x,y-86,250,50,24,Ink);
             ui.Button("vol-","−",x-181,y-86,78,54,30);
             ui.Button("vol+","＋",x+181,y-86,78,54,30);
             ui.Button("resume","旅に戻る",x,y-4,467,65,26,1);
@@ -258,8 +258,8 @@ namespace WorldTree
                 case "reset":SetPage(Page.Title);break;
                 case "resume":SetPage(Page.Field);break;
                 case "home":SetPlace(region==Beta.Math?Beta.Start:Beta.Arrival,0);pitch=10;quarter=false;SetPage(Page.Field);Say("近くの拠点へ戻ったよ。");break;
-                case "vol-":musicVolume=Max(0,musicVolume-.1f);break;
-                case "vol+":musicVolume=Min(1,musicVolume+.1f);break;
+                case "vol-":effectVolume=Max(0,effectVolume-.1f);break;
+                case "vol+":effectVolume=Min(1,effectVolume+.1f);break;
                 case "offline":quiet=!quiet;break;
                 case "larger":Zoom(1);break;
                 case "smaller":Zoom(-1);break;

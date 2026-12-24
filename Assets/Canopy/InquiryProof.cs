@@ -157,12 +157,7 @@ namespace WorldTree
             Expect(page==Page.Field&&actor.position==pos&&yaw==angle&&witness.Unchanged(CaptureWitness()),"no progression or movement");
             Expect(live?iqEvents>=6:iqEvents==0,"model stages "+iqEvents);
             yield return Snap("16-return");
-            // Allow both the end of a track and the normal volume ramp.
-            yield return new WaitForSecondsRealtime(1.45f);
-            if(players[1-deck].isPlaying||players[deck].clip.length-players[deck].time<5.0f)
-                yield return new WaitForSecondsRealtime(5.5f);
-            Expect(scoreId>0&&Mathf.Abs(players[deck].volume-musicVolume*.82f)<.02f,"field volume restored");
-            yield return SampleMusic(scoreId);
+            Expect(EffectsReady,"effects only on return");
         }
     }
 }

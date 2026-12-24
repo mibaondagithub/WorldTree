@@ -36,7 +36,7 @@ namespace WorldTree
                     Expect(iqSession.discoveries.Count==1&&iqEvents-stepStart==3,"one album entry");
                 }
                 Expect(grade.Unchanged(CaptureWitness())&&page==Page.Field&&!IqBusy&&
-                    !iqSession.Waiting&&!InStudio&&ScorePlaying,"clean return "+i);
+                    !iqSession.Waiting&&!InStudio&&EffectsReady,"clean return "+i);
                 ProofRow("cycles",(i+1).ToString(),(iqEvents-stepStart).ToString(),
                     iqSession.discoveries.Count.ToString(),(iqBackend?.BufferedBytes??0).ToString(),
                     UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong().ToString(),GC.GetTotalMemory(false).ToString());
@@ -44,7 +44,7 @@ namespace WorldTree
                 while(Time.realtimeSinceStartupAsDouble<until)yield return null;
             }
             double elapsed=Time.realtimeSinceStartupAsDouble-start;
-            Expect(elapsed>=600&&grade.Unchanged(CaptureWitness())&&scoreId>0&&ScorePlaying,"ten minutes "+elapsed);
+            Expect(elapsed>=600&&grade.Unchanged(CaptureWitness())&&EffectsReady,"ten minutes "+elapsed);
             iqBackend?.Cancel();
             yield return null;
             Expect((iqBackend?.BufferedBytes??0)==0&&iqPending==null&&!iqPhotograph,"no outstanding buffers");

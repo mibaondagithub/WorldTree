@@ -51,7 +51,7 @@ namespace WorldTree
             latency=0;response=null;
             SetPage(Page.Tutor);
         }
-        void OnDestroy(){AudioSettings.OnAudioConfigurationChanged-=ChangedAudio;DestroyInquiry();CloseTutor();}
+        void OnDestroy(){DestroyInquiry();CloseTutor();}
         partial void CloseTutor()
         {
             StopTyping();waiting=false;provider.Cancel();guide?.Cancel();

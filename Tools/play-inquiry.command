@@ -38,7 +38,7 @@ case "${1:-}" in
         /usr/bin/open -n -W --env "WT_PROOF=$job" --env WT_CASE=inqSaved --env WT_INQUIRY_SAVED=1 --env WT_FILM=0 \
             "$app" --args -screen-fullscreen 0 -screen-width 1120 -screen-height 840 -logFile "$job/player.log"
         grep -q ' 0.2 inqSaved$' "$job/pass.txt"
-        grep -q 'WT playlist six private=True' "$job/play.log"
+        grep -q 'WT checked effects only' "$job/play.log"
         grep -q 'WT finish PASS' "$job/play.log"
         echo "Launch and saved journey PASS  $job" ;;
     "")

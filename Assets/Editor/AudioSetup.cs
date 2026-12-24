@@ -5,7 +5,7 @@ public class AudioSetup : AssetPostprocessor
 {
     void OnPreprocessAudio()
     {
-        if (!assetPath.StartsWith("Assets/Resources/Music/"))return;
+        if (!assetPath.StartsWith("Assets/Resources/Effects/"))return;
         var importer=(AudioImporter)assetImporter;
         var settings=importer.defaultSampleSettings;
         settings.loadType=AudioClipLoadType.DecompressOnLoad;

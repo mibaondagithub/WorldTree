@@ -152,8 +152,8 @@ namespace WorldTree
             bool tick=++perfFrames%60==0;
             long bytes=tick?Profiler.GetTotalAllocatedMemoryLong():0;
             long managed=tick?GC.GetTotalMemory(false):0;
-            int playing=scoreId>=0&&ScorePlaying?1:0;
-            stats.WriteLine(FormattableString.Invariant($"{t-perfOrigin:F5},{1000*(t-perfNow):F4},{page},{(climbing?canopy.fields[standing/8].code:region)},{scoreId},{playing},{bytes},{managed}"));
+            int playing=0;
+            stats.WriteLine(FormattableString.Invariant($"{t-perfOrigin:F5},{1000*(t-perfNow):F4},{page},{(climbing?canopy.fields[standing/8].code:region)},-1,{playing},{bytes},{managed}"));
             perfNow=t;
         }
         partial void FinishRecord()
