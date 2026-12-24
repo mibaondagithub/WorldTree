@@ -1,0 +1,10 @@
+{
+  "build": "iq-all42-05",
+  "revision": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "sdk": "iphoneos",
+  "deviceInstall": false,
+  "project": "0f779bac5b52226cf4a20a18b6729cdc55eff3f1508e87d106f8682f08bd558f",
+  "framework": "2a5afe84977acde3b5a576c277c10949a7a8c969de2fc2d92ecbe4621e3b7a2b",
+  "level0": "9cc2b4187641a3ad44cc87905db333bf5d8db45c1fe54a49f2d527672fae6677",
+  "log": "ca3327314fb189a2da0af343a3b7a135f2448da5293f94cd1f85bb77b41e9886"
+}

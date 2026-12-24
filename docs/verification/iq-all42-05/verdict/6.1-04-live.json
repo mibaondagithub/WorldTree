@@ -1,0 +1,50 @@
+{
+  "code": "6.1",
+  "feature": "04",
+  "mode": "live",
+  "platform": "Mac",
+  "build": "iq-all42-05",
+  "status": "pass",
+  "cases": [
+    "6.1.entry.0",
+    "6.1.entry.1",
+    "6.1.entry.2",
+    "6.1.entry.3",
+    "6.1.entry.4",
+    "6.1.entry.5",
+    "6.1.entry.6",
+    "6.1.entry.7",
+    "6.1.live.04",
+    "6.1.link",
+    "6.1-front",
+    "6.1-side",
+    "6.1-absent"
+  ],
+  "sha": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "checks": {
+    "returnEight": true,
+    "journey": true,
+    "anchor": true,
+    "branch": true,
+    "sequence": true,
+    "actualModel": true,
+    "registration": true,
+    "6.1-front": true,
+    "6.1-side": true,
+    "6.1-absent": true
+  },
+  "journey": [
+    "6.1",
+    "04",
+    "pass",
+    "prop.6.1",
+    "1"
+  ],
+  "stageCount": 1,
+  "sources": [
+    "Builds/Beta/iq-all42-05/Evidence/live/receipt.json",
+    "Builds/Beta/iq-all42-05/Evidence/routes/receipt.json",
+    "Builds/Beta/iq-all42-05/Evidence/vision/receipt.json",
+    "Builds/Beta/iq-all42-05/Evidence/aggregate/manifest.json"
+  ]
+}

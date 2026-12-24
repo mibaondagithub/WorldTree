@@ -1,0 +1,10 @@
+{
+  "base": "1f961338c0ea3f0bac588a8f51b2cbf64eb8c4b1",
+  "branch": "wt1217-d3",
+  "head": "103a3b780ea6ff48e203f9acb091b2de0945c2ad",
+  "name": "d3",
+  "outcome": "succeeded",
+  "ref": "task/inquiry-20261217A/d3",
+  "task": "task_ead89b07d763",
+  "worker_done": "msg_8556e0382283"
+}

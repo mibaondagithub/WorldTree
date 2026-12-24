@@ -1,72 +1,64 @@
-# エーツ・ハッダアット・トーヴ・ヴァーラー｜개발 기준서 1.2
-2026.12.15 · EEIC 大規模言語モデル演習 · 기획 확정본과 구현 제안
+# エーツ・ハッダアット・トーヴ・ヴァーラー
 
-세계의 높이로 지식의 깊이를 느끼고, 직접 풀어낸 한 문제로 멀리 보였던 다른 학문까지 길을 연다.
+**일본어 3D 교육 RPG · 베타 0.2 · 42분야 탐구판**  
+**Apple Silicon Mac**에서 복원해 플레이할 수 있는 비공개 개발 저장소입니다. 게임에서 틀린 문제를 기록하고, 세계수에서 다음 학문으로 넘어가며, 직접 설명해 요물의 오해를 풀어 줍니다.
 
-## 새 탐구판에서 시작하기
+![첫 필드에서 바라본 수차와 탐구 메뉴](docs/verification/iq-nomusic-01/00-field.png)
 
-[Mac에서 게임 열기](Builds/Beta/iq-all42-05/Play-Inquiry.command) · [42분야 화면과 플레이 영상, BGM 듣기](Builds/Beta/iq-all42-05/WorldTree-Inquiry.html) · [조작 안내](docs/beta/INQUIRY_PLAY.md) · [Mac 검증표](docs/beta/INQUIRY_42.md) · [시뮬레이터 검증표](docs/beta/INQUIRY_42_SIM.md)
+[복구 파일](https://github.com/mibaondagithub/WorldTree/releases/tag/recovery-iq-nomusic-01) · [일본어 메뉴와 조작법](docs/beta/INQUIRY_PLAY.md) · [개발 연혁과 원본 대조](docs/lineage/README.md) · [AI 모델과 판정 방식](docs/beta/INQUIRY_MODEL.md) · [실행 검증](docs/verification/iq-nomusic-01/)
 
-**風の谷ではじめる → 探究**로 들어가서 수차를 관찰하고, 지식 검색과 실험을 거쳐 요물에게 설명한다. **学びの枝を選ぶ → この章を読む → 探究する**로 들어가면 42개 세부 분야에서 같은 네 기능을 써 볼 수 있다. 홈에서는 ‘늴리리야 inst’가, 여행 중에는 지정한 여섯 곡이 무작위 순서로 나온다.
+## Mac에서 다시 시작하기
 
-위 실행 링크는 이 Mac의 `iq-all42-05`를 연다. 실시간 탐구에는 원래 설치한 로컬 모델과 실행 환경이 필요하다. 시뮬레이터에서는 저장 자료와 수동 조작을 쓴다. 아래 링크는 각각 이전 버전을 열기 때문에 새 기능을 보려면 위 링크를 선택한다.
+Mac에 GitHub CLI와 Python 3.9 이상이 있고 이 비공개 저장소에 접근할 수 있어야 합니다. CLI에서 로그인한 뒤 아래 명령을 실행하세요. 복구한 앱을 플레이할 때는 Unity나 Orca를 켤 필요가 없습니다. 첫 다운로드와 압축 해제를 위해 약 7GB 이상의 여유 공간을 권합니다.
 
-## 전 분야판 0.2 바로 시작
+```bash
+gh auth login
+gh repo clone mibaondagithub/WorldTree
+cd WorldTree
+bash Restore.command
+bash Play.command
+```
 
-[0.2 새 창 열기](Tools/play-mac.command) · [한 파일로 1,020문항 풀기](Builds/Beta/0.2-101d2ef/WorldTree-0.2-Workbook.html) · [Mac 앱 열기](Builds/Beta/0.2-101d2ef/Mac/WorldTree.app) · [한일 90초 영상](Builds/Beta/0.2-101d2ef/Introduction.mp4) · [조작 안내](docs/beta/PLAY_02_JA.md) · [오늘 걸을 두 학문 고르기](docs/beta/TOURS_02.md) · [영상·학습서·음악](Builds/Beta/0.2-101d2ef/Evidence/index.html)
+- **첫 복원**은 21개 분할 파일 약 3.10GB를 받아 검사합니다. 앱과 로컬 AI, iOS 프로젝트, 참고자료가 원래의 상대 위치에 설치됩니다. 네트워크가 끊기면 같은 명령을 다시 실행하세요. 다른 내용의 기존 파일은 덮어쓰지 않습니다.
+- **다음 실행**은 폴더 안의 [Play.command](Play.command)를 더블클릭합니다. 앱과 `Builds/Dev/Inquiry`를 같은 프로젝트 안에 유지하세요. 앱만 따로 옮기면 실시간 모델을 찾지 못합니다.
+- **브라우저로 받을 때**는 소스 ZIP을 풀고 프로젝트 최상위에 `RecoveryParts` 폴더를 만든 다음 릴리스에서 `WorldTree-*.part*` 21개를 그 안에 넣습니다. 터미널에서 해당 프로젝트로 이동해 `bash Restore.command`와 `bash Play.command`를 실행합니다. Git 이력을 보려면 저장소를 복제하세요.
+- **필요한 것만** 받으려면 `bash Restore.command --groups core models`로 Mac 게임과 실시간 모델을, `bash Restore.command --groups core`로 저장형 탐구를 받습니다. 나중에 `bash Restore.command`로 나머지를 복구할 수 있습니다. 설치 후 전체 검사는 `bash Restore.command --verify`입니다.
 
-**본편**　「学びの枝を選ぶ」→「さがす」에서 「哲学」「経済」「公平」 중 하나를 골라 「ここから出発」을 누른다. 「５．２ 機会費用」는 중학교 경제학이다. W A S D 또는 왼쪽 원으로 걷고 오른쪽 화면을 드래그해 시선을 바꾼다. 산길은 높이, 양옆 다리는 분야를 바꾼다. 저장은 「記録」→「この端末にしおりを保存」→「保存する」. 다음에는 「しおりから再開」를 고른다.
+| 묶음 | 파일 수 | 내려받는 용량 | 복원 내용 |
+|---|---:|---:|---|
+| core | 2 | 187 MB | 서명된 Mac 앱, 실행 도구, 독립 Python 3.12.14, 로컬 추론 라이브러리와 색인 |
+| models | 15 | 2,386 MB | E5, CLIP, Qwen3-VL 2B의 가중치·토크나이저·시각 투영 파일 7개 |
+| ios | 3 | 365 MB | `Builds/Beta/iq-nomusic-01/iOS/Unity-iPhone.xcodeproj`와 빌드 입력 |
+| extra | 1 | 167 MB | `References` 아래 기술 백서, AI 해설, 학습서, 오프라인 문제집과 일본 교육과정 그래프 |
 
-**서장**　「風の谷ではじめる」를 누르면 수학의 초원과 물리의 수로를 오간다. 서장 진척과 입력한 자유 질문은 책갈피에 남지 않는다. 0.1 실행본은 별도로 보존했다.
+## 게임에서 확인하기
 
-6개 대분류 42개 세부 분야에서 초등부터 연구까지 대표 단원 8개씩을 다룬다. 산길 336단원 1,008문항, 별도 골짜기 4단원 12문항이다. 승리 후 선택형 전이, 오답노트, 42개 체험 공방, 일곱 이야기와 별 축제, 336곳의 구름고래 시험을 구현했다. [범위와 한계](docs/beta/FIELDS.md) · [연구 읽을거리와 토론 질문](docs/beta/RESEARCH_02.md) · [한일 제목 대조](docs/beta/titles_02.json) · [콘텐츠 검토](docs/quality/CORRECTIONS.md) · [Orca 27건](docs/beta/ORCA_02.md)
+홈에서 **「風の谷ではじめる」→「探究」**를 선택하면 수차를 조사합니다. WASD 또는 왼쪽 원으로 이동하고 화면 오른쪽을 드래그해 카메라를 돌립니다. **「学びの枝を選ぶ」→「この章を読む」→「探究する」**에서는 6개 대분류, 42개 세부 분야, 336개 진입점에서 분야별 대표 탐구를 시작합니다. 산길에 1,008문항, 별도 서장에 12문항이 있습니다.
 
-- [플레이 가이드와 전체 학습서 410쪽](Builds/Beta/0.2-101d2ef/WorldTree_0.2_플레이가이드와학습서.pdf) · [한국어 색인부터 보기 406쪽](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_한국어색인_일본어학습서.pdf) · [한 장 목록](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_학습내용_한장목록.pdf) · [한일 단원 목록](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_전체단원_한일목록.pdf) · [일본어 교재와 풀이 391쪽](Builds/Beta/Study-0.2-8705010/WorldTree_0.2_일본어학습서.pdf)
-- [Mac 앱 압축본](Builds/Beta/0.2-101d2ef/WorldTree-macOS.zip) · [게임 소스](Builds/Beta/0.2-101d2ef/WorldTree-Unity-source.zip) · [iOS Xcode 프로젝트](Builds/Beta/0.2-101d2ef/iOS/Unity-iPhone.xcodeproj) · [iPad 시뮬레이터](Tools/open-simulator.command)
-- [발표 자료 ZIP](Builds/Beta/0.2-101d2ef/index-presentation.zip) · [일본어 시연](docs/beta/DEMO_02_JA.md) · [기기별 검증](docs/beta/QA_02.md) · [재현](docs/beta/BUILD_02.md) · [재개 지점](docs/beta/STATUS.md)
+| 万象の瞳 | 知の共鳴 | 世界樹研究所 | 逆授業 |
+|---|---|---|---|
+| ![관찰](docs/verification/iq-nomusic-01/03-vision.png) | ![검색](docs/verification/iq-nomusic-01/06-results.png) | ![두 실험의 비교](docs/verification/iq-nomusic-01/11-bars.png) | ![역수업 완료](docs/verification/iq-nomusic-01/15-taught.png) |
+| 화면 속 물체 관찰 | 교재와 근거 검색 | 두 조건의 결과 비교 | 설명과 응용 문제로 확인 |
 
-실물 iPad의 연결과 시험은 사용자 요청으로 보류 중이다. 시뮬레이터에서 재현한 터치와 실기 확인을 구분한다. 빌드와 교재 링크는 이 Mac 주 저장소의 로컬 파일을 가리킨다.
+「端末 AI」는 로컬 모델이 처리한 요청을 뜻합니다. 「保存資料」 등 저장형 표시가 나오면 저장된 교재와 수동 조작으로 진행합니다. 수호령의 자유 질문은 별도로 Apple 기기 모델의 지원 상태에 따라 달라집니다. Apple Intelligence, Unity, Xcode, 개발자 인증서는 각 기기에서 준비합니다.
 
-## 보존한 베타 0.1
+## 소스로 작업하기
 
-Mac 주 저장소에 있는 [게임 열기](Builds/Beta/0.1-7a68981/Mac/WorldTree.app) · [일본어 조작 안내](docs/beta/PLAY_JA.md) · [당시 시뮬레이터 시험](docs/beta/QA.md)
+- [Assets](Assets)에는 캐릭터·장면·기능, [Curriculum](Curriculum)에는 학습 콘텐츠, [Services](Services)에는 모델 실행 코드가 있습니다. 시작 장면은 [FirstWalk.unity](Assets/Scenes/FirstWalk.unity)입니다.
+- [Unity 6000.7.0f1](ProjectSettings/ProjectVersion.txt)의 macOS 및 iOS 빌드 모듈과 Xcode를 사용합니다. 전체 복원 후 게임 소스에 미커밋 변경이 없는 상태로 아래 검사를 실행합니다. 빌드 이름은 매번 새로 지정합니다.
+- 실제 앱과 프로젝트를 만든 기준은 [1485688](https://github.com/mibaondagithub/WorldTree/commit/1485688e2d7752198de2cfe684f35d74daa74f52)입니다. 원본의 학습 내용과 기능은 유지하고 홈·필드·전투 음악과 음악성 보상음을 뺐습니다. 클릭과 발걸음만 남겼습니다.
 
-1. 「出発地　数学の草原」에서 「はじめる」를 누른다. W A S D로 움직이고 화면 오른쪽을 드래그해 둘러본다. 터치는 왼쪽 원으로 이동한다.
-2. 다리를 건너 물레와 능선까지 간 뒤 「世界樹」를 열어 본다. 돌아올 때도 걸어야 왕복이 기록된다. 초원의 부엉이 곁에서 오른쪽 아래 초록 버튼을 누른다.
-3. 오답은 「まちがいノート」, 수호령은 「精霊に聞く」다. 정답을 맞힌 뒤 「脱皮する」에서 지름길을 택할 수 있다. 진척은 이번 여행 동안 유지된다.
+```bash
+python3 -B Tools/check.py
+python3 -B Tools/bind_trails.py
+python3 -B Tools/inquiry_book.py --check
+Builds/Dev/Inquiry/runtime/bin/python -I -B Tools/inquiry_runtime.py --faults
+bash Tools/build-beta-mac.sh my-build-01
+bash Tools/export-beta-ipad.sh my-build-01
+```
 
-수학과 물리 두 지역에 채점 문항 12개가 있다. 전체 지도에는 대분류 6개, 세부 분야 42개를 등록했다. Mac의 기기 내 모델 응답과 저장 단서는 게임에서 분리해 표시한다. 실물 iPad의 서명·설치와 터치 완주는 아직 미검증이다.
+## 보존 범위
 
-[게임용 Xcode 프로젝트](Builds/Beta/0.1-7a68981/iOS/Unity-iPhone.xcodeproj) · [화면과 녹화](Builds/Beta/0.1-7a68981/Evidence/index.html) · [발표 진행 예시](docs/beta/DEMO_JA.md) · [검증 기록](docs/beta/QA.md) · [빌드 및 재현](docs/beta/BUILD.md) · [작업 이력과 남은 조치](docs/beta/STATUS.md)
+원본 개발 이력 345개와 작업 트리 밖의 도구, Orca 작업 명세, 모델 실험 및 검증 요약을 함께 보관합니다. 과거 개발 문서에는 당시 음악과 발표 시험을 설명한 기록, 과거 빌드 경로가 있습니다. 현재 판의 실행과 복구에는 이 README를 사용하세요.
 
-**학습 자료 PDF**　[한 장 목록](Builds/Beta/0.1-7a68981/output/pdf/WorldTree_0.1_학습내용_한장목록.pdf) · [문제와 풀이 7쪽](Builds/Beta/0.1-7a68981/output/pdf/WorldTree_0.1_학습수첩_문제와풀이.pdf)　채점 12문항과 지도 질문 42개를 나누어 실었다.
-
-[Unity 소스 보관본](Builds/Beta/0.1-7a68981/WorldTree-Unity-source.zip) · [Mac 앱 압축본](Builds/Beta/0.1-7a68981/WorldTree-macOS.zip) · [한일 시연 자료 압축본](Builds/Beta/0.1-7a68981/index-presentation.zip) · [실기 설치 전 확인](docs/beta/BUILD.md#실물-ipad)
-
-빌드와 녹화 링크는 이 Mac에서 열린다. 비공개 Git에는 소스, 자산, 설정, 검증 도구와 문서를 넣었다. 아래는 원래 기획과 발표 기준이다.
-
-## 결정권과 범위
-
-기획 결정과 플레이 평가는 ホン君이 이 채팅에서 담당한다. Orca의 총괄 Codex가 구현·통합·검증을 관리한다. WorldTree는 내부 개발명으로만 사용한다. 아래의 구체적인 지명, 수치, 엔진 구성, 시간표는 조정 가능한 제작 제안이다.
-
-- 장기 목적은 인류 지식의 구조화 → 보편적 교육 → 수업 평가 → 사업화 순이다. 완성 후 무료 공개를 목표로 한다.
-- 제작 우선순위는 자유 탐험 → 수채화풍 3D → 입체 지도 → 진화 → 수호령 → 전투 → 수록 범위다.
-- 공간 우선순위는 분야별로 확연히 다른 풍경 → 넓은 자연 → 거대한 세계수와 공중섬 → 밀집 도시다.
-- 발표 필수는 아래 9항목이다. 실시간 멀티플레이, 계정과 영구 저장, 현장 지식 생성 시연은 후속 범위다. 학습 상태는 최소한 시연 세션 동안 유지해야 한다.
-- 먼저 docs/06_Roadmap.md의 검증 순서를 확인한다. Orca 시작 문구는 docs/07_Orca.md에 있다.
-
-## 발표 합격표
-
-| ID | 실제로 확인할 동작 | 증거 |
-|---|---|---|
-| A | 직접 이동·회전해 보이는 능선까지 가고 돌아온다 | 연속 플레이 영상 |
-| B | 경계를 건너면 지형·실루엣·음색으로 학문을 구분한다 | UI를 숨긴 두 장면 |
-| C | 캐릭터에서 세계수까지 축소 후 같은 위치로 복귀한다 | 위치·진척 보존 |
-| D | 몬스터가 문제를 내고 정오답에 따라 서로 다른 결과를 낸다 | 패배·승리 각 1회 |
-| E | 승리 후 후수 개념으로 워프하고 지도에 길이 남는다 | 전후 지도 및 도착 ID |
-| F | 일본어 자유 질문에 실제 모델이 방금의 오답을 반영한다 | 실시간 표시와 익명화한 응답 기록 |
-| G | 학습 이력과 체급에 따라 탈피 후 신체적 특징이 바뀐다 | 다른 이력 두 개의 결과 비교 |
-| K | 전체 학문 대분류를 한 지도에서 탐색하고 수록 상태를 구분한다 | 분류표 대조와 누락 건수 |
-| L | 탐험과 전투에서 오케스트라 음악이 실제 재생된다 | 실기 녹음 및 사용 근거 |
-
-K의 범위는 대분류 전체 지도다. 지역별로 지도 등록, 탐험 가능, 학습 가능을 분리해 표시한다. 미완성 지역도 수록률에 정확하게 반영한다.
+음원, 작곡·편곡 파일, 발표자료, PV, 개인 인증 정보, 학습자 기록과 기기별 세이브는 복원 대상에서 제외했습니다. 과거 버전 전체의 실행 파일과 Unity 캐시는 새로 빌드하는 방식으로 대체합니다. [에셋 출처](docs/beta/ASSETS.md)와 [라이선스](Assets/StreamingAssets/Licenses/)를 확인하세요. 이 저장소는 개인 복구용이며 공개 재배포 권한을 부여하지 않습니다.

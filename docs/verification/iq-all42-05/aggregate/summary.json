@@ -1,0 +1,477 @@
+{
+  "B11-0": {
+    "hits": 26,
+    "count": 30,
+    "errors": [
+      "B11-08",
+      "B11-17",
+      "B11-25",
+      "B11-30"
+    ],
+    "raw": {
+      "hits": 7,
+      "labels": [
+        "both",
+        "missing_a",
+        "missing_b",
+        "contradiction",
+        "abstain"
+      ],
+      "confusion": [
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "predicted": {
+      "hits": 26,
+      "labels": [
+        "both",
+        "missing_a",
+        "missing_b",
+        "contradiction",
+        "abstain"
+      ],
+      "confusion": [
+        [
+          4,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ]
+    }
+  },
+  "B11-1": {
+    "hits": 26,
+    "count": 30,
+    "errors": [
+      "B11-08",
+      "B11-17",
+      "B11-25",
+      "B11-30"
+    ],
+    "raw": {
+      "hits": 6,
+      "labels": [
+        "both",
+        "missing_a",
+        "missing_b",
+        "contradiction",
+        "abstain"
+      ],
+      "confusion": [
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "predicted": {
+      "hits": 26,
+      "labels": [
+        "both",
+        "missing_a",
+        "missing_b",
+        "contradiction",
+        "abstain"
+      ],
+      "confusion": [
+        [
+          4,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ]
+    }
+  },
+  "B11-held": {
+    "hits": 41,
+    "count": 50,
+    "errors": [
+      "qd5-missing_b-4",
+      "qd5-missing_b-8",
+      "qd5-contradiction-0",
+      "qd5-contradiction-2",
+      "qd5-contradiction-5",
+      "qd5-contradiction-6",
+      "qd5-contradiction-7",
+      "qd5-contradiction-9",
+      "qd5-abstain-3"
+    ],
+    "raw": {
+      "hits": 11,
+      "labels": [
+        "both",
+        "missing_a",
+        "missing_b",
+        "contradiction",
+        "abstain"
+      ],
+      "confusion": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          8,
+          0,
+          0,
+          2,
+          0
+        ]
+      ]
+    },
+    "predicted": {
+      "hits": 41,
+      "labels": [
+        "both",
+        "missing_a",
+        "missing_b",
+        "contradiction",
+        "abstain"
+      ],
+      "confusion": [
+        [
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          2,
+          0
+        ],
+        [
+          2,
+          3,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          9
+        ]
+      ]
+    }
+  },
+  "E01": {
+    "hits": 84,
+    "count": 84,
+    "errors": [],
+    "paraphrase": {
+      "n": 42,
+      "legacy": 0,
+      "semantic": 42,
+      "grounded": 42
+    },
+    "prompt": {
+      "n": 42,
+      "legacy": 0,
+      "semantic": 42,
+      "grounded": 42
+    }
+  },
+  "E11": {
+    "hits": 210,
+    "count": 210,
+    "errors": [],
+    "raw": {
+      "hits": 55,
+      "labels": [
+        "both",
+        "missing_a",
+        "missing_b",
+        "contradiction",
+        "abstain"
+      ],
+      "confusion": [
+        [
+          42,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          37,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          41,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          33,
+          2,
+          0,
+          7,
+          0
+        ],
+        [
+          36,
+          0,
+          5,
+          1,
+          0
+        ]
+      ]
+    },
+    "predicted": {
+      "hits": 210,
+      "labels": [
+        "both",
+        "missing_a",
+        "missing_b",
+        "contradiction",
+        "abstain"
+      ],
+      "confusion": [
+        [
+          42,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          42,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          42,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          42,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          42
+        ]
+      ]
+    }
+  },
+  "E18": {
+    "hits": 42,
+    "count": 42,
+    "errors": [],
+    "match": 42,
+    "guarded": 42
+  },
+  "E18-reject": {
+    "hits": 42,
+    "count": 42,
+    "errors": []
+  },
+  "L18": {
+    "hits": 12,
+    "count": 12,
+    "errors": [],
+    "match": 12,
+    "guarded": 12
+  },
+  "R01": {
+    "hits": 30,
+    "count": 30,
+    "errors": [],
+    "term": {
+      "n": 12,
+      "legacy": 0,
+      "semantic": 12,
+      "grounded": 12
+    },
+    "paraphrase": {
+      "n": 12,
+      "legacy": 0,
+      "semantic": 12,
+      "grounded": 12
+    },
+    "none": {
+      "n": 6,
+      "legacy": 6,
+      "semantic": 6,
+      "grounded": 6
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "agent": "codex",
+  "mode": "terminal",
+  "model": "gpt-6.3-astra",
+  "state": "ready",
+  "taskId": "task_3905f8d9afce"
+}

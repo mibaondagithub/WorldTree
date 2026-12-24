@@ -1,0 +1,10 @@
+{
+  "base": "4956866a95b2d84e20aed235cac8ac6980486616",
+  "branch": "wt1217-pr3",
+  "head": "30e022d55d50e086058c0da9bf67d82dc1e7ed4e",
+  "name": "pr3",
+  "outcome": "succeeded",
+  "ref": "task/inquiry-20261217A/pr3",
+  "task": "task_ebc5de4cc327",
+  "worker_done": "msg_8c3f17c6d3a1"
+}

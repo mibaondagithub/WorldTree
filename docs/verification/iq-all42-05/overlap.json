@@ -1,0 +1,52 @@
+{
+  "build": "iq-all42-05",
+  "sha": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "package": {
+    "chapters": 336,
+    "profiles": 42
+  },
+  "samples": {
+    "E11": 210,
+    "B11": 30,
+    "QD5": 50
+  },
+  "training": {
+    "claims": {
+      "n": 820,
+      "unique": 820,
+      "matches": {
+        "E11": 0,
+        "B11": 0,
+        "QD5": 0
+      }
+    },
+    "wheel": {
+      "n": 110,
+      "unique": 110,
+      "matches": {
+        "E11": 0,
+        "B11": 0,
+        "QD5": 0
+      }
+    },
+    "authoredExamples": {
+      "n": 505,
+      "unique": 505,
+      "matches": {
+        "E11": 0,
+        "B11": 0,
+        "QD5": 0
+      }
+    },
+    "concepts": {
+      "n": 126,
+      "unique": 126,
+      "matches": {
+        "E11": 0,
+        "B11": 0,
+        "QD5": 0
+      }
+    }
+  },
+  "testUnique": 289
+}

@@ -1,0 +1,71 @@
+{
+ "parts": [
+  [
+   "WorldTree-extra.part001",
+   166575511,
+   "6ac8730b326973908af9b4014dfe6a3019b7c08f336bf4a4a7dc7c9541d05d34"
+  ]
+ ],
+ "files": {
+  "References/WorldTree-0.2-Workbook.html": [
+   "file",
+   10894268,
+   "8b878f1aae32404290dd6c1fae55c667ce7fbbd53a0222fb93b7a7464bd0d613",
+   0
+  ],
+  "References/WorldTree_0.2_일본어학습서.pdf": [
+   "file",
+   30715850,
+   "9857fb04bccb911ffd36fafc28c83b002cbcbf2d5f50e042d3b9cbc25eec6f13",
+   0
+  ],
+  "References/WorldTree_0.2_전체단원_한일목록.pdf": [
+   "file",
+   16429551,
+   "e75cac5bb1dd70e7d82a942e331e5412c6bfc1b084da93bb6373cb1006d1aec0",
+   0
+  ],
+  "References/WorldTree_0.2_플레이가이드와학습서.pdf": [
+   "file",
+   47526314,
+   "00a06ec3e88012bb91db1af79dfa5c6c7b5f5b2e89890b9653a83a4824e1f2e4",
+   0
+  ],
+  "References/WorldTree_0.2_학습내용_한장목록.pdf": [
+   "file",
+   5163204,
+   "c6b2bacfea555386f27bd83110ff50b7d657d29aa31c9966c320fc53e1a478c8",
+   0
+  ],
+  "References/WorldTree_0.2_한국어색인_일본어학습서.pdf": [
+   "file",
+   36302897,
+   "07a94d0a640e1b71c21c1038e95a940ee5920c5055262ca949b6372e24976648",
+   0
+  ],
+  "References/WorldTree_AI_Mechanisms_KO.pdf": [
+   "file",
+   11502654,
+   "ebf184df371939e0d4de2696da395f839ccc2d0ca43e25911b95762027bc8d81",
+   0
+  ],
+  "References/WorldTree_AI_QA_KO.pdf": [
+   "file",
+   526355,
+   "f780b32a0ccd2c30ba3b0e01cc07a4ffd1649c0b8c8b346b22299145bca41c86",
+   0
+  ],
+  "References/WorldTree_Whitepaper_KO_JA.pdf": [
+   "file",
+   41446385,
+   "e8dd6f6127ef6a7ae376b7e199d1e42b95468e8d0c7f1c730a5a72b5d78c06f7",
+   0
+  ],
+  "References/japan-curriculum-3d.zip": [
+   "file",
+   4845832,
+   "ba9bb49eb12f2090911f7061f6efab33dafe84b14d9ca79a12c454d2f1f2dfcf",
+   0
+  ]
+ }
+}

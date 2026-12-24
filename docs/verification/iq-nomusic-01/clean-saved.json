@@ -1,0 +1,9 @@
+{
+  "scenario": "6000.7.0f1 0.2 inqSaved",
+  "game_commit": "1485688e2d7752198de2cfe684f35d74daa74f52",
+  "automated": true,
+  "network_denied": true,
+  "status": "PASS",
+  "effects_only": true,
+  "stages": []
+}

@@ -1,0 +1,52 @@
+{
+  "scenario": "6000.7.0f1 0.2 inqDemo",
+  "game_commit": "1485688e2d7752198de2cfe684f35d74daa74f52",
+  "automated": true,
+  "network_denied": true,
+  "status": "PASS",
+  "effects_only": true,
+  "stages": [
+    {
+      "feature": "04",
+      "action": "see",
+      "model": "Xenova/clip-vit-base-patch32 + Qwen3-VL-2B-Instruct-Q8_0",
+      "time_ms": 14793
+    },
+    {
+      "feature": "01",
+      "action": "lookup",
+      "model": "Xenova/multilingual-e5-small",
+      "time_ms": 803
+    },
+    {
+      "feature": "01",
+      "action": "reasons",
+      "model": "Qwen3-VL-2B-Instruct-Q8_0",
+      "time_ms": 597
+    },
+    {
+      "feature": "18",
+      "action": "offer",
+      "model": "Qwen3-VL-2B-Instruct-Q8_0",
+      "time_ms": 224
+    },
+    {
+      "feature": "18",
+      "action": "compare",
+      "model": "Qwen3-VL-2B-Instruct-Q8_0",
+      "time_ms": 211
+    },
+    {
+      "feature": "18",
+      "action": "explain",
+      "model": "Qwen3-VL-2B-Instruct-Q8_0",
+      "time_ms": 282
+    },
+    {
+      "feature": "11",
+      "action": "teach",
+      "model": "Xenova/multilingual-e5-small + Qwen3-VL-2B-Instruct-Q8_0 + Ridge",
+      "time_ms": 530
+    }
+  ]
+}

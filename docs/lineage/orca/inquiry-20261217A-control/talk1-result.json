@@ -1,0 +1,10 @@
+{
+  "base": "af0dff928a545d791bce9bbe5035da3c8acde2a0",
+  "branch": "wt1217-talk1",
+  "head": "063287dceeea1f1ff4bd994a4b5df223d81bb807",
+  "name": "talk1",
+  "outcome": "succeeded",
+  "ref": "task/inquiry-20261217A/talk1",
+  "task": "task_b5088095b4ab",
+  "worker_done": "msg_356a472f7909"
+}

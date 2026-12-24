@@ -1,0 +1,43 @@
+{
+  "build": "iq-all42-05",
+  "sha": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "method": "Apple Metal, fixed local resources",
+  "selection": "greedy, logits for closed choices",
+  "inputs": "synthetic",
+  "networkPolicy": "(version 1) (allow default) (deny network*)",
+  "package": {
+    "concept-calibration.json": "a3ff85af408a38aa4adbd6acfa544f5b0c13d3929b4c613f2e017fe9a1c486fd",
+    "concepts.npz": "1d0a631b0ae3c9116bc2f520f3629ad9decfc58151267ec3f13500e52f43eb18",
+    "corpus.py": "2ad60763008bdc3ff1f6c72229f4859fa5edf642976ce8e0cca3a134c61bd5c2",
+    "encoders.py": "88362d22b58f63d0c4c477e272ea3251920d14c89c81509536ce288b9260017e",
+    "examples.npz": "9b89b3eadb45b89a59560795b779329957966cf48f382ffbc50969f1bc673f4c",
+    "generator.py": "e145e46348efeb0dede332c06d167103ff937c383d9dc8e1b44d4e6d9f1ec52b",
+    "interpret.py": "96b701f3eca36c2077def8cb90fba49a2f9e62ab54fffce4a5d54998ebcab4f0",
+    "library.json": "3999ebbd76754554ff4d243aaf442999bddc8a620392080ca83aa4203b83c039",
+    "library.py": "f2e7f43b483ee8debd1c0658042af0a2d677c910d2cf44efe1243ae942eeab44",
+    "search.npz": "85000c3e52feee2c4f2c673db114423e742566efa68f8083ef61a91e9b33a476",
+    "semantics.py": "e6cd2be0c46583261138044d766eaeb645a96d151e96d54f1609c36930cff78c",
+    "solver.py": "e56b90a5629edcd2c206334a36dd74769ba649b9e7dbe70c380c652f8076fdcc",
+    "spellings.py": "f04a7669b98d0c82334b22831674de963b0e1b632d21a9e6d568c8687d726699",
+    "studio.npz": "9a584fc860d7eef198ca602e112135ad96ed8d4785326084df0be94939ca283f",
+    "vision.npz": "eac87fed616fbc373c35750b177a73d8c9ab29687dc22126ebcb140502d7f910",
+    "water.py": "f7a796d6672c73af3364f07e7efb3b3188698ea6c0d76c31f52ad7e889fc3907",
+    "wheel-calibration.json": "dff43a68a224d21e57ad0a323dc89c9ae90636ad6440da0e2078a7b44570a58c",
+    "worker.py": "843c599cfe30082e084f3fae33d0f4be61ae222bb5fb177f0d3e08cf634d49eb"
+  },
+  "cases": {
+    "exam.json": "4a342bae890154c166e895f5944e848549f33ad0afe87d1785d2e626f2dbf9b4",
+    "second_wheel.json": "d6e31007c86d5aa8f8e2c4c7b3e6a14a31387cba2e2046e9cbcfe5f1c63ca6da",
+    "frozen1.json": "78d8cf664f6125974adfc23331fff1b89bf10daa8fa967a7b4e107f1be01af1b",
+    "frozen2.json": "428ddbbb5ba29383fb0298b7ce9f640d27ab071b8168a7076156530473e5e287",
+    "frozen3.json": "46e649e6e991dd627f2696459b7350686ab6261960827886bb02099b22b78943",
+    "frozen4.json": "f5a41dc2aac867bcb70e1e16fa51501d99fe330b8417b09f4ca2996bf6523943",
+    "frozen5.json": "3d42d24d87f4c59836c789d9b51f29dff87f59ef144333099edb78b0a56dd2cb",
+    "frozen6.json": "9ef80565f61a5d1d6cd048de0e3e2c82ed872b6d1f69a04aa84d4f51cfe4f289",
+    "frozen7.json": "0bb4352964bbe85861dc29a928453769570eb6bc6a374d9b7a4b222ffc94f6de"
+  },
+  "assembly": "c683e731469682d97e66c92314246f3df49d29aa7bedc54460a059d8b97242c5",
+  "qa": "37e0cc34def334ad48ae27a8c70f6e31a2a2190a4be52df9d7aa5ec0821193da",
+  "observer": "04eba8f50ac6a6184327a466b7fdf65b348bd948e6c40d27474ae902605c6499"
+}

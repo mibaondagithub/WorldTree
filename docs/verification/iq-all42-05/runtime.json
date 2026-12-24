@@ -1,0 +1,47 @@
+{
+  "lock": "5ea08888d25fb8c5b43fbb9a148037d1b5602d008cf6629ef60eccc03122a07b",
+  "modelFiles": 7,
+  "modelBytes": 2570716894,
+  "runtime": {
+    "libInquiryModel.dylib": "0cb87e261fdf05a004d796fb82d0af5188c0128698037c3a68b46c5603a5c05a",
+    "libggml.dylib": "ebac3289a44b9b2cb882515a84145490b7b6457c1a668bdaaae4a5d7621faf3a",
+    "libllama.dylib": "a0cbdf2cb270904cde04cf72ccdf14f2b03062fa1cf41b23151e0b7db2b7ad5f",
+    "libmtmd.dylib": "29fe269e4a80a902d10cedf2935da0e6779529d001f6d8515be0268e5079406b"
+  },
+  "build": "iq-all42-05",
+  "sha": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "player": {
+    "MacOS/WorldTree": "7a7f388952321e192cabe3a50f4215628d81f1606c5749309807d6e74dd8551f",
+    "Resources/Data/Managed/Assembly-CSharp.dll": "c683e731469682d97e66c92314246f3df49d29aa7bedc54460a059d8b97242c5",
+    "PlugIns/libTreeWisdom.dylib": "7bf2c5ba7023c9637f65f7fea1959ee227b60b3899251eee36f654a46d3f53ec",
+    "Helpers/TreeTutor": "838d3c139346ab67dff3075af10d39554eeb9614ddfce4922cdbe01a2e7eed11",
+    "_CodeSignature/CodeResources": "97845a699d3592223b5842e61b69204d5a6a9fc202d042ed98696c65888ff3ec",
+    "Resources/Inquiry/concept-calibration.json": "a3ff85af408a38aa4adbd6acfa544f5b0c13d3929b4c613f2e017fe9a1c486fd",
+    "Resources/Inquiry/concepts.npz": "1d0a631b0ae3c9116bc2f520f3629ad9decfc58151267ec3f13500e52f43eb18",
+    "Resources/Inquiry/corpus.py": "2ad60763008bdc3ff1f6c72229f4859fa5edf642976ce8e0cca3a134c61bd5c2",
+    "Resources/Inquiry/encoders.py": "88362d22b58f63d0c4c477e272ea3251920d14c89c81509536ce288b9260017e",
+    "Resources/Inquiry/examples.npz": "9b89b3eadb45b89a59560795b779329957966cf48f382ffbc50969f1bc673f4c",
+    "Resources/Inquiry/generator.py": "e145e46348efeb0dede332c06d167103ff937c383d9dc8e1b44d4e6d9f1ec52b",
+    "Resources/Inquiry/interpret.py": "96b701f3eca36c2077def8cb90fba49a2f9e62ab54fffce4a5d54998ebcab4f0",
+    "Resources/Inquiry/library.json": "3999ebbd76754554ff4d243aaf442999bddc8a620392080ca83aa4203b83c039",
+    "Resources/Inquiry/library.py": "f2e7f43b483ee8debd1c0658042af0a2d677c910d2cf44efe1243ae942eeab44",
+    "Resources/Inquiry/search.npz": "85000c3e52feee2c4f2c673db114423e742566efa68f8083ef61a91e9b33a476",
+    "Resources/Inquiry/semantics.py": "e6cd2be0c46583261138044d766eaeb645a96d151e96d54f1609c36930cff78c",
+    "Resources/Inquiry/solver.py": "e56b90a5629edcd2c206334a36dd74769ba649b9e7dbe70c380c652f8076fdcc",
+    "Resources/Inquiry/spellings.py": "f04a7669b98d0c82334b22831674de963b0e1b632d21a9e6d568c8687d726699",
+    "Resources/Inquiry/studio.npz": "9a584fc860d7eef198ca602e112135ad96ed8d4785326084df0be94939ca283f",
+    "Resources/Inquiry/vision.npz": "eac87fed616fbc373c35750b177a73d8c9ab29687dc22126ebcb140502d7f910",
+    "Resources/Inquiry/water.py": "f7a796d6672c73af3364f07e7efb3b3188698ea6c0d76c31f52ad7e889fc3907",
+    "Resources/Inquiry/wheel-calibration.json": "dff43a68a224d21e57ad0a323dc89c9ae90636ad6440da0e2078a7b44570a58c",
+    "Resources/Inquiry/worker.py": "843c599cfe30082e084f3fae33d0f4be61ae222bb5fb177f0d3e08cf634d49eb"
+  },
+  "searchCheck": {
+    "edition": "failed/unavailable",
+    "sha256": "failed/unavailable",
+    "revision": "failed/unavailable",
+    "preprocessing": "failed/unavailable",
+    "matrix": "failed/unavailable",
+    "missing": "failed/unavailable",
+    "intact": "ok/local_model"
+  }
+}

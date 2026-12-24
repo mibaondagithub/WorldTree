@@ -1,0 +1,44 @@
+{
+  "code": "1.2",
+  "feature": "18",
+  "mode": "fallback",
+  "platform": "Mac",
+  "build": "iq-all42-05",
+  "status": "pass",
+  "cases": [
+    "1.2.entry.0",
+    "1.2.entry.1",
+    "1.2.entry.2",
+    "1.2.entry.3",
+    "1.2.entry.4",
+    "1.2.entry.5",
+    "1.2.entry.6",
+    "1.2.entry.7",
+    "1.2.manual.18",
+    "1.2.link"
+  ],
+  "sha": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "checks": {
+    "returnEight": true,
+    "journey": true,
+    "anchor": true,
+    "branch": true,
+    "trace": true,
+    "origin": true,
+    "independentReview": true
+  },
+  "journey": [
+    "1.2",
+    "18",
+    "pass",
+    "elements",
+    "0",
+    "1",
+    "manual"
+  ],
+  "stageCount": 0,
+  "sources": [
+    "Builds/Beta/iq-all42-05/Evidence/manual/receipt.json",
+    "Builds/Beta/iq-all42-05/Evidence/routes/receipt.json"
+  ]
+}

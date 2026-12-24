@@ -1,0 +1,123 @@
+{
+ "parts": [
+  [
+   "WorldTree-models.part001",
+   167772160,
+   "8923bc9afe4149c1d1e2da173e66d9ac05cf9ca908033018ca7168aa19719e0d"
+  ],
+  [
+   "WorldTree-models.part002",
+   167772160,
+   "cd40461aec477eac276392445f5913211e02afadd7b55a7643611be59e266022"
+  ],
+  [
+   "WorldTree-models.part003",
+   167772160,
+   "d51d590d808700d4d325f7f5150d7e23f4910e878bf87f8411463e6fe1f44e47"
+  ],
+  [
+   "WorldTree-models.part004",
+   167772160,
+   "941103fdddaff8015f2a63bd3937f06b6b61ff88d4f3f7f1622632dce6126d17"
+  ],
+  [
+   "WorldTree-models.part005",
+   167772160,
+   "09f4d8529cb2974a963235b40189358e49d5e5fa5448f2f9f4fc86f760e39b56"
+  ],
+  [
+   "WorldTree-models.part006",
+   167772160,
+   "7db77954c4a03908882f93a56d7ebee62c163b4fc21956e6778dd4e7d4a0ce2e"
+  ],
+  [
+   "WorldTree-models.part007",
+   167772160,
+   "e4f2da02fba72e7bd154dfcdf462f3b7b576dba7f1cd5153b2a11e00089a1226"
+  ],
+  [
+   "WorldTree-models.part008",
+   167772160,
+   "7758a7478ad0cb7756d2495388566c982b1e0ad0554f22736331e08777516f19"
+  ],
+  [
+   "WorldTree-models.part009",
+   167772160,
+   "092156a313d076a9f564c8ddd113d1359a0cdde59179aac6af5ea093f70673d3"
+  ],
+  [
+   "WorldTree-models.part010",
+   167772160,
+   "d362d2b6ca4de0fee0ab250bca3c28366921f0842667ead345a401929ee6a1cc"
+  ],
+  [
+   "WorldTree-models.part011",
+   167772160,
+   "948af844164f65a12cbef082af6bce0fa3ff621af2fe79445d9a016ba0879f5b"
+  ],
+  [
+   "WorldTree-models.part012",
+   167772160,
+   "002252aae7c35a3a0a0734e455445863b788b10e5d4943975fcec6583fa4a1ad"
+  ],
+  [
+   "WorldTree-models.part013",
+   167772160,
+   "fd6510d2e6032cb2f042757b1e5f706d70e949182c8c14289aac5e0454146fa4"
+  ],
+  [
+   "WorldTree-models.part014",
+   167772160,
+   "ad5423d03ad94043a1625a8edeab9988bc190c9f11d9fe42ca6df5e3b09d5fa2"
+  ],
+  [
+   "WorldTree-models.part015",
+   37436789,
+   "58697900e0de1c4c99426801b4ef41757a291db873918cebd7ba78d77af8a5d9"
+  ]
+ ],
+ "files": {
+  "Builds/Dev/Inquiry/models/clip/onnx/text_model_quantized.onnx": [
+   "file",
+   64504507,
+   "73baab855d406190da9faa498cfedf65f15cf309f4cc7385b7b032e6d08e5c3a",
+   0
+  ],
+  "Builds/Dev/Inquiry/models/clip/onnx/vision_model_quantized.onnx": [
+   "file",
+   89117001,
+   "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299",
+   0
+  ],
+  "Builds/Dev/Inquiry/models/clip/tokenizer.json": [
+   "file",
+   2224119,
+   "f7f3b7af117d467b58374797691a6438d3e6b9e9cef800dfd5dced7f697a90cd",
+   0
+  ],
+  "Builds/Dev/Inquiry/models/e5/onnx/model_quantized.onnx": [
+   "file",
+   118308185,
+   "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+   0
+  ],
+  "Builds/Dev/Inquiry/models/e5/tokenizer.json": [
+   "file",
+   17082730,
+   "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+   0
+  ],
+  "Builds/Dev/Inquiry/models/gguf/Qwen3-VL-2B-Instruct-Q8_0.gguf": [
+   "file",
+   1834427296,
+   "b7802e29f71a9e5b5e3f83f613df898a2204342dcea71a231ea501d481813c39",
+   0
+  ],
+  "Builds/Dev/Inquiry/models/gguf/mmproj-Qwen3-VL-2B-Instruct-Q8_0.gguf": [
+   "file",
+   445053056,
+   "69066c8f279ec85ff48ab4059f6ebba0d2932ca57667f2bbdac7d9805bca9e7b",
+   0
+  ]
+ }
+}

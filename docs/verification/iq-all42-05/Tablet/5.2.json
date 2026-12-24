@@ -1,0 +1,34 @@
+{
+  "build": "iq-all42-05",
+  "revision": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "platform": "iPad Pro Simulator",
+  "source": "5.2/1",
+  "mode": "saved",
+  "scenario": "group5",
+  "proof": "Builds/Dev/Simulator02/qa-iq-all42-05-group5/Screens/states1.txt",
+  "seconds": [
+    32.32,
+    49.87
+  ],
+  "views": {
+    "04": {
+      "file": "5.2-exhibit.png",
+      "sha256": "e05a6a02ccc437c6a983515b2818e578341fd5c56e6e59446309a1b433b26b4f"
+    },
+    "01": {
+      "file": "5.2-source.png",
+      "sha256": "aeb0aeef47a674ec2f5729d51cf1828b44c6810a06327955680eb5b1d89e6c5a"
+    },
+    "18": {
+      "file": "5.2-experiment.png",
+      "sha256": "b692dc7239f4cb8fd726ef902034026c996509d89585c03b5dbb36ff3048bc1a"
+    },
+    "11": {
+      "file": "5.2-taught.png",
+      "sha256": "6ca0afc581458fc653de29f079afc98648f7d079e27b444d3a2da0336fcfa365"
+    }
+  },
+  "procedure": "Register, open the search result, compare A/B, retry the new example, return to the same chapter",
+  "live": "unsupported",
+  "deviceInstall": false
+}

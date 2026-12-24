@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개발 현황</title>
+<style>
+:root{color-scheme:light;--ink:#162b23;--mute:#53645c;--pale:#e6eae3;--paper:#f6f5ef;--white:#fffefa;--leaf:#176348;--warm:#805014}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+a{color:var(--leaf);text-underline-offset:.24em}
+button,select{font:inherit;color:inherit;background:var(--white);border:1px solid #a5b4aa;border-radius:8px;padding:.45em .8em}
+button{cursor:pointer}
+header{background:#112e24;color:#faf8ee}
+header a{color:#e5eddd;text-decoration:none}
+.shell{max-width:1280px;margin:auto;padding-inline:clamp(16px,4vw,56px)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1.6rem;padding-block:17px;border-bottom:1px solid #ffffff31}
+nav strong{margin-right:auto;color:#d4e2cc}
+.hero{padding-block:clamp(30px,5vw,68px) 33px}
+.hero small{color:#c3d7c9;display:block;min-height:1.5em;overflow-wrap:anywhere}
+h1,h2,p{margin:0}
+h1{font-size:clamp(33px,6vw,64px);letter-spacing:-.055em;line-height:1.15;margin:.15em 0 .3em}
+h2{font-size:25px;letter-spacing:-.04em}
+.toolbar,.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toolbar button{background:#234636;color:#fff;border-color:#658476}
+#connection{color:#d3e4d6}
+#connection[data-fail="true"]{color:#ffd5a1}
+main{padding-block:24px 70px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card,section{background:var(--white);border:1px solid var(--pale);border-radius:13px}
+.card{padding:16px 18px}
+.card b{display:block;font-size:29px;line-height:1.28;letter-spacing:-.045em;overflow-wrap:anywhere}
+.card p,.muted,caption{color:var(--mute)}
+.card small,.muted{font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px}
+section{padding:clamp(15px,2.6vw,27px);min-width:0}
+section.wide{grid-column:1/-1}
+.section-top{margin-bottom:12px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:var(--pale);border:1px solid var(--pale);border-radius:8px;overflow:hidden}
+.strip div{background:#f2f5ee;padding:12px}
+.scroll{overflow:auto}
+#tasks .scroll{max-height:460px}
+#tasks th{position:sticky;top:0;background:var(--white)}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{border-bottom:1px solid var(--pale);padding:9px 8px;vertical-align:top}
+th{font-size:12px;color:var(--mute);white-space:nowrap}
+td:first-child,th:first-child{padding-left:0}
+tr:last-child td{border-bottom:0}
+td{overflow-wrap:anywhere}
+code,time{font-size:12px;font-family:ui-monospace,monospace}
+.badge{display:inline-block;border-radius:20px;padding:.15em .65em;font-size:12px;white-space:nowrap;background:#e1efe6;color:#19583e}
+.badge.wait{background:#f6eee1;color:var(--warm)}
+.badge.gray{background:#eef0ec;color:#47574e}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{padding:9px 0;border-bottom:1px solid var(--pale);overflow-wrap:anywhere}
+.feed li:last-child{border-bottom:0}
+.feed code{color:var(--leaf);margin-right:.6em}
+.feed time{display:block;color:var(--mute)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:8px}
+figcaption{padding-top:4px;color:var(--mute);font-size:13px}
+footer{padding-top:16px;color:var(--mute)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.gallery{grid-template-columns:1fr}.card{padding:12px}.card b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="shell">
+  <nav aria-label="대시보드 탐색"><strong>감독 대시보드</strong><a href="#tasks">분업</a><a href="#criteria">발표 기준</a><a href="#builds">빌드</a><a href="#sources">수집 상태</a></nav>
+  <div class="hero">
+    <small id="game-title"></small>
+    <h1>개발 현황</h1>
+    <div class="toolbar"><span id="connection" role="status">Mac에서 개발 기록을 읽는 중</span><button id="refresh" type="button">지금 새로 고침</button></div>
+  </div>
+</div>
+</header>
+<main class="shell" id="dashboard" hidden>
+<div class="cards" id="metrics"></div>
+<div class="grid">
+  <section id="tasks" aria-labelledby="tasks-heading">
+    <div class="section-top"><h2 id="tasks-heading">Orca 작업과 통합</h2>
+      <label>보기 <select id="filter"><option value="all">전체 작업</option><option value="pending">main 미포함</option><option value="merged">main 포함</option></select></label>
+    </div>
+    <p class="muted">Mac에 가져온 제출 브랜치의 최신 커밋을 main 이력과 비교합니다.</p>
+    <div class="scroll"><table><thead><tr><th scope="col">작업</th><th scope="col">제출 커밋</th><th scope="col">통합</th></tr></thead><tbody id="tasks-body"></tbody></table></div>
+    <p id="ledger-link"></p>
+  </section>
+  <section aria-labelledby="commits-heading">
+    <div class="section-top"><h2 id="commits-heading">최근 main 변경</h2></div>
+    <ol id="commits" class="feed"></ol>
+  </section>
+  <section class="wide" id="criteria" aria-labelledby="criteria-heading">
+    <div class="section-top"><h2 id="criteria-heading">발표 판정 기준</h2><div id="qa-links"></div></div>
+    <p class="muted" id="qa-note"></p>
+    <div class="scroll"><table><thead><tr><th scope="col">ID</th><th scope="col">확인할 동작</th><th scope="col">필요한 증거</th><th scope="col">0.1 Mac 기록</th></tr></thead><tbody id="criteria-body"></tbody></table></div>
+  </section>
+  <section id="builds" aria-labelledby="builds-heading">
+    <div class="section-top"><h2 id="builds-heading">인도 빌드</h2><span class="badge wait">실물 iPad 시험 보류</span></div>
+    <div class="scroll"><table><thead><tr><th scope="col">빌드 ID</th><th scope="col">Mac 앱</th><th scope="col">iPad 시뮬레이터</th><th scope="col">재현</th></tr></thead><tbody id="builds-body"></tbody></table></div>
+    <p class="muted">파일을 찾은 결과는 이 Mac에서 다시 실행한 시험과 구분합니다.</p>
+    <div id="gallery" class="gallery"></div>
+  </section>
+  <section id="sources" aria-labelledby="sources-heading">
+    <div class="section-top"><h2 id="sources-heading">수집 상태</h2></div>
+    <div class="strip" id="sources-body"></div>
+    <div class="scroll"><table><thead><tr><th scope="col">Mac 작업 트리</th><th scope="col">HEAD</th></tr></thead><tbody id="worktrees"></tbody></table></div>
+  </section>
+</div>
+<footer id="doc-links"></footer>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
+const date = value => value ? new Intl.DateTimeFormat('ko-KR', {
+    dateStyle: 'short', timeStyle: 'medium', timeZone: 'Asia/Tokyo'
+}).format(new Date(value)) : '기록 없음';
+const badge = (value, type = '') => '<span class="badge ' + type + '">' + escapeHtml(value) + '</span>';
+const doc = (key, label) => snapshot.documents.includes(key)
+    ? '<a href="/docs/' + key + '" target="_blank" rel="noopener">' + label + '</a>' : '';
+const commit = value => '<code>' + escapeHtml(value) + '</code>';
+const card = (label, value, detail) => '<div class="card"><p>' + label + '</p><b>' +
+    escapeHtml(value) + '</b><small class="muted">' + detail + '</small></div>';
+const row = (...cells) => '<tr>' + cells.map(cell => '<td>' + cell + '</td>').join('') + '</tr>';
+let snapshot;
+let lastContent;
+let busy = false;
+
+function fillTasks() {
+    const filter = get('filter').value;
+    const tasks = snapshot.tasks.filter(t => filter === 'all' || t.merged === (filter === 'merged'));
+    get('tasks-body').innerHTML = tasks.map(t => row(
+        '<strong>' + escapeHtml(t.role) + '</strong><br><span class="muted">' +
+        escapeHtml(t.group + (t.scope ? ' · ' + t.scope : '')) + '</span>',
+        commit(t.commit) + '<br><time>' + date(t.at) + '</time>',
+        t.merged ? badge('main 포함') : badge('main 미포함', 'wait')
+    )).join('') || '<tr><td colspan="3">이 조건의 제출 브랜치가 없습니다.</td></tr>';
+}
+
+function render() {
+    const s = snapshot;
+    document.title = '개발 현황 · ' + s.title;
+    get('game-title').textContent = s.title;
+    const merged = s.tasks.filter(task => task.merged).length;
+    get('metrics').innerHTML =
+        card('Orca 제출 브랜치', s.tasks.length + '개', 'Mac에 가져온 브랜치') +
+        card('main에 포함', merged + '개', '제출 커밋 기준') +
+        card('main 미포함', (s.tasks.length - merged) + '개', '제출 커밋 기준') +
+        card('발표 판정 기준', s.criteria.length + '개', 'README 합격표');
+    fillTasks();
+    get('ledger-link').innerHTML = doc('ledger', 'Orca 작업 원장 ' + s.ledgerCount + '건');
+    get('commits').innerHTML = s.commits.map(c => '<li>' + commit(c.commit) +
+        escapeHtml(c.message) + '<time>' + date(c.at) + '</time></li>').join('');
+    get('qa-links').innerHTML = [doc('qa01', '0.1 QA'), doc('qa02', '0.2 QA'), doc('build02', '0.2 재현 기록')].filter(Boolean).join(' · ');
+    get('qa-note').textContent = s.documents.includes('qa02')
+        ? '0.1 Mac 결과와 0.2 검증 문서를 각각 확인할 수 있습니다.'
+        : '현재 체크아웃에 0.2 항목별 QA 문서가 없습니다. 0.2의 시나리오와 시뮬레이터 증거는 재현 기록에 있습니다.';
+    get('criteria-body').innerHTML = s.criteria.map(c => row(
+        '<strong>' + c.id + '</strong>', escapeHtml(c.action), escapeHtml(c.evidence),
+        badge(c.mac01, c.mac01 === '통과' ? '' : 'gray')
+    )).join('') || '<tr><td colspan="4">README의 발표 합격표를 읽을 수 없습니다.</td></tr>';
+    get('builds-body').innerHTML = s.builds.map(b => row(
+        commit(b.id), b.mac ? badge('앱 있음') : badge('미확인', 'gray'),
+        b.simulator ? badge('프로젝트 있음') : badge('미확인', 'gray'),
+        doc(b.guide, '빌드 기록')
+    )).join('') || '<tr><td colspan="4">README에 연결된 빌드가 없습니다.</td></tr>';
+    const featured = s.builds.find(build => build.media.length);
+    get('gallery').innerHTML = featured ? featured.media.map(item =>
+        '<figure><a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener"><img loading="lazy" src="' +
+        escapeHtml(item.url) + '" alt="' + escapeHtml(item.label) + '"></a><figcaption>' +
+        escapeHtml(item.label + ' · ' + featured.id) + '</figcaption></figure>').join('') : '';
+    const relation = s.relation ? '로컬 +' + s.relation.ahead + ' / 원격 +' + s.relation.behind : '원격 사본 없음';
+    get('sources-body').innerHTML =
+        '<div><strong>Git 동기화</strong><br>' + escapeHtml(s.sync.state) +
+        '<br><span class="muted">' + date(s.sync.at) + ' JST</span></div>' +
+        '<div><strong>Mac main ' + commit(s.head) + '</strong><br>' + relation +
+        '<br><span class="muted">마지막으로 가져온 원격 main과 비교</span></div>' +
+        '<div><strong>Mac 주 체크아웃</strong><br>미커밋 항목 ' + s.localChanges + '건</div>' +
+        '<div><strong>실행 중인 작업</strong><br>Orca · Codex 상태 미수집</div>';
+    get('worktrees').innerHTML = s.worktrees.map(w => row(
+        escapeHtml(w.branch) + (w.primary ? ' · 주 체크아웃' : ''), commit(w.commit)
+    )).join('');
+    get('doc-links').innerHTML = [doc('status', '개발 재개 기록'), doc('roadmap', '로드맵'),
+        doc('criteria', 'README'), doc('orca', 'Orca 운영')].filter(Boolean).join(' · ');
+    get('dashboard').hidden = false;
+}
+
+async function refresh() {
+    if (busy) return;
+    busy = true;
+    get('refresh').disabled = true;
+    const connection = get('connection');
+    try {
+        const response = await fetch('/api', {cache: 'no-store', signal: AbortSignal.timeout(12000)});
+        if (!response.ok) throw new Error('snapshot unavailable');
+        const {checked, ...content} = await response.json();
+        const signature = JSON.stringify(content);
+        if (signature !== lastContent) {
+            snapshot = content;
+            render();
+            lastContent = signature;
+        }
+        connection.textContent = 'Mac 확인 ' + date(checked) + ' JST · 30초마다 갱신';
+        connection.dataset.fail = 'false';
+    } catch {
+        connection.textContent = lastContent
+            ? '조회 실패 · 마지막으로 읽은 기록 표시 중' : '개발 기록을 불러오지 못했습니다.';
+        connection.dataset.fail = 'true';
+    } finally {
+        get('refresh').disabled = false;
+        busy = false;
+    }
+}
+get('refresh').addEventListener('click', refresh);
+get('filter').addEventListener('change', fillTasks);
+refresh();
+setInterval(refresh, 30000);
+</script>
+</body>
+</html>

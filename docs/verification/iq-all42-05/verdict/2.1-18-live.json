@@ -1,0 +1,54 @@
+{
+  "code": "2.1",
+  "feature": "18",
+  "mode": "live",
+  "platform": "Mac",
+  "build": "iq-all42-05",
+  "status": "pass",
+  "cases": [
+    "2.1.entry.0",
+    "2.1.entry.1",
+    "2.1.entry.2",
+    "2.1.entry.3",
+    "2.1.entry.4",
+    "2.1.entry.5",
+    "2.1.entry.6",
+    "2.1.entry.7",
+    "2.1.live.18",
+    "2.1.link",
+    "2.1.change",
+    "2.1.unlisted"
+  ],
+  "sha": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "checks": {
+    "returnEight": true,
+    "journey": true,
+    "anchor": true,
+    "branch": true,
+    "sequence": true,
+    "actualModel": true,
+    "trace": true,
+    "origin": true,
+    "measured": true,
+    "tool": true,
+    "returned": true,
+    "unregistered": true,
+    "numerical": true,
+    "independentReview": true
+  },
+  "journey": [
+    "2.1",
+    "18",
+    "pass",
+    "double",
+    "4 N",
+    "8 N",
+    "model"
+  ],
+  "stageCount": 3,
+  "sources": [
+    "Builds/Beta/iq-all42-05/Evidence/live/receipt.json",
+    "Builds/Beta/iq-all42-05/Evidence/routes/receipt.json",
+    "Builds/Beta/iq-all42-05/Evidence/aggregate/manifest.json"
+  ]
+}

@@ -1,0 +1,224 @@
+set	case	rank	paragraph	offset	length	style	focusOffset	focusLength	target
+R01	R01-01	1	1.2/2#example	36	29	selected-span		0	1
+R01	R01-01	2	2.11/2#idea	0	41	selected-span		0	0
+R01	R01-01	3	1.1/6#idea	41	44	generated-focus	8	5	0
+R01	R01-03	1	3.3/3#example	22	46	generated-focus	0	4	1
+R01	R01-05	1	5.2/1#example	21	34	generated-focus	27	6	1
+R01	R01-09	1	2.5/2#example	56	25	generated-focus	16	5	1
+R01	R01-11	1	4.3/4#idea	56	39	generated-focus	0	5	1
+R01	R01-13	1	6.4/3#idea	17	42	generated-focus	35	3	1
+R01	R01-15	1	1.6/3#idea	25	36	selected-span		0	1
+R01	R01-17	1	3.4/1#idea	0	45	generated-focus	30	2	1
+R01	R01-19	1	5.7/6#idea	43	44	selected-span		0	1
+R01	R01-23	1	2.10/4#idea	23	29	generated-focus	13	3	1
+R01	R01-25	1	4.4/7#idea	37	38	generated-focus	8	3	1
+R01	R01-25	2	2.8/6#example	43	18	generated-focus	2	2	0
+R01	R01-27	1	6.2/7#example	0	29	generated-focus	26	2	1
+R01	R01-02	1	2.3/1#idea	32	23	selected-span		0	1
+R01	R01-04	1	4.2/1#example	25	23	selected-span		0	1
+R01	R01-04	2	4.2/2#example	34	50	generated-focus	12	2	0
+R01	R01-06	1	6.5/4#example	0	45	generated-focus	19	3	1
+R01	R01-08	1	1.3/1#idea	22	25	generated-focus	22	2	1
+R01	R01-08	2	5.1/1#example	17	32	generated-focus	20	2	0
+R01	R01-08	3	3.1/2#example	0	25	generated-focus	2	2	0
+R01	R01-10	1	3.1/2#idea	0	36	selected-span		0	0
+R01	R01-10	2	3.1/1#idea	31	28	generated-focus	14	3	1
+R01	R01-12	1	5.6/4#example	63	16	generated-focus	5	2	0
+R01	R01-12	2	5.6/2#idea	44	40	selected-span		0	1
+R01	R01-12	3	5.6/5#example	41	36	selected-span		0	0
+R01	R01-16	1	2.6/1#idea	33	35	generated-focus	22	4	1
+R01	R01-16	2	3.5/4#example	16	34	generated-focus	29	5	0
+R01	R01-18	1	4.5/3#idea	48	34	generated-focus	14	6	1
+R01	R01-18	2	4.2/4#example	0	44	selected-span		0	0
+R01	R01-18	3	4.2/6#example	16	42	selected-span		0	0
+R01	R01-20	1	6.1/1#idea	39	25	generated-focus	4	3	1
+R01	R01-20	2	6.1/6#example	41	31	generated-focus	0	2	0
+R01	R01-20	3	2.4/6#example	43	40	selected-span		0	0
+R01	R01-22	1	1.7/5#idea	18	38	generated-focus	16	2	1
+R01	R01-22	2	1.7/6#example	0	33	generated-focus	29	2	0
+R01	R01-22	3	1.7/7#example	0	44	generated-focus	30	2	0
+R01	R01-24	1	3.2/5#idea	44	41	generated-focus	4	3	1
+R01	R01-26	1	5.9/2#idea	0	24	selected-span		0	1
+R01	R01-26	2	5.4/3#example	43	21	selected-span		0	0
+R01	R01-26	3	5.4/2#example	21	23	generated-focus	8	4	0
+E01	1.2.prompt	1	1.2/3#idea	0	43	generated-focus	16	2	1
+E01	1.2.prompt	2	6.4/2#idea	76	24	selected-span		0	0
+E01	1.2.prompt	3	2.2/7#example	44	39	selected-span		0	0
+E01	2.2.prompt	1	1.3/6#idea	48	39	generated-focus	28	2	0
+E01	2.2.prompt	2	2.2/3#idea	27	34	selected-span		0	1
+E01	2.2.prompt	3	2.2/6#example	0	50	selected-span		0	0
+E01	3.2.prompt	1	3.2/5#idea	28	15	generated-focus	10	2	1
+E01	3.2.prompt	2	4.3/3#idea	0	28	generated-focus	0	4	0
+E01	4.1.prompt	1	2.8/2#idea	0	16	selected-span		0	0
+E01	4.1.prompt	2	1.5/2#idea	39	49	generated-focus	20	6	0
+E01	4.1.prompt	3	4.1/0#example	0	22	selected-span		0	1
+E01	5.2.prompt	1	5.2/1#example	21	34	generated-focus	27	6	1
+E01	6.1.prompt	1	6.1/4#example	0	40	selected-span		0	1
+E01	1.1.prompt	1	1.1/1#example	25	26	selected-span		0	1
+E01	2.1.prompt	1	2.1/3#example	41	40	selected-span		0	1
+E01	2.1.prompt	2	3.1/3#idea	34	51	generated-focus	39	4	0
+E01	2.1.prompt	3	2.3/2#idea	47	38	selected-span		0	0
+E01	2.8.prompt	1	2.8/2#idea	17	35	generated-focus	8	3	1
+E01	2.8.prompt	2	4.1/0#example	0	22	selected-span		0	0
+E01	2.8.prompt	3	2.8/0#idea	0	48	selected-span		0	0
+E01	3.4.prompt	1	3.4/2#example	25	27	generated-focus	23	3	1
+E01	5.1.prompt	1	5.1/3#example	0	29	selected-span		0	1
+E01	5.1.prompt	2	6.3/5#example	0	36	selected-span		0	0
+E01	5.1.prompt	3	2.2/0#idea	16	41	selected-span		0	0
+E01	5.8.prompt	1	5.4/5#example	0	28	generated-focus	8	2	0
+E01	5.8.prompt	2	3.1/6#idea	41	47	selected-span		0	0
+E01	5.8.prompt	3	5.8/2#idea	18	38	generated-focus	0	3	1
+E01	1.3.prompt	1	1.3/3#example	0	28	selected-span		0	1
+E01	2.3.prompt	1	2.3/1#idea	56	27	generated-focus	9	7	1
+E01	2.9.prompt	1	2.9/2#example	39	31	generated-focus	6	4	1
+E01	3.5.prompt	1	5.4/5#idea	22	43	generated-focus	32	5	0
+E01	3.5.prompt	2	5.6/6#idea	71	27	generated-focus	17	4	0
+E01	3.5.prompt	3	3.5/1#idea	50	31	selected-span		0	1
+E01	5.3.prompt	1	5.3/3#idea	24	45	selected-span		0	1
+E01	5.3.prompt	2	4.3/6#example	78	14	generated-focus	11	2	0
+E01	5.3.prompt	3	6.3/4#example	48	23	selected-span		0	0
+E01	5.9.prompt	1	6.5/1#idea	0	29	selected-span		0	0
+E01	5.9.prompt	2	5.9/6#example	48	27	generated-focus	2	2	1
+E01	1.4.prompt	1	1.4/0#example	17	33	selected-span		0	1
+E01	1.4.prompt	2	6.4/1#idea	27	17	generated-focus	14	2	0
+E01	1.4.prompt	3	1.4/5#example	0	44	selected-span		0	0
+E01	2.4.prompt	1	2.4/2#example	0	26	generated-focus	7	3	1
+E01	2.4.prompt	2	1.4/5#example	0	44	selected-span		0	0
+E01	2.10.prompt	1	2.10/2#example	34	43	generated-focus	11	3	1
+E01	4.2.prompt	1	4.2/2#example	34	50	selected-span		0	1
+E01	5.4.prompt	1	5.4/3#idea	30	29	selected-span		0	1
+E01	6.2.prompt	1	6.2/1#idea	53	23	generated-focus	8	5	1
+E01	6.2.prompt	2	6.4/0#example	0	11	selected-span		0	0
+E01	1.5.prompt	1	1.5/2#example	43	34	selected-span		0	1
+E01	1.5.prompt	2	1.5/0#example	30	27	selected-span		0	0
+E01	1.5.prompt	3	2.8/2#example	24	25	generated-focus	0	3	0
+E01	2.5.prompt	1	2.5/1#example	43	26	generated-focus	23	3	1
+E01	2.11.prompt	1	2.11/2#example	12	34	selected-span		0	1
+E01	4.3.prompt	1	4.3/3#example	57	20	generated-focus	11	2	1
+E01	4.3.prompt	2	4.3/4#idea	31	24	generated-focus	18	5	0
+E01	4.3.prompt	3	5.3/4#idea	25	25	generated-focus	7	2	0
+E01	5.5.prompt	1	5.5/2#idea	21	24	generated-focus	5	2	1
+E01	5.5.prompt	2	6.1/0#example	24	29	selected-span		0	0
+E01	5.5.prompt	3	5.4/0#example	0	13	selected-span		0	0
+E01	6.3.prompt	1	6.3/7#idea	42	32	selected-span		0	1
+E01	6.3.prompt	2	5.6/4#example	63	16	generated-focus	5	2	0
+E01	6.3.prompt	3	3.4/7#idea	55	34	generated-focus	13	10	0
+E01	1.6.prompt	1	1.6/3#idea	0	24	generated-focus	10	3	1
+E01	1.6.prompt	2	4.3/6#example	0	49	selected-span		0	0
+E01	1.6.prompt	3	1.6/6#idea	77	28	generated-focus	11	8	0
+E01	2.6.prompt	1	3.1/6#idea	41	47	selected-span		0	0
+E01	2.6.prompt	2	3.1/3#idea	34	51	generated-focus	39	4	0
+E01	2.6.prompt	3	2.6/3#idea	56	19	generated-focus	6	2	1
+E01	3.1.prompt	1	3.1/2#example	26	37	generated-focus	0	6	1
+E01	3.1.prompt	2	2.3/3#idea	11	36	generated-focus	23	3	0
+E01	3.1.prompt	3	2.11/0#example	38	17	selected-span		0	0
+E01	4.4.prompt	1	4.4/2#example	25	34	generated-focus	20	2	1
+E01	4.4.prompt	2	4.1/0#example	0	22	selected-span		0	0
+E01	5.6.prompt	1	5.6/2#idea	44	40	selected-span		0	1
+E01	5.6.prompt	2	5.6/3#idea	0	17	generated-focus	8	2	0
+E01	5.6.prompt	3	5.6/5#example	41	36	selected-span		0	0
+E01	6.4.prompt	1	6.4/1#idea	45	21	generated-focus	12	2	1
+E01	6.4.prompt	2	2.6/2#example	0	23	generated-focus	3	2	0
+E01	6.4.prompt	3	4.3/3#example	41	15	generated-focus	0	2	0
+E01	1.7.prompt	1	1.7/1#idea	0	22	generated-focus	0	2	1
+E01	1.7.prompt	2	5.6/2#example	34	30	selected-span		0	0
+E01	2.7.prompt	1	2.8/2#idea	17	35	generated-focus	8	3	0
+E01	2.7.prompt	2	1.3/3#example	0	28	selected-span		0	0
+E01	2.7.prompt	3	2.7/1#example	26	23	selected-span		0	1
+E01	3.3.prompt	1	3.3/2#example	0	23	generated-focus	5	2	1
+E01	4.5.prompt	1	2.9/3#example	0	30	selected-span		0	0
+E01	4.5.prompt	2	4.5/2#example	25	27	generated-focus	23	4	1
+E01	4.5.prompt	3	4.5/7#example	41	23	selected-span		0	0
+E01	5.7.prompt	1	5.7/2#example	0	33	generated-focus	3	2	1
+E01	6.5.prompt	1	6.5/1#idea	0	29	selected-span		0	1
+E01	1.2.paraphrase	1	1.2/3#idea	0	43	generated-focus	16	2	1
+E01	1.2.paraphrase	2	1.2/6#idea	25	33	generated-focus	3	3	0
+E01	1.2.paraphrase	3	1.2/4#example	44	34	generated-focus	2	2	0
+E01	2.2.paraphrase	1	2.2/2#idea	44	36	generated-focus	27	6	0
+E01	2.2.paraphrase	2	2.2/3#idea	27	34	selected-span		0	1
+E01	2.2.paraphrase	3	1.3/6#idea	48	39	generated-focus	28	2	0
+E01	3.2.paraphrase	1	3.2/5#idea	44	41	generated-focus	4	3	1
+E01	4.1.paraphrase	1	2.8/0#idea	0	48	selected-span		0	0
+E01	4.1.paraphrase	2	4.1/0#idea	27	28	selected-span		0	1
+E01	4.1.paraphrase	3	1.5/2#idea	39	49	generated-focus	20	6	0
+E01	5.2.paraphrase	1	5.2/1#example	21	34	generated-focus	27	6	1
+E01	5.2.paraphrase	2	5.4/4#example	11	29	selected-span		0	0
+E01	5.2.paraphrase	3	4.4/7#idea	37	38	generated-focus	29	4	0
+E01	6.1.paraphrase	1	6.1/4#example	0	40	selected-span		0	1
+E01	1.1.paraphrase	1	1.1/1#idea	0	38	selected-span		0	1
+E01	2.1.paraphrase	1	2.1/3#example	41	40	selected-span		0	1
+E01	2.1.paraphrase	2	3.1/4#example	0	32	generated-focus	23	3	0
+E01	2.1.paraphrase	3	2.1/2#example	41	45	generated-focus	22	2	0
+E01	2.8.paraphrase	1	2.8/2#idea	17	35	generated-focus	8	3	1
+E01	2.8.paraphrase	2	2.8/3#idea	26	44	selected-span		0	0
+E01	3.4.paraphrase	1	3.4/2#example	0	24	generated-focus	22	2	1
+E01	3.4.paraphrase	2	3.4/7#idea	55	34	generated-focus	13	10	0
+E01	3.4.paraphrase	3	3.4/4#example	18	48	generated-focus	3	4	0
+E01	5.1.paraphrase	1	5.1/3#example	0	29	selected-span		0	1
+E01	5.1.paraphrase	2	6.3/7#example	0	33	generated-focus	9	2	0
+E01	5.8.paraphrase	1	5.8/2#idea	18	38	generated-focus	0	3	1
+E01	5.8.paraphrase	2	1.7/3#idea	31	47	generated-focus	36	2	0
+E01	5.8.paraphrase	3	4.3/2#example	0	45	generated-focus	14	2	0
+E01	1.3.paraphrase	1	1.3/3#example	0	28	selected-span		0	1
+E01	2.3.paraphrase	1	2.3/1#idea	32	23	generated-focus	16	3	1
+E01	2.9.paraphrase	1	2.9/2#example	39	31	selected-span		0	1
+E01	3.5.paraphrase	1	3.5/1#idea	21	28	generated-focus	16	2	1
+E01	3.5.paraphrase	2	5.9/4#example	47	24	selected-span		0	0
+E01	3.5.paraphrase	3	3.5/4#example	16	34	generated-focus	29	5	0
+E01	5.3.paraphrase	1	4.3/6#example	78	14	generated-focus	11	2	0
+E01	5.3.paraphrase	2	3.1/7#example	0	27	generated-focus	16	6	0
+E01	5.3.paraphrase	3	5.3/3#idea	24	45	selected-span		0	1
+E01	5.9.paraphrase	1	5.9/6#example	48	27	generated-focus	2	2	1
+E01	5.9.paraphrase	2	6.5/1#example	45	20	selected-span		0	0
+E01	5.9.paraphrase	3	6.5/0#example	0	30	selected-span		0	0
+E01	1.4.paraphrase	1	2.10/5#idea	80	22	generated-focus	8	3	0
+E01	1.4.paraphrase	2	1.4/0#example	17	33	selected-span		0	1
+E01	1.4.paraphrase	3	1.3/4#idea	47	37	generated-focus	17	8	0
+E01	2.4.paraphrase	1	2.4/2#example	0	26	generated-focus	7	3	1
+E01	2.10.paraphrase	1	2.10/2#example	34	43	generated-focus	11	3	1
+E01	2.10.paraphrase	2	2.10/3#idea	0	31	generated-focus	25	3	0
+E01	4.2.paraphrase	1	4.2/2#example	34	50	selected-span		0	1
+E01	5.4.paraphrase	1	5.4/3#idea	30	29	generated-focus	12	3	1
+E01	5.4.paraphrase	2	5.4/5#idea	22	43	selected-span		0	0
+E01	5.4.paraphrase	3	5.9/6#example	48	27	generated-focus	2	2	0
+E01	6.2.paraphrase	1	6.4/0#example	0	11	selected-span		0	0
+E01	6.2.paraphrase	2	6.2/1#idea	53	23	generated-focus	8	5	1
+E01	6.2.paraphrase	3	1.2/0#example	24	13	selected-span		0	0
+E01	1.5.paraphrase	1	1.5/2#idea	39	49	generated-focus	20	3	1
+E01	1.5.paraphrase	2	4.1/4#idea	54	25	generated-focus	14	4	0
+E01	1.5.paraphrase	3	2.8/2#idea	17	35	generated-focus	8	3	0
+E01	2.5.paraphrase	1	2.5/1#example	0	42	selected-span		0	1
+E01	2.11.paraphrase	1	2.11/2#example	0	11	selected-span		0	1
+E01	4.3.paraphrase	1	4.3/3#example	41	15	generated-focus	0	8	1
+E01	4.3.paraphrase	2	4.3/2#example	0	45	generated-focus	14	2	0
+E01	5.5.paraphrase	1	5.5/3#idea	39	29	selected-span		0	0
+E01	5.5.paraphrase	2	4.4/6#example	32	45	generated-focus	9	2	0
+E01	5.5.paraphrase	3	5.5/2#example	46	24	generated-focus	1	2	1
+E01	6.3.paraphrase	1	6.3/7#example	0	33	generated-focus	9	2	1
+E01	6.3.paraphrase	2	5.6/4#example	63	16	generated-focus	5	2	0
+E01	1.6.paraphrase	1	1.6/3#example	0	33	selected-span		0	1
+E01	2.6.paraphrase	1	2.6/3#idea	56	19	generated-focus	6	2	1
+E01	2.6.paraphrase	2	3.1/0#example	0	24	selected-span		0	0
+E01	2.6.paraphrase	3	3.1/6#idea	41	47	selected-span		0	0
+E01	3.1.paraphrase	1	3.1/2#idea	0	36	generated-focus	0	7	1
+E01	4.4.paraphrase	1	4.4/2#example	25	34	generated-focus	20	2	1
+E01	5.6.paraphrase	1	5.6/5#idea	58	32	generated-focus	9	2	0
+E01	5.6.paraphrase	2	5.6/2#idea	44	40	selected-span		0	1
+E01	5.6.paraphrase	3	6.3/7#example	57	19	generated-focus	6	2	0
+E01	6.4.paraphrase	1	6.4/1#idea	45	21	generated-focus	12	2	1
+E01	6.4.paraphrase	2	4.4/0#idea	23	31	selected-span		0	0
+E01	6.4.paraphrase	3	2.6/2#example	0	23	generated-focus	3	2	0
+E01	1.7.paraphrase	1	1.7/1#idea	53	38	generated-focus	32	2	1
+E01	2.7.paraphrase	1	2.7/1#idea	51	33	selected-span		0	1
+E01	2.7.paraphrase	2	1.5/2#idea	39	49	generated-focus	20	6	0
+E01	2.7.paraphrase	3	2.7/2#idea	0	38	generated-focus	28	6	0
+E01	3.3.paraphrase	1	3.3/2#idea	28	24	generated-focus	7	3	1
+E01	3.3.paraphrase	2	3.2/5#idea	44	41	generated-focus	0	3	0
+E01	4.5.paraphrase	1	4.5/2#example	0	24	generated-focus	21	3	1
+E01	4.5.paraphrase	2	4.2/4#example	0	44	selected-span		0	0
+E01	5.7.paraphrase	1	5.7/2#example	0	33	generated-focus	3	2	1
+E01	5.7.paraphrase	2	2.11/2#example	12	34	generated-focus	19	3	0
+E01	5.7.paraphrase	3	5.8/0#example	0	17	selected-span		0	0
+E01	6.5.paraphrase	1	6.5/1#idea	53	25	generated-focus	20	2	1
+E01	6.5.paraphrase	2	6.5/2#example	26	49	generated-focus	18	5	0
+E01	6.5.paraphrase	3	4.4/3#idea	0	49	generated-focus	13	4	0

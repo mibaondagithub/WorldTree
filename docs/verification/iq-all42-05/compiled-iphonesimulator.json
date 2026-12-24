@@ -1,0 +1,10 @@
+{
+  "build": "iq-all42-05",
+  "revision": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "sdk": "iphonesimulator",
+  "deviceInstall": false,
+  "project": "c6215e21ee71c453eeb4f107e883b0aad4d8fbd5561d3e848b4e80f3540074bc",
+  "framework": "c77102e3bd88fd4f8b817d0f74af2d365d0daf33c315bb3b1d07cb87b265fc27",
+  "level0": "9cc2b4187641a3ad44cc87905db333bf5d8db45c1fe54a49f2d527672fae6677",
+  "log": "9bd7b6ba9017655e4136f1168277ee2c46e1236526847b929485a3101f3efa8a"
+}

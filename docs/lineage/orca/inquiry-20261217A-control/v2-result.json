@@ -1,0 +1,10 @@
+{
+  "base": "cc51c2f160f9f5a9c1a3bbba384262cc65157706",
+  "branch": "wt1217-v2",
+  "head": "c8b10be6443fea1df1d5b0a184c12179806c5f17",
+  "name": "v2",
+  "outcome": "succeeded",
+  "ref": "task/inquiry-20261217A/v2",
+  "task": "task_45463aebc706",
+  "worker_done": "msg_9730b832424b"
+}

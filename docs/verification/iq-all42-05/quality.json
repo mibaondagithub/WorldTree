@@ -1,0 +1,2108 @@
+{
+  "build": "iq-all42-05",
+  "sha": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "legacy": {
+    "off": {
+      "mode": "offline",
+      "offlinePolicy": true,
+      "width": 1280,
+      "height": 800,
+      "duration": 135.557,
+      "captures": 44,
+      "checked": 59,
+      "taps": 78,
+      "score": [
+        "Title",
+        "Trip2",
+        "Trip4"
+      ],
+      "hint": {
+        "mode": "saved",
+        "source": "time.seconds",
+        "suggested": "time.seconds",
+        "milliseconds": 0
+      }
+    },
+    "offline2": {
+      "mode": "offline2",
+      "offlinePolicy": true,
+      "width": 896,
+      "height": 630,
+      "duration": 73.185,
+      "captures": 46,
+      "checked": 62,
+      "taps": 82,
+      "score": [
+        "Title",
+        "Trip1",
+        "Trip4"
+      ],
+      "hint": {
+        "mode": "saved",
+        "source": "time.seconds",
+        "suggested": "time.seconds",
+        "milliseconds": 0
+      }
+    },
+    "tutor": {
+      "mode": "live",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 39.522,
+      "captures": 34,
+      "checked": 46,
+      "taps": 62,
+      "score": [
+        "Title",
+        "Trip1",
+        "Trip2"
+      ],
+      "hint": {
+        "mode": "live",
+        "source": "time.seconds",
+        "suggested": "time.seconds",
+        "milliseconds": 6939
+      }
+    },
+    "spirit": {
+      "mode": "spirit",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 34.093,
+      "captures": 9,
+      "checked": 29,
+      "taps": 85,
+      "score": [
+        "Trip4"
+      ],
+      "guardian": [
+        {
+          "id": "6.3/7/0",
+          "mode": "saved",
+          "milliseconds": 2950
+        },
+        {
+          "id": "5.2/1/0",
+          "mode": "live",
+          "milliseconds": 1476
+        },
+        {
+          "id": "5.9/1/0",
+          "mode": "live",
+          "milliseconds": 1486
+        },
+        {
+          "id": "1.1/2/0",
+          "mode": "saved",
+          "milliseconds": 1453
+        },
+        {
+          "id": "6.4/3/0",
+          "mode": "live",
+          "milliseconds": 1512
+        },
+        {
+          "id": "1.6/2/0",
+          "mode": "live",
+          "milliseconds": 1636
+        }
+      ]
+    },
+    "portrait": {
+      "mode": "portrait",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 9.743,
+      "captures": 12,
+      "checked": 18,
+      "taps": 18,
+      "score": [
+        "Title",
+        "Trip3",
+        "Trip5"
+      ]
+    },
+    "matrix": {
+      "mode": "matrix",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 14.241,
+      "captures": 3,
+      "checked": 3,
+      "taps": 1,
+      "score": [
+        "Trip1",
+        "Trip2",
+        "Trip3",
+        "Trip4",
+        "Trip5",
+        "Trip6"
+      ],
+      "layouts": 17685
+    },
+    "stories": {
+      "mode": "stories",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 67.832,
+      "captures": 24,
+      "checked": 107,
+      "taps": 255,
+      "score": [
+        "Trip5"
+      ]
+    },
+    "index": {
+      "mode": "index",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 24.725,
+      "captures": 11,
+      "checked": 18,
+      "taps": 37,
+      "score": [
+        "Title",
+        "Trip1",
+        "Trip3",
+        "Trip6"
+      ],
+      "arrivals": {
+        "shown": 1,
+        "trips": [
+          {
+            "target": 233,
+            "frames": 23,
+            "seconds": 0.696
+          }
+        ]
+      }
+    },
+    "wind": {
+      "mode": "wind",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 45.106,
+      "captures": 15,
+      "checked": 14,
+      "taps": 35,
+      "score": [
+        "Trip2"
+      ],
+      "arrivals": {
+        "shown": 1,
+        "trips": [
+          {
+            "target": 319,
+            "frames": 24,
+            "seconds": 0.73
+          }
+        ]
+      }
+    },
+    "philosophy": {
+      "mode": "philosophy",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 53.316,
+      "captures": 33,
+      "checked": 42,
+      "taps": 75,
+      "score": [
+        "Title",
+        "Trip4",
+        "Trip6"
+      ],
+      "arrivals": {
+        "shown": 3,
+        "trips": [
+          {
+            "target": 319,
+            "frames": 24,
+            "seconds": 0.727
+          },
+          {
+            "target": 15,
+            "frames": 14,
+            "seconds": 0.397
+          },
+          {
+            "target": 319,
+            "frames": 18,
+            "seconds": 0.533
+          }
+        ]
+      },
+      "form": 5
+    },
+    "economics": {
+      "mode": "economics",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 53.704,
+      "captures": 33,
+      "checked": 42,
+      "taps": 75,
+      "score": [
+        "Title",
+        "Trip2",
+        "Trip5"
+      ],
+      "arrivals": {
+        "shown": 3,
+        "trips": [
+          {
+            "target": 232,
+            "frames": 23,
+            "seconds": 0.699
+          },
+          {
+            "target": 320,
+            "frames": 22,
+            "seconds": 0.666
+          },
+          {
+            "target": 232,
+            "frames": 21,
+            "seconds": 0.633
+          }
+        ]
+      },
+      "form": 4
+    },
+    "landmarks": {
+      "mode": "landmarks",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 119.682,
+      "captures": 111,
+      "checked": 52,
+      "taps": 344,
+      "score": [
+        "Trip2",
+        "Trip6"
+      ],
+      "arrivals": {
+        "shown": 14,
+        "trips": [
+          {
+            "target": 0,
+            "frames": 24,
+            "seconds": 0.73
+          },
+          {
+            "target": 15,
+            "frames": 6,
+            "seconds": 0.146
+          },
+          {
+            "target": 23,
+            "frames": 6,
+            "seconds": 0.15
+          },
+          {
+            "target": 71,
+            "frames": 21,
+            "seconds": 0.632
+          },
+          {
+            "target": 111,
+            "frames": 21,
+            "seconds": 0.631
+          },
+          {
+            "target": 135,
+            "frames": 14,
+            "seconds": 0.399
+          },
+          {
+            "target": 143,
+            "frames": 6,
+            "seconds": 0.136
+          },
+          {
+            "target": 159,
+            "frames": 10,
+            "seconds": 0.283
+          },
+          {
+            "target": 199,
+            "frames": 20,
+            "seconds": 0.598
+          },
+          {
+            "target": 239,
+            "frames": 21,
+            "seconds": 0.632
+          },
+          {
+            "target": 279,
+            "frames": 20,
+            "seconds": 0.607
+          },
+          {
+            "target": 319,
+            "frames": 22,
+            "seconds": 0.665
+          },
+          {
+            "target": 327,
+            "frames": 6,
+            "seconds": 0.148
+          },
+          {
+            "target": 335,
+            "frames": 7,
+            "seconds": 0.153
+          }
+        ],
+        "frames": 190,
+        "peakMs": 47.307,
+        "p95Ms": 35.458
+      },
+      "performance": {
+        "frames": 6973,
+        "seconds": 119.67,
+        "meanFps": 58.27,
+        "p50ms": 16.69,
+        "p95ms": 17.43,
+        "p99ms": 33.54,
+        "worstMs": 163.57,
+        "framesOver100ms": 1,
+        "unityMiB": 261.73,
+        "managedMiB": 13.35,
+        "regions": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "2.10",
+          "2.11",
+          "2.2",
+          "2.7",
+          "3.2",
+          "4.2",
+          "5.2",
+          "5.7",
+          "6.3",
+          "6.4",
+          "6.5",
+          "math"
+        ],
+        "music": [
+          0,
+          2,
+          6
+        ]
+      }
+    },
+    "bridges": {
+      "mode": "bridges",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 50.79,
+      "captures": 11,
+      "checked": 20,
+      "taps": 2,
+      "score": [
+        "Trip3"
+      ],
+      "arrivals": {
+        "shown": 1,
+        "trips": [
+          {
+            "target": 0,
+            "frames": 24,
+            "seconds": 0.73
+          }
+        ],
+        "frames": 23,
+        "peakMs": 40.196,
+        "p95Ms": 35.691
+      },
+      "performance": {
+        "frames": 3000,
+        "seconds": 50.78,
+        "meanFps": 59.08,
+        "p50ms": 16.69,
+        "p95ms": 17.26,
+        "p99ms": 21.03,
+        "worstMs": 189.6,
+        "framesOver100ms": 1,
+        "unityMiB": 246.61,
+        "managedMiB": 12.51,
+        "regions": [
+          "1.1",
+          "1.2",
+          "6.5"
+        ],
+        "music": [
+          0,
+          3
+        ]
+      },
+      "edges": {
+        "bridges": 8,
+        "maxMs": 21.341,
+        "medianMs": 20.244,
+        "p95Ms": 21.341,
+        "over100ms": 0,
+        "destination": "1.2",
+        "prepared": 8,
+        "late": 0,
+        "resumed": 5,
+        "peakSliceMs": 5.797
+      }
+    },
+    "regression": {
+      "mode": "regression",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 57.574,
+      "captures": 26,
+      "checked": 85,
+      "taps": 96,
+      "score": [
+        "Title",
+        "Trip1",
+        "Trip4",
+        "Trip5"
+      ]
+    }
+  },
+  "cycleOff": {
+    "frames": 35912,
+    "seconds": 601.72,
+    "meanFps": 59.68,
+    "p50ms": 16.68,
+    "p95ms": 17.21,
+    "p99ms": 17.63,
+    "worstMs": 181.97,
+    "framesOver100ms": 1,
+    "unityMiB": 214.05,
+    "managedMiB": 5.46,
+    "regions": [
+      "math"
+    ],
+    "music": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "loops": 20,
+    "replyCapacityAtReturn": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "capacityAfterCancel": 0,
+    "silentFramesAfter3s": 0,
+    "byPageAfter3s": {
+      "Map": {
+        "n": 3192,
+        "p50": 16.6862,
+        "p95": 17.2144,
+        "peak": 43.142,
+        "meanFps": 59.69,
+        "overBudget": 1
+      },
+      "Field": {
+        "n": 32553,
+        "p50": 16.6837,
+        "p95": 17.2053,
+        "peak": 30.689,
+        "meanFps": 59.7,
+        "overBudget": 0
+      }
+    },
+    "rssMiB": {
+      "peak": 397.5,
+      "final": 396.9,
+      "helper": 0.0,
+      "totalPeak": 397.5,
+      "activeSamples": 0
+    },
+    "hostSamples": 120,
+    "thermal": {
+      "nominal": 120
+    },
+    "returnMiB": {
+      "unity": [
+        213.6,
+        213.6,
+        213.7
+      ],
+      "managed": [
+        5.2,
+        5.0,
+        5.3
+      ]
+    }
+  },
+  "cycleOn": {
+    "frames": 35918,
+    "seconds": 601.7,
+    "meanFps": 59.69,
+    "p50ms": 16.68,
+    "p95ms": 17.21,
+    "p99ms": 17.63,
+    "worstMs": 164.91,
+    "framesOver100ms": 1,
+    "unityMiB": 210.24,
+    "managedMiB": 6.73,
+    "regions": [
+      "math"
+    ],
+    "music": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "loops": 20,
+    "replyCapacityAtReturn": [
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536,
+      65536
+    ],
+    "capacityAfterCancel": 0,
+    "silentFramesAfter3s": 0,
+    "byPageAfter3s": {
+      "Map": {
+        "n": 3192,
+        "p50": 16.686549999999997,
+        "p95": 17.2524,
+        "peak": 22.0775,
+        "meanFps": 59.71,
+        "overBudget": 0
+      },
+      "Field": {
+        "n": 29231,
+        "p50": 16.6827,
+        "p95": 17.1875,
+        "peak": 43.4247,
+        "meanFps": 59.72,
+        "overBudget": 2
+      },
+      "Inquiry": {
+        "n": 3326,
+        "p50": 16.686549999999997,
+        "p95": 17.3168,
+        "peak": 31.8746,
+        "meanFps": 59.64,
+        "overBudget": 0
+      }
+    },
+    "rssMiB": {
+      "peak": 410.0,
+      "final": 409.7,
+      "helper": 3440.9,
+      "totalPeak": 3849.4,
+      "activeSamples": 118
+    },
+    "hostSamples": 120,
+    "thermal": {
+      "nominal": 120
+    },
+    "returnMiB": {
+      "unity": [
+        209.9,
+        210.0,
+        210.0
+      ],
+      "managed": [
+        5.3,
+        6.1,
+        5.7
+      ]
+    }
+  },
+  "waterwheel": {
+    "demo": {
+      "resolution": [
+        1194,
+        834
+      ],
+      "screens": 17,
+      "stages": 7,
+      "forced": false
+    },
+    "saved": {
+      "resolution": [
+        896,
+        630
+      ],
+      "screens": 13,
+      "stages": 0,
+      "forced": true
+    },
+    "demoMovie": {
+      "resolution": [
+        1194,
+        834
+      ],
+      "screens": 17,
+      "stages": 7,
+      "forced": false
+    },
+    "demoWide": {
+      "resolution": [
+        1280,
+        800
+      ],
+      "screens": 17,
+      "stages": 7,
+      "forced": false
+    },
+    "savedWide": {
+      "resolution": [
+        1280,
+        800
+      ],
+      "screens": 13,
+      "stages": 0,
+      "forced": true
+    },
+    "demoCompact": {
+      "resolution": [
+        896,
+        630
+      ],
+      "screens": 17,
+      "stages": 7,
+      "forced": false
+    }
+  },
+  "copies": {
+    "absent": {
+      "resolution": [
+        896,
+        630
+      ],
+      "screens": 13,
+      "stages": 0,
+      "forced": false
+    },
+    "changedForDamagedIndex": [
+      "MacOS/WorldTree",
+      "Resources/Inquiry/search.npz",
+      "_CodeSignature/CodeResources"
+    ],
+    "keywordRecovery": true
+  },
+  "latency": {
+    "see": {
+      "initialMs": {
+        "n": 6,
+        "p50": 1654.0,
+        "p95": 2426,
+        "peak": 2426
+      },
+      "repeatMs": {
+        "n": 60,
+        "p50": 464.5,
+        "p95": 891,
+        "peak": 905
+      },
+      "timeoutMs": 19000
+    },
+    "lookup": {
+      "initialMs": {
+        "n": 6,
+        "p50": 602.0,
+        "p95": 651,
+        "peak": 651
+      },
+      "repeatMs": {
+        "n": 60,
+        "p50": 20.5,
+        "p95": 79,
+        "peak": 90
+      },
+      "timeoutMs": 4000
+    },
+    "reasons": {
+      "initialMs": {
+        "n": 6,
+        "p50": 746.0,
+        "p95": 983,
+        "peak": 983
+      },
+      "repeatMs": {
+        "n": 60,
+        "p50": 800.0,
+        "p95": 3164,
+        "peak": 3385
+      },
+      "timeoutMs": 13000
+    },
+    "offer": {
+      "initialMs": {
+        "n": 5,
+        "p50": 303,
+        "p95": 367,
+        "peak": 367
+      },
+      "repeatMs": {
+        "n": 41,
+        "p50": 173,
+        "p95": 300,
+        "peak": 367
+      },
+      "timeoutMs": 13000
+    },
+    "compare": {
+      "initialMs": {
+        "n": 5,
+        "p50": 372,
+        "p95": 394,
+        "peak": 394
+      },
+      "repeatMs": {
+        "n": 41,
+        "p50": 262,
+        "p95": 466,
+        "peak": 577
+      },
+      "timeoutMs": 13000
+    },
+    "explain": {
+      "initialMs": {
+        "n": 5,
+        "p50": 391,
+        "p95": 584,
+        "peak": 584
+      },
+      "repeatMs": {
+        "n": 41,
+        "p50": 339,
+        "p95": 641,
+        "peak": 682
+      },
+      "timeoutMs": 13000
+    },
+    "teach": {
+      "initialMs": {
+        "n": 5,
+        "p50": 655,
+        "p95": 3614,
+        "peak": 3614
+      },
+      "repeatMs": {
+        "n": 41,
+        "p50": 1929,
+        "p95": 4037,
+        "peak": 4116
+      },
+      "timeoutMs": 13000
+    }
+  },
+  "vision": {
+    "positive": {
+      "n": 84,
+      "clipTop1": 40,
+      "candidate": 84,
+      "confirmedObject": 84,
+      "accepted": 84,
+      "visualTokens": 89,
+      "withVLM": 84,
+      "invalidVisibleClaim": 0
+    },
+    "background": {
+      "n": 42,
+      "clipTop1": 0,
+      "candidate": 42,
+      "confirmedObject": 42,
+      "accepted": 42,
+      "visualTokens": 0,
+      "withVLM": 0,
+      "invalidVisibleClaim": 0
+    }
+  },
+  "valley": {
+    "positive": {
+      "n": 20,
+      "clipTop1": 20,
+      "candidate": 20,
+      "confirmedObject": 20,
+      "accepted": 20,
+      "visualTokens": 20,
+      "withVLM": 20,
+      "invalidVisibleClaim": 0
+    },
+    "background": {
+      "n": 10,
+      "clipTop1": 10,
+      "candidate": 10,
+      "confirmedObject": 10,
+      "accepted": 10,
+      "visualTokens": 0,
+      "withVLM": 0,
+      "invalidVisibleClaim": 0
+    },
+    "occluded": {
+      "n": 2,
+      "clipTop1": 0,
+      "candidate": 1,
+      "confirmedObject": 2,
+      "accepted": 2,
+      "visualTokens": 2,
+      "withVLM": 1,
+      "invalidVisibleClaim": 0
+    }
+  },
+  "music": {
+    "order": [
+      "Title",
+      "Trip6",
+      "Trip5",
+      "Trip3",
+      "Trip1",
+      "Trip2",
+      "Trip4",
+      "Trip3",
+      "Title"
+    ],
+    "seconds": 672.29,
+    "frames": 40132,
+    "bothStoppedFrames": 0,
+    "maxBothStopped": 0.0,
+    "changes": [
+      {
+        "track": "Trip6",
+        "next": "Trip5",
+        "at": 57.755,
+        "beforeEnd": 2.256
+      },
+      {
+        "track": "Trip5",
+        "next": "Trip3",
+        "at": 156.757,
+        "beforeEnd": 2.228
+      },
+      {
+        "track": "Trip3",
+        "next": "Trip1",
+        "at": 288.463,
+        "beforeEnd": 2.164
+      },
+      {
+        "track": "Trip1",
+        "next": "Trip2",
+        "at": 448.165,
+        "beforeEnd": 2.148
+      },
+      {
+        "track": "Trip2",
+        "next": "Trip4",
+        "at": 578.562,
+        "beforeEnd": 2.203
+      },
+      {
+        "track": "Trip4",
+        "next": "Trip3",
+        "at": 663.017,
+        "beforeEnd": 2.205
+      }
+    ],
+    "rms": [
+      0.015714,
+      0.000923,
+      0.018348,
+      0.017778,
+      0.023399,
+      0.014624,
+      0.016061,
+      0.01786,
+      0.014331
+    ],
+    "rendered": {
+      "screenMinimum": 0.9996,
+      "transitions": 8,
+      "floorDbFS": -86.75,
+      "windows": 1692
+    },
+    "homeLoops": {
+      "clipSec": 115.77,
+      "intervals": [
+        113.653,
+        113.522
+      ],
+      "titleStarts": [
+        1.234,
+        114.887,
+        228.409
+      ],
+      "timer": "host monotonic log observation, 0.1 second polling",
+      "quit": "quit"
+    },
+    "correlation": {
+      "n": 9,
+      "p50": 0.999734,
+      "p95": 0.99997,
+      "peak": 0.99997
+    },
+    "inputCenters": {
+      "n": 7,
+      "p50": 1.0,
+      "p95": 1.0,
+      "peak": 1.0
+    },
+    "bands": {
+      "n": 9,
+      "p50": 0.998072,
+      "p95": 0.998817,
+      "peak": 0.998817
+    },
+    "trek": {
+      "frames": 64546,
+      "stopped": 0,
+      "fieldFrames": {
+        "1.1": {
+          "1": 1393,
+          "5": 179
+        },
+        "1.2": {
+          "1": 1531
+        },
+        "1.3": {
+          "1": 1532
+        },
+        "1.4": {
+          "1": 1530
+        },
+        "1.5": {
+          "1": 1531
+        },
+        "1.6": {
+          "1": 1533
+        },
+        "1.7": {
+          "1": 404,
+          "2": 1128
+        },
+        "2.1": {
+          "2": 1533
+        },
+        "2.2": {
+          "2": 1533
+        },
+        "2.3": {
+          "2": 1532
+        },
+        "2.4": {
+          "2": 1533
+        },
+        "2.5": {
+          "2": 526,
+          "3": 1006
+        },
+        "2.6": {
+          "3": 1533
+        },
+        "2.7": {
+          "3": 1533
+        },
+        "2.8": {
+          "3": 1531
+        },
+        "2.9": {
+          "3": 1531
+        },
+        "2.10": {
+          "3": 723,
+          "5": 809
+        },
+        "2.11": {
+          "5": 1532
+        },
+        "3.1": {
+          "5": 1533
+        },
+        "3.2": {
+          "5": 1533
+        },
+        "3.3": {
+          "5": 502,
+          "6": 1030
+        },
+        "3.4": {
+          "6": 1533
+        },
+        "3.5": {
+          "6": 638,
+          "4": 893
+        },
+        "4.1": {
+          "4": 1531
+        },
+        "4.2": {
+          "4": 1533
+        },
+        "4.3": {
+          "4": 1083,
+          "3": 450
+        },
+        "4.4": {
+          "3": 1532
+        },
+        "4.5": {
+          "3": 1531
+        },
+        "5.1": {
+          "3": 1533
+        },
+        "5.2": {
+          "3": 1533
+        },
+        "5.3": {
+          "3": 1278,
+          "6": 255
+        },
+        "5.4": {
+          "6": 1531
+        },
+        "5.5": {
+          "6": 1414,
+          "2": 118
+        },
+        "5.6": {
+          "2": 1532
+        },
+        "5.7": {
+          "2": 1532
+        },
+        "5.8": {
+          "2": 1530
+        },
+        "5.9": {
+          "2": 1530
+        },
+        "6.1": {
+          "2": 1532
+        },
+        "6.2": {
+          "2": 6,
+          "4": 1526
+        },
+        "6.3": {
+          "4": 1532
+        },
+        "6.4": {
+          "4": 1532
+        },
+        "6.5": {
+          "4": 449,
+          "5": 1084
+        }
+      },
+      "order": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        4,
+        3,
+        6,
+        2,
+        4,
+        5
+      ],
+      "changesBeforeEnd": [
+        2.218,
+        2.225,
+        2.245,
+        2.237,
+        2.253,
+        2.254,
+        2.232,
+        2.26,
+        2.232,
+        2.233
+      ],
+      "crossings": 42,
+      "sameTrackAtBoundary": 42,
+      "pictures": {
+        "1.1": {
+          "file": "peak-00.png",
+          "name": "数学",
+          "sha256": "8613f680bbd603b0172e7ce0a6b4123703f2f5547634de8cedeb3012b4829bc4"
+        },
+        "1.2": {
+          "file": "peak-01.png",
+          "name": "情報・計算機科学",
+          "sha256": "302866928e95467539e2a35d05d54241c803bcc09e5d5356920425c0d37f2027"
+        },
+        "1.3": {
+          "file": "peak-02.png",
+          "name": "物理科学",
+          "sha256": "ae58e20767f6f92ffe776f7c63d5cdc3e2a0df4585de4849203b64f9ed9f5f07"
+        },
+        "1.4": {
+          "file": "peak-03.png",
+          "name": "化学",
+          "sha256": "96775745b0c07aa95dd99bbdbc7687bdab6fa7c46617c6fe3e8a87a1e9362fbf"
+        },
+        "1.5": {
+          "file": "peak-04.png",
+          "name": "地球・環境科学",
+          "sha256": "d8f6072daac983a4def8782b19d406c0887d472ee3f443f58fcf726211083f27"
+        },
+        "1.6": {
+          "file": "peak-05.png",
+          "name": "生物科学",
+          "sha256": "d218e732c5087207c1cc37dbda09184f2da1d7a1b4c0c2943bbc7e6027869fd4"
+        },
+        "1.7": {
+          "file": "peak-06.png",
+          "name": "その他の自然科学",
+          "sha256": "b11321231aadb48b5157ee458eb530be3464a475a0a5857d61bcb736f6782006"
+        },
+        "2.1": {
+          "file": "peak-07.png",
+          "name": "土木工学",
+          "sha256": "71c7ec3282e116c57be1599324ec2b76b0a735c84a819b9b7b11974b5eed43ca"
+        },
+        "2.2": {
+          "file": "peak-08.png",
+          "name": "電気・電子・情報工学",
+          "sha256": "1fac81847b77cd1774d685709d565ea1696de9ae09f1969568dbbd200574381b"
+        },
+        "2.3": {
+          "file": "peak-09.png",
+          "name": "機械工学",
+          "sha256": "76838604d87aba486fd2c1500b31b1c7db052e38169de1bd1c9b2a4c5876be3c"
+        },
+        "2.4": {
+          "file": "peak-10.png",
+          "name": "化学工学",
+          "sha256": "ce38aa211be6bd72bf19818d6f6326c0fed18e79e576f6ec861417ecea1ff502"
+        },
+        "2.5": {
+          "file": "peak-11.png",
+          "name": "材料工学",
+          "sha256": "08bfd12f098a922c8b365368079270915172c302aa005a0677644f8ceef7812b"
+        },
+        "2.6": {
+          "file": "peak-12.png",
+          "name": "医工学",
+          "sha256": "0e99616632b0d5914eebb6abebed7d09e142b20e357f616875bbfcd4f3bb9b87"
+        },
+        "2.7": {
+          "file": "peak-13.png",
+          "name": "環境工学",
+          "sha256": "95c3d92686c253fcd359e71b88a25742e2f0e5eaff159d4078d5c16e33c2b2e4"
+        },
+        "2.8": {
+          "file": "peak-14.png",
+          "name": "環境バイオ技術",
+          "sha256": "faac3936037c158035adbb2fec398dfaa55bc9927d3ad28f6eb5a86a5f9e1ae0"
+        },
+        "2.9": {
+          "file": "peak-15.png",
+          "name": "産業バイオ技術",
+          "sha256": "ec27d4338e8ebf551f2cf3c4568a5bae1b22f5331b3d24f0fe26d136db8ef2d7"
+        },
+        "2.10": {
+          "file": "peak-16.png",
+          "name": "ナノテクノロジー",
+          "sha256": "350f5c3b0d969056ee6823e2a2ab125cf94064e3377584bcebbbc5d1a6db69a3"
+        },
+        "2.11": {
+          "file": "peak-17.png",
+          "name": "その他の工学・技術",
+          "sha256": "23112cea2d304a0c750f4420f01fb6cc14fab720f9b98d9a7176fda9cabdbbe6"
+        },
+        "3.1": {
+          "file": "peak-18.png",
+          "name": "基礎医学",
+          "sha256": "b3eb33ba3f3acb40d66d12d17cfefaabea2a1fc4d75164fe915ff3acd3fe1e96"
+        },
+        "3.2": {
+          "file": "peak-19.png",
+          "name": "臨床医学",
+          "sha256": "c7c73c129c64d9b7f20d3f345eee99332e050ab30898c6349e2c22ee02429d26"
+        },
+        "3.3": {
+          "file": "peak-20.png",
+          "name": "健康科学",
+          "sha256": "a73a0b030f71c350a730e44f1b600dffe5df0125d6d0e129a06ba077582b6280"
+        },
+        "3.4": {
+          "file": "peak-21.png",
+          "name": "医療バイオ技術",
+          "sha256": "bd5af739a7d3787ba94083498bbdb20edcdfd5943a726547aeb02d0fbb028606"
+        },
+        "3.5": {
+          "file": "peak-22.png",
+          "name": "その他の医学",
+          "sha256": "82073be9a8e734e332b97d20f3d1685325b25d8d750eb24f7e73dfbbfd89c75e"
+        },
+        "4.1": {
+          "file": "peak-23.png",
+          "name": "農学・林学・水産学",
+          "sha256": "7af48f0d10d2311200120fa64d71d1b999854b367583966ffa67c85dfcb23d9a"
+        },
+        "4.2": {
+          "file": "peak-24.png",
+          "name": "畜産・酪農科学",
+          "sha256": "aa01ff4f2f8d477a1a39f8f066bce2a457c905585df7bd3dd87402b42a839893"
+        },
+        "4.3": {
+          "file": "peak-25.png",
+          "name": "獣医学",
+          "sha256": "7a5bc663b9ff4f632200a84fdbedaa653735a8a7bfdf50f92f235254c23c24ba"
+        },
+        "4.4": {
+          "file": "peak-26.png",
+          "name": "農業バイオ技術",
+          "sha256": "e04ccedc19cfeec57c882ca84d6af0f1f7af69a5e56f0c62ef2bcf7a90c73f6c"
+        },
+        "4.5": {
+          "file": "peak-27.png",
+          "name": "その他の農学",
+          "sha256": "ce6d2372063b83e5f9aeadaa0dcf1af4a22eb7171384a6d5e2d1b3b0bf66c8f9"
+        },
+        "5.1": {
+          "file": "peak-28.png",
+          "name": "心理学・認知科学",
+          "sha256": "6cd0c6c79436b037d6501ea4b755589d4884a6097a3bab8f272e528cf00d7d7e"
+        },
+        "5.2": {
+          "file": "peak-29.png",
+          "name": "経済学・経営学",
+          "sha256": "911b5fa550fa718df497695f126e738b1a02723dafa21ab47fc4f5cf35abf1e7"
+        },
+        "5.3": {
+          "file": "peak-30.png",
+          "name": "教育学",
+          "sha256": "b5bae42782166aa587cfeb274975576c7bc78eb53a7537e1628affb8c844926b"
+        },
+        "5.4": {
+          "file": "peak-31.png",
+          "name": "社会学",
+          "sha256": "b1e6f6658cd8b9a08a464b11007988659654b2e8868afaa73d7f22858c4bbd9e"
+        },
+        "5.5": {
+          "file": "peak-32.png",
+          "name": "法学",
+          "sha256": "0e35081dd5550cc9c528e8639b4e546b2ea1216f81f1eb16f33ace9618b08b5d"
+        },
+        "5.6": {
+          "file": "peak-33.png",
+          "name": "政治学",
+          "sha256": "c4e0095c3fabf8c4a818b8e4288db90cd88ce453288ac754e8a85eb6648f31b2"
+        },
+        "5.7": {
+          "file": "peak-34.png",
+          "name": "社会・経済地理学",
+          "sha256": "fe8f7b8b200347ca9c1f390f37e0e76a73b8bd7d137bc75c32e9f96cc25e3d2e"
+        },
+        "5.8": {
+          "file": "peak-35.png",
+          "name": "メディア・伝達研究",
+          "sha256": "f333f3c5b2fc897f0a90f21c019f5489c2405c012be03c51df3efba7882bfd93"
+        },
+        "5.9": {
+          "file": "peak-36.png",
+          "name": "その他の社会科学",
+          "sha256": "f6fd6cdb948f3a12ff8c98ce44cf616f1cbb3a234abb87c3c9e5e23d3422b7ae"
+        },
+        "6.1": {
+          "file": "peak-37.png",
+          "name": "歴史学・考古学",
+          "sha256": "fb2c85e1a78b24d20b1c85d619015a17a64c36cfe493f290537d17bb2ca5ba34"
+        },
+        "6.2": {
+          "file": "peak-38.png",
+          "name": "言語学・文学",
+          "sha256": "75a4960ec09f2d955d1087092ddcf4933a20985ebc24ac932e7fb76bae5401b2"
+        },
+        "6.3": {
+          "file": "peak-39.png",
+          "name": "哲学・倫理学・宗教学",
+          "sha256": "470ed0d13a0a4fe25df9ca8c24c6927d1109487392c188db3815cfb13db98b34"
+        },
+        "6.4": {
+          "file": "peak-40.png",
+          "name": "芸術",
+          "sha256": "dfd457c82e8027ebe2e0274337a738c4dd345d36789c551daa7741b57a5d1660"
+        },
+        "6.5": {
+          "file": "peak-41.png",
+          "name": "その他の人文学",
+          "sha256": "e4db912a8615c75fb54efb97a63b5f28b63bb3c1dead49b3a5aa5a9e8e0edaed"
+        }
+      },
+      "ledger": "fb62b2177eb929d45e183c6e8ff8813483597c8c1c7dac60bb226fdca223cd9a"
+    },
+    "sessions": {
+      "sessions": 46,
+      "first": {
+        "Trip3": 8,
+        "Trip6": 10,
+        "Trip5": 9,
+        "Trip2": 8,
+        "Trip4": 7,
+        "Trip1": 4
+      },
+      "starts": 129,
+      "fullBags": 8,
+      "observed": {
+        "bridges": {
+          "tracks": [
+            "Trip3"
+          ],
+          "log": "a3a33ad9d7ce4b2504d122c404d892a3d1f34fbe949eda703e4d6294aad95c80"
+        },
+        "demo": {
+          "tracks": [
+            "Trip6"
+          ],
+          "log": "6d8b50ead8b0ba4c7a71179188cd6960953466caf2b30b70176ab5872fd1f080"
+        },
+        "demoCompact": {
+          "tracks": [
+            "Trip5"
+          ],
+          "log": "40968acffb90f3dbf6f9357505716212a2275a6276ef4558fcf9fed08dadab99"
+        },
+        "demoMovie": {
+          "tracks": [
+            "Trip3"
+          ],
+          "log": "5d0a26c5c60901f152ab2d9e5a5a9c318e87eb7d94a41fa96bcc9cdd716408e2"
+        },
+        "demoWide": {
+          "tracks": [
+            "Trip6"
+          ],
+          "log": "090cdb74129929f14e928075437fcb268a2fde21b2cad4caed63a23e7b9b6a9e"
+        },
+        "economics": {
+          "tracks": [
+            "Trip2",
+            "Trip5"
+          ],
+          "log": "825e4b2bb9c32faa0efedfbb44d620aa778d9fd38dd02df239180d870a492012"
+        },
+        "except01": {
+          "tracks": [
+            "Trip3",
+            "Trip1"
+          ],
+          "log": "ef1ba4cc0dafcd89e1339e4d642f658decf8392dab7bd24f1b7fe509e61626c3"
+        },
+        "except04": {
+          "tracks": [
+            "Trip6",
+            "Trip1"
+          ],
+          "log": "8e870e07ef632d8d28c6a2ff2c68672b88df9b9d0fb5c2dd9a7226c34417286b"
+        },
+        "except11": {
+          "tracks": [
+            "Trip4",
+            "Trip1"
+          ],
+          "log": "8f977ca689ef13cc879cd9781716fbd4cec1d866e56c4085e0aede6f1138655f"
+        },
+        "except18": {
+          "tracks": [
+            "Trip3",
+            "Trip2"
+          ],
+          "log": "c2cd6f958a879a6b566cd9896caed3e860f7381f30442efab80ae67d72660af6"
+        },
+        "index": {
+          "tracks": [
+            "Trip6",
+            "Trip3",
+            "Trip1"
+          ],
+          "log": "82c0ff18bc44a20812c5a07b2809240a96f89172dd43b9a8f9ca5d2ba57d292a"
+        },
+        "inqBridge": {
+          "tracks": [
+            "Trip5"
+          ],
+          "log": "3765dea08c07e1eec255927d3beacc61038ff44f6c25f69f671a24994f6f17f4"
+        },
+        "inqCycleOff": {
+          "tracks": [
+            "Trip4",
+            "Trip3",
+            "Trip2",
+            "Trip1",
+            "Trip5"
+          ],
+          "log": "8bc3269ed628945db09817866339ea9ee3b078506369d91cdaa77415e58529e4"
+        },
+        "inqCycleOn": {
+          "tracks": [
+            "Trip3",
+            "Trip4",
+            "Trip6",
+            "Trip2",
+            "Trip1",
+            "Trip5"
+          ],
+          "log": "c3b197522b73f3a5d313ceabb8fa8864db5fa67908ccb6bad06f10e3d90b602a"
+        },
+        "inqDials": {
+          "tracks": [
+            "Trip2"
+          ],
+          "log": "bf16ded8788916218cb1adaceadae018442036f317c2ec93e5fda8621e8bcebf"
+        },
+        "inqInterrupt": {
+          "tracks": [
+            "Trip2"
+          ],
+          "log": "cabaa7fa853f45137d6f54b49521a687f3af30f56d0a5eb531bd9a4144d89b17"
+        },
+        "inqMusic": {
+          "tracks": [
+            "Trip5",
+            "Trip2",
+            "Trip1",
+            "Trip6",
+            "Trip3",
+            "Trip4",
+            "Trip6"
+          ],
+          "log": "d5c226646269b8b1d3a2884b5dc6468e7977ce3fcb2f32ea349af5628503a71b"
+        },
+        "inqMusicFull": {
+          "tracks": [
+            "Trip6",
+            "Trip5",
+            "Trip3",
+            "Trip1",
+            "Trip2",
+            "Trip4",
+            "Trip3"
+          ],
+          "log": "836b7eaecfd19fb718588da40107691fc9e7faf394dbd4e633baa117b31fee19"
+        },
+        "inqSwitch": {
+          "tracks": [
+            "Trip3",
+            "Trip6"
+          ],
+          "log": "1df36c0fdb42f6d17ef5f97db286eaceec1c96eafc9a1ad0af758d055ca6627b"
+        },
+        "interrupt": {
+          "tracks": [
+            "Trip4",
+            "Trip1"
+          ],
+          "log": "05179fe6ae41bd04c7a1ba947de4a1b9a1dc52843b89784089f2808c136b66f7"
+        },
+        "landmarks": {
+          "tracks": [
+            "Trip6",
+            "Trip2"
+          ],
+          "log": "14e8d1d374fda903ab4d900c64b5e0d25e59cd4d4a6fe707a6fa10926eaaf4f3"
+        },
+        "live": {
+          "tracks": [
+            "Trip6",
+            "Trip5",
+            "Trip4",
+            "Trip3",
+            "Trip1",
+            "Trip2",
+            "Trip3",
+            "Trip4",
+            "Trip2"
+          ],
+          "log": "3ee25f4ca1f80ac028f6fdab04cef2487253e6ad61345e4fe2e0f639f04bd6df"
+        },
+        "manual": {
+          "tracks": [
+            "Trip2",
+            "Trip4",
+            "Trip1"
+          ],
+          "log": "abd2e8d739352379f043542d12a955382ab19ecc419297200afbf7f24df075f2"
+        },
+        "matrix": {
+          "tracks": [
+            "Trip3",
+            "Trip2",
+            "Trip5",
+            "Trip4",
+            "Trip6",
+            "Trip1",
+            "Trip2",
+            "Trip4",
+            "Trip3",
+            "Trip6",
+            "Trip5",
+            "Trip1",
+            "Trip4",
+            "Trip1",
+            "Trip3",
+            "Trip6",
+            "Trip5",
+            "Trip2"
+          ],
+          "log": "e3445ce89bf7d0415ca6438b2315f675ee10eda58a71e1cb98c0f657ffa5539b"
+        },
+        "none": {
+          "tracks": [
+            "Trip4"
+          ],
+          "log": "8352b247f8eafd881d50c893a7584291741f47a12dc6281fe137cf974d676888"
+        },
+        "off": {
+          "tracks": [
+            "Trip2",
+            "Trip4"
+          ],
+          "log": "d21a086ebab5a7f706a9824e5db237f9d8e0c593af0bcdcc6bce5dccc683db0b"
+        },
+        "offline2": {
+          "tracks": [
+            "Trip4",
+            "Trip1"
+          ],
+          "log": "159ff79561974b15b204a9abc3f949b1642209c0e89aaa23968bc520ecb80cc3"
+        },
+        "only01": {
+          "tracks": [
+            "Trip5",
+            "Trip3"
+          ],
+          "log": "e4a2ae2f92d9b17ff90409b4f04243c5a71c64b3b53d25db72b0831785e368fe"
+        },
+        "only04": {
+          "tracks": [
+            "Trip3",
+            "Trip5"
+          ],
+          "log": "5c689a365f2eb9e962b1ff5ea6eab155aeed9b888328241e1cb9934858042884"
+        },
+        "only11": {
+          "tracks": [
+            "Trip1",
+            "Trip5"
+          ],
+          "log": "137e3f18651cff9d16c4498e7b7759024883dd38d4f4b9ecfd7603e96a0a7fa2"
+        },
+        "only18": {
+          "tracks": [
+            "Trip6",
+            "Trip1"
+          ],
+          "log": "b02af61d58c0400c50554dad6d7d04a6c2c628e734036e81cfe903f72fcca84d"
+        },
+        "philosophy": {
+          "tracks": [
+            "Trip6",
+            "Trip4"
+          ],
+          "log": "c6b9d36748d6241243a4a0555a74ec249e4abdddda4e4bad24dfb72c63e66860"
+        },
+        "portrait": {
+          "tracks": [
+            "Trip5",
+            "Trip3"
+          ],
+          "log": "0eb6e3df2057cd0dde22d5ebe46b27673c093921e5a186bf87b0c61691456e83"
+        },
+        "regression": {
+          "tracks": [
+            "Trip5",
+            "Trip1",
+            "Trip4"
+          ],
+          "log": "b39cfc4311706123f66d1595fcb12492362f757e661a03c9a3bd2d68f119fca5"
+        },
+        "routes": {
+          "tracks": [
+            "Trip5",
+            "Trip3",
+            "Trip2",
+            "Trip1"
+          ],
+          "log": "90fcfa9d397107b9616d7a27a1110d28c6dab5226070e9df53c384e7922822ba"
+        },
+        "saved": {
+          "tracks": [
+            "Trip1"
+          ],
+          "log": "86bd4e5fcd95bcafccd1e0f08036a3ccd4c8da9f4c60823b2b8bdea357eb4946"
+        },
+        "savedWide": {
+          "tracks": [
+            "Trip2"
+          ],
+          "log": "577579bf73bece74765f1ffff57c0d2a07bdca67d363389028641fcf8ebff7d7"
+        },
+        "spirit": {
+          "tracks": [
+            "Trip4"
+          ],
+          "log": "83712eaa30c3435db3973b7c6575c8ae1a9a4ee5fdecd876566f3d0c1b67e835"
+        },
+        "spirit2": {
+          "tracks": [
+            "Trip5"
+          ],
+          "log": "dcc96ee6e5051ce6d5d456487126a3514719c13d25b971e652aa31b709a4fad5"
+        },
+        "spirit3": {
+          "tracks": [
+            "Trip6"
+          ],
+          "log": "bdd7e0d59ae52f27290a66ecf35749d6d196917df46b9a860a445636f454452d"
+        },
+        "stories": {
+          "tracks": [
+            "Trip5"
+          ],
+          "log": "83c1a07e67213234afc858e235e940eb2ea1d4639dfab1068aa62afcd72cf04b"
+        },
+        "trek": {
+          "tracks": [
+            "Trip1",
+            "Trip2",
+            "Trip3",
+            "Trip5",
+            "Trip6",
+            "Trip4",
+            "Trip3",
+            "Trip6",
+            "Trip2",
+            "Trip4",
+            "Trip5"
+          ],
+          "log": "5e6568bd61b64aad058b9ea32edc06404d3394270279ef4af725160546bc9cac"
+        },
+        "tutor": {
+          "tracks": [
+            "Trip1",
+            "Trip2"
+          ],
+          "log": "b75cc4bd973d69d170e8847b12b70ed9a3537a41f8ed5cb1ed201b7e371f4127"
+        },
+        "valley": {
+          "tracks": [
+            "Trip4"
+          ],
+          "log": "f739e6d8a94465b8c2327ba230a3e6cd67dc484ea808d93c9d044e182434c5e7"
+        },
+        "vision": {
+          "tracks": [
+            "Trip2",
+            "Trip1"
+          ],
+          "log": "63a6b2e9a9588188379e4728ff25dbd6af02f79880e0ab49e097e817674980a7"
+        },
+        "wind": {
+          "tracks": [
+            "Trip2"
+          ],
+          "log": "3f91747d4cf53435e65940c98368cd7d7fd55149706d7e8da33262338eb3a909"
+        }
+      }
+    }
+  },
+  "isolated": [
+    "none",
+    "except04",
+    "except01",
+    "except18",
+    "except11",
+    "only04",
+    "only01",
+    "only18",
+    "only11"
+  ],
+  "additional": {
+    "interrupt": {
+      "mode": "interrupt",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 19.819,
+      "captures": 5,
+      "checked": 12,
+      "taps": 19,
+      "score": [
+        "Title",
+        "Trip1",
+        "Trip4"
+      ]
+    },
+    "spirit2": {
+      "mode": "spirit",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 34.074,
+      "captures": 9,
+      "checked": 29,
+      "taps": 85,
+      "score": [
+        "Trip5"
+      ],
+      "guardian": [
+        {
+          "id": "6.3/7/0",
+          "mode": "saved",
+          "milliseconds": 2898
+        },
+        {
+          "id": "5.2/1/0",
+          "mode": "live",
+          "milliseconds": 1529
+        },
+        {
+          "id": "5.9/1/0",
+          "mode": "live",
+          "milliseconds": 1475
+        },
+        {
+          "id": "1.1/2/0",
+          "mode": "saved",
+          "milliseconds": 1472
+        },
+        {
+          "id": "6.4/3/0",
+          "mode": "live",
+          "milliseconds": 1525
+        },
+        {
+          "id": "1.6/2/0",
+          "mode": "live",
+          "milliseconds": 1587
+        }
+      ]
+    },
+    "spirit3": {
+      "mode": "spirit",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 34.054,
+      "captures": 9,
+      "checked": 29,
+      "taps": 85,
+      "score": [
+        "Trip6"
+      ],
+      "guardian": [
+        {
+          "id": "6.3/7/0",
+          "mode": "saved",
+          "milliseconds": 2916
+        },
+        {
+          "id": "5.2/1/0",
+          "mode": "live",
+          "milliseconds": 1544
+        },
+        {
+          "id": "5.9/1/0",
+          "mode": "live",
+          "milliseconds": 1531
+        },
+        {
+          "id": "1.1/2/0",
+          "mode": "saved",
+          "milliseconds": 1439
+        },
+        {
+          "id": "6.4/3/0",
+          "mode": "live",
+          "milliseconds": 1556
+        },
+        {
+          "id": "1.6/2/0",
+          "mode": "live",
+          "milliseconds": 1504
+        }
+      ]
+    },
+    "trek": {
+      "mode": "trek",
+      "offlinePolicy": true,
+      "width": 1194,
+      "height": 834,
+      "duration": 1081.789,
+      "captures": 45,
+      "checked": 508,
+      "taps": 3,
+      "score": [
+        "Trip1",
+        "Trip2",
+        "Trip3",
+        "Trip4",
+        "Trip5",
+        "Trip6"
+      ],
+      "arrivals": {
+        "shown": 1,
+        "trips": [
+          {
+            "target": 0,
+            "frames": 24,
+            "seconds": 0.731
+          }
+        ],
+        "frames": 23,
+        "peakMs": 39.852,
+        "p95Ms": 35.403
+      },
+      "sites": 336,
+      "viewHeights": [
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0,
+        7,
+        0
+      ],
+      "edges": {
+        "bridges": 42,
+        "maxMs": 23.479,
+        "medianMs": 20.796,
+        "p95Ms": 22.239,
+        "over100ms": 0,
+        "destination": "4.2",
+        "prepared": 42,
+        "late": 0,
+        "resumed": 0,
+        "peakSliceMs": 7.343
+      },
+      "performance": {
+        "frames": 64546,
+        "seconds": 1081.78,
+        "meanFps": 59.67,
+        "p50ms": 16.69,
+        "p95ms": 17.23,
+        "p99ms": 17.67,
+        "worstMs": 161.18,
+        "framesOver100ms": 1,
+        "unityMiB": 253.13,
+        "managedMiB": 14.62,
+        "regions": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "1.5",
+          "1.6",
+          "1.7",
+          "2.1",
+          "2.10",
+          "2.11",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.5",
+          "2.6",
+          "2.7",
+          "2.8",
+          "2.9",
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4",
+          "3.5",
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "4.5",
+          "5.1",
+          "5.2",
+          "5.3",
+          "5.4",
+          "5.5",
+          "5.6",
+          "5.7",
+          "5.8",
+          "5.9",
+          "6.1",
+          "6.2",
+          "6.3",
+          "6.4",
+          "6.5"
+        ],
+        "music": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "guardian": {
+    "journeys": 3,
+    "accepted": [
+      4,
+      4,
+      4
+    ],
+    "rows": {
+      "6.3/7/0": [
+        "saved",
+        "saved",
+        "saved"
+      ],
+      "5.2/1/0": [
+        "live",
+        "live",
+        "live"
+      ],
+      "5.9/1/0": [
+        "live",
+        "live",
+        "live"
+      ],
+      "1.1/2/0": [
+        "saved",
+        "saved",
+        "saved"
+      ],
+      "6.4/3/0": [
+        "live",
+        "live",
+        "live"
+      ],
+      "1.6/2/0": [
+        "live",
+        "live",
+        "live"
+      ]
+    },
+    "probes": {
+      "main": {
+        "file": "guardian-main.jsonl",
+        "sha256": "83375369524e62b174f5bf81ad6305d6782973eb8d58004225a89d0b93d4eb53",
+        "calls": 6,
+        "eligible": 4,
+        "checks": {
+          "general-filter": 2,
+          "accepted": 4
+        }
+      },
+      "held": {
+        "file": "guardian-held.jsonl",
+        "sha256": "b42613f50479c6530bd4de36972a70c8e027d9937a5945e345438f6b429a1a8e",
+        "calls": 6,
+        "eligible": 1,
+        "checks": {
+          "clue-filter": 4,
+          "general-filter": 1,
+          "accepted": 1
+        }
+      },
+      "valley": {
+        "file": "guardian-valley.jsonl",
+        "sha256": "f6b7c51ced51b62f6583cb91232130b67d0fec71bbb33f8a1512ab7502648326",
+        "calls": 2,
+        "eligible": 2,
+        "checks": {
+          "accepted": 2
+        }
+      }
+    }
+  }
+}

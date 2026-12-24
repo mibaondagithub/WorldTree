@@ -1,0 +1,42 @@
+{
+  "code": "5.6",
+  "feature": "11",
+  "mode": "fallback",
+  "platform": "Mac",
+  "build": "iq-all42-05",
+  "status": "pass",
+  "cases": [
+    "5.6.entry.0",
+    "5.6.entry.1",
+    "5.6.entry.2",
+    "5.6.entry.3",
+    "5.6.entry.4",
+    "5.6.entry.5",
+    "5.6.entry.6",
+    "5.6.entry.7",
+    "5.6.manual.11",
+    "5.6.link",
+    "5.6.C"
+  ],
+  "sha": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "checks": {
+    "returnEight": true,
+    "journey": true,
+    "anchor": true,
+    "branch": true,
+    "transfer": true
+  },
+  "journey": [
+    "5.6",
+    "11",
+    "pass",
+    "cards",
+    "2",
+    "0"
+  ],
+  "stageCount": 0,
+  "sources": [
+    "Builds/Beta/iq-all42-05/Evidence/manual/receipt.json",
+    "Builds/Beta/iq-all42-05/Evidence/routes/receipt.json"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "base": "11ffae0187a5ba8370c8f953a71cf061bf571823",
+  "branch": "wt1217-ft6",
+  "head": "2af3aa477af6847390fd5b5f3cdc4f667cd84e8a",
+  "name": "ft6",
+  "outcome": "succeeded",
+  "ref": "task/inquiry-20261217A/ft6",
+  "task": "task_b329cf2c4e53",
+  "worker_done": "msg_c222a9134482"
+}

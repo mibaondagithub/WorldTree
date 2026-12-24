@@ -1,0 +1,42 @@
+<div id="school-space-jp" lang="ko">
+  <style>
+    #school-space-jp{display:grid;gap:10px;min-width:0}
+    #school-space-jp .jp-world{width:100%;height:clamp(348px,68vw,565px);touch-action:none;display:block}
+    #school-space-jp .jp-band{display:flex;flex-wrap:wrap;gap:6px 17px;align-items:center}
+    #school-space-jp .jp-band span{display:inline-flex;gap:5px;align-items:center}
+    #school-space-jp .jp-band b{display:inline-block;width:8px;height:8px;border-radius:50%}
+    #school-space-jp .jp-window{min-width:0;overflow-wrap:anywhere}
+    #school-space-jp .jp-fit{display:grid;grid-template-columns:minmax(0,1fr)}
+    #school-space-jp .jp-window [lang="ja"]{line-height:1.6}
+    #school-space-jp .jp-ring{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  </style>
+  <div class="viz-controls">
+    <label class="form-label">학교급 · 교과 · 탐구 경로<select class="form-select" id="jp-origin"><option>전체</option></select></label>
+    <label class="form-label">연결 범위<select class="form-select" id="jp-kind"><option value="0">전체</option><option value="1">과목 안</option><option value="2">같은 교과의 다른 과목 등</option><option value="3">같은 학교급의 다른 교과</option><option value="4">학교급 간</option></select></label>
+  </div>
+  <div class="jp-fit"><canvas class="jp-world cursor-interaction" role="img" aria-label="위쪽은 고등학교, 가운데는 중학교, 아래쪽은 초등학교인 3차원 교과 연결망"></canvas></div>
+  <div class="jp-band text-small" id="jp-palette"></div>
+  <div class="jp-ring">
+    <div class="viz-row">
+      <button class="btn" type="button" data-move="left" aria-label="왼쪽 회전">↶</button>
+      <button class="btn" type="button" data-move="right" aria-label="오른쪽 회전">↷</button>
+      <button class="btn" type="button" data-move="in" aria-label="확대">＋</button>
+      <button class="btn" type="button" data-move="out" aria-label="축소">−</button>
+      <button class="btn" type="button" data-move="home">전체 보기</button>
+    </div>
+    <label class="form-check"><input class="form-check-input" type="checkbox" id="jp-terms"><span class="form-check-label">공통어 후보</span></label>
+  </div>
+  <div class="jp-window" aria-live="polite">
+    <div class="jp-ring"><h3 id="jp-now">일본 초·중·고</h3><span class="text-muted text-small tabular-nums" id="jp-total">16,887개 항목</span></div>
+    <div class="text-small" id="jp-note"></div>
+  </div>
+  <div class="jp-fit" id="jp-choices" hidden><label class="form-label">연결된 항목<select class="form-select" id="jp-next"></select></label></div>
+  <span hidden data-packed>%%PACK%%</span>
+</div>
+<script>
+(async()=>{
+%%network.js%%
+%%space.js%%
+%%mini.js%%
+})().catch(error=>{document.getElementById('jp-total').textContent=String(error.message)});
+</script>

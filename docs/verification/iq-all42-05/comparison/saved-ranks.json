@@ -1,0 +1,1847 @@
+{
+  "build": "iq-all42-05",
+  "revision": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "observer": "ba6568b7b9a849c78a947503195ea8b3799e8a948b1931357009be345fdd2fde",
+  "assembly": "c683e731469682d97e66c92314246f3df49d29aa7bedc54460a059d8b97242c5",
+  "words": "4ffd1bc303e70ac4d2fab2c851f11f29e34d2746c14888800b49b0a505ae6d63",
+  "metrics": [
+    {
+      "test": "R01",
+      "id": "R01-01",
+      "kind": "term",
+      "target": "1.2/2",
+      "saved": [
+        "1.2/2"
+      ],
+      "semantic": [
+        "1.2/2",
+        "2.11/2",
+        "1.1/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-02",
+      "kind": "paraphrase",
+      "target": "2.3/1",
+      "saved": [
+        "2.3/1"
+      ],
+      "semantic": [
+        "2.3/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-03",
+      "kind": "term",
+      "target": "3.3/3",
+      "saved": [
+        "3.3/3"
+      ],
+      "semantic": [
+        "3.3/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-04",
+      "kind": "paraphrase",
+      "target": "4.2/1",
+      "saved": [
+        "4.2/1",
+        "4.2/2",
+        "5.3/2"
+      ],
+      "semantic": [
+        "4.2/1",
+        "4.2/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-05",
+      "kind": "term",
+      "target": "5.2/1",
+      "saved": [
+        "5.2/1",
+        "4.2/7"
+      ],
+      "semantic": [
+        "5.2/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-06",
+      "kind": "paraphrase",
+      "target": "6.5/4",
+      "saved": [
+        "6.5/4",
+        "4.4/3"
+      ],
+      "semantic": [
+        "6.5/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-07",
+      "kind": "none",
+      "target": "",
+      "saved": [],
+      "semantic": [],
+      "legacyHit": true,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-08",
+      "kind": "paraphrase",
+      "target": "1.3/1",
+      "saved": [
+        "2.3/6",
+        "1.3/1",
+        "2.3/7"
+      ],
+      "semantic": [
+        "1.3/1",
+        "5.1/1",
+        "3.1/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-09",
+      "kind": "term",
+      "target": "2.5/2",
+      "saved": [
+        "2.5/2"
+      ],
+      "semantic": [
+        "2.5/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-10",
+      "kind": "paraphrase",
+      "target": "3.1/1",
+      "saved": [
+        "3.1/2",
+        "3.1/1"
+      ],
+      "semantic": [
+        "3.1/2",
+        "3.1/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-11",
+      "kind": "term",
+      "target": "4.3/4",
+      "saved": [
+        "4.3/4"
+      ],
+      "semantic": [
+        "4.3/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-12",
+      "kind": "paraphrase",
+      "target": "5.6/2",
+      "saved": [
+        "5.6/2"
+      ],
+      "semantic": [
+        "5.6/4",
+        "5.6/2",
+        "5.6/5"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-13",
+      "kind": "term",
+      "target": "6.4/3",
+      "saved": [
+        "6.4/3"
+      ],
+      "semantic": [
+        "6.4/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-14",
+      "kind": "none",
+      "target": "",
+      "saved": [],
+      "semantic": [],
+      "legacyHit": true,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-15",
+      "kind": "term",
+      "target": "1.6/3",
+      "saved": [
+        "1.6/3"
+      ],
+      "semantic": [
+        "1.6/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-16",
+      "kind": "paraphrase",
+      "target": "2.6/1",
+      "saved": [
+        "2.6/1",
+        "5.6/1",
+        "5.8/2"
+      ],
+      "semantic": [
+        "2.6/1",
+        "3.5/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-17",
+      "kind": "term",
+      "target": "3.4/1",
+      "saved": [
+        "3.4/1",
+        "3.4/2"
+      ],
+      "semantic": [
+        "3.4/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-18",
+      "kind": "paraphrase",
+      "target": "4.5/3",
+      "saved": [
+        "4.5/3"
+      ],
+      "semantic": [
+        "4.5/3",
+        "4.2/4",
+        "4.2/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-19",
+      "kind": "term",
+      "target": "5.7/6",
+      "saved": [
+        "5.7/6"
+      ],
+      "semantic": [
+        "5.7/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-20",
+      "kind": "paraphrase",
+      "target": "6.1/1",
+      "saved": [
+        "2.7/2",
+        "2.11/2"
+      ],
+      "semantic": [
+        "6.1/1",
+        "6.1/6",
+        "2.4/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": false
+    },
+    {
+      "test": "R01",
+      "id": "R01-21",
+      "kind": "none",
+      "target": "",
+      "saved": [
+        "6.2/1"
+      ],
+      "semantic": [],
+      "legacyHit": true,
+      "semanticHit": true,
+      "savedHit": false
+    },
+    {
+      "test": "R01",
+      "id": "R01-22",
+      "kind": "paraphrase",
+      "target": "1.7/5",
+      "saved": [
+        "1.7/5",
+        "1.7/7",
+        "1.5/4"
+      ],
+      "semantic": [
+        "1.7/5",
+        "1.7/6",
+        "1.7/7"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-23",
+      "kind": "term",
+      "target": "2.10/4",
+      "saved": [
+        "2.10/4"
+      ],
+      "semantic": [
+        "2.10/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-24",
+      "kind": "paraphrase",
+      "target": "3.2/5",
+      "saved": [
+        "3.2/5"
+      ],
+      "semantic": [
+        "3.2/5"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-25",
+      "kind": "term",
+      "target": "4.4/7",
+      "saved": [
+        "4.4/7"
+      ],
+      "semantic": [
+        "4.4/7",
+        "2.8/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-26",
+      "kind": "paraphrase",
+      "target": "5.9/2",
+      "saved": [
+        "5.9/2",
+        "5.4/6"
+      ],
+      "semantic": [
+        "5.9/2",
+        "5.4/3",
+        "5.4/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-27",
+      "kind": "term",
+      "target": "6.2/7",
+      "saved": [
+        "6.2/7"
+      ],
+      "semantic": [
+        "6.2/7"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-28",
+      "kind": "none",
+      "target": "",
+      "saved": [
+        "3.5/0"
+      ],
+      "semantic": [],
+      "legacyHit": true,
+      "semanticHit": true,
+      "savedHit": false
+    },
+    {
+      "test": "R01",
+      "id": "R01-29",
+      "kind": "none",
+      "target": "",
+      "saved": [],
+      "semantic": [],
+      "legacyHit": true,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "R01",
+      "id": "R01-30",
+      "kind": "none",
+      "target": "",
+      "saved": [],
+      "semantic": [],
+      "legacyHit": true,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.1.prompt",
+      "kind": "prompt",
+      "target": "1.1/1",
+      "saved": [
+        "1.1/1"
+      ],
+      "semantic": [
+        "1.1/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.2.prompt",
+      "kind": "prompt",
+      "target": "1.2/3",
+      "saved": [
+        "1.2/3"
+      ],
+      "semantic": [
+        "1.2/3",
+        "6.4/2",
+        "2.2/7"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.3.prompt",
+      "kind": "prompt",
+      "target": "1.3/3",
+      "saved": [
+        "1.3/3"
+      ],
+      "semantic": [
+        "1.3/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.4.prompt",
+      "kind": "prompt",
+      "target": "1.4/0",
+      "saved": [
+        "1.4/0"
+      ],
+      "semantic": [
+        "1.4/0",
+        "6.4/1",
+        "1.4/5"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.5.prompt",
+      "kind": "prompt",
+      "target": "1.5/2",
+      "saved": [
+        "1.5/2"
+      ],
+      "semantic": [
+        "1.5/2",
+        "1.5/0",
+        "2.8/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.6.prompt",
+      "kind": "prompt",
+      "target": "1.6/3",
+      "saved": [
+        "1.6/3"
+      ],
+      "semantic": [
+        "1.6/3",
+        "4.3/6",
+        "1.6/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.7.prompt",
+      "kind": "prompt",
+      "target": "1.7/1",
+      "saved": [
+        "1.7/1"
+      ],
+      "semantic": [
+        "1.7/1",
+        "5.6/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.1.prompt",
+      "kind": "prompt",
+      "target": "2.1/3",
+      "saved": [
+        "2.1/3"
+      ],
+      "semantic": [
+        "2.1/3",
+        "3.1/3",
+        "2.3/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.2.prompt",
+      "kind": "prompt",
+      "target": "2.2/3",
+      "saved": [
+        "2.2/3"
+      ],
+      "semantic": [
+        "1.3/6",
+        "2.2/3",
+        "2.2/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.3.prompt",
+      "kind": "prompt",
+      "target": "2.3/1",
+      "saved": [
+        "2.3/1"
+      ],
+      "semantic": [
+        "2.3/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.4.prompt",
+      "kind": "prompt",
+      "target": "2.4/2",
+      "saved": [
+        "2.4/2"
+      ],
+      "semantic": [
+        "2.4/2",
+        "1.4/5"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.5.prompt",
+      "kind": "prompt",
+      "target": "2.5/1",
+      "saved": [
+        "2.5/1"
+      ],
+      "semantic": [
+        "2.5/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.6.prompt",
+      "kind": "prompt",
+      "target": "2.6/3",
+      "saved": [
+        "2.6/3"
+      ],
+      "semantic": [
+        "3.1/6",
+        "3.1/3",
+        "2.6/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.7.prompt",
+      "kind": "prompt",
+      "target": "2.7/1",
+      "saved": [
+        "2.7/1"
+      ],
+      "semantic": [
+        "2.8/2",
+        "1.3/3",
+        "2.7/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.8.prompt",
+      "kind": "prompt",
+      "target": "2.8/2",
+      "saved": [
+        "2.8/2"
+      ],
+      "semantic": [
+        "2.8/2",
+        "4.1/0",
+        "2.8/0"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.9.prompt",
+      "kind": "prompt",
+      "target": "2.9/2",
+      "saved": [
+        "2.9/2"
+      ],
+      "semantic": [
+        "2.9/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.10.prompt",
+      "kind": "prompt",
+      "target": "2.10/2",
+      "saved": [
+        "2.10/2"
+      ],
+      "semantic": [
+        "2.10/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.11.prompt",
+      "kind": "prompt",
+      "target": "2.11/2",
+      "saved": [
+        "2.11/2"
+      ],
+      "semantic": [
+        "2.11/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "3.1.prompt",
+      "kind": "prompt",
+      "target": "3.1/2",
+      "saved": [
+        "3.1/2"
+      ],
+      "semantic": [
+        "3.1/2",
+        "2.3/3",
+        "2.11/0"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "3.2.prompt",
+      "kind": "prompt",
+      "target": "3.2/5",
+      "saved": [
+        "3.2/5"
+      ],
+      "semantic": [
+        "3.2/5",
+        "4.3/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "3.3.prompt",
+      "kind": "prompt",
+      "target": "3.3/2",
+      "saved": [
+        "3.3/2"
+      ],
+      "semantic": [
+        "3.3/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "3.4.prompt",
+      "kind": "prompt",
+      "target": "3.4/2",
+      "saved": [
+        "3.4/2"
+      ],
+      "semantic": [
+        "3.4/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "3.5.prompt",
+      "kind": "prompt",
+      "target": "3.5/1",
+      "saved": [
+        "3.5/1"
+      ],
+      "semantic": [
+        "5.4/5",
+        "5.6/6",
+        "3.5/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "4.1.prompt",
+      "kind": "prompt",
+      "target": "4.1/0",
+      "saved": [
+        "4.1/0"
+      ],
+      "semantic": [
+        "2.8/2",
+        "1.5/2",
+        "4.1/0"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "4.2.prompt",
+      "kind": "prompt",
+      "target": "4.2/2",
+      "saved": [
+        "4.2/2"
+      ],
+      "semantic": [
+        "4.2/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "4.3.prompt",
+      "kind": "prompt",
+      "target": "4.3/3",
+      "saved": [
+        "4.3/3"
+      ],
+      "semantic": [
+        "4.3/3",
+        "4.3/4",
+        "5.3/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "4.4.prompt",
+      "kind": "prompt",
+      "target": "4.4/2",
+      "saved": [
+        "4.4/2",
+        "1.6/7"
+      ],
+      "semantic": [
+        "4.4/2",
+        "4.1/0"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "4.5.prompt",
+      "kind": "prompt",
+      "target": "4.5/2",
+      "saved": [
+        "4.5/2"
+      ],
+      "semantic": [
+        "2.9/3",
+        "4.5/2",
+        "4.5/7"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.1.prompt",
+      "kind": "prompt",
+      "target": "5.1/3",
+      "saved": [
+        "5.1/3"
+      ],
+      "semantic": [
+        "5.1/3",
+        "6.3/5",
+        "2.2/0"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.2.prompt",
+      "kind": "prompt",
+      "target": "5.2/1",
+      "saved": [
+        "5.2/1"
+      ],
+      "semantic": [
+        "5.2/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.3.prompt",
+      "kind": "prompt",
+      "target": "5.3/3",
+      "saved": [
+        "5.3/3"
+      ],
+      "semantic": [
+        "5.3/3",
+        "4.3/6",
+        "6.3/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.4.prompt",
+      "kind": "prompt",
+      "target": "5.4/3",
+      "saved": [
+        "5.4/3"
+      ],
+      "semantic": [
+        "5.4/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.5.prompt",
+      "kind": "prompt",
+      "target": "5.5/2",
+      "saved": [
+        "5.5/2"
+      ],
+      "semantic": [
+        "5.5/2",
+        "6.1/0",
+        "5.4/0"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.6.prompt",
+      "kind": "prompt",
+      "target": "5.6/2",
+      "saved": [
+        "5.6/2"
+      ],
+      "semantic": [
+        "5.6/2",
+        "5.6/3",
+        "5.6/5"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.7.prompt",
+      "kind": "prompt",
+      "target": "5.7/2",
+      "saved": [
+        "5.7/2"
+      ],
+      "semantic": [
+        "5.7/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.8.prompt",
+      "kind": "prompt",
+      "target": "5.8/2",
+      "saved": [
+        "5.8/2"
+      ],
+      "semantic": [
+        "5.4/5",
+        "3.1/6",
+        "5.8/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.9.prompt",
+      "kind": "prompt",
+      "target": "5.9/6",
+      "saved": [
+        "5.9/6",
+        "6.5/1"
+      ],
+      "semantic": [
+        "6.5/1",
+        "5.9/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "6.1.prompt",
+      "kind": "prompt",
+      "target": "6.1/4",
+      "saved": [
+        "6.1/4"
+      ],
+      "semantic": [
+        "6.1/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "6.2.prompt",
+      "kind": "prompt",
+      "target": "6.2/1",
+      "saved": [
+        "6.2/1"
+      ],
+      "semantic": [
+        "6.2/1",
+        "6.4/0"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "6.3.prompt",
+      "kind": "prompt",
+      "target": "6.3/7",
+      "saved": [
+        "6.3/7"
+      ],
+      "semantic": [
+        "6.3/7",
+        "5.6/4",
+        "3.4/7"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "6.4.prompt",
+      "kind": "prompt",
+      "target": "6.4/1",
+      "saved": [
+        "6.4/1"
+      ],
+      "semantic": [
+        "6.4/1",
+        "2.6/2",
+        "4.3/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "6.5.prompt",
+      "kind": "prompt",
+      "target": "6.5/1",
+      "saved": [
+        "6.5/1"
+      ],
+      "semantic": [
+        "6.5/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.2.paraphrase",
+      "kind": "paraphrase",
+      "target": "1.2/3",
+      "saved": [
+        "1.2/3",
+        "1.2/4"
+      ],
+      "semantic": [
+        "1.2/3",
+        "1.2/6",
+        "1.2/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.2.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.2/3",
+      "saved": [
+        "2.2/3"
+      ],
+      "semantic": [
+        "2.2/2",
+        "2.2/3",
+        "1.3/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "3.2.paraphrase",
+      "kind": "paraphrase",
+      "target": "3.2/5",
+      "saved": [
+        "3.2/5",
+        "3.2/7"
+      ],
+      "semantic": [
+        "3.2/5"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "4.1.paraphrase",
+      "kind": "paraphrase",
+      "target": "4.1/0",
+      "saved": [
+        "4.1/0",
+        "2.7/1",
+        "4.1/4"
+      ],
+      "semantic": [
+        "2.8/0",
+        "4.1/0",
+        "1.5/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.2.paraphrase",
+      "kind": "paraphrase",
+      "target": "5.2/1",
+      "saved": [
+        "5.2/1",
+        "4.4/7"
+      ],
+      "semantic": [
+        "5.2/1",
+        "5.4/4",
+        "4.4/7"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "6.1.paraphrase",
+      "kind": "paraphrase",
+      "target": "6.1/4",
+      "saved": [
+        "2.6/1",
+        "6.1/4",
+        "5.1/2"
+      ],
+      "semantic": [
+        "6.1/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.1.paraphrase",
+      "kind": "paraphrase",
+      "target": "1.1/1",
+      "saved": [
+        "1.1/1"
+      ],
+      "semantic": [
+        "1.1/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.1.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.1/3",
+      "saved": [
+        "2.1/3"
+      ],
+      "semantic": [
+        "2.1/3",
+        "3.1/4",
+        "2.1/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.8.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.8/2",
+      "saved": [
+        "2.8/2"
+      ],
+      "semantic": [
+        "2.8/2",
+        "2.8/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "3.4.paraphrase",
+      "kind": "paraphrase",
+      "target": "3.4/2",
+      "saved": [
+        "3.4/2"
+      ],
+      "semantic": [
+        "3.4/2",
+        "3.4/7",
+        "3.4/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.1.paraphrase",
+      "kind": "paraphrase",
+      "target": "5.1/3",
+      "saved": [
+        "5.1/3"
+      ],
+      "semantic": [
+        "5.1/3",
+        "6.3/7"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.8.paraphrase",
+      "kind": "paraphrase",
+      "target": "5.8/2",
+      "saved": [
+        "5.8/2"
+      ],
+      "semantic": [
+        "5.8/2",
+        "1.7/3",
+        "4.3/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.3.paraphrase",
+      "kind": "paraphrase",
+      "target": "1.3/3",
+      "saved": [
+        "1.3/3"
+      ],
+      "semantic": [
+        "1.3/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.3.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.3/1",
+      "saved": [
+        "2.3/1"
+      ],
+      "semantic": [
+        "2.3/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.9.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.9/2",
+      "saved": [
+        "2.9/2"
+      ],
+      "semantic": [
+        "2.9/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "3.5.paraphrase",
+      "kind": "paraphrase",
+      "target": "3.5/1",
+      "saved": [
+        "3.5/1"
+      ],
+      "semantic": [
+        "3.5/1",
+        "5.9/4",
+        "3.5/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.3.paraphrase",
+      "kind": "paraphrase",
+      "target": "5.3/3",
+      "saved": [
+        "5.3/3",
+        "1.1/4"
+      ],
+      "semantic": [
+        "4.3/6",
+        "3.1/7",
+        "5.3/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.9.paraphrase",
+      "kind": "paraphrase",
+      "target": "5.9/6",
+      "saved": [
+        "5.9/6",
+        "6.5/2"
+      ],
+      "semantic": [
+        "5.9/6",
+        "6.5/1",
+        "6.5/0"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.4.paraphrase",
+      "kind": "paraphrase",
+      "target": "1.4/0",
+      "saved": [
+        "1.4/0"
+      ],
+      "semantic": [
+        "2.10/5",
+        "1.4/0",
+        "1.3/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.4.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.4/2",
+      "saved": [
+        "2.4/2"
+      ],
+      "semantic": [
+        "2.4/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.10.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.10/2",
+      "saved": [
+        "2.10/2"
+      ],
+      "semantic": [
+        "2.10/2",
+        "2.10/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "4.2.paraphrase",
+      "kind": "paraphrase",
+      "target": "4.2/2",
+      "saved": [
+        "4.2/2"
+      ],
+      "semantic": [
+        "4.2/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.4.paraphrase",
+      "kind": "paraphrase",
+      "target": "5.4/3",
+      "saved": [
+        "5.4/3",
+        "2.8/2"
+      ],
+      "semantic": [
+        "5.4/3",
+        "5.4/5",
+        "5.9/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "6.2.paraphrase",
+      "kind": "paraphrase",
+      "target": "6.2/1",
+      "saved": [
+        "6.2/1"
+      ],
+      "semantic": [
+        "6.4/0",
+        "6.2/1",
+        "1.2/0"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.5.paraphrase",
+      "kind": "paraphrase",
+      "target": "1.5/2",
+      "saved": [
+        "1.5/2"
+      ],
+      "semantic": [
+        "1.5/2",
+        "4.1/4",
+        "2.8/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.5.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.5/1",
+      "saved": [
+        "2.5/1"
+      ],
+      "semantic": [
+        "2.5/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.11.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.11/2",
+      "saved": [
+        "2.11/2"
+      ],
+      "semantic": [
+        "2.11/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "4.3.paraphrase",
+      "kind": "paraphrase",
+      "target": "4.3/3",
+      "saved": [
+        "4.3/3",
+        "4.3/2",
+        "5.8/5"
+      ],
+      "semantic": [
+        "4.3/3",
+        "4.3/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.5.paraphrase",
+      "kind": "paraphrase",
+      "target": "5.5/2",
+      "saved": [
+        "5.5/2",
+        "6.3/7",
+        "5.5/3"
+      ],
+      "semantic": [
+        "5.5/3",
+        "4.4/6",
+        "5.5/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "6.3.paraphrase",
+      "kind": "paraphrase",
+      "target": "6.3/7",
+      "saved": [
+        "6.3/7"
+      ],
+      "semantic": [
+        "6.3/7",
+        "5.6/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.6.paraphrase",
+      "kind": "paraphrase",
+      "target": "1.6/3",
+      "saved": [
+        "1.6/3"
+      ],
+      "semantic": [
+        "1.6/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.6.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.6/3",
+      "saved": [
+        "2.6/3"
+      ],
+      "semantic": [
+        "2.6/3",
+        "3.1/0",
+        "3.1/6"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "3.1.paraphrase",
+      "kind": "paraphrase",
+      "target": "3.1/2",
+      "saved": [
+        "3.1/2",
+        "2.1/3"
+      ],
+      "semantic": [
+        "3.1/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "4.4.paraphrase",
+      "kind": "paraphrase",
+      "target": "4.4/2",
+      "saved": [
+        "4.4/2"
+      ],
+      "semantic": [
+        "4.4/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.6.paraphrase",
+      "kind": "paraphrase",
+      "target": "5.6/2",
+      "saved": [
+        "5.6/2"
+      ],
+      "semantic": [
+        "5.6/5",
+        "5.6/2",
+        "6.3/7"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "6.4.paraphrase",
+      "kind": "paraphrase",
+      "target": "6.4/1",
+      "saved": [
+        "6.4/1"
+      ],
+      "semantic": [
+        "6.4/1",
+        "4.4/0",
+        "2.6/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "1.7.paraphrase",
+      "kind": "paraphrase",
+      "target": "1.7/1",
+      "saved": [
+        "1.7/1"
+      ],
+      "semantic": [
+        "1.7/1"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "2.7.paraphrase",
+      "kind": "paraphrase",
+      "target": "2.7/1",
+      "saved": [
+        "2.7/1"
+      ],
+      "semantic": [
+        "2.7/1",
+        "1.5/2",
+        "2.7/2"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "3.3.paraphrase",
+      "kind": "paraphrase",
+      "target": "3.3/2",
+      "saved": [
+        "3.3/2"
+      ],
+      "semantic": [
+        "3.3/2",
+        "3.2/5"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "4.5.paraphrase",
+      "kind": "paraphrase",
+      "target": "4.5/2",
+      "saved": [
+        "4.5/2"
+      ],
+      "semantic": [
+        "4.5/2",
+        "4.2/4"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "5.7.paraphrase",
+      "kind": "paraphrase",
+      "target": "5.7/2",
+      "saved": [
+        "5.7/2",
+        "3.3/7",
+        "3.5/0"
+      ],
+      "semantic": [
+        "5.7/2",
+        "2.11/2",
+        "5.8/0"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    },
+    {
+      "test": "E01",
+      "id": "6.5.paraphrase",
+      "kind": "paraphrase",
+      "target": "6.5/1",
+      "saved": [
+        "6.5/1"
+      ],
+      "semantic": [
+        "6.5/1",
+        "6.5/2",
+        "4.4/3"
+      ],
+      "legacyHit": false,
+      "semanticHit": true,
+      "savedHit": true
+    }
+  ]
+}

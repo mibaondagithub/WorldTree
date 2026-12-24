@@ -2,7 +2,7 @@
 
 게임 제목은 「エーツ・ハッダアット・トーヴ・ヴァーラー」다. 표시에 쓰는 값은 [Beta.cs](../../Assets/Core/Beta.cs)의 `Title`, 앱 판본은 `Version`에 있다. Mac과 iOS는 같은 [게임 장면](../../Assets/Scenes/FirstWalk.unity)을 사용한다. `Builds/iPad-Smoke`와 `Assets/DeviceCheck.unity`는 별도 구체 시험에 속한다.
 
-[Mac 앱](../../Builds/Beta/0.2-101d2ef/Mac/WorldTree.app) · [일본어 조작법](PLAY_02_JA.md) · [여덟 여정](TOURS_02.md) · [시연 순서](DEMO_02_JA.md) · [기기별 결과](QA_02.md) · [작업 기록](STATUS.md)
+[Mac 앱](../../Builds/Beta/0.2-101d2ef/Mac/WorldTree.app) · [일본어 조작법](PLAY_02_JA.md) · [여덟 여정](TOURS_02.md) · 과거 시연 기록 · [기기별 결과](QA_02.md) · [작업 기록](STATUS.md)
 
 ## 인도본 열기
 

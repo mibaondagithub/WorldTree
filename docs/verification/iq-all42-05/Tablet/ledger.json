@@ -1,0 +1,3698 @@
+[
+  {
+    "code": "1.1",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.1.json"
+  },
+  {
+    "code": "1.1",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.1.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.1.json"
+  },
+  {
+    "code": "1.1",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.1.json"
+  },
+  {
+    "code": "1.1",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.1.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.1.json"
+  },
+  {
+    "code": "1.1",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.1.json"
+  },
+  {
+    "code": "1.1",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.1.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.1.json"
+  },
+  {
+    "code": "1.1",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.1.json"
+  },
+  {
+    "code": "1.1",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.1.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.1.json"
+  },
+  {
+    "code": "1.2",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.2.json"
+  },
+  {
+    "code": "1.2",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.2.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.2.json"
+  },
+  {
+    "code": "1.2",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.2.json"
+  },
+  {
+    "code": "1.2",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.2.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.2.json"
+  },
+  {
+    "code": "1.2",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.2.json"
+  },
+  {
+    "code": "1.2",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.2.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.2.json"
+  },
+  {
+    "code": "1.2",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.2.json"
+  },
+  {
+    "code": "1.2",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.2.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.2.json"
+  },
+  {
+    "code": "1.3",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.3.json"
+  },
+  {
+    "code": "1.3",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.3.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.3.json"
+  },
+  {
+    "code": "1.3",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.3.json"
+  },
+  {
+    "code": "1.3",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.3.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.3.json"
+  },
+  {
+    "code": "1.3",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.3.json"
+  },
+  {
+    "code": "1.3",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.3.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.3.json"
+  },
+  {
+    "code": "1.3",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.3.json"
+  },
+  {
+    "code": "1.3",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.3.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.3.json"
+  },
+  {
+    "code": "1.4",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.4.json"
+  },
+  {
+    "code": "1.4",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.4.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.4.json"
+  },
+  {
+    "code": "1.4",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.4.json"
+  },
+  {
+    "code": "1.4",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.4.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.4.json"
+  },
+  {
+    "code": "1.4",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.4.json"
+  },
+  {
+    "code": "1.4",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.4.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.4.json"
+  },
+  {
+    "code": "1.4",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.4.json"
+  },
+  {
+    "code": "1.4",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.4.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.4.json"
+  },
+  {
+    "code": "1.5",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.5.json"
+  },
+  {
+    "code": "1.5",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.5.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.5.json"
+  },
+  {
+    "code": "1.5",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.5.json"
+  },
+  {
+    "code": "1.5",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.5.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.5.json"
+  },
+  {
+    "code": "1.5",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.5.json"
+  },
+  {
+    "code": "1.5",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.5.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.5.json"
+  },
+  {
+    "code": "1.5",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.5.json"
+  },
+  {
+    "code": "1.5",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.5.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.5.json"
+  },
+  {
+    "code": "1.6",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.6.json"
+  },
+  {
+    "code": "1.6",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.6.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.6.json"
+  },
+  {
+    "code": "1.6",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.6.json"
+  },
+  {
+    "code": "1.6",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.6.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.6.json"
+  },
+  {
+    "code": "1.6",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.6.json"
+  },
+  {
+    "code": "1.6",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.6.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.6.json"
+  },
+  {
+    "code": "1.6",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.6.json"
+  },
+  {
+    "code": "1.6",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.6.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.6.json"
+  },
+  {
+    "code": "1.7",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.7.json"
+  },
+  {
+    "code": "1.7",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.7.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.7.json"
+  },
+  {
+    "code": "1.7",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.7.json"
+  },
+  {
+    "code": "1.7",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.7.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.7.json"
+  },
+  {
+    "code": "1.7",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.7.json"
+  },
+  {
+    "code": "1.7",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.7.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.7.json"
+  },
+  {
+    "code": "1.7",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.7.json"
+  },
+  {
+    "code": "1.7",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "1.7.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/1.7.json"
+  },
+  {
+    "code": "2.1",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.1.json"
+  },
+  {
+    "code": "2.1",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.1.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.1.json"
+  },
+  {
+    "code": "2.1",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.1.json"
+  },
+  {
+    "code": "2.1",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.1.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.1.json"
+  },
+  {
+    "code": "2.1",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.1.json"
+  },
+  {
+    "code": "2.1",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.1.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.1.json"
+  },
+  {
+    "code": "2.1",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.1.json"
+  },
+  {
+    "code": "2.1",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.1.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.1.json"
+  },
+  {
+    "code": "2.2",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.2.json"
+  },
+  {
+    "code": "2.2",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.2.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.2.json"
+  },
+  {
+    "code": "2.2",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.2.json"
+  },
+  {
+    "code": "2.2",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.2.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.2.json"
+  },
+  {
+    "code": "2.2",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.2.json"
+  },
+  {
+    "code": "2.2",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.2.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.2.json"
+  },
+  {
+    "code": "2.2",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.2.json"
+  },
+  {
+    "code": "2.2",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.2.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.2.json"
+  },
+  {
+    "code": "2.3",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.3.json"
+  },
+  {
+    "code": "2.3",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.3.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.3.json"
+  },
+  {
+    "code": "2.3",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.3.json"
+  },
+  {
+    "code": "2.3",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.3.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.3.json"
+  },
+  {
+    "code": "2.3",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.3.json"
+  },
+  {
+    "code": "2.3",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.3.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.3.json"
+  },
+  {
+    "code": "2.3",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.3.json"
+  },
+  {
+    "code": "2.3",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.3.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.3.json"
+  },
+  {
+    "code": "2.4",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.4.json"
+  },
+  {
+    "code": "2.4",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.4.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.4.json"
+  },
+  {
+    "code": "2.4",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.4.json"
+  },
+  {
+    "code": "2.4",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.4.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.4.json"
+  },
+  {
+    "code": "2.4",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.4.json"
+  },
+  {
+    "code": "2.4",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.4.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.4.json"
+  },
+  {
+    "code": "2.4",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.4.json"
+  },
+  {
+    "code": "2.4",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.4.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.4.json"
+  },
+  {
+    "code": "2.5",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.5.json"
+  },
+  {
+    "code": "2.5",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.5.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.5.json"
+  },
+  {
+    "code": "2.5",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.5.json"
+  },
+  {
+    "code": "2.5",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.5.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.5.json"
+  },
+  {
+    "code": "2.5",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.5.json"
+  },
+  {
+    "code": "2.5",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.5.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.5.json"
+  },
+  {
+    "code": "2.5",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.5.json"
+  },
+  {
+    "code": "2.5",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.5.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.5.json"
+  },
+  {
+    "code": "2.6",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.6.json"
+  },
+  {
+    "code": "2.6",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.6.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.6.json"
+  },
+  {
+    "code": "2.6",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.6.json"
+  },
+  {
+    "code": "2.6",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.6.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.6.json"
+  },
+  {
+    "code": "2.6",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.6.json"
+  },
+  {
+    "code": "2.6",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.6.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.6.json"
+  },
+  {
+    "code": "2.6",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.6.json"
+  },
+  {
+    "code": "2.6",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.6.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.6.json"
+  },
+  {
+    "code": "2.7",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.7.json"
+  },
+  {
+    "code": "2.7",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.7.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.7.json"
+  },
+  {
+    "code": "2.7",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.7.json"
+  },
+  {
+    "code": "2.7",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.7.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.7.json"
+  },
+  {
+    "code": "2.7",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.7.json"
+  },
+  {
+    "code": "2.7",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.7.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.7.json"
+  },
+  {
+    "code": "2.7",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.7.json"
+  },
+  {
+    "code": "2.7",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.7.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.7.json"
+  },
+  {
+    "code": "2.8",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.8.json"
+  },
+  {
+    "code": "2.8",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.8.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.8.json"
+  },
+  {
+    "code": "2.8",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.8.json"
+  },
+  {
+    "code": "2.8",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.8.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.8.json"
+  },
+  {
+    "code": "2.8",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.8.json"
+  },
+  {
+    "code": "2.8",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.8.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.8.json"
+  },
+  {
+    "code": "2.8",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.8.json"
+  },
+  {
+    "code": "2.8",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.8.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.8.json"
+  },
+  {
+    "code": "2.9",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.9.json"
+  },
+  {
+    "code": "2.9",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.9.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.9.json"
+  },
+  {
+    "code": "2.9",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.9.json"
+  },
+  {
+    "code": "2.9",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.9.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.9.json"
+  },
+  {
+    "code": "2.9",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.9.json"
+  },
+  {
+    "code": "2.9",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.9.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.9.json"
+  },
+  {
+    "code": "2.9",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.9.json"
+  },
+  {
+    "code": "2.9",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.9.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.9.json"
+  },
+  {
+    "code": "2.10",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.10.json"
+  },
+  {
+    "code": "2.10",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.10.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.10.json"
+  },
+  {
+    "code": "2.10",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.10.json"
+  },
+  {
+    "code": "2.10",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.10.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.10.json"
+  },
+  {
+    "code": "2.10",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.10.json"
+  },
+  {
+    "code": "2.10",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.10.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.10.json"
+  },
+  {
+    "code": "2.10",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.10.json"
+  },
+  {
+    "code": "2.10",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.10.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.10.json"
+  },
+  {
+    "code": "2.11",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.11.json"
+  },
+  {
+    "code": "2.11",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.11.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.11.json"
+  },
+  {
+    "code": "2.11",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.11.json"
+  },
+  {
+    "code": "2.11",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.11.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.11.json"
+  },
+  {
+    "code": "2.11",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.11.json"
+  },
+  {
+    "code": "2.11",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.11.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.11.json"
+  },
+  {
+    "code": "2.11",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.11.json"
+  },
+  {
+    "code": "2.11",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "2.11.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/2.11.json"
+  },
+  {
+    "code": "3.1",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.1.json"
+  },
+  {
+    "code": "3.1",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.1.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.1.json"
+  },
+  {
+    "code": "3.1",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.1.json"
+  },
+  {
+    "code": "3.1",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.1.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.1.json"
+  },
+  {
+    "code": "3.1",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.1.json"
+  },
+  {
+    "code": "3.1",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.1.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.1.json"
+  },
+  {
+    "code": "3.1",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.1.json"
+  },
+  {
+    "code": "3.1",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.1.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.1.json"
+  },
+  {
+    "code": "3.2",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.2.json"
+  },
+  {
+    "code": "3.2",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.2.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.2.json"
+  },
+  {
+    "code": "3.2",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.2.json"
+  },
+  {
+    "code": "3.2",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.2.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.2.json"
+  },
+  {
+    "code": "3.2",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.2.json"
+  },
+  {
+    "code": "3.2",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.2.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.2.json"
+  },
+  {
+    "code": "3.2",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.2.json"
+  },
+  {
+    "code": "3.2",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.2.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.2.json"
+  },
+  {
+    "code": "3.3",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.3.json"
+  },
+  {
+    "code": "3.3",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.3.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.3.json"
+  },
+  {
+    "code": "3.3",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.3.json"
+  },
+  {
+    "code": "3.3",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.3.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.3.json"
+  },
+  {
+    "code": "3.3",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.3.json"
+  },
+  {
+    "code": "3.3",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.3.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.3.json"
+  },
+  {
+    "code": "3.3",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.3.json"
+  },
+  {
+    "code": "3.3",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.3.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.3.json"
+  },
+  {
+    "code": "3.4",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.4.json"
+  },
+  {
+    "code": "3.4",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.4.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.4.json"
+  },
+  {
+    "code": "3.4",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.4.json"
+  },
+  {
+    "code": "3.4",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.4.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.4.json"
+  },
+  {
+    "code": "3.4",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.4.json"
+  },
+  {
+    "code": "3.4",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.4.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.4.json"
+  },
+  {
+    "code": "3.4",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.4.json"
+  },
+  {
+    "code": "3.4",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.4.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.4.json"
+  },
+  {
+    "code": "3.5",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.5.json"
+  },
+  {
+    "code": "3.5",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.5.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.5.json"
+  },
+  {
+    "code": "3.5",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.5.json"
+  },
+  {
+    "code": "3.5",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.5.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.5.json"
+  },
+  {
+    "code": "3.5",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.5.json"
+  },
+  {
+    "code": "3.5",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.5.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.5.json"
+  },
+  {
+    "code": "3.5",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.5.json"
+  },
+  {
+    "code": "3.5",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "3.5.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/3.5.json"
+  },
+  {
+    "code": "4.1",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.1.json"
+  },
+  {
+    "code": "4.1",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.1.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.1.json"
+  },
+  {
+    "code": "4.1",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.1.json"
+  },
+  {
+    "code": "4.1",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.1.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.1.json"
+  },
+  {
+    "code": "4.1",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.1.json"
+  },
+  {
+    "code": "4.1",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.1.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.1.json"
+  },
+  {
+    "code": "4.1",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.1.json"
+  },
+  {
+    "code": "4.1",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.1.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.1.json"
+  },
+  {
+    "code": "4.2",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.2.json"
+  },
+  {
+    "code": "4.2",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.2.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.2.json"
+  },
+  {
+    "code": "4.2",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.2.json"
+  },
+  {
+    "code": "4.2",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.2.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.2.json"
+  },
+  {
+    "code": "4.2",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.2.json"
+  },
+  {
+    "code": "4.2",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.2.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.2.json"
+  },
+  {
+    "code": "4.2",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.2.json"
+  },
+  {
+    "code": "4.2",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.2.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.2.json"
+  },
+  {
+    "code": "4.3",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.3.json"
+  },
+  {
+    "code": "4.3",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.3.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.3.json"
+  },
+  {
+    "code": "4.3",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.3.json"
+  },
+  {
+    "code": "4.3",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.3.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.3.json"
+  },
+  {
+    "code": "4.3",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.3.json"
+  },
+  {
+    "code": "4.3",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.3.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.3.json"
+  },
+  {
+    "code": "4.3",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.3.json"
+  },
+  {
+    "code": "4.3",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.3.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.3.json"
+  },
+  {
+    "code": "4.4",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.4.json"
+  },
+  {
+    "code": "4.4",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.4.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.4.json"
+  },
+  {
+    "code": "4.4",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.4.json"
+  },
+  {
+    "code": "4.4",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.4.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.4.json"
+  },
+  {
+    "code": "4.4",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.4.json"
+  },
+  {
+    "code": "4.4",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.4.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.4.json"
+  },
+  {
+    "code": "4.4",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.4.json"
+  },
+  {
+    "code": "4.4",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.4.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.4.json"
+  },
+  {
+    "code": "4.5",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.5.json"
+  },
+  {
+    "code": "4.5",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.5.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.5.json"
+  },
+  {
+    "code": "4.5",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.5.json"
+  },
+  {
+    "code": "4.5",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.5.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.5.json"
+  },
+  {
+    "code": "4.5",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.5.json"
+  },
+  {
+    "code": "4.5",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.5.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.5.json"
+  },
+  {
+    "code": "4.5",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.5.json"
+  },
+  {
+    "code": "4.5",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "4.5.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/4.5.json"
+  },
+  {
+    "code": "5.1",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.1.json"
+  },
+  {
+    "code": "5.1",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.1.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.1.json"
+  },
+  {
+    "code": "5.1",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.1.json"
+  },
+  {
+    "code": "5.1",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.1.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.1.json"
+  },
+  {
+    "code": "5.1",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.1.json"
+  },
+  {
+    "code": "5.1",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.1.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.1.json"
+  },
+  {
+    "code": "5.1",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.1.json"
+  },
+  {
+    "code": "5.1",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.1.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.1.json"
+  },
+  {
+    "code": "5.2",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.2.json"
+  },
+  {
+    "code": "5.2",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.2.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.2.json"
+  },
+  {
+    "code": "5.2",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.2.json"
+  },
+  {
+    "code": "5.2",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.2.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.2.json"
+  },
+  {
+    "code": "5.2",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.2.json"
+  },
+  {
+    "code": "5.2",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.2.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.2.json"
+  },
+  {
+    "code": "5.2",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.2.json"
+  },
+  {
+    "code": "5.2",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.2.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.2.json"
+  },
+  {
+    "code": "5.3",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.3.json"
+  },
+  {
+    "code": "5.3",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.3.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.3.json"
+  },
+  {
+    "code": "5.3",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.3.json"
+  },
+  {
+    "code": "5.3",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.3.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.3.json"
+  },
+  {
+    "code": "5.3",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.3.json"
+  },
+  {
+    "code": "5.3",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.3.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.3.json"
+  },
+  {
+    "code": "5.3",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.3.json"
+  },
+  {
+    "code": "5.3",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.3.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.3.json"
+  },
+  {
+    "code": "5.4",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.4.json"
+  },
+  {
+    "code": "5.4",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.4.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.4.json"
+  },
+  {
+    "code": "5.4",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.4.json"
+  },
+  {
+    "code": "5.4",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.4.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.4.json"
+  },
+  {
+    "code": "5.4",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.4.json"
+  },
+  {
+    "code": "5.4",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.4.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.4.json"
+  },
+  {
+    "code": "5.4",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.4.json"
+  },
+  {
+    "code": "5.4",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.4.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.4.json"
+  },
+  {
+    "code": "5.5",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.5.json"
+  },
+  {
+    "code": "5.5",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.5.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.5.json"
+  },
+  {
+    "code": "5.5",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.5.json"
+  },
+  {
+    "code": "5.5",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.5.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.5.json"
+  },
+  {
+    "code": "5.5",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.5.json"
+  },
+  {
+    "code": "5.5",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.5.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.5.json"
+  },
+  {
+    "code": "5.5",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.5.json"
+  },
+  {
+    "code": "5.5",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.5.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.5.json"
+  },
+  {
+    "code": "5.6",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.6.json"
+  },
+  {
+    "code": "5.6",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.6.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.6.json"
+  },
+  {
+    "code": "5.6",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.6.json"
+  },
+  {
+    "code": "5.6",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.6.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.6.json"
+  },
+  {
+    "code": "5.6",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.6.json"
+  },
+  {
+    "code": "5.6",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.6.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.6.json"
+  },
+  {
+    "code": "5.6",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.6.json"
+  },
+  {
+    "code": "5.6",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.6.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.6.json"
+  },
+  {
+    "code": "5.7",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.7.json"
+  },
+  {
+    "code": "5.7",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.7.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.7.json"
+  },
+  {
+    "code": "5.7",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.7.json"
+  },
+  {
+    "code": "5.7",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.7.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.7.json"
+  },
+  {
+    "code": "5.7",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.7.json"
+  },
+  {
+    "code": "5.7",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.7.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.7.json"
+  },
+  {
+    "code": "5.7",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.7.json"
+  },
+  {
+    "code": "5.7",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.7.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.7.json"
+  },
+  {
+    "code": "5.8",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.8.json"
+  },
+  {
+    "code": "5.8",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.8.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.8.json"
+  },
+  {
+    "code": "5.8",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.8.json"
+  },
+  {
+    "code": "5.8",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.8.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.8.json"
+  },
+  {
+    "code": "5.8",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.8.json"
+  },
+  {
+    "code": "5.8",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.8.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.8.json"
+  },
+  {
+    "code": "5.8",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.8.json"
+  },
+  {
+    "code": "5.8",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.8.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.8.json"
+  },
+  {
+    "code": "5.9",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.9.json"
+  },
+  {
+    "code": "5.9",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.9.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.9.json"
+  },
+  {
+    "code": "5.9",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.9.json"
+  },
+  {
+    "code": "5.9",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.9.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.9.json"
+  },
+  {
+    "code": "5.9",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.9.json"
+  },
+  {
+    "code": "5.9",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.9.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.9.json"
+  },
+  {
+    "code": "5.9",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.9.json"
+  },
+  {
+    "code": "5.9",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "5.9.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/5.9.json"
+  },
+  {
+    "code": "6.1",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.1.json"
+  },
+  {
+    "code": "6.1",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.1.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.1.json"
+  },
+  {
+    "code": "6.1",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.1.json"
+  },
+  {
+    "code": "6.1",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.1.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.1.json"
+  },
+  {
+    "code": "6.1",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.1.json"
+  },
+  {
+    "code": "6.1",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.1.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.1.json"
+  },
+  {
+    "code": "6.1",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.1.json"
+  },
+  {
+    "code": "6.1",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.1.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.1.json"
+  },
+  {
+    "code": "6.2",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.2.json"
+  },
+  {
+    "code": "6.2",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.2.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.2.json"
+  },
+  {
+    "code": "6.2",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.2.json"
+  },
+  {
+    "code": "6.2",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.2.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.2.json"
+  },
+  {
+    "code": "6.2",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.2.json"
+  },
+  {
+    "code": "6.2",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.2.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.2.json"
+  },
+  {
+    "code": "6.2",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.2.json"
+  },
+  {
+    "code": "6.2",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.2.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.2.json"
+  },
+  {
+    "code": "6.3",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.3.json"
+  },
+  {
+    "code": "6.3",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.3.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.3.json"
+  },
+  {
+    "code": "6.3",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.3.json"
+  },
+  {
+    "code": "6.3",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.3.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.3.json"
+  },
+  {
+    "code": "6.3",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.3.json"
+  },
+  {
+    "code": "6.3",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.3.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.3.json"
+  },
+  {
+    "code": "6.3",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.3.json"
+  },
+  {
+    "code": "6.3",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.3.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.3.json"
+  },
+  {
+    "code": "6.4",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.4.json"
+  },
+  {
+    "code": "6.4",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.4.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.4.json"
+  },
+  {
+    "code": "6.4",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.4.json"
+  },
+  {
+    "code": "6.4",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.4.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.4.json"
+  },
+  {
+    "code": "6.4",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.4.json"
+  },
+  {
+    "code": "6.4",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.4.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.4.json"
+  },
+  {
+    "code": "6.4",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.4.json"
+  },
+  {
+    "code": "6.4",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.4.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.4.json"
+  },
+  {
+    "code": "6.5",
+    "feature": "04",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.5.json"
+  },
+  {
+    "code": "6.5",
+    "feature": "04",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.5.sim.exhibit"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.5.json"
+  },
+  {
+    "code": "6.5",
+    "feature": "01",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.5.json"
+  },
+  {
+    "code": "6.5",
+    "feature": "01",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.5.sim.source"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.5.json"
+  },
+  {
+    "code": "6.5",
+    "feature": "18",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.5.json"
+  },
+  {
+    "code": "6.5",
+    "feature": "18",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.5.sim.experiment"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.5.json"
+  },
+  {
+    "code": "6.5",
+    "feature": "11",
+    "mode": "live",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "unsupported",
+    "cases": [],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.5.json"
+  },
+  {
+    "code": "6.5",
+    "feature": "11",
+    "mode": "fallback",
+    "platform": "iPad Pro Simulator",
+    "build": "iq-all42-05",
+    "status": "pass",
+    "cases": [
+      "6.5.sim.taught"
+    ],
+    "evidence": "Builds/Beta/iq-all42-05/Evidence/Tablet/6.5.json"
+  }
+]

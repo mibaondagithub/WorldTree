@@ -1,0 +1,55 @@
+{
+  "code": "2.8",
+  "feature": "11",
+  "mode": "live",
+  "platform": "Mac",
+  "build": "iq-all42-05",
+  "status": "pass",
+  "cases": [
+    "2.8.entry.0",
+    "2.8.entry.1",
+    "2.8.entry.2",
+    "2.8.entry.3",
+    "2.8.entry.4",
+    "2.8.entry.5",
+    "2.8.entry.6",
+    "2.8.entry.7",
+    "2.8.live.11",
+    "2.8.link",
+    "2.8.C",
+    "2.8.both",
+    "2.8.missing_b",
+    "2.8.missing_a",
+    "2.8.contradiction",
+    "2.8.abstain"
+  ],
+  "sha": "1412f6b6b3653ddac02f124e688a6e5be69109b2",
+  "checks": {
+    "returnEight": true,
+    "journey": true,
+    "anchor": true,
+    "branch": true,
+    "sequence": true,
+    "actualModel": true,
+    "transfer": true,
+    "both": true,
+    "missing_b": true,
+    "missing_a": true,
+    "contradiction": true,
+    "abstain": true
+  },
+  "journey": [
+    "2.8",
+    "11",
+    "pass",
+    "contradiction",
+    "2",
+    "7"
+  ],
+  "stageCount": 1,
+  "sources": [
+    "Builds/Beta/iq-all42-05/Evidence/live/receipt.json",
+    "Builds/Beta/iq-all42-05/Evidence/routes/receipt.json",
+    "Builds/Beta/iq-all42-05/Evidence/aggregate/manifest.json"
+  ]
+}

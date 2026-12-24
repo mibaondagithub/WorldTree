@@ -1,0 +1,10 @@
+{
+  "base": "2605158ffb639377bd7e280d556f93ab9b735d42",
+  "branch": "wt1217-rt0",
+  "head": "1e433316a12748208333eef6fa31b91f2ba45e40",
+  "name": "rt0",
+  "outcome": "succeeded",
+  "ref": "task/inquiry-20261217A/rt0",
+  "task": "task_d4a9a7968f69",
+  "worker_done": "msg_e33472e3fc09"
+}
