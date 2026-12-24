@@ -12,10 +12,10 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 PATHS=(".gitignore","Assets","Packages","ProjectSettings","Curriculum",
-       "Tools/trails.py","Tools/bind_trails.py","Tools/quiz_audit.py","Tools/branches_music.py",
+       "Tools/trails.py","Tools/bind_trails.py","Tools/quiz_audit.py",
        "Tools/publish_trails.py","Tools/check_handbook.py","docs/quality","docs/beta/ORCA_02.md",
        "Tools/Native","Tools/build-beta-mac.sh","Tools/export-beta-ipad.sh",
-       "Tools/build-game.sh","Tools/build-simulator.sh","Tools/orchestra.py","Tools/Paper.swift",
+       "Tools/build-game.sh","Tools/build-simulator.sh","Tools/Paper.swift",
        "docs/beta/PLAY_02_JA.md","docs/beta/PLAY_JA.md","docs/beta/FIELDS.md","docs/beta/ASSETS.md","docs/beta/licenses",
        "docs/beta/fixture.json","Tests/QA/solutions.json","Tests/Experiment","Tests/Blind",
        "Tests/RaterA/assessment.json","Tests/RaterB/assessment.json")
@@ -61,13 +61,13 @@ def source_paths(revision):
     if b"from payload_check import" in git("show",revision+":Tools/atlas_proof.py"):
         fields+=("Tools/payload_check.py",)
     if marker.encode() in sources:
-        fields+=("Services/Inquiry","Tests/QA/Inquiry","Tools/inquiry_book.py","Tools/inquiry_music.py",
+        fields+=("Services/Inquiry","Tests/QA/Inquiry","Tools/inquiry_book.py",
                  "Tools/inquiry_index.py","Tools/inquiry_experiment.py","Tools/inquiry_experiment.sh",
                  "Tools/inquiry_observer.sh","Tools/inquiry_studio.py","Tools/inquiry_receipt.py",
                  "Tools/inquiry_verdict.py","Tools/inquiry_matrix.py","Tools/compile-inquiry.sh",
                  "Tools/calibrate_inquiry.py","Tools/calibrate_concepts.py","Tools/check_inquiry_search.py",
                  "Tools/probe-mac.sh","Tools/monitor.py","Tools/film.py","Tools/Recording.swift",
-                 "Tools/inquiry_runtime.py","Tools/check_inquiry_controls.py","Tools/inquiry_music_proof.py",
+                 "Tools/inquiry_runtime.py","Tools/check_inquiry_controls.py",
                  "Tools/inquiry_quality.py","Tools/play-inquiry.command","Tests/QA/proof.py","Tests/QA/edges.py",
                  "Tests/QA/scope.py","Tools/performance.py",
                  "Tools/probe-inquiry-index.sh","Tools/probe-simulator.sh","Tests/Tablet/WorldTreeUITests.swift",

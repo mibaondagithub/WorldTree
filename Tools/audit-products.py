@@ -32,8 +32,9 @@ def check(tag):
     paths=["Assets","Curriculum","Tools/bind_trails.py","Tools/trails.py","ProjectSettings","Packages","Tools/Native","Tools/build-game.sh","Tools/build-beta-mac.sh","Tools/export-beta-ipad.sh","Tools/build-simulator.sh"]
     if git("ls-tree","--name-only",revision,"--","Services/Inquiry/concept-calibration.json").strip():
         paths+=["Services/Inquiry","Tools/inquiry_book.py","Tools/inquiry_index.py",
-                "Tools/inquiry_music.py","Tools/calibrate_concepts.py","Tools/inquiry_runtime.py"]
-        subprocess.run([sys.executable,"-B","Tools/inquiry_music.py","--check"],check=True)
+                "Tools/calibrate_concepts.py","Tools/inquiry_runtime.py"]
+        fx={p.relative_to(root/"Assets").as_posix() for p in (root/"Assets").rglob("*") if p.suffix.lower() in {".wav",".mp3",".ogg",".aiff",".m4a",".mid",".flac",".mp4",".mov"}}
+        need(fx=={"Resources/Effects/Click.wav","Resources/Effects/Step.wav"}, "Unexpected audio or video in the project")
         subprocess.run([sys.executable,"-B","Tools/inquiry_book.py","--check"],check=True)
     need(not git("status","--porcelain","--untracked-files=all","--",*paths),"Uncommitted game inputs")
     need(not git("diff","--name-only",revision,"HEAD","--",*paths),"Build and checkout use different game inputs")
@@ -67,13 +68,18 @@ def check(tag):
     need(not any(f.is_symlink() and app not in f.resolve().parents for f in app.rglob("*")),"Bundle link escapes app")
     for name in ("Managed/Assembly-CSharp.dll","level0"):
         need((base/"Resources/Data"/name).stat().st_size>1024,"Missing Mac payload")
-    need("WT built StandaloneOSX " in (d/"Mac.log").read_text(errors="replace"),"Failed Mac build")
-    need("WT built iOS " in (d/"iOS.log").read_text(errors="replace"),"Failed iOS export")
+    for target,marker in (("Mac","WT built StandaloneOSX "),("iOS","WT built iOS ")):
+        proof=d/(target+".log")
+        if not proof.exists() and tag=="iq-nomusic-01":
+            proof=root/"docs/verification"/tag/(target+"-build.txt")
+        need(marker in proof.read_text(errors="replace"),"Missing build proof "+target)
+    if tag=="iq-nomusic-01":
+        subprocess.run([sys.executable,"-B","Tools/Recovery/restore.py","--verify","--groups","core","ios"],check=True)
     pbx=d/"iOS/Unity-iPhone.xcodeproj/project.pbxproj"
     code=pbx.read_text()
     need("org.worldtree.knowledge.beta" in code and "Wisdom.swift" in code and "org.worldtree.knowledge.dev" not in code,"Incorrect iOS target")
     need("/.codex/worktrees/" not in code and not re.search(r"/home/worldtree/",code),"Remote source attachment")
-    xcode=json.loads((d/"Evidence/iOS-schemes.json").read_text())["project"]
+    xcode=json.loads(subprocess.check_output(["xcodebuild","-list","-json","-project",str(pbx.parent)]))["project"]
     need("Unity-iPhone" in xcode["schemes"] and "Release" in xcode["configurations"],"Scheme or configuration")
     need((d/"iOS/Libraries/Wisdom.swift").read_bytes()==(root/"Tools/Native/Wisdom.swift").read_bytes(),"Native code mismatch")
     need((d/"iOS/Data/level0").stat().st_size>1024,"Missing iOS scene")

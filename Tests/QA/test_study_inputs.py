@@ -28,6 +28,7 @@ class StudyInputs(unittest.TestCase):
             self.assertIn(path,chosen)
             self.assertTrue((ROOT/path).is_file())
         self.assertNotIn("Tools/payload_check.py",chosen)
+        self.assertFalse(set(chosen).intersection({"Tools/orchestra.py","Tools/branches_music.py","Tools/inquiry_music.py","Tools/inquiry_music_proof.py"}))
         self.assertEqual(len(chosen),len(set(chosen)))
 
     def test_packaged_checker_is_bundled_from_its_first_import(self):
@@ -46,8 +47,9 @@ class StudyInputs(unittest.TestCase):
         with patch.object(source,"git",side_effect=[files,album,proof]):
             chosen=source.source_paths("with-inquiry")
         for needed in ("Services/Inquiry","Tools/inquiry_runtime.py","Tools/inquiry_index.py",
-                       "Tools/calibrate_concepts.py","Tools/inquiry_music.py","Tests/QA/Inquiry"):
+                       "Tools/calibrate_concepts.py","Tools/compile-inquiry.sh","Tests/QA/Inquiry"):
             self.assertIn(needed,chosen)
         self.assertFalse(any(path.startswith("Builds/") or "PrivateScore" in path for path in chosen))
+        self.assertFalse(set(chosen).intersection({"Tools/orchestra.py","Tools/branches_music.py","Tools/inquiry_music.py","Tools/inquiry_music_proof.py"}))
         self.assertEqual(len(chosen),len(set(chosen)))
         self.assertTrue(all((ROOT/path).exists() for path in chosen))

@@ -9,7 +9,7 @@
 
 ## Mac에서 다시 시작하기
 
-Mac에 GitHub CLI와 Python 3.9 이상이 있고 이 비공개 저장소에 접근할 수 있어야 합니다. CLI에서 로그인한 뒤 아래 명령을 실행하세요. 복구한 앱을 플레이할 때는 Unity나 Orca를 켤 필요가 없습니다. 첫 다운로드와 압축 해제를 위해 약 7GB 이상의 여유 공간을 권합니다.
+Mac에 GitHub CLI와 Python 3.9 이상이 있고 이 비공개 저장소에 접근할 수 있어야 합니다. CLI에서 로그인한 뒤 아래 명령을 실행하세요. 복구한 앱을 플레이할 때는 Unity나 Orca를 켤 필요가 없습니다. 자동 복구에는 7GB 이상, 분할 파일을 직접 모으는 경우에는 9GB 이상의 여유 공간을 권합니다.
 
 ```bash
 gh auth login
@@ -50,9 +50,13 @@ bash Play.command
 
 ```bash
 python3 -B Tools/check.py
+python3 -B Tools/Recovery/audit.py
 python3 -B Tools/bind_trails.py
 python3 -B Tools/inquiry_book.py --check
 Builds/Dev/Inquiry/runtime/bin/python -I -B Tools/inquiry_runtime.py --faults
+bash Tools/test-inquiry.sh
+bash Tools/test-inquiry-bytes.sh iq-nomusic-01
+python3 -B -m unittest discover -s Tests/QA
 bash Tools/build-beta-mac.sh my-build-01
 bash Tools/export-beta-ipad.sh my-build-01
 ```
